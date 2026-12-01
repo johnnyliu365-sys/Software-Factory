@@ -26,3 +26,7 @@ It found correct:
 Revision02 applies the reviewer's texts word for word. In S78bR-01 the placeholders `<date>` and `<owner's answer>` are filled with `2026-12-01` and `"A（建議）：78b 不碰"`.
 
 **The control plane's error.** Twice on 2026-12-01 the control plane put a question to the owner that started from a wrong fact: it took the table state rows of old tickets as their state, without reading each leaf's 完成回寫 and `johnny-status` block. The first time it found the error itself (05B4B2B and 05C2C3); the second time this review found it (06 and 09). Both are recorded as corrections in the decision row, with the owner's answers.
+
+## Read-back and dispatch
+
+On 2026-12-01 the control plane gave the owner the plain-language read-back of revision02 (what is deleted, what changes, what stays, what the owner will see, what does not happen, and how it is dispatched); the owner answered "派". Revision02 was dispatched as `doc/handoffs/2026/workflow-governance/dispatch/JAS-78b-1.yaml` to an `implementation-standard` seat (model `claude-sonnet-5-5`, effort `high`) in `.worktrees/78b-installer`, from base `665679b3`.
