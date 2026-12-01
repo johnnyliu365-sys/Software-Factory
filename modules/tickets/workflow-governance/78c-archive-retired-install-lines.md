@@ -8,7 +8,7 @@
 | PRD 索引 | `PRD-20261103-043` |
 | 需求變更 | `CHG-20261103-043` |
 | Sealed Context binding | 不適用 |
-| Agent Context binding | ticket revision01 / receipt under `.worktrees/78c-archive-out/` / owner implementation seat / worktree `.worktrees/78c-archive` / branch `cp/wave3-78c-archive` / baseline the `cp/wave3` commit named in the dispatch |
+| Agent Context binding | ticket revision02 / receipt under `.worktrees/78c-archive-out/` / owner implementation seat / worktree `.worktrees/78c-archive` / branch `cp/wave3-78c-archive` / baseline the `cp/wave3` commit named in the dispatch |
 | 實作語言 | Markdown for the documents and records; Python 3.11 for the test change（CONTEXT.md Implementation language） |
 | Closure revision | 不適用 |
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0) on `tests/test_governance_consistency.py` |
@@ -111,7 +111,7 @@ The tier is strict because the ticket archives two SPECs under the SPEC archive 
 - row "Owner decisions 2026-12-01 (scope of ticket 78 after the inventory, "三題都選 A")", question 3, "A（建議）：另開一張只改文件的票，照票 68 的做法封存" (after 78b): the specs and contexts that still describe the retired lines are archived by a documents-only ticket, by ticket 68's method. This is that ticket.
 - row "Owner decision 2026-12-01 (ticket 78b: five unfinished tickets whose code it deletes become SUPERSEDED, "A")", with its two same-day corrections: 78b did not touch 05B4B2B, 05C2C3 or workflow-governance 06 and 09, and "the stale State rows go to the later documents-only ticket".
 - row "Owner decisions 2026-12-01 (scope of the documents-only archive ticket after 78b, "A", "A", "A")": (1) "A（建議）：一起退役": the MSIX line is retired with the rest, its SPEC revision archived, ADR-038 and ADR-006 marked `SUPERSEDED`, its tickets marked `SUPERSEDED`, `REQ-20260905-050` listed for a later archive, no file deleted; (2) "A（建議）：標 SUPERSEDED": 06G0 to 06G4; (3) "A（建議）：原位加註記": the contexts stay in place, marked `HISTORICAL` in the context indexes with the note that tickets 78 and 78b deleted the code, with no rule change and no payload change. The inventory of that row also names ADR-004 and ADR-005 (they decide only about deleted code), the four stale table state rows, the stale section "Linux runner" of `ci/README.md` and the seven MSIX capability and environment records.
-- carried findings: S78R-14 (`doc/reviews/workflow-governance/78-retire-level2-live-install-ticket-review.md`) and S78bR-03 (`78b-retire-older-installer-line-ticket-review.md`), the stale sentences of `ci/README.md` section "Linux runner"; S78b-02 (`78b-retire-older-installer-line-code-review.md`, disposition "Carried to the documents-only archive ticket, which adds those names to the retired list").
+- carried findings: S78R-14 (`doc/reviews/workflow-governance/78-retire-level2-live-install-ticket-review.md`) and S78bR-03 (`78b-retire-older-installer-line-ticket-review.md`), the stale sentences of `ci/README.md` section "Linux runner"; S78b-02 (`78b-retire-older-installer-line-code-review.md`, disposition "Carried to the documents-only archive ticket, which adds those names to the retired list"); the term also names the fifteen modules ticket 78 deleted (all but `live_uninstall_composition`), the same gap for the Level 2 line, added by the control plane under the same disposition.
 
 **What the inventory found** (read-only, at `bcbf085b`): nothing active needs either SPEC. The plugin-distribution SPEC specifies the Codex ZIP bundle, the Level 2 install and the event runner, whose code tickets 65, 66 and 78 deleted. The installer SPEC (revision 04, the MSIX refreeze) specifies the older installer line, whose code ticket 78b deleted, and an MSIX package that was never built; every ticket of its MSIX slices is `PLANNED`, `BLOCKED` or a capability or environment record, and none is dispatched. No test and no file of the published payload (`.claude-plugin/plugin.json`, `payload`) names either SPEC path, and neither path is in the exact-equality map `_REFERENCES_OUTSIDE_PAYLOAD` of `tests/test_plugin_payload_boundary.py`, whose `doc/archive/specs/README.md` entry this ticket does not change. Every active reference to the two paths is in item 10, 6, 4 or 3 below; the other references are historical records (review records, tickets, handoffs, the feature Context files), which keep their path by the SPEC archive rule.
 
@@ -133,7 +133,7 @@ Each edit below gives the old text, which occurs exactly once in each file it na
 
 ### 2. `doc/archive/specs/2026/README.md` gains two rows, each with all seven fields
 
-Directly below the row of `ARCH-SPEC-20261118-007`, two rows are added. The archive IDs are the first two of 2026-12-01; no ID of that date exists. The historical source is the last commit that changed each SPEC at its active path; its blob is the one the archived file keeps (item 1).
+Directly below the row of `ARCH-SPEC-20261118-007`, two rows are added. The archive IDs are the first two of 2026-12-01; no ID of that date exists. The historical source is the last commit with each SPEC at its active path, as the SPEC archive rule defines it: the baseline, written `<B>` below, the full 40-hex SHA of the `cp/wave3` commit named in the dispatch (ticket 68 used its dispatch base, `96f095a9`). The SPEC blob at `<B>` is the blob of item 1. X1 applies Edit 2.1 with `<B>` replaced by that SHA.
 
 **Edit 2.1** · `doc/archive/specs/2026/README.md`: the first block, once in the file, becomes exactly the second block.
 
@@ -143,8 +143,8 @@ Directly below the row of `ARCH-SPEC-20261118-007`, two rows are added. The arch
 
 ```text
 | `ARCH-SPEC-20261118-007` | [`context-load-telemetry.md`](context-load-telemetry.md) | `SPEC-AI-WORKFLOW-CONTEXT-LOAD-TELEMETRY-20260803-01KZ5E7F9G1H3J5K7M9N1P3Q5R` | Revision 11 (`REVIEWER_DECOMPOSITION_AUTHORIZED`) | the router library that this SPEC specifies was retired by tickets 65 and 66 (owner decision 2026-11-18 "1A") | none | `96f095a900bf8b6efc554816461dfb1180a7f764:modules/spec/context-load-telemetry.md` |
-| `ARCH-SPEC-20261201-001` | [`plugin-distribution.md`](plugin-distribution.md) | `SPEC-AI-WORKFLOW-PLUGIN-DISTRIBUTION-20260802-01KZ3N5P7R9T1V3X5Z7B9D1F3H` | Revision 02 (`APPROVED_REVISION_02 / IMPLEMENTATION_PENDING`; amended 2026-11-03 by `CHG-20261103-043`) | the Codex plugin bundle, install and runtime that this SPEC specifies were deleted by workflow-governance tickets 65, 66 and 78 (owner decision 2026-12-01 "三題都選 A", question 3, in `REQ-20261103-043`) | none | `bc895ad2dc3638f5d8267e54ac63899bc7935765:modules/spec/plugin-distribution.md` |
-| `ARCH-SPEC-20261201-002` | [`local-orchestration-installer.md`](local-orchestration-installer.md) | `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X` | Revision 04 (`APPROVED / BOUNDED_TICKETING_AUTHORIZED`) | the older installer line that this SPEC specifies was deleted by workflow-governance ticket 78b, and its MSIX revision was retired (owner decisions 2026-12-01 "A", "A", "A", question 1, in `REQ-20261103-043`) | none | `bc895ad2dc3638f5d8267e54ac63899bc7935765:modules/spec/local-orchestration-installer.md` |
+| `ARCH-SPEC-20261201-001` | [`plugin-distribution.md`](plugin-distribution.md) | `SPEC-AI-WORKFLOW-PLUGIN-DISTRIBUTION-20260802-01KZ3N5P7R9T1V3X5Z7B9D1F3H` | Revision 02 (`APPROVED_REVISION_02 / IMPLEMENTATION_PENDING`; amended 2026-11-03 by `CHG-20261103-043`) | the Codex plugin bundle, install and runtime that this SPEC specifies were deleted by workflow-governance tickets 65, 66 and 78 (owner decision 2026-12-01 "三題都選 A", question 3, in `REQ-20261103-043`) | none | `<B>:modules/spec/plugin-distribution.md` |
+| `ARCH-SPEC-20261201-002` | [`local-orchestration-installer.md`](local-orchestration-installer.md) | `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X` | Revision 04 (`APPROVED / BOUNDED_TICKETING_AUTHORIZED`) | the older installer line that this SPEC specifies was deleted by workflow-governance ticket 78b, and its MSIX revision was retired (owner decisions 2026-12-01 "A", "A", "A", question 1, in `REQ-20261103-043`) | none | `<B>:modules/spec/local-orchestration-installer.md` |
 ```
 
 ### 3. `modules/spec/README.md` keeps only the archive IDs and links
@@ -186,7 +186,7 @@ Ticket 68's form: the status line keeps the previous status in brackets and a `S
 
 ```text
 - Status: `SUPERSEDED` (previous status: `ACCEPTED`)
-- Superseded by: `REQ-20261103-043` (owner decisions 2026-12-01 "A", "A", "A"). The compensation code that this decision governs was deleted by workflow-governance ticket 78b. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged.
+- Superseded by: `REQ-20261103-043` (owner decisions 2026-12-01 "三題都選 A", question 3, archived by ticket 68's method). The compensation code that this decision governs was deleted by workflow-governance ticket 78b. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged.
 ```
 
 **Edit 4.2** · `doc/adr/ADR-20260812-005-codex-registration-transaction-boundary.md`: the first block, once in the file, becomes exactly the second block.
@@ -197,7 +197,7 @@ Ticket 68's form: the status line keeps the previous status in brackets and a `S
 
 ```text
 - Status: `SUPERSEDED` (previous status: `ACCEPTED`)
-- Superseded by: `REQ-20261103-043` (owner decisions 2026-12-01 "A", "A", "A"). The registration transaction code that this decision governs was deleted by workflow-governance ticket 78b. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged.
+- Superseded by: `REQ-20261103-043` (owner decisions 2026-12-01 "三題都選 A", question 3, archived by ticket 68's method). The registration transaction code that this decision governs was deleted by workflow-governance ticket 78b. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged.
 ```
 
 **Edit 4.3** · `doc/adr/ADR-20260812-006-version-one-staging-and-package-convergence.md`: the first block, once in the file, becomes exactly the second block.
@@ -279,7 +279,7 @@ Ticket 68's form: the status line keeps the previous status in brackets and a `S
 ```
 
 ```text
-`SUPERSEDED` 的 ADR 留在原處、決策內文不變。ADR-001、002、003、010、011、012、014、016、029 的取代依據為 `REQ-20261103-043`（owner 2026-11-18 決定「3A 4A」）與 workflow-governance Revision 04；ADR-004、005、006、038 的取代依據為 `REQ-20261103-043`（owner 2026-12-01 決定「A」「A」「A」）：其程式已由 workflow-governance ticket 78b 刪除、MSIX 線已退役，規格已由 ticket 78c 歸檔為 `ARCH-SPEC-20261201-002`。
+`SUPERSEDED` 的 ADR 留在原處、決策內文不變。ADR-001、002、003、010、011、012、014、016、029 的取代依據為 `REQ-20261103-043`（owner 2026-11-18 決定「3A 4A」）與 workflow-governance Revision 04；ADR-004、005 的取代依據為 `REQ-20261103-043`（owner 2026-12-01 決定「三題都選 A」第 3 題，照票 68 的做法封存）：其程式已由 workflow-governance ticket 78b 刪除；ADR-006、038 的取代依據為 `REQ-20261103-043`（owner 2026-12-01 決定「A」「A」「A」第 1 題）：MSIX 線已退役。四者的規格已由 ticket 78c 歸檔為 `ARCH-SPEC-20261201-002`。
 ```
 
 ### 5. Twenty state rows become `SUPERSEDED`
@@ -534,7 +534,7 @@ Integrated 06A remains truthful blocked evidence; 06G0P-06G4 are `SUPERSEDED` (w
 
 ### 8. The contexts stay in place and are marked `HISTORICAL` in the context indexes
 
-No context file is edited, and no digest of an unchanged file changes. The partition row of the root index carries the LF SHA-256 of `doc/context/local-orchestration-installer/README.md` after this item; its revision stays `REVISION_03`, because a lifecycle change is not a new revision. `doc/context/plugin-distribution/` has no index of its own, so the root index names it.
+No context file is edited, and no digest of an unchanged file changes. The partition row of the root index carries the LF SHA-256 of `doc/context/local-orchestration-installer/README.md` after this item; its revision stays `REVISION_03`: the line is retired, nothing binds this revision (the old digest occurs only in this row), and the row pins the new bytes by their LF SHA-256. The CAP and ENV rows of item 6 keep their revisions for the same reason. `doc/context/plugin-distribution/` has no index of its own, so the root index names it.
 
 **Edit 8.1** · `doc/context/local-orchestration-installer/README.md`: the first block, once in the file, becomes exactly the second block.
 
@@ -559,9 +559,7 @@ Both contexts are kept in place as history and are not edited: workflow-governan
 ```text
 | `CTX-PARTITION-LOCAL-INSTALLER` | `PARTITION_INDEX` | `REVISION_03` | `74efa4c61676d7f202cd98f7ba1d641975ae57f11b5273d5efb6dcfbbdc96bc1` | `HISTORICAL` (was `SEALED / OWNER_APPROVED`; workflow-governance tickets 78 and 78b deleted the code it describes) | [`local-orchestration-installer/README.md`](local-orchestration-installer/README.md) |
 
-## Historical contexts outside the partitions
-
-[`plugin-distribution/main.md`](plugin-distribution/main.md) is `HISTORICAL`: workflow-governance tickets 65, 66 and 78 deleted the code it describes. It is kept in place as history, is not edited and has no partition index.
+The `plugin-distribution/` folder has no partition index. Its [`main.md`](plugin-distribution/main.md) is `HISTORICAL`: workflow-governance tickets 65, 66 and 78 deleted the code it describes. It is kept in place as history and is not edited.
 ```
 
 ### 9. Closing notes in the other two ticket registries
@@ -738,7 +736,7 @@ The three Linux rows and the one Windows row all carry `environment` as their fo
 
 ### 12. `tests/test_governance_consistency.py`
 
-Six edits, the last of them a new test. `EXPECTED_TOLERATED` does not change: it is the report of the precedence-note sweep (`PATTERNS`), which the move leaves at the same five files and counts (S1 below). The retired-name sweep has no tolerated verdict (every `RETIRED_SURFACE` hit is live), so the owner-kept sentence of `README.md` line 133 is handled by leaving `live_uninstall_composition` out of the term, not by `EXPECTED_TOLERATED`; that needs no change to the test's logic.
+Six edits, the last of them a new test. `EXPECTED_TOLERATED` does not change: it is the report of the precedence-note sweep (`PATTERNS`), which the move leaves at the same five files and counts (S1 below). The retired-name sweep has no tolerated verdict (every `RETIRED_SURFACE` hit is live), so the sentence of `README.md` line 133, which describes the installed 0.4.x copy and which ticket 78 left in the published README, is handled by leaving `live_uninstall_composition` out of the term, not by `EXPECTED_TOLERATED`; that needs no change to the test's logic.
 
 **Edit 12.1** · `tests/test_governance_consistency.py` (the module docstring): the first block, once in the file, becomes exactly the second block.
 
@@ -754,7 +752,7 @@ Six edits, the last of them a new test. `EXPECTED_TOLERATED` does not change: it
   are gone, and the SPEC's frozen R4-1 sentence is honoured only under its wave-3 status note.
 * ticket 78c (S78b-02): one more `RETIRED_SURFACE` term, `RETIRED_INSTALLER_MODULES`, names the library
   modules that tickets 78 and 78b deleted and the five staging packages of ticket 78b;
-  `live_uninstall_composition` is left out, because README section 6 keeps it in a sentence the owner kept.
+  `live_uninstall_composition` is left out, because README section 6 names it as a file of the installed 0.4.x copy, in a sentence ticket 78 left in the published README.
 ```
 
 **Edit 12.2** · `tests/test_governance_consistency.py` (the new constant, directly above the comment of `RETIRED_TERMS`): the first block, once in the file, becomes exactly the second block.
@@ -767,8 +765,8 @@ Six edits, the last of them a new test. `EXPECTED_TOLERATED` does not change: it
 # Ticket 78c (S78b-02): the library modules that tickets 78 and 78b deleted and the five staging packages of
 # ticket 78b, as one term. The generic stems fakes, installation, ports and runtime count only behind
 # `local_orchestration`, so the kept `contracts.py` and `runtime_contracts.py` never match.
-# `live_uninstall_composition` is left out: README section 6 keeps it in a sentence the owner kept, and this
-# sweep has no tolerated hit.
+# `live_uninstall_composition` is left out: README section 6 names it as a file of the installed 0.4.x
+# copy, a sentence ticket 78 left in the published README, and this sweep has no tolerated hit.
 RETIRED_INSTALLER_MODULES: str = (
     r"local_orchestration[./](?:fakes|installation|ports|runtime)\b"
     r"|\b(?:guarded_git|project_registry|host_(?:contracts|fakes|lifecycle)"
@@ -815,7 +813,6 @@ RETIRED_INSTALLER_MODULES: str = (
 
 ```text
         r"local_orchestration/file_lock": "Import local_orchestration/file_lock here.",
-
         RETIRED_INSTALLER_MODULES: "Import codex_cli_adapter here.",
     }
 ```
@@ -864,7 +861,7 @@ No other line of any file changes; no file is added or deleted other than the tw
 
 - `REQ-20260802-004` and `REQ-20260905-050` stay active; they are listed for a later owner decision under the `ARCH-REQ` rule, as ticket 68 listed its PRD/CHG pairs. This ticket only repoints their acceptance-source path (item 10); the `.codex-plugin/plugin.json` path in `REQ-20260802-004`, deleted by ticket 78, waits for that decision. The other active requirement leaves of the installer line, `REQ-20260808-011`, `REQ-20260812-014`, `REQ-20260813-015` and `REQ-20260814-018`, whose acceptance source is the installer SPEC, are listed the same way; only `REQ-20260808-011` names the SPEC path, and only that path changes.
 - The context files themselves: `doc/context/plugin-distribution/main.md`, `doc/context/local-orchestration-installer/main.md` and `msix.md`, and every other `main.md` that names a moved SPEC path (they are historical records). `requirement-lineage.md` does not change, and no context archive rule is added.
-- `README.md` section 6 and its sentence on line 133 that names `live_uninstall_composition.py` (a payload file, owner-kept); item 12 leaves that name out of the term instead.
+- `README.md` section 6 and its sentence on line 133 that names `live_uninstall_composition.py` (a file of the installed 0.4.x copy, in the published README, left by ticket 78); item 12 leaves that name out of the term instead.
 - The stale header rows and narrative of the plugin-distribution leaves 04, 05, 06 and 10 to 13 and of `modules/tickets/plugin-distribution/README.md` (`REPLANNED / LIVE_ALLOCATION_REQUIRED / NOT_DISPATCHED`), and the delivery-objective and allocation narrative of `modules/tickets/local-orchestration-installer/README.md`: the closing notes cover them.
 - The four relative links inside the archived installer SPEC (to `REQ-20260905-050`, ADR-038, the MSIX context and a review record) no longer resolve from the archive path; the SPEC archive rule moves a SPEC unchanged, so they are not edited.
 - `ProjectSchedule.md`: the header lines 6 and 7, the dated narrative under "Ticket 05 selection after external capability proof" and "Version-one staging and package convergence", and the row "Other implementation lanes" of section "Guided Project Bootstrap and Adaptive Delivery", which waits on the retired Router acceptance as a whole.
