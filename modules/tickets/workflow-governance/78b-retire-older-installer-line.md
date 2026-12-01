@@ -8,7 +8,7 @@
 | PRD 索引 | `PRD-20261103-043` |
 | 需求變更 | `CHG-20261103-043` |
 | Sealed Context binding | 不適用 |
-| Agent Context binding | ticket revision01 / receipt under `.worktrees/78b-installer-out/` / owner implementation seat / worktree `.worktrees/78b-installer` / branch `cp/wave3-78b-installer` / baseline the `cp/wave3` commit named in the dispatch |
+| Agent Context binding | ticket revision02 / receipt under `.worktrees/78b-installer-out/` / owner implementation seat / worktree `.worktrees/78b-installer` / branch `cp/wave3-78b-installer` / baseline the `cp/wave3` commit named in the dispatch |
 | 實作語言 | Python 3.11 for the package module; Markdown and JSON for the records（CONTEXT.md Implementation language） |
 | Closure revision | 不適用 |
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0) |
@@ -18,8 +18,8 @@
 | 共同基準 | the `cp/wave3` commit named in the dispatch |
 | 實作者 | `implementation-standard` seat, worktree `.worktrees/78b-installer` |
 | 審閱者 | `ticket-review` seat, worktree `.worktrees/78b-installer-review` |
-| 責任邊界 | the eighty-two paths of the `delete` lines; the package `__init__.py` and its README; the registered failures and their README; three ticket leaves and one ticket index; the harness change log |
-| 禁止修改 | `AGENTS.md`, `Workflow.md`, `CodeReview.md`, `README.md`, `skills/`, `commands/`, `template/`, `hooks/`, `.claude-plugin/`, `ci/acceptance/`, `.github/`, `library/workflow_router/`, `contracts.py` and `runtime_contracts.py`, the publication modules, the three gate modules, `johnny_root_layout.py`, `path_containment.py`, `refusal_guidance.py`, the leaves of 05B4B2B and 05C2C3 |
+| 責任邊界 | the eighty-two paths of the `delete` lines; the package `__init__.py` and its README; the registered failures and their README; one ticket leaf and one ticket index; the harness change log |
+| 禁止修改 | `AGENTS.md`, `Workflow.md`, `CodeReview.md`, `README.md`, `skills/`, `commands/`, `template/`, `hooks/`, `.claude-plugin/`, `ci/acceptance/`, `.github/`, `library/workflow_router/`, `contracts.py` and `runtime_contracts.py`, the publication modules, the three gate modules, `johnny_root_layout.py`, `path_containment.py`, `refusal_guidance.py`, the leaves of 05B4B2B and 05C2C3, and of workflow-governance 06 and 09 |
 | 環境 | `LOCAL` and GitHub Actions on the development repository; nothing is pushed to the publication repository |
 
 ## 邊界宣告（機器可讀，整合前由閘門讀取）
@@ -31,8 +31,6 @@ modify = ci/registered-failures.json
 modify = ci/README.md
 modify = modules/tickets/local-orchestration-installer/06g0p-role-probe-result-contract.md
 modify = modules/tickets/local-orchestration-installer/README.md
-modify = modules/tickets/workflow-governance/06-mklink-output-decoded-as-utf8.md
-modify = modules/tickets/workflow-governance/09-junction-helper-decodes-as-utf8.md
 modify = doc/HARNESS-CHANGELOG.md
 delete = library/local_orchestration/fakes.py
 delete = library/local_orchestration/installation.py
@@ -142,6 +140,8 @@ forbid = library/local_orchestration/path_containment.py
 forbid = library/local_orchestration/refusal_guidance.py
 forbid = modules/tickets/local-orchestration-installer/05b4b2b-codex-registration-forward-composition.md
 forbid = modules/tickets/local-orchestration-installer/05c2c3-codex-oracle-marketplace-source-truth.md
+forbid = modules/tickets/workflow-governance/06-mklink-output-decoded-as-utf8.md
+forbid = modules/tickets/workflow-governance/09-junction-helper-decodes-as-utf8.md
 ```
 
 ## 使用者拍板與可觀察結果
@@ -150,7 +150,7 @@ Process tier: strict.
 
 **The decisions** are quoted in `REQ-20261103-043`:
 - row "Owner decisions 2026-12-01 (scope of ticket 78 after the inventory, "三題都選 A")": the older installer line that `library/local_orchestration/__init__.py` loads is ticket 78b, after ticket 78; the specs and contexts are archived by a later documents-only ticket;
-- row "Owner decision 2026-12-01 (ticket 78b: five unfinished tickets whose code it deletes become SUPERSEDED, "A")", with its same-day correction: this ticket marks three tickets `SUPERSEDED` (06G0P of `local-orchestration-installer`, 06 and 09 of `workflow-governance`) and does not touch 05B4B2B or 05C2C3, which were integrated.
+- row "Owner decision 2026-12-01 (ticket 78b: five unfinished tickets whose code it deletes become SUPERSEDED, "A")", with its same-day correction and the correction of 2026-12-01 ("A（建議）：78b 不碰"): this ticket marks one ticket `SUPERSEDED` (06G0P of `local-orchestration-installer`) and does not touch 05B4B2B, 05C2C3 or workflow-governance 06 and 09, which were integrated.
 
 **What the inventory found** (read-only, at `8d22ee9a`): `__init__.py` loads twenty modules of the line, and six more depend on them; this ticket deletes twenty-four of the twenty-six and keeps `contracts.py` and `runtime_contracts.py`, for the reason below. No keeper imports any of them: `plugin_publication.py`, the three gates, `refusal_guidance.py`, `johnny_root_layout.py`, `path_containment.py`, `library/workflow_router/`, `ci/acceptance/lifecycle.py` and the skill scripts. No keeper uses a name the package exports. `contracts.py` and `runtime_contracts.py` stay, because `publication_repository_closure.py:23` and `tests/test_publication_promotion.py:31` import `runtime_contracts`, which imports `contracts`. None of the deleted paths is in the published package (`.claude-plugin/plugin.json`, `payload`), so the 0.5.0 package and its publication commit do not change.
 
@@ -184,6 +184,10 @@ After this ticket:
       `contracts.py` and `runtime_contracts.py`): building and verifying the plugin publication.
     - `document_mutation_gate.py`, `control_plane_mutation.py`, `ticket_status_publish.py`: the three
       gates, with `refusal_guidance.py`, `johnny_root_layout.py` and `path_containment.py`.
+    - `ticket_status_pipeline.py` and `ticket_status_template.py`: the ticket status page that
+      `ticket_status_publish.py` builds.
+    - `target_document_management.py`, `antigravity_registration.py` and the `project_authority/` package:
+      target-owned document writes, the Antigravity skill registration and the project-authority contracts.
 
     The older Codex registration and install line that this package used to export was retired by
     ticket 78b (`modules/tickets/workflow-governance/78b-retire-older-installer-line.md`).
@@ -195,9 +199,7 @@ After this ticket:
 
 4. **`ci/registered-failures.json`** loses exactly the 178 Linux rows whose `test`, up to the first `::` (or the whole value when it has none), is one of the thirty-two deleted test files. The three Linux rows that stay (`tests/test_atomic_conditional_replace_capability.py::test_acr1_windows_movefileex_final_window_qualifies_no` and the two `tests/test_live_install_root.py::JohnnyRootLayoutTests` rows) and the one Windows row do not change and keep their order. The last Linux row has no comma after its closing brace, and the file stays valid JSON with its indentation unchanged.
 5. **`ci/README.md`**, section "Registered counts": "Windows runner 1 row, Linux runner 181 rows. Ticket 78 removed" becomes exactly "Windows runner 1 row, Linux runner 3 rows. Ticket 78b removed 178 Linux rows with the deleted tests of the older installer line and no Windows row; at its baseline the file held 1 Windows and 181 Linux rows. Ticket 78 removed". In section "Linux runner", "`tests/test_codex_registration_contracts.py` is a collection error; the workflow passes `--continue-on-collection-errors` so that it does not stop the rest of the suite." becomes exactly "`tests/test_codex_registration_contracts.py` was a collection error, and ticket 78b deleted it; the workflow still passes `--continue-on-collection-errors`, so that a collection error does not stop the rest of the suite." The rest of the file does not change.
-6. **The three leaves** change only their state row:
-   - in `modules/tickets/local-orchestration-installer/06g0p-role-probe-result-contract.md`, "| State | `IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED` |" becomes exactly "| State | `SUPERSEDED` (was `IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED`; the code it changes was deleted by workflow-governance ticket 78b, owner decision 2026-12-01 in `REQ-20261103-043`) |";
-   - in `modules/tickets/workflow-governance/06-mklink-output-decoded-as-utf8.md` and in `modules/tickets/workflow-governance/09-junction-helper-decodes-as-utf8.md`, "| 狀態 | `IN_PROGRESS` |" becomes exactly "| 狀態 | `SUPERSEDED` (was `IN_PROGRESS`; the code it changes was deleted by workflow-governance ticket 78b, owner decision 2026-12-01 in `REQ-20261103-043`) |".
+6. **The leaf** changes only its state row: in `modules/tickets/local-orchestration-installer/06g0p-role-probe-result-contract.md`, "| State | `IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED` |" becomes exactly "| State | `SUPERSEDED` (was `IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED`; the code it changes was deleted by workflow-governance ticket 78b, owner decision 2026-12-01 in `REQ-20261103-043`) |".
 7. **`modules/tickets/local-orchestration-installer/README.md`**: in the row of 06G0P, the state cell "`IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED`" becomes exactly "`SUPERSEDED` (workflow-governance ticket 78b)". No other row changes.
 8. **`doc/HARNESS-CHANGELOG.md`**: directly below the last row of the first table, the row in the fenced block below is added exactly:
 
@@ -205,7 +207,7 @@ After this ticket:
     | 2026-12-01 | The older installer line was retired: the Codex registration, compensation and install modules that `library/local_orchestration/__init__.py` loaded, the modules built on them, their thirty-two test files and the five staging packages were deleted; the package now exports nothing (ticket 78b) | `REQ-20261103-043`, owner decisions 2026-12-01 | `modules/tickets/workflow-governance/78b-retire-older-installer-line.md` |
     ```
 
-**Not in this ticket:** `contracts.py` and `runtime_contracts.py` and the publication-closure modules (kept; they are not part of the line); the stale state rows of 05B4B2B and 05C2C3 and the other records of the line (the later documents-only ticket); the stale sentences of `ci/README.md` section "Linux runner" about four rows per operating system (ticket 78 review S78R-14, the same documents-only ticket); `tests/test_wayfinder_gap.py`'s list of removed modules, which this ticket does not extend; the two carried findings of ticket 78 (S78-01, S78-02), which belong to the next ticket that edits `refusal_guidance.py`.
+**Not in this ticket:** `contracts.py` and `runtime_contracts.py` and the publication-closure modules (kept; they are not part of the line); the stale state rows of 05B4B2B, 05C2C3 and workflow-governance 06 and 09, and the other records of the line (the later documents-only ticket); the stale sentences of `ci/README.md` section "Linux runner": the four rows per operating system (ticket 78 review S78R-14) and the opening sentence "Most Linux failures …", which no longer fits three environment rows (the same documents-only ticket); `tests/test_wayfinder_gap.py`'s list of removed modules, which this ticket does not extend; the two carried findings of ticket 78 (S78-01, S78-02), which belong to the next ticket that edits `refusal_guidance.py`.
 
 ## 實作範圍、依賴與 ticket elements
 
@@ -263,7 +265,7 @@ After this ticket:
 - **J1**: `ci/registered-failures.json` parses as JSON with 1 Windows and 3 Linux rows, exactly those item 4 names.
 - **V1**: the command of TDD 4's first bullet at the candidate, exit 0, with its output beside the baseline's.
 - **反向突變證據**: every case of TDD 2, each restored after it turns a named test red.
-- **CI evidence**: one run on a commit of this branch with both jobs `success`; `ci/check_registered_failures.py` reports no `UNREGISTERED_FAILURE` and no `REGISTERED_NOT_FAILING`.
+- **CI evidence**: one run on a commit of this branch with both jobs `success`; `ci/check_registered_failures.py` exits 0 on both jobs, with no `UNREGISTERED_FAILURE`, `REGISTERED_NOW_PASSING` or `REGISTERED_NOT_FAILING` line.
 - **Receipt**: R4-7 cells, passing P9 and E1 (E1 runs last).
 
 ## 正式環境移植 SOP
