@@ -355,3 +355,22 @@ The first ticket of wave 4 (REQ-043, owner decisions 2026-12-01). The owner conf
 | USAGE | `.worktrees/78-level2-out/RETURN.md` (sha256 `a9463a361e0f9933d54eeac369f9b2d7f716b4db7e428d23206abc770526331f`), E1 `cells=13 defects=0`. The implementation seat is `EFFORT_MISMATCH,OVER_PROCESSED` (launched without the effort set; cause and remedy in the 78 code-review record); the review seat is `WITHIN` |
 | Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 82) | `TOTAL tickets=18 rounds=39 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=13`, exit 0 |
 | Time | dispatch (12:11 +08:00) to the pushed integration (about 14:42 +08:00): about 2.5 hours, of which the seat took about 78 minutes, the review about 14 minutes and the integration suite 54 minutes |
+
+## Ticket 78b (2026-12-01, wave 4)
+
+The older installer line, after ticket 78 (REQ-043, owner decisions 2026-12-01). The owner confirmed the plain-language read-back of revision02 ("派") before dispatch.
+
+| Ticket | Approved candidate | Approval | Integration commit |
+| --- | --- | --- | --- |
+| 78b revision02: the older installer line is retired (eighty-two paths deleted, the package exports nothing, its README and the registered failures follow, 06G0P becomes `SUPERSEDED`) | `c950f4a4` | initial review `APPROVED`, round 1 (S78b-01, S78b-02 carried) | `27d364e9` |
+
+| Check | Result |
+| --- | --- |
+| Full suite under the host lock | 1 failed, 3058 passed, 7 skipped. The failure is the known host failure `test_acr2_linux_requires_an_actual_linux_kernel_and_backend`, a base name, so zero new red |
+| Merged forward | Nothing landed on `cp/wave3` during the run (base `01ebddb2`, remote unchanged at push) |
+| CI readback | run 46625078052 on `27d364e9`: `test (linux)` and `test (windows)` both `success`; no mismatch line in either log |
+| Publication commit | unchanged: `e08e82d3373547a5448040638fb22b1810dc9cf3` (V1 at the base and the candidate, and the review seat's rerun) |
+| USAGE | `.worktrees/78b-installer-out/RETURN.md` (sha256 `520c39c80e4a4e03447dd0d91a83c91f415249a720da65719cb88a003bae2638`), E1 `cells=12 defects=0`; both seats `WITHIN`, each with the model and effort its dispatch names |
+| Residue | the first reap by run id: nothing of `r78bs1` was left; the empty scratch directory was removed (78b code-review record, disposition) |
+| Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 82 and 78b) | `TOTAL tickets=19 rounds=40 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=13`, exit 0 |
+| Time | dispatch (16:07 +08:00) to the pushed integration (18:17 +08:00): about 2 hours 10 minutes, of which the seat took about 84 minutes, the review about 15 minutes and the integration suite 28 minutes |
