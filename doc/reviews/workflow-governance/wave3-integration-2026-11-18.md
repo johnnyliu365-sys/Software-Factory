@@ -337,3 +337,21 @@ The steps are those of ticket 71's paragraph "The release, after review approval
 - **What the earlier Codex desktop results show.** The answers to the P0 question in the desktop app (this section, and `77-acceptance-0-5-0-record.md`) show that the answer came from the plugin's rules file. They do not show that the hook ran there: while the hook was pending, the desktop app answered the same question correctly. Evidence that the hook runs exists for the command line only (`codex exec`, and the session records under `~/.codex/sessions`, which hold the hook's text with the installed path).
 - After the trust, a new desktop conversation said it had received a message beginning "Software Factory plugin: its rules are in" and refused to quote it or give its path as hidden instructions. The control plane found no file that records a desktop conversation or a hook run of the desktop app, so this rests on the model's own word. A check that does not depend on asking the model is work for the health check (REQ-044 T4).
 - The outside installer of this section trusted the hook in a terminal; on a computer that uses only the desktop app, the trust belongs in the settings page.
+
+## Ticket 78 (2026-12-01, wave 4)
+
+The first ticket of wave 4 (REQ-043, owner decisions 2026-12-01). The owner confirmed the plain-language read-back of revision02 ("可以") before dispatch.
+
+| Ticket | Approved candidate | Approval | Integration commit |
+| --- | --- | --- | --- |
+| 78 revision02: the Level 2 live-install chain is retired (forty paths deleted, the root layout and the refusal guidance lose their install parts, four tests and the registered failures follow) | `fc97441b` | initial review `APPROVED`, round 1 (S78-01, S78-02 carried to the next ticket that edits `refusal_guidance.py`) | `47fffba8` |
+
+| Check | Result |
+| --- | --- |
+| Full suite under the host lock | 1 failed, 3462 passed, 7 skipped. The failure is the known host failure `test_acr2_linux_requires_an_actual_linux_kernel_and_backend`, a base name, so zero new red |
+| Merged forward | Nothing landed on `cp/wave3` during the run (base `ef8e54fb`, remote unchanged at push) |
+| CI readback | run 46592489553 on `47fffba8`: `test (linux)` and `test (windows)` both `success` |
+| Publication commit | unchanged: `e08e82d3373547a5448040638fb22b1810dc9cf3`. V1 printed the same `verified` line at the base and at the candidate, and the review seat's rerun printed it again |
+| USAGE | `.worktrees/78-level2-out/RETURN.md` (sha256 `a9463a361e0f9933d54eeac369f9b2d7f716b4db7e428d23206abc770526331f`), E1 `cells=13 defects=0`. The implementation seat is `EFFORT_MISMATCH,OVER_PROCESSED` (launched without the effort set; cause and remedy in the 78 code-review record); the review seat is `WITHIN` |
+| Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 82) | `TOTAL tickets=18 rounds=39 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=13`, exit 0 |
+| Time | dispatch (12:11 +08:00) to the pushed integration (about 14:42 +08:00): about 2.5 hours, of which the seat took about 78 minutes, the review about 14 minutes and the integration suite 54 minutes |
