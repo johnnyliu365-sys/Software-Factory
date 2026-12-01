@@ -17,10 +17,10 @@ Run it from the repository root.
 | agents | governance | open | git:46264b9a55ab50f26f5adb4a869fcfed43266ac3 | sha256:3681fc50dcd086c4a9cac517e8f239ba5f8205d534d1cbc1df98b29a395c647a | AGENTS.md |
 | workflow | governance | open | git:c2bccb7c0c8de9719cb48c40e49169bc9a2b777b | sha256:e090c065a26c4131aedf737a0161ce2cd62500bcc33a41b15d706acc8a8dba6e | Workflow.md |
 | codereview | governance | open | git:9ae502de5dbbf7e36b39179bcfbbc0a1d380519e | sha256:7665a6e41aba778fb873435841197bd2db2b2fb3a4e062bb78af088d6114dff9 | CodeReview.md |
-| req043 | requirement | open | git:11aa3a55e1142b2d9cbe5b548906be8b8a045108 | sha256:14a50401ca8f35157c53b7781d0d90322cf89d84ca82e5764281e6e58d779465 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
-| req044 | requirement | open | git:9661380c2acf0516153953ddb1c9a6a0f99a9acc | sha256:823345e49cf4c8f036a132dffc8788376f7fc3ecb994368436bcd0cd48f0c187 | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
+| req043 | requirement | open | git:b78b2132bfd6af18316ab26a77452bfeb0e65309 | sha256:a5f75e82a130202522d3f53a11fa3bc67bdd9ee9be733b9ebc5e08a4297de8fd | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
+| req044 | requirement | open | git:b78b2132bfd6af18316ab26a77452bfeb0e65309 | sha256:d0b15dd4b35e486e2c3a2523f279314737cc4c62c8fb3e6d348ec9e2ca55b55e | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
-| tickets | index | open | git:d938409477922499cb388cb584173485b086887c | sha256:c563e3289d7c08bd93bc517c524145ce26a1ccd0677129b5440b7bfd8454278a | modules/tickets/workflow-governance/README.md |
+| tickets | index | open | git:ce91d8593519988ac7ddb746fe7000431c49ee71 | sha256:bdbcc6e46b530691d25dff685cf6cb089cd41a3cb19b3b756db9831983aae0d0 | modules/tickets/workflow-governance/README.md |
 | t71 | ticket | open | git:0cfb563b20667af140e21f9d61a8e272aa382466 | sha256:5113d014656bfe1ea805f7edde7a2740699094145abb3213a584bf5a5e77ca41 | modules/tickets/workflow-governance/71-publication-0-5.md |
 | t71review | review | open | git:68795ea281ffdb8a6f7b4340bf9bfc9ef949d108 | sha256:9a86b7e900064523ba14dc700d4458bf2ef9337b32df71c594d8b1f7b3761fe5 | doc/reviews/workflow-governance/71-publication-0-5-ticket-review.md |
 | t79 | ticket | open | git:efa03a7edd6a1a8a9077959228307fc70ac68fa0 | sha256:06b34754e6f2bd2254d6da8729c94321970b484464754bf2a82344753e47f7e5 | modules/tickets/workflow-governance/79-read-only-lookup-goes-to-the-leaf.md |
