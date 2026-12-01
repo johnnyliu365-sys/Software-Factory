@@ -1,15 +1,20 @@
 # Local orchestration module
 
-This package provides strongly typed, fail-closed contracts and pure planning/reducer components
-for local Codex registration, proof settlement, compensation and guarded project operations.
+This package holds the harness's own local tools. Each module is imported by its own name; the
+package exports nothing.
 
-## Public boundary
+- `plugin_publication.py` and the publication-closure modules (`publication_repository_closure.py`,
+  `publication_promotion.py`, `claude_plugin_cache_closure.py`, with the contracts they read in
+  `contracts.py` and `runtime_contracts.py`): building and verifying the plugin publication.
+- `document_mutation_gate.py`, `control_plane_mutation.py`, `ticket_status_publish.py`: the three
+  gates, with `refusal_guidance.py`, `johnny_root_layout.py` and `path_containment.py`.
+- `ticket_status_pipeline.py` and `ticket_status_template.py`: the ticket status page that
+  `ticket_status_publish.py` builds.
+- `target_document_management.py`, `antigravity_registration.py` and the `project_authority/` package:
+  target-owned document writes, the Antigravity skill registration and the project-authority contracts.
 
-- `contracts.py`, `host_contracts.py`, `runtime_contracts.py`: domain contracts and finite states.
-- `ports.py`, `codex_registration_port.py`, `codex_compensation_port.py`: explicit effect ports.
-- `*_reducer.py`, `*_composition.py`, `*_settlement*.py`: pure decisions and exact proof binding.
-- `codex_cli_adapter.py`, `guarded_git.py`, `installation.py`: guarded adapters; never admitted by
-  catalog selection alone.
+The older Codex registration and install line that this package used to export was retired by
+ticket 78b (`modules/tickets/workflow-governance/78b-retire-older-installer-line.md`).
 
 Adoption requires the target project's own approved SPEC and ticket. Catalog selection does not
 authorize installation, host mutation, target-project writes, Git effects, network access or

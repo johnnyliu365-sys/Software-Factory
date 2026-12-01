@@ -20,6 +20,7 @@ One row per change that altered what the plugin does. Working history lives in G
 | 2026-11-26 | The licence is Apache License 2.0, and the author is Johnny Liu | owner decision 2026-11-18 "2A" | `LICENSE`, `NOTICE` |
 | 2026-11-26 | The plugin is renamed from `johnny-ai-skill` to `software-factory` (Software Factory), version 0.5.0; the marketplace moves into the public publication repository; the README is rewritten | owner decision 2026-11-20 | `modules/tickets/workflow-governance/71-publication-0-5.md` |
 | 2026-12-01 | The Level 2 live-install chain was retired: the 0.4.x installer, its runtime modules and their tests, and the stale `.codex-plugin/plugin.json` were deleted; an installed 0.4.x copy still removes itself as README section 6 says (ticket 78) | `REQ-20261103-043`, owner decisions 2026-11-19 "A" and 2026-12-01 | `modules/tickets/workflow-governance/78-retire-level2-live-install.md` |
+| 2026-12-01 | The older installer line was retired: the Codex registration, compensation and install modules that `library/local_orchestration/__init__.py` loaded, the modules built on them, their thirty-two test files and the five staging packages were deleted; the package now exports nothing (ticket 78b) | `REQ-20261103-043`, owner decisions 2026-12-01 | `modules/tickets/workflow-governance/78b-retire-older-installer-line.md` |
 
 ## 0.5.0
 

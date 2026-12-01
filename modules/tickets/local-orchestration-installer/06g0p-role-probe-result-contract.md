@@ -4,7 +4,7 @@
 | --- | --- |
 | SPEC / AC | `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X` revision 03 / AC-09 precondition |
 | Change / ADR | `CHG-20260814-018`; `ADR-20260814-010` |
-| State | `IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED` |
+| State | `SUPERSEDED` (was `IN_PROGRESS / IMPLEMENTATION_DISPATCH_CONFIRMED`; the code it changes was deleted by workflow-governance ticket 78b, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T06G0P-01` / P1-P5 |
 | Delivery profile | `STANDARD` with security escalation; one implementer; no helper |
 | Reviewer | Control-plane `main`; sole Johnny gateway owner |
