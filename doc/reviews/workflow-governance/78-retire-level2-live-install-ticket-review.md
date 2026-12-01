@@ -35,3 +35,7 @@ It found correct:
 | S78R-14 | low (note) | `ci/README.md` lines 68 and 70 were stale before this ticket and now contradict the count | Not changed in 78; left for the later documents-only ticket |
 
 Revision02 applies the reviewer's texts word for word, with one difference of form: in S78R-07 the comment line is quoted as a double-backtick code span, because it holds backticks of its own; the text is the reviewer's.
+
+## Read-back and dispatch
+
+On 2026-12-01 the control plane gave the owner the plain-language read-back of revision02 (what is deleted, what changes, what the owner will see, what does not happen, and how it is dispatched); the owner answered "可以". Revision02 was dispatched as `doc/handoffs/2026/workflow-governance/dispatch/JAS-78-1.yaml` (dispatch lint PASS) to an `implementation-standard` seat in `.worktrees/78-level2`, from base `378394de`.
