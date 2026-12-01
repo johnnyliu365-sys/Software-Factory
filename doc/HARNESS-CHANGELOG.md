@@ -19,6 +19,7 @@ One row per change that altered what the plugin does. Working history lives in G
 | 2026-11-26 | The plugin ships a SessionStart hook that names its rules file, sends a read-only lookup to the 流程索引 first, and stops a session that also lists the old plugin johnny-ai-skill; README section 4 tells a Codex user to trust the hook; README section 5 names the other install scopes (ticket 82) | `REQ-20261103-043`, owner decisions 2026-11-26 "A", "放進 hook" and "併進票 82" | `modules/tickets/workflow-governance/82-session-hook-points-to-the-index.md` |
 | 2026-11-26 | The licence is Apache License 2.0, and the author is Johnny Liu | owner decision 2026-11-18 "2A" | `LICENSE`, `NOTICE` |
 | 2026-11-26 | The plugin is renamed from `johnny-ai-skill` to `software-factory` (Software Factory), version 0.5.0; the marketplace moves into the public publication repository; the README is rewritten | owner decision 2026-11-20 | `modules/tickets/workflow-governance/71-publication-0-5.md` |
+| 2026-12-01 | The Level 2 live-install chain was retired: the 0.4.x installer, its runtime modules and their tests, and the stale `.codex-plugin/plugin.json` were deleted; an installed 0.4.x copy still removes itself as README section 6 says (ticket 78) | `REQ-20261103-043`, owner decisions 2026-11-19 "A" and 2026-12-01 | `modules/tickets/workflow-governance/78-retire-level2-live-install.md` |
 
 ## 0.5.0
 

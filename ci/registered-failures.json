@@ -904,26 +904,6 @@
       "test": "tests/test_metadata_runtime_and_guarded_git.py::MetadataRuntimeAndGuardedGitTests::test_d7_persistence_is_metadata_only_and_repositories_are_unchanged",
       "reason": "the pydantic model RegistryLocator validates a Windows-form absolute path (drive letter, backslashes, %LOCALAPPDATA%) which the Linux runner's POSIX path handling rejects",
       "follow_up": "environment"
-    },
-    {
-      "test": "tests/test_one_click_installer.py::OneClickInstallerGateTests::test_missing_bundle_fails_with_bundle_not_found",
-      "reason": "the test launches cmd.exe, which does not exist on the Linux runner (FileNotFoundError)",
-      "follow_up": "environment"
-    },
-    {
-      "test": "tests/test_one_click_installer.py::OneClickInstallerGateTests::test_tampered_bundle_fails_with_digest_mismatch",
-      "reason": "the test launches cmd.exe, which does not exist on the Linux runner (FileNotFoundError)",
-      "follow_up": "environment"
-    },
-    {
-      "test": "tests/test_one_click_installer.py::OneClickInstallerSmokeAndPayloadTests::test_smoke_with_synthetic_matching_bundle_reaches_install_gate",
-      "reason": "the test launches cmd.exe, which does not exist on the Linux runner (FileNotFoundError)",
-      "follow_up": "environment"
-    },
-    {
-      "test": "tests/test_refusal_guidance.py::InstallScriptTests::test_a_real_refusal_keeps_status_and_code_where_they_were",
-      "reason": "the test launches powershell.exe, which does not exist on the Linux runner (FileNotFoundError)",
-      "follow_up": "environment"
     }
   ],
   "windows": [

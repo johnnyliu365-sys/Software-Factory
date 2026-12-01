@@ -79,15 +79,14 @@ about.
 
 **Classification has no default, at either layer.** `RefusalGuidance.category`
 carries no default value, so an entry that omits it does not construct. And
-`audit_classification` reads the codes that exist -- from the enum sources by
-syntax, and from the installer scripts by their call sites -- and reports any
+`audit_classification` reads the codes that exist -- from the enum sources by syntax --
+and reports any
 that no entry covers. Forgetting is therefore loud; if it were quiet, and the
 quiet answer were the permissive category, forgetting would mean admitting.
 
-**The enums nobody has classified yet are reported, not hidden.** This module
-covers five surfaces: the two installer entry points, the two mutation gates,
-and its own lookup failures. That leaves ten of the thirteen
-`Failure` enums under `library/` for later batches. The audit accounts for
+**The enums nobody has classified yet are reported, not hidden.**
+This module covers three surfaces: the two mutation gates and its own lookup failures. Every other `Failure` enum under `library/` is left for later batches.
+The audit accounts for
 every one of them as covered or uncovered and refuses to balance if one is
 neither, so an empty uncovered list cannot be arranged -- it can only be true.
 
@@ -95,6 +94,8 @@ neither, so an empty uncovered list cannot be arranged -- it can only be true.
 a dozen modules to count their failure codes would fail whenever any of
 them failed to import, and would fail in a way that looks like a
 classification problem.
+
+The installer codes named above (`INSTALL_BLOCKED_INSIDE_REPOSITORY`, `PYTHON_311_UNAVAILABLE`, `DIGEST_MISMATCH`, `USER_DECLINED`) belonged to the 0.4.x installer, which ticket 78 retired. They stay here as the cases the three categories were drawn from.
 """
 
 from __future__ import annotations
@@ -156,12 +157,6 @@ class RefusalGuidance(BaseModel):
 # Surfaces
 # --------------------------------------------------------------------------
 
-#: The two installer entry points. They are not Python enums, they are the
-#: only refusals a person sees before any of this repository is on their disk,
-#: and they are the reason this ticket exists.
-INSTALL_SCRIPT_SURFACE = "install.ps1"
-INSTALL_WRAPPER_SURFACE = "johnny-install.cmd"
-
 DOCUMENT_GATE_SURFACE = (
     "library/local_orchestration/document_mutation_gate.py::DocumentMutationFailure"
 )
@@ -178,8 +173,6 @@ LOOKUP_SURFACE = (
 #: Surfaces whose codes must be classified exhaustively. Adding a surface here
 #: without classifying its codes turns the audit red, which is the point.
 COVERED_SURFACES: tuple[str, ...] = (
-    INSTALL_SCRIPT_SURFACE,
-    INSTALL_WRAPPER_SURFACE,
     DOCUMENT_GATE_SURFACE,
     CONTROL_PLANE_SURFACE,
     LOOKUP_SURFACE,
@@ -199,166 +192,11 @@ _N = RefusalCategory.NEVER_AUTO_RESOLVE
 # The table
 # --------------------------------------------------------------------------
 #
-# Guidance text is ASCII and carries no quote, apostrophe or backslash. It is
-# transported through a JSON literal built by string formatting in PowerShell
-# and through single-quoted PowerShell literals, and a checker that had to
-# reason about escaping in two languages would eventually get one of them
-# wrong. `guidance_is_transport_safe` pins the constraint.
+# Guidance text is ASCII and carries no quote, apostrophe or backslash, so it
+# can be placed in a JSON literal without escaping. guidance_is_transport_safe
+# pins the constraint.
 
 GUIDANCE: tuple[RefusalGuidance, ...] = (
-    # -- install.ps1 -------------------------------------------------------
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="INSTALL_BLOCKED_INSIDE_REPOSITORY",
-        category=_A,
-        next_steps=_steps(
-            "The installer refuses to bootstrap from inside a Git checkout, and the "
-            "folder it was started in is one.",
-            "Move the release zip and the installer into a folder that is not inside "
-            "any Git checkout, such as a new folder on the Desktop, and start it "
-            "again from there.",
-            "Nothing is written into the folder it is launched from either way; the "
-            "install goes to the per-user root under LOCALAPPDATA.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="GIT_UNAVAILABLE",
-        category=_O,
-        next_steps=_steps(
-            "Stop: the installer needs the git command and this machine has none on "
-            "PATH.",
-            "Ask the person running this whether to install Git for Windows. "
-            "Installing software on their machine is theirs to decide.",
-            "After they install it, open a new terminal so PATH is picked up, then "
-            "start the installer again.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="BUNDLE_NOT_FOUND",
-        category=_A,
-        next_steps=_steps(
-            "The release zip named on the command line is not there.",
-            "Put the published zip beside the installer under exactly the name it "
-            "was published with, and start the installer again from that folder.",
-            "Do not reach for a different archive: the digest check refuses one, and "
-            "that refusal is not yours to settle.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="PYTHON_311_UNAVAILABLE",
-        category=_O,
-        next_steps=_steps(
-            "Stop: the control runtime needs Python 3.11 reachable as py -3.11, and "
-            "this machine has no such interpreter.",
-            "Ask the person running this whether to install Python 3.11 from "
-            "python.org with the py launcher enabled. That is a change to their "
-            "machine and theirs to decide.",
-            "After they install it, start the installer again.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="RUNTIME_LOCK_MISSING",
-        category=_N,
-        next_steps=_steps(
-            "Stop. The archive holds no dependency lock, and the published release "
-            "holds one, so this archive is not the published release.",
-            "What is missing is the list of exact versions and artifact hashes the "
-            "install was going to be held to. Supplying that list locally would "
-            "produce an install held to whatever was supplied.",
-            "Tell the person running this that the archive they have is not the "
-            "approved release, show them this code, and let them fetch the release "
-            "again from where the owner published it.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="USER_DECLINED",
-        category=_N,
-        next_steps=_steps(
-            "Stop. A person read the exact dependency plan and did not type the "
-            "confirmation word, so consent for this install does not exist.",
-            "That prompt is there to reach a human at the keyboard. Whatever an "
-            "agent puts into it is not consent carried, it is consent manufactured, "
-            "and afterwards nothing tells an unconsented install apart from a "
-            "consented one.",
-            "Tell the person what the plan contained and let them decide. If they "
-            "want it, they start the installer themselves.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_SCRIPT_SURFACE,
-        code="BOOTSTRAP_MISSING",
-        category=_N,
-        next_steps=_steps(
-            "Stop. The archive holds no bootstrap module, and the published release "
-            "holds one, so this archive is not the published release.",
-            "The bootstrap is the code that builds the hash-locked control venv. An "
-            "archive missing it and an archive carrying a different one look the "
-            "same from here.",
-            "Tell the person running this that the archive they have is not the "
-            "approved release, show them this code, and let them fetch the release "
-            "again from where the owner published it.",
-        ),
-    ),
-    # -- johnny-install.cmd ------------------------------------------------
-    RefusalGuidance(
-        surface=INSTALL_WRAPPER_SURFACE,
-        code="BUNDLE_NOT_FOUND",
-        category=_A,
-        next_steps=_steps(
-            "The wrapper looks for the release zip in its own folder and it is not "
-            "there.",
-            "Put the published zip beside johnny-install.cmd under exactly the name "
-            "the wrapper prints, then double-click the wrapper again.",
-            "Do not reach for a different archive: the digest check refuses one, and "
-            "that refusal is not yours to settle.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_WRAPPER_SURFACE,
-        code="DIGEST_MISMATCH",
-        category=_N,
-        next_steps=_steps(
-            "Stop. The SHA-256 of the archive on disk is not the digest this release "
-            "was approved as. The wrapper printed both values.",
-            "This is the supply-chain check, and it has one meaning. The pinned "
-            "value is a record that a specific artifact was approved, so a value "
-            "taken from the artifact in front of it would be a record of nothing.",
-            "Tell the person running this, quote both digests, and let them fetch "
-            "the release again from where it was published.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_WRAPPER_SURFACE,
-        code="DIGEST_UNREADABLE",
-        category=_O,
-        next_steps=_steps(
-            "Stop. The archive cannot be read, so its approved digest cannot be "
-            "checked.",
-            "Tell the person running this that the archive cannot be read, and ask "
-            "them to provide the published archive again.",
-            "Preserve the approved digest printed by johnny-install.cmd; do not "
-            "recalculate it or bypass this check.",
-        ),
-    ),
-    RefusalGuidance(
-        surface=INSTALL_WRAPPER_SURFACE,
-        code="INSTALL_SCRIPT_MISSING",
-        category=_N,
-        next_steps=_steps(
-            "Stop. The archive passed the digest check but holds no install.ps1, "
-            "which the published release holds.",
-            "A digest that matches and contents that do not is the shape of a pinned "
-            "value that no longer describes the release it names, and only the owner "
-            "can say which of the two is wrong.",
-            "Tell the person running this, show them this code, and let them fetch "
-            "the release again from where the owner published it.",
-        ),
-    ),
     # -- document_mutation_gate --------------------------------------------
     RefusalGuidance(
         surface=DOCUMENT_GATE_SURFACE,
@@ -915,7 +753,7 @@ def bypass_terms_in(text: str) -> tuple[str, ...]:
 
 
 def guidance_is_transport_safe(entry: RefusalGuidance) -> bool:
-    """Whether every step survives a JSON literal and a PowerShell literal."""
+    """Whether every step can be placed in a JSON literal without escaping."""
 
     for step in entry.next_steps:
         if not step.isascii():
@@ -955,28 +793,6 @@ def never_auto_resolve_violations(
 # --------------------------------------------------------------------------
 
 _FAILURE_SUFFIX = "Failure"
-
-#: `Write-TypedResult -Status 'BLOCKED' -Code 'X'` -- what install.ps1 can
-#: actually emit. Read from the call sites rather than from the guidance table
-#: inside the script, so a new refusal that forgets the table is caught by the
-#: same pass that would catch a table entry for a refusal nobody raises.
-_PS_CALL_SITE = re.compile(
-    r"Write-TypedResult\s+-Status\s+'[A-Z_]+'\s+-Code\s+'(?P<code>[A-Z0-9_]+)'"
-)
-
-#: One entry of the guidance table inside install.ps1.
-_PS_TABLE_ENTRY = re.compile(
-    r"'(?P<code>[A-Z0-9_]+)'\s*=\s*@\{\s*"
-    r"Category\s*=\s*'(?P<category>[A-Z_]+)'\s*"
-    r"NextSteps\s*=\s*@\(\s*(?P<steps>.*?)\s*\)\s*\}",
-    re.DOTALL,
-)
-_PS_STRING = re.compile(r"'(?P<text>[^']*)'")
-
-#: `{"status":"BLOCKED","code":"X"}` as the cmd wrapper writes it, where the
-#: quotes are backslash-escaped inside a PowerShell one-liner.
-_CMD_CODE = re.compile(r'\\?"code\\?"\s*:\s*\\?"(?P<code>[A-Z0-9_]+)\\?"')
-
 
 def _is_str_enum_base(node: ast.expr) -> bool:
     if isinstance(node, ast.Name):
@@ -1030,58 +846,6 @@ def discover_failure_enums(repository_root: Path) -> dict[str, tuple[str, ...]]:
     return discovered
 
 
-def discover_install_script_codes(path: Path) -> tuple[str, ...] | None:
-    """Codes install.ps1 can emit, or None when the script cannot be read."""
-
-    try:
-        text = path.read_text(encoding="utf-8")
-    except OSError:
-        return None
-    return tuple(sorted({match.group("code") for match in _PS_CALL_SITE.finditer(text)}))
-
-
-def discover_install_wrapper_codes(path: Path) -> tuple[str, ...] | None:
-    """Codes johnny-install.cmd can emit, or None when it cannot be read."""
-
-    try:
-        text = path.read_text(encoding="ascii")
-    except (OSError, UnicodeDecodeError):
-        return None
-    return tuple(sorted({match.group("code") for match in _CMD_CODE.finditer(text)}))
-
-
-def parse_install_script_guidance(path: Path) -> dict[str, RefusalGuidance] | None:
-    """The guidance table inside install.ps1, or None when it cannot be read.
-
-    The script carries its own copy because PowerShell cannot reach into this
-    module, and a copy is a drift risk. It is not left to a person to keep the
-    two in step: `test_refusal_guidance` compares them.
-    """
-
-    try:
-        text = path.read_text(encoding="utf-8")
-    except OSError:
-        return None
-    parsed: dict[str, RefusalGuidance] = {}
-    for match in _PS_TABLE_ENTRY.finditer(text):
-        steps = tuple(
-            item.group("text") for item in _PS_STRING.finditer(match.group("steps"))
-        )
-        if not steps:
-            continue
-        try:
-            category = RefusalCategory(match.group("category"))
-        except ValueError:
-            continue
-        parsed[match.group("code")] = RefusalGuidance(
-            surface=INSTALL_SCRIPT_SURFACE,
-            code=match.group("code"),
-            category=category,
-            next_steps=steps,
-        )
-    return parsed
-
-
 # --------------------------------------------------------------------------
 # The audit
 # --------------------------------------------------------------------------
@@ -1096,9 +860,9 @@ class ClassificationAudit(BaseModel):
     """What is classified, what is not, and what could not be read.
 
     `uncovered_enums` is a first-class field rather than a remainder somebody
-    can compute. Ticket 22 covers five surfaces and leaves ten enums for
-    later batches; those ten are a known state, and a known state has to
-    be printable. `unaccounted_enums` is what stops the list from being emptied
+    can compute.
+    The enums no batch has classified yet are a known state, and a known state has to be printable.
+    `unaccounted_enums` is what stops the list from being emptied
     instead of shrunk.
     """
 
@@ -1132,12 +896,6 @@ def audit_classification(
     discovered = discover_failure_enums(repository_root)
 
     members: dict[str, tuple[str, ...] | None] = dict(discovered)
-    members[INSTALL_SCRIPT_SURFACE] = discover_install_script_codes(
-        repository_root / INSTALL_SCRIPT_SURFACE
-    )
-    members[INSTALL_WRAPPER_SURFACE] = discover_install_wrapper_codes(
-        repository_root / INSTALL_WRAPPER_SURFACE
-    )
 
     unclassified: list[str] = []
     orphans: list[str] = []
@@ -1148,7 +906,7 @@ def audit_classification(
         if actual is None:
             # A covered surface that cannot be read is not a covered surface
             # with nothing in it. Treating an unreadable file as an empty one
-            # would report full coverage of a script nobody could open.
+            # would report full coverage of a file nobody could open.
             unreadable.append(surface)
             continue
         registered = {code for (known, code) in registry if known == surface}
@@ -1203,8 +961,6 @@ __all__ = [
     "GuidanceLookupFailure",
     "GuidanceLookupResult",
     "GuidanceLookupStatus",
-    "INSTALL_SCRIPT_SURFACE",
-    "INSTALL_WRAPPER_SURFACE",
     "LOOKUP_SURFACE",
     "REGISTRY",
     "RefusalCategory",
@@ -1212,10 +968,7 @@ __all__ = [
     "audit_classification",
     "bypass_terms_in",
     "discover_failure_enums",
-    "discover_install_script_codes",
-    "discover_install_wrapper_codes",
     "guidance_for",
     "guidance_is_transport_safe",
     "never_auto_resolve_violations",
-    "parse_install_script_guidance",
 ]

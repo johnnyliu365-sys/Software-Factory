@@ -16,11 +16,6 @@ The reference scan covers the payload's text documents (``.md``/``.yaml``/``.yml
 which is where path references live.  Python imports inside ``library/`` are covered
 separately by :meth:`PayloadPythonImportTests`.
 
-This declaration is intentionally *independent data* from
-``library/local_orchestration/windows_package_manifest.py``.  Level 1 and Level 2
-publish different sets over different transports; sharing one literal would let a
-change to either silently change the other.
-
 Reading the declaration, matching a path against it and reading the pin are *not*
 independent data: they are the same rules the publication step applies, so they
 live once in ``plugin_publication`` and are imported here.  A copy kept in this
@@ -53,9 +48,6 @@ from library.local_orchestration.plugin_publication import (
 _REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
 _PLUGIN_MANIFEST: Final[Path] = _REPO_ROOT / ".claude-plugin" / "plugin.json"
 _MARKETPLACE_MANIFEST: Final[Path] = _REPO_ROOT / ".claude-plugin" / "marketplace.json"
-_LEVEL_TWO_MANIFEST: Final[Path] = (
-    _REPO_ROOT / "library" / "local_orchestration" / "windows_package_manifest.py"
-)
 
 _FULL_SHA: Final[re.Pattern[str]] = re.compile(r"[0-9a-f]{40}\Z")
 _SEMVER: Final[re.Pattern[str]] = re.compile(r"[0-9]+(?:\.[0-9]+){2}\Z")
@@ -1017,43 +1009,6 @@ class PublicationTreeContentTests(unittest.TestCase):
                     )
 
 
-class ManifestIndependenceTests(unittest.TestCase):
-    """Level 1 and Level 2 hold separate data; neither edit reaches the other."""
-
-    def test_level_one_does_not_import_the_level_two_manifest(self) -> None:
-        module = ast.parse(Path(__file__).read_text(encoding="utf-8"))
-        imported = {
-            node.module
-            for node in ast.walk(module)
-            if isinstance(node, ast.ImportFrom) and node.module
-        } | {
-            alias.name
-            for node in ast.walk(module)
-            if isinstance(node, ast.Import)
-            for alias in node.names
-        }
-        for name in imported:
-            with self.subTest(module=name):
-                self.assertNotIn("windows_package_manifest", name)
-
-    def test_the_two_payload_lists_are_different_literals(self) -> None:
-        """Same shape, separate data: Level 2 ships no template/, Level 1 no root lock."""
-
-        payload = load_payload_declaration(_PLUGIN_MANIFEST)
-        level_two = _read_level_two_tree_roots()
-        trees = set(_payload_entries(payload, "trees"))
-        self.assertNotEqual(trees, level_two)
-        self.assertIn("template", trees)
-        self.assertNotIn("template", level_two)
-
-    def test_the_level_two_manifest_is_untouched_by_this_ticket(self) -> None:
-        """Its exclusion of tests/ is the precedent Level 1 copied, not shared."""
-
-        source = _LEVEL_TWO_MANIFEST.read_text(encoding="utf-8")
-        self.assertIn('_PAYLOAD_TREE_ROOTS', source)
-        self.assertNotIn("payload", json.loads(_PLUGIN_MANIFEST.read_text(encoding="utf-8")).get("nothing", {}))
-
-
 class PayloadPythonImportTests(unittest.TestCase):
     """No shipped Python module imports a package the payload leaves behind."""
 
@@ -1079,19 +1034,6 @@ class PayloadPythonImportTests(unittest.TestCase):
                 if _is_forbidden((root_package,)):
                     offenders.append((relative, name))
         self.assertEqual(offenders, [], f"payload modules import excluded trees: {offenders}")
-
-
-def _read_level_two_tree_roots() -> set[str]:
-    """Parse Level 2's frozenset literal without importing its dependencies."""
-
-    tree = ast.parse(_LEVEL_TWO_MANIFEST.read_text(encoding="utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-            if node.target.id == "_PAYLOAD_TREE_ROOTS" and node.value is not None:
-                call = node.value
-                if isinstance(call, ast.Call) and call.args:
-                    return set(ast.literal_eval(call.args[0]))
-    raise AssertionError("_PAYLOAD_TREE_ROOTS could not be read from Level 2")
 
 
 if __name__ == "__main__":

@@ -30,8 +30,7 @@ heartbeat, polling, automation, publication, Router binding or writes to origina
 | 11 | [Install transaction](11-install-transaction.md) | Attempt-owned install succeeds or rolls back | `LOW_MODEL_CANDIDATE` | 10 |
 | 12 | [Uninstall transaction](12-uninstall-transaction.md) | Receipt-owned removal is complete and idempotent | `LOW_MODEL_CANDIDATE` | 11 |
 | 13 | [Telemetry report](13-telemetry-report.md) | Explicit request exports token/cost data only | `LOW_MODEL_CANDIDATE` | 04 |
-| 14 | [Scripted Vita qualification](14-scripted-vita-qualification.md) | Disposable no-model qualification preserves original | `LOW_MODEL_CANDIDATE` | 08, 12, 13 |
-| 15 | [Real-role Vita smoke](15-real-role-vita-smoke.md) | One owner-controlled live smoke proves result or exact block | `HIGH_ASSURANCE_REQUIRED / OWNER_EFFECT_REQUIRED` | 14 |
 
-Writable source paths do not overlap between active leaves. Ticket 15 is a Senior-controlled
-verification gate, not a Luna coding dispatch.
+Tickets 14 and 15 were deleted on 2026-12-01 by workflow-governance ticket 78 (owner decision in `REQ-20261103-043`); they were never dispatched.
+
+Writable source paths do not overlap between active leaves.
