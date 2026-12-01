@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0) |
 | Profile / resource | the dispatch's `profile:` line (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `IN_PROGRESS`; dispatch=sha256:0be40685d5c2dc808b1279380597921447cac4ccff1b179d6d14b1a89a723e88 (`doc/handoffs/2026/workflow-governance/dispatch/JAS-78-1.yaml`)（revision02 dispatched after the owner confirmed the read-back, "可以", 2026-12-01） |
+| 狀態 | `REVIEW_APPROVED`; dispatch=sha256:0be40685d5c2dc808b1279380597921447cac4ccff1b179d6d14b1a89a723e88 (`doc/handoffs/2026/workflow-governance/dispatch/JAS-78-1.yaml`)（revision02 dispatched after the owner confirmed the read-back, "可以", 2026-12-01） |
 | 共同基準 | the `cp/wave3` commit named in the dispatch |
 | 實作者 | `implementation-standard` seat, worktree `.worktrees/78-level2` |
 | 審閱者 | `ticket-review` seat, worktree `.worktrees/78-level2-review` |
