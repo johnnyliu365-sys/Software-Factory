@@ -49,6 +49,41 @@ Run it from the repository root.
 | skills/johnny-project-takeover/scripts/rework_report.py | 06667834c7098ba3702cc7da8740ff5336a9ea1d | ef79b719f94958e94a04b76e1d0b145c704b2c88ea37865061695513ea477179 |
 | skills/johnny-project-takeover/scripts/integrate.py | 64010e6e88bc6af176f113e86fea615b36ed0b05 | 125573d541c812597c0249d823b8b841f48b67fd283b610f655402a8c288f199 |
 
+## 2026-11-27 stage summary (pointers only)
+
+This section replaces the "late evening" summary of 2026-11-26 below, which is kept for history. Every owner decision of the day is quoted verbatim in REQ-043 (rows dated 2026-11-27) and REQ-044 (Owner decisions, themes, order notes 0c and 0d). Read them, not this summary.
+
+**State at the end of 2026-11-27**
+- **0.5.0 is released.** Publication repository `johnnyliu365-sys/software-factory-plugin` (renamed by the owner): `plugin-v0.5.0` and `main` at `e08e82d3373547a5448040638fb22b1810dc9cf3`, branch `marketplace` at `bc8a2d2d2155ebcf3f04770c37a4dd41662036d7` (one file, the marketplace). Development repository: `publication-0.5.0` at `e08e82d3`, annotated tag `v0.5.0` (object `2c48384a`) on `68afa9e2`, `main` at `4bd07864` (CI 45946467702 green on both jobs). Every push, its readback, the fresh-clone verification and the owner's smoke install on both hosts are in row `integration3`, section "Release of 0.5.0".
+- **Ticket 77** was reopened (revision05, revision06) after cloud run 1 failed at `build`, integrated at `34583ba2`; cloud run 2 (45941477324) passed ten of ten (row `t77record`). Rework report over the wave-3 records: 17 tickets, 38 rounds.
+- `cp/wave3` is ahead of `main` by record commits only (from `c593a945` to this one). A fast-forward is not urgent; when it is wanted, show it as a runnable block once CI on the tip is green.
+- The development repository stays public until three things are done (REQ-043, 2026-11-27 "A"): document-only commits do not run the suite; the two development-repository URLs in `ci/acceptance/lifecycle.py` move or retire (reopens 77); the install guide gets a home an outsider can open.
+
+**Found on 2026-11-27, recorded in REQ-044 and the release record**
+- **Codex desktop app and hook trust.** Settings, 程式設計, 掛鉤 lists the plugin's hook with 信任 / 全部信任. The app does not prompt; a trust given in the terminal did not hold for the app (it showed pending), and pressing 信任 rewrote `trusted_content_hash` while the terminal stayed `Completed`. The P0 answers in the desktop app show the answer came from the plugin's rules file, not that the hook ran; no local file records a desktop hook run. The 0.5.0 README section 4 is wrong about this (fixed only in the next version; ticket 82 owns it); the install guide is corrected (rows X0, X1, X3, section 5a).
+- **First outside install** (Store version of the Codex desktop app, an old plugin present): installed only with live help, eight obstacles (REQ-044 T18, first data for measurement (3)). The installer's own app has the 掛鉤 page; he should trust the hook there.
+- **Hosts' documentation** (looked up, untested; REQ-044 T9): Claude has Customize, Plugins, Add marketplace, and a directory with review; Codex's directory does not accept plugins with lifecycle hooks; `codex plugin list` without `--marketplace` hangs (known issue).
+- **Publication layout risk**: the publication repository's default branch carries the package's own marketplace file, pinned to forty zeros; adding the marketplace by repository, or a directory listing, would read it. Fix before any listing (ticket 71 owns the layout).
+
+**Decisions of 2026-11-27 (owner's words in the REQ rows)**
+- REQ-044 T4 rule (d) rewritten: a ready command goes in a runnable block and the owner presses it; a waiting one is copy-only with its condition (memory `pending-actions-not-runnable`).
+- T22 (ownership map, a guard counts only if it refuses, several lines and sessions, the remote as root, (g1) to (g4) for a separate governance branch); T13 (a cell is bound to the digest of its inputs; CI is the backstop); T9 (installing must not need a terminal: a directory listing and one sentence in the chat; on Codex one marked line in the global instruction file after the user's yes, which changes the decision of 2026-11-26); T2 (two field records, the known-content table and a read-only project check with fixed states) and T4 rule (f); the generic lesson on evidence, corrected by measurement.
+- **Wave 4 order** (order notes 0a to 0d): ticket 78 first if still wanted; then (1) the bundle format T20 with T22 (2) refusing; (2) the installer of T9, written as a bundle and compared with ticket 82; (3) the project check of T2; (4) the Claude directory listing, after the publication default-branch fix; (5) the Codex listing (a build without the hook, the global instruction line, a test of whether the Codex desktop AI may run the plugin commands). Then T13 to T15 and the rest.
+
+**Open with the owner** (ask before acting)
+1. Issue #16 is not yet updated with the afternoon of 2026-11-27: T9 rewrite, T2 mechanism and both field records, T4 (f), the outside-install data, order 0d, the evidence correction, the Codex desktop trust finding.
+2. The test in the owner's Codex desktop app: ask it to run `codex plugin list --marketplace software-factory --json` and `codex plugin marketplace upgrade software-factory`, and report what it asked to approve. It decides item (5) of the order.
+3. When wave 4 starts. On "start": look up the owning tickets (T22, by hand until the gate exists), write the ticket, show the read-back (T21 rule (0)), then dispatch.
+
+**Outside the repository, handed to the owner**
+- `C:/Temp/claude/sf-known-content.zip`: `known-content.tsv` (every path and version digest of this repository's history, 9,224 rows, digests after line endings are normalised), the read-only `classify.ps1` (tested on a small made-up folder only) and a README in Chinese, for the owner's other project. The list holds 21 old paths of this repository's own history that contain the other project's name in lower case; they were public already.
+- Advice only, nothing done there: the other project's evidence (about 8.5 GB, 5.65 GB distinct, about 0.8 GB compressed) and its governance leftovers. Its name and numbers stay out of this repository.
+
+**Practice kept**
+- The commit trailer names the model at work: `Claude Opus 5.5` from 2026-12-01 (the owner switched the model); it was `Claude Fable 5.2` on 2026-11-26 and 27.
+- Pins: run `index_pins.py --write` after the commit that changes a pinned leaf, then commit the work log alone; a write before the commit pins the previous commit and leaves drift.
+- Session scratchpad tools used on 2026-11-27 (may be cleared by a reboot): `make_dispatch_77d.py`, `integ_one.sh` (trailer edited to the current model), `seat_usage.py`, `append_usage.py`, `record_approval.py`, `release_record.py`, the parity report `parity-fe0b1245/report.jsonl`, the cloud reports `cloudrun-45920193720/` and `cloudrun-45941477324/`.
+
 ## 2026-11-25 stage summary (pointers only)
 
 **Branch tip:** `cp/wave3` at `fbff6742`, pushed. Nothing is left unpushed. The work is paused at the owner's request ("等等。先暫停。做個階段總結"). No seat is running. The rule-only review of ticket 71 revision03 was stopped mid-way and is to be rerun.
@@ -86,7 +121,7 @@ The scratchpad tools are listed in `control-plane-resume-2026-11-20.md`, in the 
 
 ## 2026-11-26 stage summary, late evening (pointers only)
 
-This section replaces the "end of day" summary below, which is kept for history. Every decision is quoted verbatim in REQ-043 (rows dated 2026-11-26) and REQ-044 (Owner decisions; themes T1 to T21). Read them, not this summary.
+Replaced by the 2026-11-27 summary above; kept for history. This section replaces the "end of day" summary below, which is kept for history. Every decision is quoted verbatim in REQ-043 (rows dated 2026-11-26) and REQ-044 (Owner decisions; themes T1 to T21). Read them, not this summary.
 
 **Done since the end-of-day summary:**
 - Ticket 82 revision06 was integrated at `f0ba4995`, then reopened by owner decision "A" as revision07 and revision08 (the Codex desktop app does not ask to trust a changed hook). Revision08 was integrated at `9f764a88`, merged forward at `3e54da2c`, CI green on both jobs (row `integration3`).
