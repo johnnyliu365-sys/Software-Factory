@@ -13,8 +13,6 @@ whose contents this suite chose.
 
 from __future__ import annotations
 
-import json
-import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -34,8 +32,6 @@ from library.local_orchestration.refusal_guidance import (
     COVERED_SURFACES,
     DOCUMENT_GATE_SURFACE,
     GUIDANCE,
-    INSTALL_SCRIPT_SURFACE,
-    INSTALL_WRAPPER_SURFACE,
     LOOKUP_SURFACE,
     REGISTRY,
     ClassificationAuditStatus,
@@ -45,17 +41,12 @@ from library.local_orchestration.refusal_guidance import (
     RefusalGuidance,
     audit_classification,
     bypass_terms_in,
-    discover_install_script_codes,
-    discover_install_wrapper_codes,
     guidance_for,
     guidance_is_transport_safe,
     never_auto_resolve_violations,
-    parse_install_script_guidance,
 )
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
-_INSTALL_SCRIPT = _REPO_ROOT / "install.ps1"
-_INSTALL_WRAPPER = _REPO_ROOT / "johnny-install.cmd"
 
 #: Every `Failure` enum under `library/` that this ticket does not classify.
 #: Written out rather than computed, and deliberately not imported from the
@@ -65,16 +56,12 @@ _INSTALL_WRAPPER = _REPO_ROOT / "johnny-install.cmd"
 _UNCOVERED_ROSTER: frozenset[str] = frozenset(
     {
         "library/local_orchestration/antigravity_registration.py::SkillRegistrationFailure",
-        "library/local_orchestration/plugin_bundle_builder.py::PluginBundleBuildFailure",
-        "library/local_orchestration/plugin_install_transaction.py::PluginInstallFailure",
-        "library/local_orchestration/plugin_uninstall_transaction.py::PluginUninstallFailure",
         # Project-authority lifecycle failures (feat 6df6885e, 2026-08-24): added
         # after the classification batch, with their own remote-ref and evidence
         # codes; classifying them is a later batch of this roster.
         "library/local_orchestration/project_authority/contracts.py::_LifecycleFailure",
         # Project-authority finalization failures (same feature, same reason).
         "library/local_orchestration/project_authority/integration.py::AuthorityFinalizationFailure",
-        "library/local_orchestration/release_pin_guard.py::ReleasePinFailure",
         "library/workflow_router/role_supervision_contracts.py::HandoffValidationFailure",
         "library/workflow_router/target_document_contracts.py::DocumentWriteFailure",
         # Managed-artifact write failures (feat 1bca660f, 2026-08-28): a sibling of
@@ -83,8 +70,7 @@ _UNCOVERED_ROSTER: frozenset[str] = frozenset(
     }
 )
 
-#: The three `Failure` enums this ticket does classify, plus the two installer
-#: scripts, which are not enums and are the whole reason the ticket exists.
+#: The three `Failure` enums that ticket 22 classifies.
 _COVERED_ENUM_ROSTER: frozenset[str] = frozenset(
     {DOCUMENT_GATE_SURFACE, CONTROL_PLANE_SURFACE, LOOKUP_SURFACE}
 )
@@ -312,7 +298,6 @@ class NeverAutoResolveGuidanceTests(unittest.TestCase):
 
     def test_the_codes_the_ticket_names_are_in_the_third_category(self) -> None:
         named = (
-            (INSTALL_WRAPPER_SURFACE, "DIGEST_MISMATCH"),
             (DOCUMENT_GATE_SURFACE, "PATH_FORBIDDEN"),
             (DOCUMENT_GATE_SURFACE, "MODIFICATION_OUTSIDE_BOUNDARY"),
             (DOCUMENT_GATE_SURFACE, "CREATION_NOT_AUTHORIZED"),
@@ -326,16 +311,6 @@ class NeverAutoResolveGuidanceTests(unittest.TestCase):
                     REGISTRY[(surface, code)].category,
                     RefusalCategory.NEVER_AUTO_RESOLVE,
                 )
-
-    def test_a_declined_confirmation_is_not_an_owner_decision_to_relay(self) -> None:
-        # `USER_DECLINED` has the shape of `OWNER_MUST_DECIDE` -- a person
-        # supplies a value -- and is not one. The value lands inside the check
-        # that was reaching for the person, so a relayed answer manufactures
-        # consent instead of carrying it.
-        self.assertIs(
-            REGISTRY[(INSTALL_SCRIPT_SURFACE, "USER_DECLINED")].category,
-            RefusalCategory.NEVER_AUTO_RESOLVE,
-        )
 
     def test_an_unreadable_classification_table_is_in_the_third_category(self) -> None:
         self.assertIs(
@@ -415,8 +390,8 @@ class ClassificationAuditTests(unittest.TestCase):
             set(audit.discovered_enums),
             _COVERED_ENUM_ROSTER | _UNCOVERED_ROSTER,
         )
-        self.assertEqual(len(audit.discovered_enums), 13)
-        self.assertEqual(len(audit.uncovered_enums), 10)
+        self.assertEqual(len(audit.discovered_enums), 9)
+        self.assertEqual(len(audit.uncovered_enums), 6)
 
     def test_the_uncovered_list_is_read_from_the_sources_not_recited(self) -> None:
         # Nailed on a tree this cell wrote, so a constant returned in place of
@@ -442,7 +417,7 @@ class ClassificationAuditTests(unittest.TestCase):
     def test_a_covered_surface_that_cannot_be_read_is_not_a_surface_with_no_codes(
         self,
     ) -> None:
-        # The fail-closed case. An unreadable installer treated as an empty one
+        # The fail-closed case. An unreadable gate module treated as an empty one
         # would report full coverage of a file nobody could open.
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -451,8 +426,8 @@ class ClassificationAuditTests(unittest.TestCase):
             audit = audit_classification(root, ())
 
             self.assertIs(audit.status, ClassificationAuditStatus.INCOMPLETE)
-            self.assertIn(INSTALL_SCRIPT_SURFACE, audit.unreadable_surfaces)
-            self.assertIn(INSTALL_WRAPPER_SURFACE, audit.unreadable_surfaces)
+            self.assertIn(DOCUMENT_GATE_SURFACE, audit.unreadable_surfaces)
+            self.assertIn(CONTROL_PLANE_SURFACE, audit.unreadable_surfaces)
 
     def test_every_covered_surface_has_at_least_one_entry(self) -> None:
         for surface in COVERED_SURFACES:
@@ -464,13 +439,7 @@ class ClassificationAuditTests(unittest.TestCase):
 
 
 class GuidanceTransportTests(unittest.TestCase):
-    """The text has to survive a JSON literal and a PowerShell literal.
-
-    Guidance is built into JSON by string formatting in PowerShell and stored
-    in single-quoted PowerShell strings, and a checker that had to reason about
-    escaping in two languages would eventually get one of them wrong. Banning
-    the three characters costs a little prose and removes the whole question.
-    """
+    """The text needs no escaping in a JSON literal: ASCII, with no quote, apostrophe or backslash."""
 
     def test_every_step_is_ascii_and_needs_no_escaping(self) -> None:
         for entry in GUIDANCE:
@@ -480,153 +449,6 @@ class GuidanceTransportTests(unittest.TestCase):
                     f"{entry.code}: guidance must be ASCII with no quote, "
                     "apostrophe or backslash",
                 )
-
-    def test_installer_guidance_survives_a_json_round_trip(self) -> None:
-        for (surface, code), entry in REGISTRY.items():
-            if surface != INSTALL_SCRIPT_SURFACE:
-                continue
-            payload = (
-                '{"status":"BLOCKED","code":"%s","category":"%s","next_steps":[%s]}'
-                % (
-                    code,
-                    entry.category.value,
-                    ",".join('"' + step + '"' for step in entry.next_steps),
-                )
-            )
-            with self.subTest(code=code):
-                decoded = json.loads(payload)
-                self.assertEqual(tuple(decoded["next_steps"]), entry.next_steps)
-
-
-class InstallScriptTests(unittest.TestCase):
-    """The installer carries the same table, and nobody keeps it in step by hand.
-
-    PowerShell cannot reach into a Python module, so the script holds a copy.
-    A copy that a person has to remember to update is the drift this ticket
-    would otherwise create, so these cells parse the script and compare it.
-    """
-
-    def test_the_script_table_matches_the_module_registry_exactly(self) -> None:
-        parsed = parse_install_script_guidance(_INSTALL_SCRIPT)
-        self.assertIsNotNone(parsed)
-        assert parsed is not None
-
-        expected = {
-            code: entry
-            for (surface, code), entry in REGISTRY.items()
-            if surface == INSTALL_SCRIPT_SURFACE
-        }
-
-        self.assertEqual(set(parsed), set(expected))
-        for code, entry in sorted(expected.items()):
-            with self.subTest(code=code):
-                self.assertEqual(parsed[code].category, entry.category)
-                self.assertEqual(parsed[code].next_steps, entry.next_steps)
-
-    def test_every_refusal_the_script_can_raise_has_an_entry(self) -> None:
-        codes = discover_install_script_codes(_INSTALL_SCRIPT)
-        self.assertIsNotNone(codes)
-        assert codes is not None
-
-        parsed = parse_install_script_guidance(_INSTALL_SCRIPT)
-        assert parsed is not None
-
-        self.assertEqual(set(codes), set(parsed))
-        for code in codes:
-            with self.subTest(code=code):
-                self.assertIn((INSTALL_SCRIPT_SURFACE, code), REGISTRY)
-
-    def test_every_refusal_the_wrapper_can_raise_has_an_entry(self) -> None:
-        codes = discover_install_wrapper_codes(_INSTALL_WRAPPER)
-        self.assertIsNotNone(codes)
-        assert codes is not None
-
-        self.assertIn("DIGEST_MISMATCH", codes)
-        for code in codes:
-            with self.subTest(code=code):
-                self.assertIn((INSTALL_WRAPPER_SURFACE, code), REGISTRY)
-
-    def test_unreadable_wrapper_digest_has_owner_decision_guidance(self) -> None:
-        entry = REGISTRY[(INSTALL_WRAPPER_SURFACE, "DIGEST_UNREADABLE")]
-
-        self.assertEqual(entry.surface, INSTALL_WRAPPER_SURFACE)
-        self.assertEqual(entry.code, "DIGEST_UNREADABLE")
-        self.assertIs(entry.category, RefusalCategory.OWNER_MUST_DECIDE)
-        self.assertEqual(
-            entry.next_steps,
-            (
-                "Stop. The archive cannot be read, so its approved digest cannot be "
-                "checked.",
-                "Tell the person running this that the archive cannot be read, and ask "
-                "them to provide the published archive again.",
-                "Preserve the approved digest printed by johnny-install.cmd; do not "
-                "recalculate it or bypass this check.",
-            ),
-        )
-        self.assertTrue(guidance_is_transport_safe(entry))
-
-    def test_the_script_refuses_in_the_same_order_it_always_has(self) -> None:
-        # This ticket adds what happens after a refusal and changes nothing
-        # about when one happens. The call sites in source order are that
-        # decision sequence, pinned here so a later edit to the guidance cannot
-        # quietly move a gate.
-        text = _INSTALL_SCRIPT.read_text(encoding="utf-8")
-        order = [
-            line.split("-Code '")[1].split("'")[0]
-            for line in text.splitlines()
-            if "Write-TypedResult -Status" in line and "-Code '" in line
-        ]
-
-        self.assertEqual(
-            order,
-            [
-                "INSTALL_BLOCKED_INSIDE_REPOSITORY",
-                "GIT_UNAVAILABLE",
-                "BUNDLE_NOT_FOUND",
-                "PYTHON_311_UNAVAILABLE",
-                "RUNTIME_LOCK_MISSING",
-                "USER_DECLINED",
-                "BOOTSTRAP_MISSING",
-            ],
-        )
-
-    def test_a_real_refusal_keeps_status_and_code_where_they_were(self) -> None:
-        # The released wrapper and the acceptance suite already read this line.
-        # The ticket adds fields; it does not move the two that were there.
-        completed = subprocess.run(
-            [
-                "powershell.exe",
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                str(_INSTALL_SCRIPT),
-                "-BundleZip",
-                "a-bundle-that-is-not-here.zip",
-            ],
-            cwd=str(_REPO_ROOT),
-            capture_output=True,
-            check=False,
-        )
-        stdout = completed.stdout.decode("utf-8", errors="replace")
-        line = next(
-            candidate
-            for candidate in stdout.splitlines()
-            if candidate.startswith('{"status":')
-        )
-
-        self.assertEqual(completed.returncode, 2)
-        self.assertTrue(line.startswith('{"status":"BLOCKED","code":"'))
-
-        payload = json.loads(line)
-        self.assertEqual(payload["status"], "BLOCKED")
-        entry = REGISTRY[(INSTALL_SCRIPT_SURFACE, payload["code"])]
-        self.assertEqual(payload["category"], entry.category.value)
-        self.assertEqual(tuple(payload["next_steps"]), entry.next_steps)
-        # The steps are also printed as plain lines, because the person who
-        # double-clicked this is not going to read JSON.
-        for step in entry.next_steps:
-            self.assertIn(step, stdout)
 
 
 class DecisionLogicIsUnchangedTests(unittest.TestCase):

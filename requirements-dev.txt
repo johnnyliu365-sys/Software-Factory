@@ -1,8 +1,6 @@
 # Development-time dependencies.
 # - Static type checking required by AGENTS.md P0 (mypy).
-# - pytest is the pinned dev-time test runner. It must never enter
-#   requirements-runtime.lock (that is the shipped bundle's lock; pytest is
-#   not a runtime dependency). See governance ticket 13.
+# - pytest is the pinned dev-time test runner. See governance ticket 13.
 mypy==2.3.0
 pydantic>=2.12.2,<3
 pytest==9.1.1

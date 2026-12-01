@@ -1,4 +1,4 @@
-"""Pins the pytest dev-dependency declaration and its separation from runtime.
+"""Pins the pytest dev-dependency declaration.
 
 Governance ticket 13: pytest was not declared anywhere in the repository
 (not in ``requirements-dev.txt``, not in any ``.toml``/``.cfg``/``.ini``).
@@ -6,7 +6,7 @@ Without a pinned declaration, "the whole suite is green" is an unanswerable
 claim -- which pytest produced that result, and will a rebuilt environment
 reproduce it?
 
-This module locks the division of labor between the two dependency files:
+This module locks the pytest declaration:
 
 - ``requirements-dev.txt`` must declare an exact-pinned pytest version
   (9.1.1, matching every existing green run in this project, including the
@@ -17,14 +17,10 @@ This module locks the division of labor between the two dependency files:
   ``requirements-dev.txt`` declares. The declaration alone only answers
   "which pytest is written down"; this closes the gap to "which pytest ran
   it," which is what the ticket's sign-off requires.
-- ``requirements-runtime.lock`` (the lock for the shipped bundle) must never
-  gain a pytest entry -- pytest is a dev-time-only tool; the Router's
-  runtime venv has no pytest and needs none.
 """
 
 from __future__ import annotations
 
-import json
 import re
 import unittest
 from pathlib import Path
@@ -132,6 +128,7 @@ class PytestDevDependencyDeclarationTests(unittest.TestCase):
         # equal to, or a match for, "9.1.10".
         declaration = _find_pytest_declaration(["pytest==9.1.10"])
         self.assertEqual(declaration, ("==", "9.1.10"))
+        assert declaration is not None
         self.assertNotEqual(declaration[1], "9.1.1")
 
     def test_exactly_one_pytest_declaration_line_is_present(self) -> None:
@@ -179,52 +176,6 @@ class RunningPytestVersionMatchesDeclarationTests(unittest.TestCase):
             f"{declared_version!r}. A green run only answers 'which pytest "
             "ran it' when the two agree -- reinstall the venv from "
             "requirements-dev.txt.",
-        )
-
-
-class PytestRuntimeLockExclusionTests(unittest.TestCase):
-    """TDD case 3 (external failure / fail-closed) + case 4 (regression)."""
-
-    def _runtime_lock_payload(self) -> dict:
-        path = _repository_root() / "requirements-runtime.lock"
-        return json.loads(path.read_text(encoding="utf-8"))
-
-    def test_runtime_lock_never_declares_pytest(self) -> None:
-        payload = self._runtime_lock_payload()
-        normalized_names = {
-            dependency["normalized_name"] for dependency in payload["dependencies"]
-        }
-        self.assertNotIn(
-            "pytest",
-            normalized_names,
-            "pytest is a dev-time test dependency; it must never enter the "
-            "shipped requirements-runtime.lock, which would bloat the "
-            "bundle and widen the attack surface.",
-        )
-
-    def test_runtime_lock_dependencies_and_digest_are_unchanged_by_this_ticket(
-        self,
-    ) -> None:
-        # Regression guard: this ticket only touches requirements-dev.txt.
-        # requirements-runtime.lock and its contents must be untouched.
-        payload = self._runtime_lock_payload()
-        normalized_names = [
-            dependency["normalized_name"] for dependency in payload["dependencies"]
-        ]
-        self.assertEqual(
-            normalized_names,
-            [
-                "pydantic",
-                "pydantic_core",
-                "pywin32",
-                "annotated_types",
-                "typing_extensions",
-                "typing_inspection",
-            ],
-        )
-        self.assertEqual(
-            payload["lock_digest"],
-            "f31cc1ac9a4414a58d18549f1c3d6935817e5cb0fbbaac6b00847d680680efa8",
         )
 
 
