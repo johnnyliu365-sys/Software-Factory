@@ -20,11 +20,11 @@ Run it from the repository root.
 | req043 | requirement | open | git:5fc90c713c5944c83fd7e5cade8e76160ee2bccf | sha256:bbe1ed3997e0156213a28e15f45ab3e234b13f8f5f688f476e2b6c84e9a123c9 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
 | req044 | requirement | open | git:9661380c2acf0516153953ddb1c9a6a0f99a9acc | sha256:823345e49cf4c8f036a132dffc8788376f7fc3ecb994368436bcd0cd48f0c187 | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
-| tickets | index | open | git:cd5bbb409b6f4fa15bfadbcf7f48f791233a47d4 | sha256:b504e77aa20ce88914f43130d73e0890bb50afbaf64d2c0a40c7f824974eb96e | modules/tickets/workflow-governance/README.md |
+| tickets | index | open | git:1324ba5136d9e8117bdeeb5c84b8f055afd57569 | sha256:65d02ca2ce51b30543da5603a77ab679ade0c065d1ae7dafda5f5d81929b4dfe | modules/tickets/workflow-governance/README.md |
 | t71 | ticket | open | git:0cfb563b20667af140e21f9d61a8e272aa382466 | sha256:5113d014656bfe1ea805f7edde7a2740699094145abb3213a584bf5a5e77ca41 | modules/tickets/workflow-governance/71-publication-0-5.md |
 | t71review | review | open | git:68795ea281ffdb8a6f7b4340bf9bfc9ef949d108 | sha256:9a86b7e900064523ba14dc700d4458bf2ef9337b32df71c594d8b1f7b3761fe5 | doc/reviews/workflow-governance/71-publication-0-5-ticket-review.md |
 | t79 | ticket | open | git:efa03a7edd6a1a8a9077959228307fc70ac68fa0 | sha256:06b34754e6f2bd2254d6da8729c94321970b484464754bf2a82344753e47f7e5 | modules/tickets/workflow-governance/79-read-only-lookup-goes-to-the-leaf.md |
-| integration | record | open | git:d9892b25fceb235fc9f3f7f42a537a1138678324 | sha256:496b28bf58ff246ccaa035f287b62f0a7188f226366c12eea7efb54a0e38eb8f | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
+| integration | record | open | git:1324ba5136d9e8117bdeeb5c84b8f055afd57569 | sha256:eb8d3d299a4a61ec180f0906e7607e7585ba9187517e8780b935e498d2929eac | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
 | expectation | state | open | git:9ed4ae715cbba28bc3a7d138b389ff99b1c510d3 | sha256:65f3ba13d08cddeae628f5b85bd57618f93f3ff7730af673df7c3421208318d5 | doc/handoffs/2026/workflow-governance/usage-expectation.json |
 | t77 | ticket | open | git:fe0b12450eac4a1d13ad018df127ccecedf545ea | sha256:60cff066493b4d3ebfe2e5233a9b4a01d3fd05728254749c94023bc6fe9f1456 | modules/tickets/workflow-governance/77-acceptance-0-5-0.md |
 | t77record | record | open | git:2c8626d34f1e196feaef2f6dd74104e0ce21b7ef | sha256:ae3f2fc45ce3553ed770c0a9aa9cd442516981d47ef6c286aabdfc85e76ca2f6 | doc/reviews/workflow-governance/77-acceptance-0-5-0-record.md |
@@ -33,7 +33,7 @@ Run it from the repository root.
 | t82 | ticket | open | git:c08ccc84df233d19fda9ef276d83c429894e02bf | sha256:7478f1f4c5558c206c58e6c8faa8d9121f59297af9b99878102db82944c5f77c | modules/tickets/workflow-governance/82-session-hook-points-to-the-index.md |
 | t82ticketreview | review | open | git:b4c4b6b3974aa16f3e2b50d9c0483d7d9cfd9be1 | sha256:1d433de913abc0ebf90089421a9cf0ef0fa776ebed7ce81f0aaf74af5a643e29 | doc/reviews/workflow-governance/82-session-hook-points-to-the-index-ticket-review.md |
 | t82review | review | open | git:8f49e10cd6d7895e84191afa9f047a14d5c94474 | sha256:090dc5eb92914c77d431eaca81aaaf7281a7985ba109191b78ee3c95e8cf52e2 | doc/reviews/workflow-governance/82-session-hook-points-to-the-index-code-review.md |
-| integration3 | record | open | git:d9892b25fceb235fc9f3f7f42a537a1138678324 | sha256:496b28bf58ff246ccaa035f287b62f0a7188f226366c12eea7efb54a0e38eb8f | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
+| integration3 | record | open | git:1324ba5136d9e8117bdeeb5c84b8f055afd57569 | sha256:eb8d3d299a4a61ec180f0906e7607e7585ba9187517e8780b935e498d2929eac | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
 | release | runbook | open | git:d7623817149f5625b5998d5f3df00a1fc20f5b2e | sha256:fa666771742b6c84c3c7ca63013f190971d4a128b52a04451ec7e8041f163a6f | doc/runbooks/release.md |
 | installguide | runbook | open | git:c593a94511913192f27616748ced26f625f8aab3 | sha256:dd85fa1180fade7f0f16e87fa41ffdec86683920b2891badb76409342f9979a9 | doc/runbooks/install-guide-0.5.0.md |
 
