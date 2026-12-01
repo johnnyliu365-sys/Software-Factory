@@ -17,7 +17,7 @@ Run it from the repository root.
 | agents | governance | open | git:46264b9a55ab50f26f5adb4a869fcfed43266ac3 | sha256:3681fc50dcd086c4a9cac517e8f239ba5f8205d534d1cbc1df98b29a395c647a | AGENTS.md |
 | workflow | governance | open | git:c2bccb7c0c8de9719cb48c40e49169bc9a2b777b | sha256:e090c065a26c4131aedf737a0161ce2cd62500bcc33a41b15d706acc8a8dba6e | Workflow.md |
 | codereview | governance | open | git:9ae502de5dbbf7e36b39179bcfbbc0a1d380519e | sha256:7665a6e41aba778fb873435841197bd2db2b2fb3a4e062bb78af088d6114dff9 | CodeReview.md |
-| req043 | requirement | open | git:b78b2132bfd6af18316ab26a77452bfeb0e65309 | sha256:a5f75e82a130202522d3f53a11fa3bc67bdd9ee9be733b9ebc5e08a4297de8fd | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
+| req043 | requirement | open | git:a0e271a77597447cd6156a68e240db57d097e26e | sha256:ed756ce7053261b3093e3fab1c9c4b2291b1fef80c6ac2c3a9e4e3ea1eaa9325 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
 | req044 | requirement | open | git:9dbbd63c4e3e5d5d9d910961d137af147b8e09a4 | sha256:d86ddd2ac0cee6d7d9c1af2635c63d0a54084a514845beb5b2c631103ecbbd6d | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
 | tickets | index | open | git:38f594bc94558bc44219453b8ee6a64c78f48972 | sha256:74247bb5e8598798965e63e2ece9d2eaaa85ba1f3af5e9bb698a88cbfa6f8b43 | modules/tickets/workflow-governance/README.md |
