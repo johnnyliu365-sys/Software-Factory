@@ -17,14 +17,14 @@ Run it from the repository root.
 | agents | governance | open | git:46264b9a55ab50f26f5adb4a869fcfed43266ac3 | sha256:3681fc50dcd086c4a9cac517e8f239ba5f8205d534d1cbc1df98b29a395c647a | AGENTS.md |
 | workflow | governance | open | git:c2bccb7c0c8de9719cb48c40e49169bc9a2b777b | sha256:e090c065a26c4131aedf737a0161ce2cd62500bcc33a41b15d706acc8a8dba6e | Workflow.md |
 | codereview | governance | open | git:9ae502de5dbbf7e36b39179bcfbbc0a1d380519e | sha256:7665a6e41aba778fb873435841197bd2db2b2fb3a4e062bb78af088d6114dff9 | CodeReview.md |
-| req043 | requirement | open | git:a0e271a77597447cd6156a68e240db57d097e26e | sha256:ed756ce7053261b3093e3fab1c9c4b2291b1fef80c6ac2c3a9e4e3ea1eaa9325 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
+| req043 | requirement | open | git:a9006f14637b3797e09af1035d2f9bd36ba2216d | sha256:b525b82bfa518c6074ebb808add11b0382a4fff404f01c90ccf98fb0e79dba46 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
 | req044 | requirement | open | git:9dbbd63c4e3e5d5d9d910961d137af147b8e09a4 | sha256:d86ddd2ac0cee6d7d9c1af2635c63d0a54084a514845beb5b2c631103ecbbd6d | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
-| tickets | index | open | git:a403026a5ac5ee714387b102f9bb164f419c5c8f | sha256:7a9dd222011a174917f7d81e3aa2ea53afd68797d07b76cc53c789114fc08920 | modules/tickets/workflow-governance/README.md |
+| tickets | index | open | git:c937664bc2bde7b2fe6d6d1229b223e8b4231b02 | sha256:2ad14471c30770cdd6dab1264093f6e6e7efbae46b5d452e4e8ff60e9c38c5c0 | modules/tickets/workflow-governance/README.md |
 | t71 | ticket | open | git:0cfb563b20667af140e21f9d61a8e272aa382466 | sha256:5113d014656bfe1ea805f7edde7a2740699094145abb3213a584bf5a5e77ca41 | modules/tickets/workflow-governance/71-publication-0-5.md |
 | t71review | review | open | git:68795ea281ffdb8a6f7b4340bf9bfc9ef949d108 | sha256:9a86b7e900064523ba14dc700d4458bf2ef9337b32df71c594d8b1f7b3761fe5 | doc/reviews/workflow-governance/71-publication-0-5-ticket-review.md |
 | t79 | ticket | open | git:efa03a7edd6a1a8a9077959228307fc70ac68fa0 | sha256:06b34754e6f2bd2254d6da8729c94321970b484464754bf2a82344753e47f7e5 | modules/tickets/workflow-governance/79-read-only-lookup-goes-to-the-leaf.md |
-| integration | record | open | git:38f594bc94558bc44219453b8ee6a64c78f48972 | sha256:7824f933bcce4140450a32a79a5f9915cb5c2d5fb2d42da039af2a6c39af3506 | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
+| integration | record | open | git:c937664bc2bde7b2fe6d6d1229b223e8b4231b02 | sha256:aa540dc20f068d1dd4b10be5deb18ea5ee4e5799ad6af8736e32c1638dc695fa | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
 | expectation | state | open | git:9ed4ae715cbba28bc3a7d138b389ff99b1c510d3 | sha256:65f3ba13d08cddeae628f5b85bd57618f93f3ff7730af673df7c3421208318d5 | doc/handoffs/2026/workflow-governance/usage-expectation.json |
 | t77 | ticket | open | git:fe0b12450eac4a1d13ad018df127ccecedf545ea | sha256:60cff066493b4d3ebfe2e5233a9b4a01d3fd05728254749c94023bc6fe9f1456 | modules/tickets/workflow-governance/77-acceptance-0-5-0.md |
 | t77record | record | open | git:2c8626d34f1e196feaef2f6dd74104e0ce21b7ef | sha256:ae3f2fc45ce3553ed770c0a9aa9cd442516981d47ef6c286aabdfc85e76ca2f6 | doc/reviews/workflow-governance/77-acceptance-0-5-0-record.md |
@@ -33,7 +33,7 @@ Run it from the repository root.
 | t82 | ticket | open | git:c08ccc84df233d19fda9ef276d83c429894e02bf | sha256:7478f1f4c5558c206c58e6c8faa8d9121f59297af9b99878102db82944c5f77c | modules/tickets/workflow-governance/82-session-hook-points-to-the-index.md |
 | t82ticketreview | review | open | git:b4c4b6b3974aa16f3e2b50d9c0483d7d9cfd9be1 | sha256:1d433de913abc0ebf90089421a9cf0ef0fa776ebed7ce81f0aaf74af5a643e29 | doc/reviews/workflow-governance/82-session-hook-points-to-the-index-ticket-review.md |
 | t82review | review | open | git:8f49e10cd6d7895e84191afa9f047a14d5c94474 | sha256:090dc5eb92914c77d431eaca81aaaf7281a7985ba109191b78ee3c95e8cf52e2 | doc/reviews/workflow-governance/82-session-hook-points-to-the-index-code-review.md |
-| integration3 | record | open | git:38f594bc94558bc44219453b8ee6a64c78f48972 | sha256:7824f933bcce4140450a32a79a5f9915cb5c2d5fb2d42da039af2a6c39af3506 | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
+| integration3 | record | open | git:c937664bc2bde7b2fe6d6d1229b223e8b4231b02 | sha256:aa540dc20f068d1dd4b10be5deb18ea5ee4e5799ad6af8736e32c1638dc695fa | doc/reviews/workflow-governance/wave3-integration-2026-11-18.md |
 | release | runbook | open | git:d7623817149f5625b5998d5f3df00a1fc20f5b2e | sha256:fa666771742b6c84c3c7ca63013f190971d4a128b52a04451ec7e8041f163a6f | doc/runbooks/release.md |
 | installguide | runbook | open | git:c593a94511913192f27616748ced26f625f8aab3 | sha256:dd85fa1180fade7f0f16e87fa41ffdec86683920b2891badb76409342f9979a9 | doc/runbooks/install-guide-0.5.0.md |
 
