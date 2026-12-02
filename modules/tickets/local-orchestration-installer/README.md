@@ -1,6 +1,8 @@
 # Local Orchestration Adapter and Detachable Installer — Ticket Set
 
-> Approved SPEC: [local-orchestration-installer.md](../../spec/local-orchestration-installer.md) (`SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X`). Planning this set does not authorize source/test changes.
+> Archived SPEC: [local-orchestration-installer.md](../../../doc/archive/specs/2026/local-orchestration-installer.md) (`SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X`, `ARCH-SPEC-20261201-002`). Planning this set does not authorize source/test changes.
+
+> Closing note (2026-12-01): workflow-governance ticket 78b deleted the code of this ticket set, except `library/local_orchestration/contracts.py` and `library/local_orchestration/runtime_contracts.py`, which the publication-closure modules import; the leaves are kept as history.
 
 ## Delivery objective
 
@@ -14,8 +16,8 @@ and package-effect acceptance remain to be proved and frozen.
 
 ### Effective packaging override — 2026-09-05
 
-04B is `SUPERSEDED / INNO_TARGET_RETIRED / NON_DISPATCHABLE`. Unstarted 04A and
-04C–04I are `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED`. Old exact-source/toolchain/staging authority does
+04B is `SUPERSEDED / INNO_TARGET_RETIRED / NON_DISPATCHABLE`. 04A and
+04C–04I are `SUPERSEDED`: the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`, workflow-governance ticket 78c). Old exact-source/toolchain/staging authority does
 not transfer to a new MSIX candidate. Completed runtime/host evidence remains
 historical evidence and is not reopened merely to rename a package. Replacement
 tickets follow the owner-converged lifecycle SPEC; no Inno build may be dispatched.
@@ -24,18 +26,18 @@ tickets follow the owner-converged lifecycle SPEC; no Inno build may be dispatch
 
 | Artifact ID / leaf | Kind | Revision | LF SHA-256 | Lifecycle |
 | --- | --- | --- | --- | --- |
-| `CAP-MSIX-01` / [cap-msix-01-package-lifecycle-primitives.md](cap-msix-01-package-lifecycle-primitives.md) | `CAPABILITY_INVESTIGATION` | `02` | `2c2de792c65dd0565bd187f768c2432b068fab7d9e771af89eaf9f09b4232541` | `RESEARCH_COMPLETE / FINDINGS_REVIEWED / LIFECYCLE_UNPROVED` |
-| `CAP-MSIX-02` / [cap-msix-02-build-input-qualification.md](cap-msix-02-build-input-qualification.md) | `CAPABILITY_INVESTIGATION` | `02` | `0436de8dacb6f203b8f500da92beadfb2b778ae2089383c7bc0a58df88d6671d` | `RESEARCH_COMPLETE / METADATA_PINNED / BUILD_UNPROVED` |
+| `CAP-MSIX-01` / [cap-msix-01-package-lifecycle-primitives.md](cap-msix-01-package-lifecycle-primitives.md) | `CAPABILITY_INVESTIGATION` | `02` | `dc41edafb19a8d30a1f78ef8dcc3e15cc985f6dedf6e33e08a9992f759728a75` | `SUPERSEDED` (was `RESEARCH_COMPLETE / FINDINGS_REVIEWED / LIFECYCLE_UNPROVED`; MSIX line retired, workflow-governance ticket 78c) |
+| `CAP-MSIX-02` / [cap-msix-02-build-input-qualification.md](cap-msix-02-build-input-qualification.md) | `CAPABILITY_INVESTIGATION` | `02` | `d80e6f3450b94b9403dba6fb0844fc2bba06e49e6b6ef28aa104fca5c3e7a2c2` | `SUPERSEDED` (was `RESEARCH_COMPLETE / METADATA_PINNED / BUILD_UNPROVED`; MSIX line retired, workflow-governance ticket 78c) |
 
 ## MSIX isolated environment — direct-child index
 
 | Artifact ID / leaf | Kind | Revision | LF SHA-256 | Lifecycle |
 | --- | --- | --- | --- | --- |
-| `ENV-MSIX-01` / [env-msix-01-disposable-hyper-v.md](env-msix-01-disposable-hyper-v.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `06` | `19380f00c10caedaddd740d5f43dc41d1a5f9f06816c3bb3fc04ed5062b0f12b` | `VM_BOOTED_SETUP_PENDING / OWNER_GUEST_SETUP_REQUIRED` |
-| `ENV-MSIX-02` / [env-msix-02-temporary-evaluation-activation.md](env-msix-02-temporary-evaluation-activation.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `04` | `336e7024d026cc20295f8f3e52f7aa7679c1d9aa5f217368fa351dc4dbcc3d08` | `COMPLETED / NETWORK_DISCONNECTED / ACTIVATION_OWNER_REPORTED` |
-| `ENV-MSIX-03` / [env-msix-03-sdk-archive-verification.md](env-msix-03-sdk-archive-verification.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `05` | `4013b9b6c024d13b8bd154eee905de432e53bfba825933835bb05c990426ab60` | `COMPLETED / ARCHIVE_SIGNATURE_VERIFIED / OVERRIDE_CONSUMED` |
-| `ENV-MSIX-04` / [env-msix-04-sdk-native-qualification.md](env-msix-04-sdk-native-qualification.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `03` | `5db8b7f31ec62cb595790dc11efca2a0544872b9516190bbcdcc0760fd882e31` | `COMPLETED / SDK_NATIVE_OPERATIONS_QUALIFIED / ACTION_CONSUMED` |
-| `ENV-MSIX-05` / [env-msix-05-clean-python-packaging.md](env-msix-05-clean-python-packaging.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `04` | `adc2875098ee080b468c26591c99fca314b729c07f3266bde73e2b49876db9d8` | `HALT / TOOL_POLICY_BLOCKED / NOT_EXECUTED` |
+| `ENV-MSIX-01` / [env-msix-01-disposable-hyper-v.md](env-msix-01-disposable-hyper-v.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `06` | `c61e19bb365a0cd981458ed66b52af10d25a50e5f66dffec0a50b417c6ec0049` | `SUPERSEDED` (was `VM_BOOTED_SETUP_PENDING / OWNER_GUEST_SETUP_REQUIRED`; MSIX line retired, workflow-governance ticket 78c) |
+| `ENV-MSIX-02` / [env-msix-02-temporary-evaluation-activation.md](env-msix-02-temporary-evaluation-activation.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `04` | `3676a053532ebf7db1b232a938a54c56154bfbab7da4c152477572be88a081b1` | `SUPERSEDED` (was `COMPLETED / NETWORK_DISCONNECTED / ACTIVATION_OWNER_REPORTED`; MSIX line retired, workflow-governance ticket 78c) |
+| `ENV-MSIX-03` / [env-msix-03-sdk-archive-verification.md](env-msix-03-sdk-archive-verification.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `05` | `9ec3090c5f0356082f1bb8dad6bf85bc81796cfbe43396ed89ea585728d65a82` | `SUPERSEDED` (was `COMPLETED / ARCHIVE_SIGNATURE_VERIFIED / OVERRIDE_CONSUMED`; MSIX line retired, workflow-governance ticket 78c) |
+| `ENV-MSIX-04` / [env-msix-04-sdk-native-qualification.md](env-msix-04-sdk-native-qualification.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `03` | `1d0778a8734a2c1fd9df320e445456fd15b367fd24072a0aa27d4288258ff0d2` | `SUPERSEDED` (was `COMPLETED / SDK_NATIVE_OPERATIONS_QUALIFIED / ACTION_CONSUMED`; MSIX line retired, workflow-governance ticket 78c) |
+| `ENV-MSIX-05` / [env-msix-05-clean-python-packaging.md](env-msix-05-clean-python-packaging.md) | `OPERATIONAL_ENVIRONMENT_ACTION` | `04` | `0986e3d49890978bdd76936c642d43116396c8d9aa6658d6b2e6b513f5dbc9a9` | `SUPERSEDED` (was `HALT / TOOL_POLICY_BLOCKED / NOT_EXECUTED`; MSIX line retired, workflow-governance ticket 78c) |
 
 ## Reuse selection
 
@@ -117,28 +119,28 @@ tickets follow the owner-converged lifecycle SPEC; no Inno build may be dispatch
 | [06b-codex-role-profile-owned-lifecycle](06b-codex-role-profile-owned-lifecycle.md) | Historical unstarted profile-lifecycle plan. | `SUPERSEDED / REPLACED_BY_06G0P_06G4 / NOT_DISPATCHED` | `CHG-20260814-018` |
 | [06c-reviewer-role-composition](06c-reviewer-role-composition.md) | Historical unstarted shared-profile composition plan. | `SUPERSEDED / REPLACED_BY_06G0P_06G4 / NOT_DISPATCHED` | `CHG-20260814-018` |
 | [06G0P role-probe result contract](06g0p-role-probe-result-contract.md) | Replace the failure-named success sentinel and forbid `SUPPORTED` with malformed process evidence. | `SUPERSEDED` (workflow-governance ticket 78b) | Receipt `rcpt_local_orchestration_install_06g0p_20260814`; implementer-2 |
-| [06G0 restricted-session transport proof](06g0-restricted-session-transport-proof.md) | Prove one supported transport binds the exact restricted implementer profile/worktree and reads forbidden tools absent. | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` | 06G0P integrated |
-| [06G1 pure reviewer-gateway authority](06g1-reviewer-gateway-authority.md) | Admit one exact reviewer action and reject implementation/replay/mismatch before a fake effect. | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` | 06G0 `SUPPORTED` and integrated |
-| [06G2 restricted-profile/gateway lifecycle](06g2-restricted-profile-gateway-lifecycle.md) | Own/read/remove exact restricted-profile and gateway artifacts while preserving foreign/global/target state. | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` | 06G1 integrated |
-| [06G3 reviewer-gateway composition](06g3-reviewer-gateway-composition.md) | Compose pure admission with one injected reviewer effect port and no implementer port. | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` | 06G1/06G2 integrated |
-| [06G4 role-isolation acceptance](06g4-role-isolation-acceptance.md) | Disposable effective-session, reviewer-positive, implementer-negative, removal and isolation acceptance. | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` | 06G0-06G3 integrated |
+| [06G0 restricted-session transport proof](06g0-restricted-session-transport-proof.md) | Prove one supported transport binds the exact restricted implementer profile/worktree and reads forbidden tools absent. | `SUPERSEDED` (depends on the `SUPERSEDED` 06G0P; workflow-governance ticket 78c) | 06G0P integrated |
+| [06G1 pure reviewer-gateway authority](06g1-reviewer-gateway-authority.md) | Admit one exact reviewer action and reject implementation/replay/mismatch before a fake effect. | `SUPERSEDED` (depends on the `SUPERSEDED` 06G0P; workflow-governance ticket 78c) | 06G0 `SUPPORTED` and integrated |
+| [06G2 restricted-profile/gateway lifecycle](06g2-restricted-profile-gateway-lifecycle.md) | Own/read/remove exact restricted-profile and gateway artifacts while preserving foreign/global/target state. | `SUPERSEDED` (depends on the `SUPERSEDED` 06G0P; workflow-governance ticket 78c) | 06G1 integrated |
+| [06G3 reviewer-gateway composition](06g3-reviewer-gateway-composition.md) | Compose pure admission with one injected reviewer effect port and no implementer port. | `SUPERSEDED` (depends on the `SUPERSEDED` 06G0P; workflow-governance ticket 78c) | 06G1/06G2 integrated |
+| [06G4 role-isolation acceptance](06g4-role-isolation-acceptance.md) | Disposable effective-session, reviewer-positive, implementer-negative, removal and isolation acceptance. | `SUPERSEDED` (depends on the `SUPERSEDED` 06G0P; workflow-governance ticket 78c) | 06G0-06G3 integrated |
 | [04 Windows package parent](04-windows-setup-and-uninstaller-package.md) | Historical combined package outcome; implementation is split by acceptance responsibility. | `DECOMPOSED / NON_DISPATCHABLE` — `CHG-20260812-014` | Replaced by serial 04A–04I |
-| [04A payload manifest contract](04a-payload-manifest-contract.md) | Reassess existing manifest reuse against MSIX ownership. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | Replacement MSIX SPEC; old dependency list does not authorize dispatch |
+| [04A payload manifest contract](04a-payload-manifest-contract.md) | Reassess existing manifest reuse against MSIX ownership. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | Replacement MSIX SPEC; old dependency list does not authorize dispatch |
 | [04B Inno installer build source](04b-inno-installer-build-source.md) | Historical unstarted Inno build scope. | `SUPERSEDED / INNO_TARGET_RETIRED / NON_DISPATCHABLE` | `CHG-20260905-050` |
-| [04C version-one candidate freeze](04c-version-one-candidate-freeze.md) | Freeze exact complete MSIX source after replacement source acceptance. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | Replacement MSIX source tickets |
-| [04D staging warm backup](04d-staging-warm-backup.md) | Exact candidate staging and direct SHA readback. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | New exact candidate and scoped push authority |
-| [04E disposable Windows environment qualification](04e-disposable-windows-environment-qualification.md) | Qualify a real standard-user Windows lifecycle environment. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | Replacement MSIX qualification contract |
-| [04F Windows release build](04f-windows-release-build.md) | Build exact MSIX identity from a clean reviewed source. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | Pinned SDK/runtime and signing boundary |
-| [04G disposable Windows install verification](04g-disposable-windows-install-verification.md) | Independently prove package installation and selected host activation. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | Replacement lifecycle SPEC and exact artifact |
-| [04H disposable Windows uninstall verification](04h-disposable-windows-uninstall-verification.md) | Prove owner-selected complete removal and direct Windows removal semantics. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | Removal choice accepted; capability proof and replacement lifecycle SPEC pending |
-| [04I version-one artifact freeze](04i-version-one-artifact-freeze.md) | Bind source, MSIX identity, toolchain, signature and lifecycle evidence. | `BLOCKED / MSIX_REFREEZE_REQUIRED / NOT_DISPATCHED` | New install/upgrade/removal evidence |
+| [04C version-one candidate freeze](04c-version-one-candidate-freeze.md) | Freeze exact complete MSIX source after replacement source acceptance. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | Replacement MSIX source tickets |
+| [04D staging warm backup](04d-staging-warm-backup.md) | Exact candidate staging and direct SHA readback. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | New exact candidate and scoped push authority |
+| [04E disposable Windows environment qualification](04e-disposable-windows-environment-qualification.md) | Qualify a real standard-user Windows lifecycle environment. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | Replacement MSIX qualification contract |
+| [04F Windows release build](04f-windows-release-build.md) | Build exact MSIX identity from a clean reviewed source. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | Pinned SDK/runtime and signing boundary |
+| [04G disposable Windows install verification](04g-disposable-windows-install-verification.md) | Independently prove package installation and selected host activation. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | Replacement lifecycle SPEC and exact artifact |
+| [04H disposable Windows uninstall verification](04h-disposable-windows-uninstall-verification.md) | Prove owner-selected complete removal and direct Windows removal semantics. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | Removal choice accepted; capability proof and replacement lifecycle SPEC pending |
+| [04I version-one artifact freeze](04i-version-one-artifact-freeze.md) | Bind source, MSIX identity, toolchain, signature and lifecycle evidence. | `SUPERSEDED` (MSIX line retired; workflow-governance ticket 78c) | New install/upgrade/removal evidence |
 
 ## Roles and allocation
 
 - Control-plane owner / reviewer: Codex / current `main` worktree.
 - Named implementation capabilities: task `019fcc9c-f34f-7d53-a313-c70c90bf3245` completed 05B3A in `workflow-implementation`; task `019ff01a-3afc-79e3-aa7e-a467b8da9b9d` completed 05B3B1 in `workflow-implementer-2`. Both allocations are released and both receipts are closed. Neither owner may control or read uncommitted state from the other lane.
 - Parent Ticket 05, combined Ticket 05S, old 05B, rejected 05B3 and terminal 05B3B remain immutable evidence. 05S1-05S4, 05B1-05B2, 05B3A, 05B3B1, 05B3C, 05B4A, 05B4A1, 05B4B1, B2A-B2D, E0-E6, 05C1, 05C2A, 05C2B, 05C2C1, 05C2C2A, 05C2C2, 05C2C3 and 05C3 are integrated through reviewed children. B2E, E6, 05C and 05C2 remain non-dispatchable parent records. Package parent 04 remains decomposed into serial 04A-04I and none is allocated. Implementation owners must not modify the control worktree or one another's worktree; the reviewer must not modify either implementation worktree.
-- Only the named reviewer through Johnny's gateway may send/steer/wait/interrupt/close the implementation task. The implementation owner works alone on the dispatched ticket, receives no gateway capability and must have no effective built-in orchestration tools. Integrated 06A remains truthful blocked evidence; 06G0P-06G4 correct, implement and prove the replacement boundary.
+- Only the named reviewer through Johnny's gateway may send/steer/wait/interrupt/close the implementation task. The implementation owner works alone on the dispatched ticket, receives no gateway capability and must have no effective built-in orchestration tools. Integrated 06A remains truthful blocked evidence; 06G0P-06G4 are `SUPERSEDED` (workflow-governance tickets 78b and 78c), and no ticket proves the replacement boundary.
 
 ## Dispatch and continuation rules
 

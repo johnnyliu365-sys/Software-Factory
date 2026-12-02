@@ -113,7 +113,7 @@
 | Milestone | State | Evidence |
 | --- | --- | --- |
 | Requirement change, Wayfinder, Architecture and Grill | DONE | `CHG-20260808-011`; `doc/context/local-orchestration-installer/main.md`; `doc/adr/ADR-20260808-003-local-orchestration-installer.md` |
-| Specification | DONE | `modules/spec/local-orchestration-installer.md` was approved by the owner on `2026-08-08`. |
+| Specification | DONE | `doc/archive/specs/2026/local-orchestration-installer.md` (`ARCH-SPEC-20261201-002`) was approved by the owner on `2026-08-08`. |
 | Ticket 01 implementation | DONE / APPROVED / INTEGRATED | Closure `C1..C8` passed; implementation `ddd9f55`, correction `040a0f6`, review `dc63364` and guarded merge `491f98b`. |
 | Ticket 02 implementation | DONE / APPROVED / INTEGRATED | Closure `D1..D8` passed; implementation `6cc8fb5`, independent review `4527f49`, guarded merge `92c58bf`; allocation and branch released. |
 | Ticket 03 implementation | DONE / APPROVED / INTEGRATED | Closure `H1..H8`; implementation `16597b6`, H7 correction `673ff7c`, final review `5601594`, guarded merge `60cb8cf`; allocation and branch released. |
@@ -174,19 +174,19 @@
 | Ticket 06A Codex role-profile capability proof | DONE / APPROVED_EVIDENCE / INSTALL_BLOCKED / INTEGRATED | Implementation `38e9a8b`, handoff `f6f186f`, review `62955ec`, guarded merge `de4141e`; actual installed-host result is `ROLE_ISOLATION_UNPROVEN / ACCESS_DENIED / OUTPUT_UNAVAILABLE`, so capability dependents stay blocked. |
 | Autonomous Ticket 04 reviewer-only authority | SUPERSEDED / REPLACED_BY_LOCAL_06G1 | `CHG-20260814-018`; never dispatched. |
 | Tickets 06B/06C role-profile lifecycle/composition | SUPERSEDED / REPLACED_BY_06G0P_06G4 | `CHG-20260814-018`; never dispatched. |
-| Ticket 06G0P role-probe result contract | IMPLEMENTATION_COMPLETED / REVIEW_PAUSED_BY_CHG-019 | Implementation `d6cca42c`; handoff `42857fd`; immutable return awaits independent review after Router phase acceptance. |
-| Ticket 06G0 restricted-session transport proof | PLANNED / DEPENDENCY_WAIT | After 06G0P; must prove supported exact-profile/worktree effective binding or return truthful `ROLE_ISOLATION_UNPROVEN`. |
-| Tickets 06G1-06G4 reviewer gateway sequence | PLANNED / DEPENDENCY_WAIT | Pure authority, owned lifecycle, composition and end-to-end acceptance run serially after independently approved 06G0 `SUPPORTED`. |
+| Ticket 06G0P role-probe result contract | SUPERSEDED | Implementation `d6cca42c`; handoff `42857fd`. Workflow-governance ticket 78b deleted the code it changes and marked it `SUPERSEDED` (`REQ-20261103-043`, 2026-12-01). |
+| Ticket 06G0 restricted-session transport proof | SUPERSEDED | Never dispatched; it depended on 06G0P and on the role-probe code that workflow-governance ticket 78b deleted (`REQ-20261103-043`, 2026-12-01; ticket 78c). |
+| Tickets 06G1-06G4 reviewer gateway sequence | SUPERSEDED | Never dispatched; they depended on 06G0 (`REQ-20261103-043`, 2026-12-01; workflow-governance ticket 78c). |
 | Ticket 04 package parent | DECOMPOSED / NON_DISPATCHABLE | `CHG-20260812-014`; replaced by serial 04A-04I. |
-| Ticket 04A payload manifest contract | PLANNED / DEPENDENCY_WAIT | After runtime/host prerequisites; pure typed source/test only. |
-| Ticket 04B Inno installer build source | PLANNED / DEPENDENCY_WAIT | After 04A integration; `.iss`/build source and disposable compile only. |
-| Ticket 04C version-one candidate freeze | PLANNED / DEPENDENCY_WAIT | After 04A/04B integration; freeze complete clean source SHA. |
-| Ticket 04D remote staging warm backup | PLANNED / DEPENDENCY_WAIT | After 04C: create/fast-forward exact candidate to `origin/staging`, then SHA readback. No push now. |
-| Ticket 04E disposable Windows environment | PLANNED / DEPENDENCY_WAIT | After 04D; qualify standard-user Windows isolation only, no product install. |
-| Ticket 04F Windows release build | PLANNED / DEPENDENCY_WAIT | After 04D/04E; clean staging export build only, no install. |
-| Ticket 04G disposable Windows install | PLANNED / DEPENDENCY_WAIT | After 04F; physical install acceptance only. |
-| Ticket 04H disposable Windows uninstall | PLANNED / DEPENDENCY_WAIT | After 04G; product removal/absence/foreign preservation only. |
-| Ticket 04I first-version freeze | PLANNED / DEPENDENCY_WAIT | After 04G/04H; immutable source/toolchain/manifest/artifact/review record. |
+| Ticket 04A payload manifest contract | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04B Inno installer build source | SUPERSEDED | Never dispatched; the Inno target was retired by `CHG-20260905-050`. |
+| Ticket 04C version-one candidate freeze | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04D remote staging warm backup | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04E disposable Windows environment | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04F Windows release build | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04G disposable Windows install | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04H disposable Windows uninstall | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
+| Ticket 04I first-version freeze | SUPERSEDED | Never dispatched; the MSIX line was retired (owner decision 2026-12-01 in `REQ-20261103-043`; workflow-governance ticket 78c). |
 
 ## Guided Project Bootstrap and Adaptive Delivery
 

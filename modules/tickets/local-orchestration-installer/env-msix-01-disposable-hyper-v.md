@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Kind / revision / state | `OPERATIONAL_ENVIRONMENT_ACTION` / `06` / `VM_BOOTED_SETUP_PENDING / OWNER_GUEST_SETUP_REQUIRED` |
+| Kind / revision / state | `OPERATIONAL_ENVIRONMENT_ACTION` / `06` / `SUPERSEDED` (was `VM_BOOTED_SETUP_PENDING / OWNER_GUEST_SETUP_REQUIRED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Exact reviewed recipe | `f3e77eed6da2fa85b2e115508776f1b3dc311c74`, revision-04 PowerShell block; later lifecycle revisions do not change those command bytes. |
 | Actual execution | Admission `6ec58eb04f70f88af2dc1d97236bd8681bffe3da`; process exit 0; VM ID `7701b26b-5b5a-42c0-b1e1-36d34dfdaa46`; result raw SHA-256 `90df7bf5d1d6264411f1f09bd007d4845d4e838fb092548760f6a7826c482726`. No create retry. |
 | Authority | Owner's 2026-09-05 authorization to create a disposable Windows test VM; test-certificate trust only inside that VM, never on the working host. |

@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | SPEC / AC | Local installer SPEC / AC-01, AC-03, AC-04, AC-08, AC-12 |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T04A-01` / manifest TDD closure below |
 | Dependency | All runtime/host package prerequisites are resolved, approved and integrated |
 | Implementation language | Python 3.11 with strict Pydantic models and `mypy --strict` |

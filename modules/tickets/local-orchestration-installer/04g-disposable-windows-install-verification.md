@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | SPEC / AC | Local installer SPEC / AC-01 through AC-05, AC-08 through AC-12 |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T04G-01` / install acceptance cells below |
 | Dependency | 04E provider and exact 04F artifact approved |
 | Implementation language | Python 3.11 with strict Pydantic models and `mypy --strict`; the frozen Inno artifact is an injected system effect |

@@ -7,9 +7,9 @@
 | [ADR-20260804-001-private-router-saas.md](ADR-20260804-001-private-router-saas.md) | `SUPERSEDED` | 保留歷史 private Router SaaS POC 的決策與邊界。 |
 | [ADR-20260805-002-autonomous-collaboration-control-plane.md](ADR-20260805-002-autonomous-collaboration-control-plane.md) | `SUPERSEDED` | 定義非商用多 AI 協作／稽核控制平面的高階架構。 |
 | [ADR-20260808-003-local-orchestration-installer.md](ADR-20260808-003-local-orchestration-installer.md) | `SUPERSEDED` | Installer-owned local orchestration 與可還原的 host lifecycle 架構（歷史決策）。 |
-| [ADR-20260811-004-safe-codex-compensation-boundary.md](ADR-20260811-004-safe-codex-compensation-boundary.md) | `ACCEPTED` | 將任意 callable 邊界收斂為零副作用 capability、純 reducer 與薄 composition。 |
-| [ADR-20260812-005-codex-registration-transaction-boundary.md](ADR-20260812-005-codex-registration-transaction-boundary.md) | `ACCEPTED` | 將 process-local 一次性交易 authority、forward effects、settlement 與 disposable lifecycle acceptance 分開驗收。 |
-| [ADR-20260812-006-version-one-staging-and-package-convergence.md](ADR-20260812-006-version-one-staging-and-package-convergence.md) | `ACCEPTED` | 以遠端 staging 溫備、串行小工單與不可變 evidence record 收斂第一版打包／系統整合。 |
+| [ADR-20260811-004-safe-codex-compensation-boundary.md](ADR-20260811-004-safe-codex-compensation-boundary.md) | `SUPERSEDED` | 將任意 callable 邊界收斂為零副作用 capability、純 reducer 與薄 composition。 |
+| [ADR-20260812-005-codex-registration-transaction-boundary.md](ADR-20260812-005-codex-registration-transaction-boundary.md) | `SUPERSEDED` | 將 process-local 一次性交易 authority、forward effects、settlement 與 disposable lifecycle acceptance 分開驗收。 |
+| [ADR-20260812-006-version-one-staging-and-package-convergence.md](ADR-20260812-006-version-one-staging-and-package-convergence.md) | `SUPERSEDED` | 以遠端 staging 溫備、串行小工單與不可變 evidence record 收斂第一版打包／系統整合。 |
 | [ADR-20260813-008-guided-project-bootstrap-and-adaptive-delivery.md](ADR-20260813-008-guided-project-bootstrap-and-adaptive-delivery.md) | `PARTIALLY_SUPERSEDED` | Adaptive delivery 保留；target-local Johnny ignore/worktree 決策由 `ADR-20260815-013` 取代。 |
 | [ADR-20260814-010-reviewer-owned-orchestration-gateway.md](ADR-20260814-010-reviewer-owned-orchestration-gateway.md) | `SUPERSEDED` | Reviewer-owned orchestration gateway 的歷史決策。 |
 | [ADR-20260814-011-tiered-model-router-lifecycle.md](ADR-20260814-011-tiered-model-router-lifecycle.md) | `SUPERSEDED` | 定義 architecture owner、supervisor、implementer 的 readiness／sleep／wake，以及低階 ticket admission 與選配 design source。 |
@@ -39,6 +39,6 @@
 | [ADR-20260829-035-host-external-effect-gateway.md](ADR-20260829-035-host-external-effect-gateway.md) | `ACCEPTED` | 將外部 Git/provider effect 的一次性授權收斂為必須實測的 host 信任邊界；未能證明時誠實 fail closed，且不影響同步派工。 |
 | [ADR-20260829-036-project-scoped-workflow-activation-and-admission.md](ADR-20260829-036-project-scoped-workflow-activation-and-admission.md) | `ACCEPTED` | 將模型預設路由、project host gate、repository 可執行閘門與 host 派遣證據分層，讓文件索引與程式責任可被拒絕，且不虛稱 instruction、hook 或 Git 具有更高權威。 |
 | [ADR-20260829-037-designerless-ui-codesign.md](ADR-20260829-037-designerless-ui-codesign.md) | `ACCEPTED` | 以 owner 選擇與 canonical CONTEXT sealed UI regime 建立無設計師共創流程；Figma、image generation、craft 與 renderer 能力均誠實分類。 |
-| [ADR-20260905-038-msix-delivery-boundary.md](ADR-20260905-038-msix-delivery-boundary.md) | `ACCEPTED / JOHNNY_COMPLETE_REMOVAL / CAPABILITY_FIRST` | MSIX 取代 Inno；owner 已接受 Johnny 一鍵完整移除與直接 Windows 移除的較窄保證，先證明實際 package lifecycle 能力。 |
+| [ADR-20260905-038-msix-delivery-boundary.md](ADR-20260905-038-msix-delivery-boundary.md) | `SUPERSEDED` | MSIX 取代 Inno；owner 已接受 Johnny 一鍵完整移除與直接 Windows 移除的較窄保證，先證明實際 package lifecycle 能力。 |
 
-`SUPERSEDED` 的 ADR 留在原處、決策內文不變；取代依據為 `REQ-20261103-043`（owner 2026-11-18 決定「3A 4A」）與 workflow-governance Revision 04。
+`SUPERSEDED` 的 ADR 留在原處、決策內文不變。ADR-001、002、003、010、011、012、014、016、029 的取代依據為 `REQ-20261103-043`（owner 2026-11-18 決定「3A 4A」）與 workflow-governance Revision 04；ADR-004、005 的取代依據為 `REQ-20261103-043`（owner 2026-12-01 決定「三題都選 A」第 3 題，照票 68 的做法封存）：其程式已由 workflow-governance ticket 78b 刪除；ADR-006、038 的取代依據為 `REQ-20261103-043`（owner 2026-12-01 決定「A」「A」「A」第 1 題）：MSIX 線已退役。四者的規格已由 ticket 78c 歸檔為 `ARCH-SPEC-20261201-002`。

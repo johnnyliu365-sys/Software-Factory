@@ -4,7 +4,7 @@
 | --- | --- |
 | SPEC / AC | `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X` revision 03 / AC-09 |
 | Change / ADR | `CHG-20260814-018`; `ADR-20260814-010` |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; it depends on 06G0P, which workflow-governance ticket 78b marked `SUPERSEDED`, and the role-probe code it changes was deleted by ticket 78b, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T06G0-01` / T1-T6 |
 | Delivery profile | `HIGH_ASSURANCE`; one implementer lane; no helper |
 | Model capability | implementation owner: high-capability coding model, highest reasoning available; model is not authority |

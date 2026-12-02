@@ -1,7 +1,8 @@
 # ADR-20260812-006: Version-one staging and package convergence
 
 - Date: `2026-08-12` (Asia/Taipei)
-- Status: `ACCEPTED`
+- Status: `SUPERSEDED` (previous status: `ACCEPTED`)
+- Superseded by: `REQ-20261103-043` (owner decisions 2026-12-01 "A", "A", "A"). The version-one Windows package line that this decision governs was retired with the MSIX line. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged.
 - Decision maker: Project owner
 - Requirement change: `CHG-20260812-014`
 - Related specification: `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X` / AC-11 and AC-12

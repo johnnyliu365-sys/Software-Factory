@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Artifact ID / kind / revision | `CAP-MSIX-02` / `CAPABILITY_INVESTIGATION` / `02` |
-| State / closure | `RESEARCH_COMPLETE / METADATA_PINNED / BUILD_UNPROVED` / `CLOSURE-CAP-MSIX-02`, revision 01 (unchanged) |
+| State / closure | `SUPERSEDED` (was `RESEARCH_COMPLETE / METADATA_PINNED / BUILD_UNPROVED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) / `CLOSURE-CAP-MSIX-02`, revision 01 (unchanged) |
 | Authority | Owner approval of SPEC revision 04 and Context revision 03 at `6282ca19e3e6f518d0c5b56eb4f7414f5013ff79`, with the standing instruction to continue bounded in-scope work. Research only; no build/deployment success or effect grant. |
 | SPEC / Context / requirement | Installer SPEC revision 04 sections 7.1 and 8, AC-12/MSX-14/15; `CTX-LOCAL-INSTALLER-MSIX-20260905-01` revision 03 sealed; `PRD/CHG-20260905-050` revision 02; ADR-20260905-038 revision 02 |
 | Source baseline | `6282ca19e3e6f518d0c5b56eb4f7414f5013ff79`; exact subsequent ticket/approval commit supplied as dispatch authority |

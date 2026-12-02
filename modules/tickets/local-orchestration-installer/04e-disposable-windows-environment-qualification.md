@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | SPEC / AC | Local installer SPEC / staging architecture and AC-08, AC-11 |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T04E-01` / environment acceptance cells below |
 | Dependency | 04D remote staging SHA approved |
 | Implementation language | Python 3.11 with strict Pydantic models and `mypy --strict`; bounded PowerShell is an injected Windows effect boundary, not an untyped product contract |

@@ -3,10 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Date / revision | `2026-09-05 (Asia/Taipei)` / `02` |
-| Status | `ACCEPTED / JOHNNY_COMPLETE_REMOVAL / CAPABILITY_FIRST` |
+| Status | `SUPERSEDED` (previous status: `ACCEPTED / JOHNNY_COMPLETE_REMOVAL / CAPABILITY_FIRST`) |
+| Superseded by | `REQ-20261103-043` (owner decisions 2026-12-01 "A", "A", "A"). The MSIX line that this decision governs was retired. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged. |
 | Decision maker | Project owner; accepted Johnny-managed complete removal and narrower direct Windows removal on 2026-09-05. |
 | Requirement | [PRD/CHG-20260905-050](../requirements/active/2026/local-installer/REQ-20260905-050.md) |
-| Context / SPEC | [MSIX draft](../context/local-orchestration-installer/msix.md) / [installer SPEC](../../modules/spec/local-orchestration-installer.md) |
+| Context / SPEC | [MSIX draft](../context/local-orchestration-installer/msix.md) / [installer SPEC](../archive/specs/2026/local-orchestration-installer.md) (`ARCH-SPEC-20261201-002`) |
 | Superseded slice | Inno/paired-EXE packaging in ADR-20260808-003 and ADR-20260812-006; ownership, isolation and immutable release lineage survive. |
 
 ## Decision and evidence

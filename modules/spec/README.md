@@ -7,7 +7,6 @@
 | 功能集群 | 規格 | 狀態 |
 | --- | --- | --- |
 | Environment capability bootstrap | [`environment-capability-bootstrap.md`](environment-capability-bootstrap.md) | `APPROVED / REVIEWER_DECOMPOSITION_AUTHORIZED`；reviewer 可拆票／開票，仍不得自行 dispatch、安裝工具或執行外部 effect。 |
-| Local orchestration installer | [`local-orchestration-installer.md`](local-orchestration-installer.md), revision `04`, SHA-256 `c2af8d8b3a10418a1450ef44eaf3ee89c6494311ceb68f543a4ef7e0e75de0af` | `APPROVED / BOUNDED_TICKETING_AUTHORIZED` |
 
 ## 已核准隔離衝突修訂
 
@@ -28,6 +27,8 @@
 | `ARCH-SPEC-20261118-005` | [`doc/archive/specs/2026/executor-routing.md`](../../doc/archive/specs/2026/executor-routing.md) |
 | `ARCH-SPEC-20261118-006` | [`doc/archive/specs/2026/plugin-release-telemetry.md`](../../doc/archive/specs/2026/plugin-release-telemetry.md) |
 | `ARCH-SPEC-20261118-007` | [`doc/archive/specs/2026/context-load-telemetry.md`](../../doc/archive/specs/2026/context-load-telemetry.md) |
+| `ARCH-SPEC-20261201-001` | [`doc/archive/specs/2026/plugin-distribution.md`](../../doc/archive/specs/2026/plugin-distribution.md) |
+| `ARCH-SPEC-20261201-002` | [`doc/archive/specs/2026/local-orchestration-installer.md`](../../doc/archive/specs/2026/local-orchestration-installer.md) |
 
 ## 已核准的功能集群架構
 

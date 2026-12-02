@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Artifact ID / revision | `ENV-MSIX-03` / `05` |
-| State / closure | `COMPLETED / ARCHIVE_SIGNATURE_VERIFIED / OVERRIDE_CONSUMED` / `CLOSURE-ENV-MSIX-03`, revision 02 (unchanged) |
+| State / closure | `SUPERSEDED` (was `COMPLETED / ARCHIVE_SIGNATURE_VERIFIED / OVERRIDE_CONSUMED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) / `CLOSURE-ENV-MSIX-03`, revision 02 (unchanged) |
 | Kind / authority | Reviewer-owned environment preparation, decomposed from the owner's environment/project-convergence authorization and approved SPEC revision 04 sections 7.1/8. No app installation, SDK code execution, signing, VM or host registration authority. |
 | Inputs | SPEC revision 04; sealed MSIX Context revision 03; CAP-MSIX-02 indexed research review; immutable action/registry commit supplied at execution |
 | Action owner/reviewer | Current-session parent; zero implementation owners, no product source. One existing read-only adversarial helper may audit this exact action. |

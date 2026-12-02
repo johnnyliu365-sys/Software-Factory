@@ -1,7 +1,8 @@
 # ADR-20260811-004｜Closed compensation capability and pure reducer
 
 - Date: `2026-08-11（Asia/Taipei）`
-- Status: `ACCEPTED`
+- Status: `SUPERSEDED` (previous status: `ACCEPTED`)
+- Superseded by: `REQ-20261103-043` (owner decisions 2026-12-01 "三題都選 A", question 3, archived by ticket 68's method). The compensation code that this decision governs was deleted by workflow-governance ticket 78b. Its SPEC was archived as `ARCH-SPEC-20261201-002` by workflow-governance ticket 78c. The decision text is unchanged.
 - Decision maker: Project owner
 - Related specification: `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X`
 - Related change: `CHG-20260808-011`（behavior unchanged）
