@@ -374,3 +374,23 @@ The older installer line, after ticket 78 (REQ-043, owner decisions 2026-12-01).
 | Residue | the first reap by run id: nothing of `r78bs1` was left; the empty scratch directory was removed (78b code-review record, disposition) |
 | Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 82 and 78b) | `TOTAL tickets=19 rounds=40 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=13`, exit 0 |
 | Time | dispatch (16:07 +08:00) to the pushed integration (18:17 +08:00): about 2 hours 10 minutes, of which the seat took about 84 minutes, the review about 15 minutes and the integration suite 28 minutes |
+
+## Ticket 78c (2026-12-02, wave 4)
+
+The documents-only archive of the two retired install lines, after tickets 78 and 78b (REQ-043, owner decisions 2026-12-01 "A", "A", "A"). The owner confirmed the plain-language read-back of revision02 ("派", 2026-12-02) before dispatch.
+
+| Ticket | Approved candidate | Approval | Integration commit |
+| --- | --- | --- | --- |
+| 78c revision02: the retired install lines are archived (two SPECs moved unchanged to the SPEC archive, four ADRs and twenty records `SUPERSEDED`, four stale state rows corrected, the contexts marked historical in their indexes, active references repointed, the retired-name sweep knows the deleted modules) | `a9006f14` | initial review `APPROVED`, round 1 (S78c-01, S78c-02 carried; S78c-03 disposed) | `33e7a0cd` |
+
+| Check | Result |
+| --- | --- |
+| Full suite under the host lock | 1 failed, 3059 passed, 7 skipped. The failure is the known host failure `test_acr2_linux_requires_an_actual_linux_kernel_and_backend`, a base name, so zero new red. The count is the base's plus the one new test |
+| Merged forward | Nothing landed on `cp/wave3` during the run (base `db36ffa4`, remote unchanged at push) |
+| CI readback | run 46862280522 on `33e7a0cd`: `test (linux)` and `test (windows)` both `success`; no mismatch line in either log |
+| Publication commit | unchanged: `e08e82d3373547a5448040638fb22b1810dc9cf3` (V1 at the base and the candidate, and the review seat's rerun); no changed path is in the published payload |
+| USAGE | `.worktrees/78c-archive-out/RETURN.md` (sha256 `7e9c13590825e0c62ffe2742652c880e5e4715ec4dcd7786850677f0c5098723`), E1 `cells=14 defects=0`; both seats `WITHIN`, each with the model and effort its dispatch names |
+| Residue | reap by run id: nothing of `r78cs1` or `R78c-1` was left; the two empty scratch directories were removed (78c code-review record, disposition) |
+| Carried finding closed | S78b-02 of ticket 78b (the retired-name check did not know the deleted line's module names) |
+| Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 82, 78b and 78c) | `TOTAL tickets=20 rounds=41 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=13`, exit 0 |
+| Time | dispatch (16:18 +08:00) to the pushed integration (18:33 +08:00): about 2 hours 15 minutes, of which the seat took about 80 minutes, the review about 22 minutes and the integration suite 28 minutes |
