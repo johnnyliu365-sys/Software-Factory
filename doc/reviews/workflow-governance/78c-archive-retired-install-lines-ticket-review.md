@@ -31,3 +31,7 @@ It found correct:
 | S78cR-08 | low | Four additions no owner row asks for (Edits 9.1, 9.2, a paragraph of 6.1, Edit 10.4); "No change required" | Not applied: the reviewer requires no change, and dropping Edits 9.1 and 9.2 alone would leave the "Not in this ticket" line that relies on the closing notes untrue |
 
 Revision02 applies the reviewer's texts word for word, with two differences of form. In S78cR-01 the two `<B>` replacements are made only in the rows of Edit 2.1; item 1's sentence that names the blobs at `bc895ad2` stays, as a statement of where the blob ids were read. In S78cR-06 the appended clause is placed before the bullet's closing period.
+
+## Read-back and dispatch
+
+On 2026-12-01 the control plane gave the owner the plain-language read-back of revision02 (what is archived, what is marked superseded or corrected, what stays in place, what the owner will see, what is not in the ticket, and how it is dispatched). On 2026-12-02 the owner answered "判" and, on the next line, "派"; the control plane read the first as a stray keystroke and the second as the confirmation. Revision02 was dispatched as `doc/handoffs/2026/workflow-governance/dispatch/JAS-78c-1.yaml` to an `implementation-standard` seat (model `claude-sonnet-5-5`, effort `high`) in `.worktrees/78c-archive`, from base `a747b0b6`, whose full SHA is the `<B>` of Edit 2.1.

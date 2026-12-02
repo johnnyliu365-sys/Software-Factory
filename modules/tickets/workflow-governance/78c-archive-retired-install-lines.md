@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0) on `tests/test_governance_consistency.py` |
 | Profile / resource | the dispatch's `profile:` line (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `PLANNED` |
+| 狀態 | `IN_PROGRESS`; dispatch=sha256:7290bbe641f7a2e55f93ee72c1dc0f89f0e8b5f74617900a5bea367ccf8322b8 (`doc/handoffs/2026/workflow-governance/dispatch/JAS-78c-1.yaml`)（revision02 dispatched after the owner confirmed the read-back, "派", 2026-12-02） |
 | 共同基準 | the `cp/wave3` commit named in the dispatch |
 | 實作者 | `implementation-standard` seat, worktree `.worktrees/78c-archive` |
 | 審閱者 | `ticket-review` seat, worktree `.worktrees/78c-archive-review` |
