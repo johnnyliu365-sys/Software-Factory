@@ -33,4 +33,6 @@ heartbeat, polling, automation, publication, Router binding or writes to origina
 
 Tickets 14 and 15 were deleted on 2026-12-01 by workflow-governance ticket 78 (owner decision in `REQ-20261103-043`); they were never dispatched.
 
+Closing note (2026-12-01): the code of this ticket set was deleted, its router and bridge parts by workflow-governance tickets 65 and 66 and the rest by workflow-governance ticket 78; the leaves are kept as history.
+
 Writable source paths do not overlap between active leaves.

@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | SPEC / AC | Local installer SPEC / AC-11 |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T04D-01` / safe remote gate below |
 | Dependency | 04C approved with one exact complete-source candidate SHA |
 | Implementation language | `N/A` — reviewer-only remote evidence gate; no source/test implementation |

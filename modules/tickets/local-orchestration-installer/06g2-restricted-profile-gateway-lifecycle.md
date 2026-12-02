@@ -4,7 +4,7 @@
 | --- | --- |
 | SPEC / AC | Local installer SPEC revision 03 / AC-09 and AC-10 |
 | Change | `CHG-20260814-018` |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; it depends on 06G0P, which workflow-governance ticket 78b marked `SUPERSEDED`, and the role-probe code it changes was deleted by ticket 78b, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Dependency | 06G1 independently approved and integrated |
 | Delivery profile | `HIGH_ASSURANCE`; one implementer; no helper |
 

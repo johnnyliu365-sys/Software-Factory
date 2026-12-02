@@ -9,7 +9,7 @@
 | Sealed Context binding | 不適用 |
 | Agent Context binding | 本票 revision／無 receipt／worktree `.worktrees/gov-09`／branch `implement/gov-09-junction-decode` |
 | 實作語言 | Python 3.11 |
-| 狀態 | `IN_PROGRESS` |
+| 狀態 | `INTEGRATED`（原為 `IN_PROGRESS`；依本票「完成回寫」所載 `admit_document_mutation` 的 `INTEGRATED` 判定更正，workflow-governance ticket 78c，`REQ-20261103-043` 2026-12-01） |
 | 共同基準 | `<派工時填入>` |
 | 實作者 | `<派工時填入>` |
 | 審閱者 | 控制面（Opus 5） |

@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | SPEC / AC | Local installer SPEC / AC-01 through AC-12 |
-| State | `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED` |
+| State | `SUPERSEDED` (was `PLANNED / DEPENDENCY_WAIT / NOT_DISPATCHED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T04C-01` / required evidence below |
 | Dependency | 04A/04B approved and integrated; all package prerequisites complete |
 | Implementation language | `N/A` — reviewer-only evidence gate; verifies frozen Python 3.11 and Inno Setup 6.7.3 sources without implementation |

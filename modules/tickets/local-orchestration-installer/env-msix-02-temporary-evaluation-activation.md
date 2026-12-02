@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Kind / revision / state | `OPERATIONAL_ENVIRONMENT_ACTION` / `04` / `COMPLETED / NETWORK_DISCONNECTED / ACTIVATION_OWNER_REPORTED` |
+| Kind / revision / state | `OPERATIONAL_ENVIRONMENT_ACTION` / `04` / `SUPERSEDED` (was `COMPLETED / NETWORK_DISCONNECTED / ACTIVATION_OWNER_REPORTED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) |
 | Owner / baseline | Current-session operator/reviewer; `b140e5bf3d47d0e1a3736dd87340c1e693ff70de`, clean local main; no push. |
 | Authority | Owner's 2026-09-06 explicit authorization to temporarily connect this VM, attempt official evaluation activation, read status/expiry, then disconnect. |
 | Environment / correlation | `ENV-MSIX-01-20260905` / `EVAL-ACTIVATE-20260906-01` |

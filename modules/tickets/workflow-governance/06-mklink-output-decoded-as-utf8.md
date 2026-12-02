@@ -10,7 +10,7 @@
 | Sealed Context binding | 不適用 |
 | Agent Context binding | 本票 revision／無 receipt／worktree `.worktrees/gov-06`／branch `implement/gov-06-mklink-decode`／baseline `bed244d` |
 | 實作語言 | Python 3.11（依 `CONTEXT.md` › 實作語言規範的統一後端語言） |
-| 狀態 | `IN_PROGRESS` |
+| 狀態 | `INTEGRATED`（原為 `IN_PROGRESS`；依本票「完成回寫」所載 `admit_document_mutation` 的 `INTEGRATED` 判定更正，workflow-governance ticket 78c，`REQ-20261103-043` 2026-12-01） |
 | 共同基準 | `bed244d` |
 | 實作者 | 重派：`.worktrees/gov-06`／branch `implement/gov-06-mklink-decode` |
 | 審閱者 | 控制面（Opus 5） |

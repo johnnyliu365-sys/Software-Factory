@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Artifact ID / revision | `ENV-MSIX-05` / `04` |
-| State / closure | `HALT / TOOL_POLICY_BLOCKED / NOT_EXECUTED` / `CLOSURE-ENV-MSIX-05` revision 01 |
+| State / closure | `SUPERSEDED` (was `HALT / TOOL_POLICY_BLOCKED / NOT_EXECUTED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) / `CLOSURE-ENV-MSIX-05` revision 01 |
 | Authority | Owner's 2026-09-07 authorization for SDK native tools and clean Python packaging; SDK half closed at `0de3fae7473dff907c7c5f3ae0707cb90b62e286`. |
 | Sources | Approved installer SPEC revision 04 sections 7/8; sealed MSIX Context revision 03; CAP-MSIX-02 exact build-input review revision 01 LF SHA256 `bf2c0419372b5962d30753237c60bc5eba9beb7699bfadbe96eb5deb44461222`. |
 | Owner / lane | Parent environment action, no product implementation; same lifetime NOT_REQUIRED; same existing read-only adversarial helper, parent owns verdict. |

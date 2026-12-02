@@ -25,6 +25,9 @@ additions ticket 58 lists:
 * ticket 67: `RETIRED_SURFACE`, a closed list of retired router and bridge names, over its own swept set
   (never a historical file); the bridge exemptions "transitional", "過渡", "until wave 3" and "bridge route"
   are gone, and the SPEC's frozen R4-1 sentence is honoured only under its wave-3 status note.
+* ticket 78c (S78b-02): one more `RETIRED_SURFACE` term, `RETIRED_INSTALLER_MODULES`, names the library
+  modules that tickets 78 and 78b deleted and the five staging packages of ticket 78b;
+  `live_uninstall_composition` is left out, because README section 6 names it as a file of the installed 0.4.x copy, in a sentence ticket 78 left in the published README.
 
 Every pattern is data (see PATTERNS and the tables after it), one comment per source finding, and has
 an injection case below: a copy of the routed documents in a temporary directory with one retired
@@ -729,6 +732,22 @@ def precedence_defects(base: Path) -> list[str]:
 
 # ------------------------------------- ticket 67: RETIRED_SURFACE, the retired router and bridge by name
 
+# Ticket 78c (S78b-02): the library modules that tickets 78 and 78b deleted and the five staging packages of
+# ticket 78b, as one term. The generic stems fakes, installation, ports and runtime count only behind
+# `local_orchestration`, so the kept `contracts.py` and `runtime_contracts.py` never match.
+# `live_uninstall_composition` is left out: README section 6 names it as a file of the installed 0.4.x
+# copy, a sentence ticket 78 left in the published README, and this sweep has no tolerated hit.
+RETIRED_INSTALLER_MODULES: str = (
+    r"local_orchestration[./](?:fakes|installation|ports|runtime)\b"
+    r"|\b(?:guarded_git|project_registry|host_(?:contracts|fakes|lifecycle)"
+    r"|codex_(?:cli_adapter|command_attempts|agent_profiles|lifecycle_oracle|protocol"
+    r"|compensation_(?:port|reducer|composition)|receipt_removal_(?:request|composition)"
+    r"|registration_(?:contracts|port|reducer|transaction|forward|settlement_authority|proof_settlement"
+    r"|compensation_settlement))"
+    r"|environment_core|process_runner|bootstrap_install|johnny_live_(?:install|cli)|johnny_router_(?:entry|contracts)"
+    r"|payload_effect_ports|registration_readback_port|venv_effect_port|verifying_venv_port|plugin_bundle_builder"
+    r"|release_pin_guard|plugin_(?:install|uninstall)_transaction|windows_package_manifest|runtime_dependency_lock)\b"
+)
 # Item 1: a closed term list, matched case-sensitively. The bare word "Router" is not on it, and neither is
 # the kept launcher `johnny-router.ps1` with `status` or `uninstall`.
 RETIRED_TERMS: tuple[str, ...] = (
@@ -737,6 +756,7 @@ RETIRED_TERMS: tuple[str, ...] = (
     r"\brunner (start|stop|status|subscribe)\b", r"runner-subscriptions", r"event_runner",
     r"\b(armed|unarmed) (runner|wake)\b", r"wake-inbox", r"wake-capability",
     r"dispatch_cli", r"review_cli", r"johnny_router_cli", r"worktree_containment\.py", r"local_orchestration/file_lock",
+    RETIRED_INSTALLER_MODULES,
 )
 RETIRED_SURFACE = re.compile("|".join(f"(?:{term})" for term in RETIRED_TERMS))
 # Item 1: the only exemption is a sentence stating a completed retirement; one that still waits for it is not.
@@ -939,7 +959,7 @@ class RealTreeTests(unittest.TestCase):
 
     def test_the_archive_tree_is_in_the_sweep(self) -> None:
         archived = archived_specs(REPO, [])
-        self.assertEqual(len(archived), 7)
+        self.assertEqual(len(archived), 9)
         self.assertTrue(set(archived) <= set(historical_files(REPO, [])))
 
     def test_agents_workflow_section_zero_and_the_spec_state_both_halves_of_r4_1(self) -> None:
@@ -1603,6 +1623,7 @@ class RetiredSurfaceTests(TemporaryDocuments):
         r"johnny_router_cli": "Call johnny_router_cli now.",
         r"worktree_containment\.py": "Read worktree_containment.py first.",
         r"local_orchestration/file_lock": "Import local_orchestration/file_lock here.",
+        RETIRED_INSTALLER_MODULES: "Import codex_cli_adapter here.",
     }
 
     def test_the_closed_list_is_exactly_the_ticket_list_and_each_term_alone_is_red(self) -> None:
@@ -1619,6 +1640,28 @@ class RetiredSurfaceTests(TemporaryDocuments):
         sentence = self.ONE_TERM_SAMPLES[r"pending descriptor"]
         self.append(SKILL, sentence)
         self.assertIn(SKILL, self.retired_paths())
+
+    # ---- ticket 78c (S78b-02): a deleted installer module is red by name; a kept module stays green
+    def test_a_deleted_installer_module_is_red_and_a_kept_one_is_green(self) -> None:
+        for sentence in (
+            "Import library.local_orchestration.runtime first.",
+            "Read library/local_orchestration/fakes.py first.",
+            "The codex_lifecycle_oracle package proves it.",
+            "The johnny_router_entry.py file starts it.",
+        ):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(len(retired_surface_hits("a.md", sentence + "\n")), 1)
+        for sentence in (
+            "Import library.local_orchestration.runtime_contracts first.",
+            "Read library/local_orchestration/contracts.py first.",
+            "The runtime and the fakes of a test are local.",
+            "這個行為寫在 live_uninstall_composition.py。",
+            "The codex_cli_adapter module was retired by ticket 78b.",
+        ):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(retired_surface_hits("a.md", sentence + "\n"), [])
+        self.append("library/local_orchestration/README.md", "Read `library/local_orchestration/runtime.py` first.")
+        self.assertIn("library/local_orchestration/README.md", self.retired_paths())
 
     # ---- correction 1, S67-04 R3: an exempt sentence does not end the scan of its unit
     def test_a_live_sentence_after_a_completed_retirement_in_one_unit_is_red(self) -> None:

@@ -11,6 +11,8 @@
 Closure evidence is recorded per ticket in this file (STANDARD intensity: commit-per-ticket,
 compact evidence rows; no separate leaf tree).
 
+Closing note (2026-12-01): workflow-governance ticket 78 deleted the code of this ticket set, apart from the root layout in `library/local_orchestration/johnny_root_layout.py`, which the three gates keep; this registry and its leaves are kept as history.
+
 | # | Ticket | Sole closure | State |
 | --- | --- | --- | --- |
 | L1 | Root layout + durable stores | `JohnnyRootLayout`, file-backed install journal and uninstall ledger implementing the frozen Ticket 11/12 ports | `CLOSED` — `0381939`; 9 tests / 16 subtests |

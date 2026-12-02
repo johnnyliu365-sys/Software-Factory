@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Artifact ID / kind / revision | `CAP-MSIX-01` / `CAPABILITY_INVESTIGATION` / `02` |
-| State / closure | `RESEARCH_COMPLETE / FINDINGS_REVIEWED / LIFECYCLE_UNPROVED` / `CLOSURE-CAP-MSIX-01`, revision 01 (unchanged questions) |
+| State / closure | `SUPERSEDED` (was `RESEARCH_COMPLETE / FINDINGS_REVIEWED / LIFECYCLE_UNPROVED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) / `CLOSURE-CAP-MSIX-01`, revision 01 (unchanged questions) |
 | Authority | Owner's 2026-09-05 project-convergence/MSIX directive plus acceptance of Johnny one-click complete removal. Investigation only; not implementation approval or an external-effect grant. |
 | Requirement / ADR | `PRD/CHG-20260905-050` revision 02 / `ADR-20260905-038` revision 02 |
 | Context / SPEC | `doc/context/local-orchestration-installer/msix.md` revision 02; installer SPEC effective MSIX override (package-effect acceptance still being frozen) |

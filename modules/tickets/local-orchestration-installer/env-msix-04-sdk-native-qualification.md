@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Artifact ID / revision | `ENV-MSIX-04` / `03` |
-| State / closure | `COMPLETED / SDK_NATIVE_OPERATIONS_QUALIFIED / ACTION_CONSUMED` / `CLOSURE-ENV-MSIX-04` revision 01 |
+| State / closure | `SUPERSEDED` (was `COMPLETED / SDK_NATIVE_OPERATIONS_QUALIFIED / ACTION_CONSUMED`; the MSIX line was retired, owner decision 2026-12-01 in `REQ-20261103-043`) / `CLOSURE-ENV-MSIX-04` revision 01 |
 | Authority | Owner's 2026-09-07 authorization following ENV-MSIX-03 closure at `35d3a4147ccf3bb28b8f924db90fad2c7c3e3f6d`: qualify SDK native tools and clean Python packaging; this leaf scopes only the SDK half. |
 | Sources | Approved installer SPEC revision 04 sections 7.1/8; sealed MSIX Context revision 03; ENV-MSIX-03 approved review/evidence at baseline above. No architecture/user-behavior change. |
 | Owner / lane | Current-session parent environment action; no product implementer/source, same lifetime `NOT_REQUIRED`; same existing read-only adversarial helper. |

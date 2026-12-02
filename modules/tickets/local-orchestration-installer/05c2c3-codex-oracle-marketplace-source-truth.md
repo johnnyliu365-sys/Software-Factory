@@ -5,7 +5,7 @@
 | SPEC / AC | `SPEC-AI-WORKFLOW-LOCAL-ORCHESTRATION-INSTALLER-20260808-01KZ8L0C2E4G6J8M0P2R4T6V8X` / AC-02, AC-06, AC-07 and AC-08 |
 | Change / Context | `CHG-20260808-011` / `doc/context/local-orchestration-installer/main.md`; non-requirement-changing staging-evidence defect |
 | Revision | `01` |
-| State | `COMPLETE / APPROVED / READY_FOR_GUARDED_INTEGRATION` |
+| State | `COMPLETE / APPROVED / INTEGRATED` (was `COMPLETE / APPROVED / READY_FOR_GUARDED_INTEGRATION`; corrected from this leaf's section "Guarded integration", guarded merge `1e6872acac7df28b5d5bd44991348354a1cd9779`, by workflow-governance ticket 78c, `REQ-20261103-043` 2026-12-01) |
 | Closure | `CLOSURE-LOCAL-INSTALL-T05C2C3-01` / S1-S7 |
 | Dependency | 05C2C1 guarded merge `fffbc616ee1870b69845cbcecf37a98e842106d3`; 05C2C2 guarded merge `bc97a42638540cb56e0b2b0c716bd93ddeb5dbba` |
 | Profile / resource | `STANDARD`; one implementation owner, no helper; exact two-path staging-only correction |
