@@ -1,0 +1,3 @@
+A job runs `python -m pytest tests -q -p no:cacheprovider -rf --junitxml=<file> --continue-on-collection-errors` and then
+`python ci/check_registered_failures.py --os <linux|windows> --junit <file>`. The checker's exit is the job's
+result; the pytest exit is not.

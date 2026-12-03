@@ -1,0 +1,1 @@
+and `BLOCKED` or `SUPERSEDED` under a requirement change (`discovery-change.md`), and reopening an `INTEGRATED` ticket as a new closure revision with its own initial review, the reason for reopening being a field of the revision (`ticket-ownership.md`, section 5). Writing

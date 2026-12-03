@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md",
+    "revision": 1
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high"
+  },
+  "owner_words": [
+    {
+      "date": "2026-11-27",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner finding and decision 2026-11-27 (new tickets opened beside their owners; the existing hook did not hold, \"通用經驗,要加強\")",
+      "quote": "這個我做過hook要你先找需求地圖沿原票修改,為什麼沒約束到"
+    },
+    {
+      "date": "2026-11-27",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner finding and decision 2026-11-27 (new tickets opened beside their owners; the existing hook did not hold, \"通用經驗,要加強\")",
+      "quote": "通用經驗,要加強"
+    },
+    {
+      "date": "2026-11-27",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner finding and decision 2026-11-27 (new tickets opened beside their owners; the existing hook did not hold, \"通用經驗,要加強\")",
+      "quote": "需求地圖本身要放在哪一個環節要求檢查?／開新票之前?"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
+      "quote": "1B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
+      "quote": "2B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
+      "quote": "3A"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, \"1C\", \"2A\", \"3B\")",
+      "quote": "3B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-12-03 (ticket 84's scope, \"A\")",
+      "quote": "A"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/ticket_ownership_support.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/ticket_ownership_support.py"
+    },
+    {
+      "file": "tests/test_ticket_ownership_gate.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/test_ticket_ownership_gate.py"
+    },
+    {
+      "file": "tests/test_ticket_ownership_map.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/test_ticket_ownership_map.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/ticket-ownership.md",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "unreleased/skills/johnny-project-takeover/references/ticket-ownership.md"
+    },
+    {
+      "file": "data/release-specification-ticketing.old",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.old"
+    },
+    {
+      "file": "data/release-specification-ticketing.new",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.new"
+    },
+    {
+      "file": "data/release-codereview.old",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.old"
+    },
+    {
+      "file": "data/release-codereview.new",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.new"
+    }
+  ],
+  "edits": [
+    {
+      "target": "modules/tickets/TEMPLATE.md",
+      "old": "data/template-state.old",
+      "old_sha256": "<AT_DISPATCH>",
+      "new": "data/template-state.new",
+      "new_sha256": "<AT_DISPATCH>"
+    },
+    {
+      "target": "modules/tickets/TEMPLATE.md",
+      "old": "data/template-blocks.old",
+      "old_sha256": "<AT_DISPATCH>",
+      "new": "data/template-blocks.new",
+      "new_sha256": "<AT_DISPATCH>"
+    },
+    {
+      "target": ".github/workflows/ci.yml",
+      "old": "data/ci-yml.old",
+      "old_sha256": "<AT_DISPATCH>",
+      "new": "data/ci-yml.new",
+      "new_sha256": "<AT_DISPATCH>"
+    },
+    {
+      "target": "ci/README.md",
+      "old": "data/ci-readme.old",
+      "old_sha256": "<AT_DISPATCH>",
+      "new": "data/ci-readme.new",
+      "new_sha256": "<AT_DISPATCH>"
+    }
+  ],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_ticket_ownership_gate.py",
+        "tests/test_ticket_ownership_map.py",
+        "tests/test_ci_registered_failures.py",
+        "tests/test_acceptance_lifecycle.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_document_mutation_gate.py",
+        "tests/test_spec_bundle_boundary_parity.py",
+        "tests/test_state_file_templates.py",
+        "tests/test_ticket_status_pipeline.py",
+        "tests/test_wave2_end_to_end.py",
+        "tests/test_governance_consistency.py",
+        "tests/test_governance_rule_texts.py",
+        "tests/test_tracked_path_length.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "U1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_ticket_ownership_unit.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "U1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py",
+        "tests/ticket_ownership_support.py",
+        "tests/test_ticket_ownership_gate.py",
+        "tests/test_ticket_ownership_map.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T2",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "tests/test_ticket_ownership_unit.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "T2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.5.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/84-1",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "O1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py",
+        "lookup",
+        "--repo",
+        ".",
+        "--leaf",
+        "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "O1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "G1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py",
+        "gate",
+        "--repo",
+        ".",
+        "--base",
+        "{base}",
+        "--candidate",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "G1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ]
+}
