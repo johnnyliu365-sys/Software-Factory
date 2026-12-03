@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
     "revision": 3
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "72aca4a1f0001ceb9d415c6cf4dca949d7673914",
+  "branch": "cp/wave3-83-bundle",
   "seat": {
     "profile": "implementation-elevated",
     "model": "claude-opus-5-5",
@@ -46,39 +46,39 @@
   "tests": [
     {
       "file": "tests/spec_bundle_support.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "14dfb3230b999ff9e397a2d0bebf7687d80cb43879d4540d5ec4be0c4c3a398c",
       "install_to": "tests/spec_bundle_support.py"
     },
     {
       "file": "tests/test_spec_bundle_lint.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "4b8ab91eb80b19303d1c591dcc427624df8578b8cc3e32b1519201a794cc89f7",
       "install_to": "tests/test_spec_bundle_lint.py"
     },
     {
       "file": "tests/test_spec_bundle_runner.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "301b3fee0a21361477a2e4db62d25ff4788748063c07ef3beb2eacc4945d7e83",
       "install_to": "tests/test_spec_bundle_runner.py"
     },
     {
       "file": "tests/test_spec_bundle_boundary_parity.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "63cc91c748435c188590e8441a9c3311558653c65f08e0b2d6f8688fdd2013b1",
       "install_to": "tests/test_spec_bundle_boundary_parity.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle.md",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "3d75a39260f8e8774eada0cf21da9e953d9a66baffb8b27c62d8088fe4e5e41f",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle.md"
     },
     {
       "file": "data/spec-bundle-seat-instruction.md",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "7a74b01d85a7419ce5691c23cc08ac57056e62ae6b8e2971f3f824f2bc51c70f",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md"
     },
     {
       "file": "data/unreleased-README.md",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "c80781e178fda270bcd243006568de91141ec834d6bc76e4091a4444e97cffdd",
       "install_to": "unreleased/README.md"
     }
   ],
@@ -86,9 +86,9 @@
     {
       "target": ".gitattributes",
       "old": "data/gitattributes.old",
-      "old_sha256": "<AT_DISPATCH>",
+      "old_sha256": "59bd1bc212bfb018093d89d33d7e218de948d6d4617e266a62c367b2f591c374",
       "new": "data/gitattributes.new",
-      "new_sha256": "<AT_DISPATCH>"
+      "new_sha256": "3ab4321a0ae7c73736c2b7543b0c1ff80c10957e3d0e00dbf513008a379d6231"
     }
   ],
   "cells": [

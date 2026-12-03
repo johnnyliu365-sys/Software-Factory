@@ -111,6 +111,12 @@ Revision03 changes only what those answers decide, and it is not reviewed again 
 
 The acceptance tests, the reference, the seat instruction and the data files are those of revision02, byte for byte.
 
+## Dispatch
+
+The control plane told the owner how it read "1C" (the split and the higher review seat are both set aside, and the reviewer stays `ticket-review`) and what revision03 changed. The owner answered "派" (2026-12-03).
+
+Bundle `83-1` was then frozen: the manifest's `base` is `72aca4a1f0001ceb9d415c6cf4dca949d7673914`, its `branch` is `cp/wave3-83-bundle`, and it holds the sha256 of every other file of the bundle. The manifest's sha256, `706b6d10f0219b9d44813c21851feee66656bc15120e6990de31255092339c23`, stands on the ticket's state row. The ticket was dispatched by hand, because the runner does not exist at the base, as `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-1.yaml` (linted without `--ticket`, because the state row holds the manifest's digest) to an `implementation-elevated` seat (model `claude-opus-5-5`, effort `high`) in `.worktrees/83-bundle`. The carried row of S83R-17 was appended to `REQ-20261120-044` in the same commit.
+
 ## Left for later tickets (the reviewer's list; not findings)
 
 - A cell longer than 45 minutes loses the host lock, because nothing refreshes owner.txt while it runs (T13 measured 16 to 27 minutes for a full suite).
