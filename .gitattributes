@@ -2,3 +2,4 @@
 *.bat text eol=crlf
 template/doc/handoffs/governance/* text eol=lf
 doc/handoffs/*/*/dispatch/* -text
+doc/handoffs/*/*/bundle/** -text

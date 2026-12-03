@@ -1,0 +1,187 @@
+"""Ticket 83, the implementer's own cases beside the acceptance tests: edges the reference states
+and the acceptance tests do not reach. The scripts are called as command lines only.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+from pathlib import Path
+
+from spec_bundle_support import (
+    P9_TOOLS,
+    RUN_ID,
+    Project,
+    Result,
+    git,
+    lint,
+    make_project,
+    obj,
+    python_cell,
+    runner,
+    same_path,
+    steps,
+    write_manifest,
+)
+
+STALE_SECONDS = 2700
+
+
+def capture_lines(path: Path) -> list[str]:
+    return path.read_bytes().decode("utf-8").split("\n")[:-1]
+
+
+def run_group(project: Project, group: str, *extra: str) -> Result:
+    return runner("run", *project.common(), *project.clones(), "--group", group, *extra)
+
+
+def manifest_of(project: Project) -> dict[str, object]:
+    return obj(json.loads((project.bundle / "manifest.json").read_bytes().decode("utf-8")))
+
+
+def test_a_lock_without_an_owner_file_is_judged_by_the_directory_time(tmp_path: Path) -> None:
+    locks = tmp_path / "locks"
+    held = locks / "jas-fullsuite.lock"
+    held.mkdir(parents=True)
+    old = time.time() - STALE_SECONDS - 60
+    os.utime(held, (old, old))
+    project = make_project(tmp_path, cells=[python_cell("F0", "full", "print('ran')", host_lock=True)])
+    result = run_group(project, "full", "--lock-root", str(locks), "--lock-wait", "1")
+    assert result.code == 0, result.stdout + result.stderr
+    assert list(locks.iterdir()) == []
+
+
+def test_a_fresh_lock_without_an_owner_file_is_waited_for(tmp_path: Path) -> None:
+    locks = tmp_path / "locks"
+    held = locks / "jas-fullsuite.lock"
+    held.mkdir(parents=True)
+    project = make_project(tmp_path, cells=[python_cell("F0", "full", "print('ran')", host_lock=True)])
+    result = run_group(project, "full", "--lock-root", str(locks), "--lock-wait", "0")
+    assert result.code == 2, result.stdout + result.stderr
+    assert result.lines == ["F0 lock=timeout capture=-"]
+    assert held.is_dir()
+
+
+def test_an_indented_fence_and_a_negative_exit_line_are_escaped(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("S1", "tests", "print('  ````  '); print(' exit=-1')")])
+    assert run_group(project, "tests").code == 0
+    assert (project.out / "S1.txt").read_bytes() == b"\\  ````  \n\\ exit=-1\nexit=0\n"
+
+
+def test_an_empty_output_is_the_exit_line_only(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("S1", "tests", "pass", expect_exit=None)])
+    result = run_group(project, "tests")
+    assert result.code == 0, result.stdout + result.stderr
+    assert (project.out / "S1.txt").read_bytes() == b"exit=0\n"
+
+
+def test_a_lint_usage_error_is_passed_on(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    (project.bundle / "manifest.json").unlink()
+    result = runner("check", *project.common())
+    assert result.code == 3, result.stdout + result.stderr
+    found = steps(result)
+    assert [(step.id, step.exit) for step in found] == [("LINT", 3)]
+    assert same_path(found[0].capture, project.out / "LINT.txt")
+
+
+def test_usage_errors_of_the_runner_exit_3(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("C1", "tests", "print(1)")])
+    for args in (
+        [],
+        ["unknown", *project.common()],
+        ["check", "--bundle", str(project.bundle), "--worktree", str(project.repo)],
+        ["check", *project.common(), "--group", "tests"],
+        ["verify", *project.common(), "--candidate", project.base.upper()],
+        ["verify", *project.common(), "--candidate", project.base[:39]],
+        ["receipt", *project.common(), "--candidate", project.base],
+        ["run", *project.common(), "--scratch", str(project.scratch), "--run-id", "bad id", "--group", "tests"],
+        ["run", *project.common(), *project.clones(), "--group", "tests", "--lock-wait", "soon"],
+        ["boundary", "--ticket", str(project.repo / "tickets" / "83.md")],
+        ["boundary", "M:100644:a.md"],
+        ["boundary", "--ticket", str(tmp_path / "absent.md"), "M:100644:a.md"],
+    ):
+        result = runner(*args)
+        assert result.code == 3, (args, result.stdout, result.stderr)
+
+
+def test_install_names_a_target_absent_at_the_base(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    manifest = manifest_of(project)
+    edits = manifest["edits"]
+    assert isinstance(edits, list)
+    obj(edits[0])["target"] = "absent.txt"
+    write_manifest(project.bundle, manifest)
+    result = runner("install", *project.common())
+    assert result.code == 1, result.stdout + result.stderr
+    assert "EDIT MISSING absent.txt" in capture_lines(project.out / "INSTALL.txt")
+    assert not (project.repo / "docs" / "notice.md").exists()
+
+
+def test_verify_judges_a_non_ascii_path_and_an_executable_mode(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    assert runner("install", *project.common()).code == 0
+    (project.repo / "docs" / "說明.md").write_bytes(b"x\n")
+    git(project.repo, "add", "-A")
+    git(project.repo, "update-index", "--chmod=+x", "tests/test_feature.py")
+    git(project.repo, "commit", "-q", "-m", "candidate")
+    candidate = git(project.repo, "rev-parse", "HEAD")
+    result = runner("verify", *project.common(), "--candidate", candidate)
+    assert result.code == 1, result.stdout + result.stderr
+    lines = capture_lines(project.out / "VERIFY.txt")
+    assert "BOUNDARY CREATION_NOT_AUTHORIZED A docs/說明.md" in lines
+    assert "BOUNDARY OK A tests/test_feature.py" in lines
+    assert "INSTALLED OK tests/test_feature.py" in lines
+
+
+def test_verify_names_a_leaf_absent_at_the_base(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    manifest = manifest_of(project)
+    obj(manifest["ticket"])["leaf"] = "tickets/absent.md"
+    write_manifest(project.bundle, manifest)
+    result = runner("verify", *project.common(), "--candidate", project.base)
+    assert result.code == 1, result.stdout + result.stderr
+    assert "BOUNDARY TICKET_UNREADABLE tickets/absent.md" in capture_lines(project.out / "VERIFY.txt")
+
+
+def test_a_receipt_takes_the_red_capture_and_refuses_a_fence_in_the_statement(tmp_path: Path) -> None:
+    cells = [python_cell("P1", "tests", "print('p1')"), python_cell("F1", "final", "print('f1')", expect_exit=None)]
+    project = make_project(tmp_path, cells=cells, extra_files={tool: b"# tool\n" for tool in P9_TOOLS})
+    assert run_group(project, "tests").code == 0
+    assert run_group(project, "final").code == 0
+    (project.out / "RED.txt").write_bytes(b"1 failed\nexit=1\n")
+    tools = [argument for tool in P9_TOOLS for argument in ("--tool", tool)]
+    statement = tmp_path / "statement.txt"
+    statement.write_bytes(b"return: COMPLETED\n  ````\n")
+    refused = runner("receipt", *project.common(), "--candidate", project.base, *tools, "--statement", str(statement))
+    assert refused.code == 1, refused.stdout + refused.stderr
+    assert "STATEMENT_INVALID 2" in capture_lines(project.out / "RECEIPT.txt")
+    statement.write_bytes(b"return: COMPLETED\n")
+    built = runner("receipt", *project.common(), "--candidate", project.base, *tools, "--statement", str(statement))
+    assert built.code == 0, built.stdout + built.stderr
+    receipt = capture_lines(project.out / "RETURN.md")
+    assert [line[3:] for line in receipt if line.startswith("## ")] == ["STATEMENT", "RED", "P1", "F1"]
+    assert "exit: 1" in receipt
+
+
+def test_the_scratch_check_names_only_this_run(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("B1", "base", "print('ran')", cwd="base_clone")])
+    (project.scratch / "other-run-base").mkdir()
+    (project.scratch / f"{RUN_ID}x-base").mkdir()
+    result = run_group(project, "base")
+    assert result.code == 0, result.stdout + result.stderr
+    assert sorted(entry.name for entry in project.scratch.iterdir()) == ["other-run-base", f"{RUN_ID}x-base"]
+
+
+def test_the_lint_refuses_a_bundle_path_that_names_the_manifest(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    manifest = manifest_of(project)
+    data = manifest["data"]
+    assert isinstance(data, list)
+    (project.bundle / "data" / "notice.md").unlink()
+    obj(data[0])["file"] = "MANIFEST.json"
+    write_manifest(project.bundle, manifest)
+    result = lint(project.bundle)
+    assert result.code == 1
+    assert [line.split(" ", 1)[0] for line in result.lines] == ["PATH_ESCAPES", "LINT"]
