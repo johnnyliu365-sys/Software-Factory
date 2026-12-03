@@ -4,9 +4,9 @@ usage: python spec_bundle_lint.py <bundle-directory> [--ticket <ticket-leaf>]
 
 The format's one home is the reference, section 1 to 4; this script is its section 4. One line
 per defect, `<CODE> <where>: <detail>`, then `LINT PASS` (exit 0) or `LINT FAIL (<n>)` (exit 1).
-Exit 3 is a usage error: no bundle directory, an extra argument, an unknown option, a directory
-without a readable manifest.json, `--ticket` without a value or given twice, or a leaf that
-cannot be read as UTF-8. Standard library only.
+Exit 2 is an unexpected error (a tool fault). Exit 3 is a usage error: no bundle directory, an
+extra argument, an unknown option, a directory without a readable manifest.json, `--ticket`
+without a value or given twice, or a leaf that cannot be read as UTF-8. Standard library only.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import traceback
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -227,6 +228,10 @@ def load_manifest(raw: bytes) -> dict[str, object]:
         value: object = json.loads(text, object_pairs_hook=_pairs, parse_constant=_constant)
     except json.JSONDecodeError as error:
         raise ManifestInvalid(f"not JSON ({error.msg} at line {error.lineno} column {error.colno})") from error
+    except ManifestInvalid:
+        raise
+    except (ValueError, RecursionError) as error:  # an integer past the digit limit, or nesting past the stack
+        raise ManifestInvalid(f"not JSON the standard library can read ({type(error).__name__}: {error})") from error
     if not isinstance(value, dict):
         raise ManifestInvalid("not an object")
     return {str(key): item for key, item in value.items()}
@@ -686,6 +691,9 @@ def main(argv: Sequence[str]) -> int:
         print(USAGE, file=sys.stderr)
         print(f"spec_bundle_lint.py: error: {error}", file=sys.stderr)
         return 3
+    except Exception:  # an unexpected error is a tool fault, never a pass or a red
+        traceback.print_exc()
+        return 2
 
 
 if __name__ == "__main__":

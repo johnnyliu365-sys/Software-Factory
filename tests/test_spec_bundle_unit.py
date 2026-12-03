@@ -1,19 +1,29 @@
 """Ticket 83, the implementer's own cases beside the acceptance tests: edges the reference states
-and the acceptance tests do not reach. The scripts are called as command lines only.
+and the acceptance tests do not reach. The scripts are called as command lines; where a case needs a
+fault no command line can make, a child interpreter loads the script and patches one function.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import subprocess
+import sys
 import time
 from pathlib import Path
 
 from spec_bundle_support import (
+    BOUNDARY_BLOCK,
+    LEAF,
+    LEAF_TEXT,
+    LINT,
     P9_TOOLS,
     RUN_ID,
+    RUNNER,
     Project,
     Result,
+    assert_lint_red,
     git,
     lint,
     make_project,
@@ -38,6 +48,55 @@ def run_group(project: Project, group: str, *extra: str) -> Result:
 
 def manifest_of(project: Project) -> dict[str, object]:
     return obj(json.loads((project.bundle / "manifest.json").read_bytes().decode("utf-8")))
+
+
+# A child interpreter that loads one script as a module (writing no bytecode beside it), so that a case
+# can patch one function.
+LOAD_SCRIPT = (
+    "import importlib.util, os, sys\n"
+    "from pathlib import Path\n"
+    "sys.dont_write_bytecode = True\n"
+    "spec = importlib.util.spec_from_file_location(Path(sys.argv[1]).stem, sys.argv[1])\n"
+    "assert spec is not None and spec.loader is not None\n"
+    "module = importlib.util.module_from_spec(spec)\n"
+    "sys.modules[spec.name] = module\n"
+    "spec.loader.exec_module(module)\n"
+)
+
+
+def in_child(script: Path, body: str, *args: str) -> Result:
+    completed = subprocess.run(
+        [sys.executable, "-I", "-X", "utf8", "-c", LOAD_SCRIPT + body, str(script), *args],
+        capture_output=True,
+        stdin=subprocess.DEVNULL,
+        check=False,
+    )
+    return Result(
+        completed.returncode,
+        completed.stdout.decode("utf-8", errors="backslashreplace").replace("\r\n", "\n"),
+        completed.stderr.decode("utf-8", errors="backslashreplace").replace("\r\n", "\n"),
+    )
+
+
+def installed_candidate(project: Project, *commands: tuple[str, ...], files: dict[str, bytes | None] | None = None) -> str:
+    """The bundle installed, each file written (None: deleted), every file added, each git command, one commit."""
+    assert runner("install", *project.common()).code == 0
+    for relative, data in (files or {}).items():
+        if data is None:
+            (project.repo / relative).unlink()
+        else:
+            (project.repo / relative).write_bytes(data)
+    git(project.repo, "add", "-A")
+    for command in commands:
+        git(project.repo, *command)
+    git(project.repo, "commit", "-q", "-m", "candidate")
+    return git(project.repo, "rev-parse", "HEAD")
+
+
+def verify_lines(project: Project, candidate: str) -> list[str]:
+    result = runner("verify", *project.common(), "--candidate", candidate)
+    assert result.code == 1, result.stdout + result.stderr
+    return capture_lines(project.out / "VERIFY.txt")
 
 
 def test_a_lock_without_an_owner_file_is_judged_by_the_directory_time(tmp_path: Path) -> None:
@@ -185,3 +244,118 @@ def test_the_lint_refuses_a_bundle_path_that_names_the_manifest(tmp_path: Path) 
     result = lint(project.bundle)
     assert result.code == 1
     assert [line.split(" ", 1)[0] for line in result.lines] == ["PATH_ESCAPES", "LINT"]
+
+
+# ----------------------------------------------------------------------------- correction round (S83-01 to S83-03)
+
+
+def test_a_manifest_the_standard_library_cannot_read_is_manifest_invalid(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    for raw in (
+        b'{"schema_version": 1' + b"0" * 5000 + b"}",
+        b'{"schema_version": ' + b"[" * 100000 + b"]" * 100000 + b"}",
+    ):
+        (project.bundle / "manifest.json").write_bytes(raw)
+        result = lint(project.bundle)
+        assert result.code == 1, result.stdout + result.stderr
+        assert result.lines[-1:] == ["LINT FAIL (1)"], result.stdout + result.stderr
+        assert_lint_red(result, "MANIFEST_INVALID")
+
+
+def test_an_unexpected_error_in_the_lint_is_a_tool_fault(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    body = (
+        "def fail(arguments: object) -> int:\n"
+        "    raise RuntimeError('an unexpected error')\n"
+        "module.lint = fail\n"
+        "raise SystemExit(module.main(sys.argv[2:]))\n"
+    )
+    result = in_child(LINT, body, str(project.bundle))
+    assert result.code == 2, result.stdout + result.stderr
+    assert "RuntimeError: an unexpected error" in result.stderr
+    assert "LINT" not in result.stdout
+
+
+def release_in_child(lock: Path, run_id: str, *, lose_owner_file: bool) -> Result:
+    body = (
+        "rename = os.rename\n"
+        "def moved_without_owner(source: str, target: str) -> None:\n"
+        "    rename(source, target)\n"
+        "    if '-released-' in Path(target).name:\n"
+        "        (Path(target) / 'owner.txt').unlink()\n"
+        "if sys.argv[4] == 'lose':\n"
+        "    os.rename = moved_without_owner\n"
+        "print(module.release_lock(Path(sys.argv[2]), sys.argv[3]))\n"
+    )
+    return in_child(RUNNER, body, str(lock), run_id, "lose" if lose_owner_file else "keep")
+
+
+def test_a_lock_without_its_owner_file_after_the_rename_is_given_back(tmp_path: Path) -> None:
+    lock = tmp_path / "locks" / "jas-fullsuite.lock"
+    lock.mkdir(parents=True)
+    (lock / "owner.txt").write_bytes(f"{RUN_ID}\n".encode("utf-8"))
+    result = release_in_child(lock, RUN_ID, lose_owner_file=True)
+    assert result.code == 0, result.stdout + result.stderr
+    assert result.lines == ["True"]
+    assert [entry.name for entry in lock.parent.iterdir()] == ["jas-fullsuite.lock"]
+    assert list(lock.iterdir()) == []
+
+
+def test_a_run_id_that_only_starts_with_this_one_is_not_this_run(tmp_path: Path) -> None:
+    lock = tmp_path / "locks" / "jas-fullsuite.lock"
+    lock.mkdir(parents=True)
+    (lock / "owner.txt").write_bytes(f"{RUN_ID}0\n".encode("utf-8"))
+    result = release_in_child(lock, RUN_ID, lose_owner_file=False)
+    assert result.code == 0, result.stdout + result.stderr
+    assert result.lines == ["True"]
+    assert (lock / "owner.txt").read_bytes() == f"{RUN_ID}0\n".encode("utf-8")
+
+
+def test_verify_reads_the_boundary_at_the_base_not_at_the_candidate(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    widened = BOUNDARY_BLOCK.replace("forbid = ", "create = other.txt\nmodify = tickets/83.md\nforbid = ")
+    assert widened != BOUNDARY_BLOCK
+    files: dict[str, bytes | None] = {
+        LEAF: LEAF_TEXT.replace(BOUNDARY_BLOCK, widened).encode("utf-8"),
+        "other.txt": b"other\n",
+    }
+    lines = verify_lines(project, installed_candidate(project, files=files))
+    assert "BOUNDARY CREATION_NOT_AUTHORIZED A other.txt" in lines
+    assert f"BOUNDARY MODIFICATION_OUTSIDE_BOUNDARY M {LEAF}" in lines
+
+
+def test_verify_refuses_a_deleted_file_under_a_forbidden_path(tmp_path: Path) -> None:
+    project = make_project(tmp_path, extra_files={"secret/old.txt": b"old\n"})
+    lines = verify_lines(project, installed_candidate(project, files={"secret/old.txt": None}))
+    assert "BOUNDARY PATH_FORBIDDEN D secret/old.txt" in lines
+
+
+def test_verify_refuses_a_change_of_mode_only_outside_the_boundary(tmp_path: Path) -> None:
+    project = make_project(tmp_path, extra_files={"readme.txt": b"readme\n"})
+    candidate = installed_candidate(project, ("update-index", "--chmod=+x", "readme.txt"))
+    assert git(project.repo, "diff", "--raw", "--no-renames", project.base, candidate, "--", "readme.txt").startswith(
+        ":100644 100755 "
+    )
+    lines = verify_lines(project, candidate)
+    assert "BOUNDARY MODIFICATION_OUTSIDE_BOUNDARY M readme.txt" in lines
+
+
+def test_verify_refuses_an_added_symbolic_link_inside_the_boundary(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    target = git(project.repo, "rev-parse", f"{project.base}:config.txt")
+    lines = verify_lines(
+        project, installed_candidate(project, ("update-index", "--add", "--cacheinfo", f"120000,{target},feature.txt"))
+    )
+    assert "BOUNDARY REDIRECTION_ENTRY_NOT_ADMISSIBLE A feature.txt" in lines
+
+
+def test_the_state_cell_holds_exactly_one_digest(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    digest = hashlib.sha256((project.bundle / "manifest.json").read_bytes()).hexdigest()
+    leaf = tmp_path / "leaf.md"
+    token = f"dispatch=sha256:{digest}"
+    leaf.write_bytes(f"| 欄位 | 內容 |\n| --- | --- |\n| 狀態 | `IN_PROGRESS` {token} |\n".encode("utf-8"))
+    assert lint(project.bundle, "--ticket", str(leaf)).lines == ["LINT PASS"]
+    for cell in (f"{token} {token}", f"{token} dispatch=sha256:{'0' * 64}"):
+        leaf.write_bytes(f"| 欄位 | 內容 |\n| --- | --- |\n| 狀態 | `IN_PROGRESS` {cell} |\n".encode("utf-8"))
+        assert_lint_red(lint(project.bundle, "--ticket", str(leaf)), "STATE_DIGEST")

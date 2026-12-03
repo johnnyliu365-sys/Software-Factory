@@ -604,6 +604,8 @@ def release_lock(lock: Path, run_id: str) -> bool:
             continue
         try:
             still_ours = first_line((moved / OWNER_FILE).read_bytes()) == run_id
+        except FileNotFoundError:  # a lock without owner.txt was never read as this run's: give it back
+            still_ours = False
         except OSError:
             still_ours = True
         if not still_ours:
