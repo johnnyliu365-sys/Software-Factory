@@ -394,3 +394,24 @@ The documents-only archive of the two retired install lines, after tickets 78 an
 | Carried finding closed | S78b-02 of ticket 78b (the retired-name check did not know the deleted line's module names) |
 | Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 82, 78b and 78c) | `TOTAL tickets=20 rounds=41 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=13`, exit 0 |
 | Time | dispatch (16:18 +08:00) to the pushed integration (18:33 +08:00): about 2 hours 15 minutes, of which the seat took about 80 minutes, the review about 22 minutes and the integration suite 28 minutes |
+
+## Ticket 83 (2026-12-03, wave 4)
+
+The first ticket handled as a spec bundle (REQ-044 T20; order items 0h and 0i). The acceptance tests and the fixed texts were written before dispatch, judged in a rule-only review and frozen by digest (bundle `83-1`, manifest sha256 `706b6d10f0219b9d44813c21851feee66656bc15120e6990de31255092339c23`). The owner confirmed the read-back of revision03 ("派", 2026-12-03) before dispatch. The implementer was an `implementation-elevated` seat by the owner's exception for this ticket ("1C").
+
+| Ticket | Approved candidate | Approval | Integration commit |
+| --- | --- | --- | --- |
+| 83 revision03: the spec bundle format, its lint (`spec_bundle_lint.py`), the runner with its receipt builder (`spec_bundle_runner.py`), the format reference and the seat instruction, all under `unreleased/`, and one line of `.gitattributes` | `89f21d47` | initial review `CHANGES_REQUESTED` on `6c83b94e` (S83-01, S83-02, S83-03), correction review `APPROVED`, round 2 (S83-04 and the notes carried) | `50b8dacf` |
+
+| Check | Result |
+| --- | --- |
+| Full suite under the host lock | 1 failed, 3209 passed, 7 skipped (3217 collected: the base's 3067, the 129 acceptance cases and the 21 unit cases). The failure is the known host failure `test_acr2_linux_requires_an_actual_linux_kernel_and_backend`, a base name, so zero new red |
+| Merged forward | Nothing landed on `cp/wave3` during the run (base `147fedbe`, remote unchanged at push) |
+| CI readback | run 47064872027 on `50b8dacf`: `test (linux)` and `test (windows)` both `success`; no mismatch line in either log |
+| Publication commit | unchanged: `e08e82d3373547a5448040638fb22b1810dc9cf3` (V1 at the candidate, and both review seats' reruns); every new file is under `unreleased/` or `tests/`, so no changed path is in the published payload |
+| USAGE | `.worktrees/83-bundle-out/RETURN.md` (sha256 `70b0a88b1baa157d0641b7a7720122a70c1f30eaa8b27c12b037e89f69555e6f`), E1 `cells=15 defects=0`. The first implementation seat, the correction seat and the correction review are `WITHIN`; the initial review is `OVER_PROCESSED` (24885283 against 23000000). Each seat ran with the model and effort its profile names |
+| Token use of the whole ticket (processed) | drafting 38573929, rule-only review 26251712, implementation 23588906, initial review 24885283, correction 20411056, correction review 12906777; 146617663 in all, with 745406 output tokens. For T18: the first bundle ticket cost more before dispatch (64.8 million) than a wave-3 ticket of its size, and its two code-review rounds found two small implementation defects and five unpinned checks |
+| Residue | reap by run id after each seat: nothing of `r83s1`, `R83-1`, `r83s2` or `R83-2` was left; the empty scratch directories were removed (83 code-review record, dispositions) |
+| Rework report over the wave-3 and wave-4 code-review records (tickets 65 to 83, 78b and 78c) | `TOTAL tickets=21 rounds=43 CONTROL_PLANE_RULE=6 RETURN_UNTRUE=4 DESIGN_UNFORESEEN=4 IMPLEMENTATION_DETAIL=14`, exit 0 |
+| Time | dispatch (11:34 +08:00) to the pushed integration (16:15 +08:00): about 4 hours 40 minutes, of which the implementation seat took 108 minutes, the initial review 37, the correction 61, the correction review 30 and the integration suite 30. Before dispatch the drafting seat took 41 minutes and the rule-only review 31 |
+| What follows | The next ticket is written as a bundle and applied with this runner (order item 0h). The release after this ticket moves the files out of `unreleased/` (carried row, S83R-17). The next bundle revision of the reference takes S83-04 and the notes (two carried rows) |
