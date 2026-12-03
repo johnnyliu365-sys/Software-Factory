@@ -35,6 +35,6 @@
 
 ## 本機環境
 
-`py -3.11`（無 `python`）、無 pwsh、主控台 cp950、工作副本 CRLF。
+`py -3.11`（無 `python`）、無 pwsh、主控台 cp950、工作副本 LF（本庫 `core.autocrlf=false`）。
 **同一個 checkout 一次只能跑一個 pytest**——並行會污染共享 runtime root，
 那是登記簿 C1／B2 那一族。
