@@ -194,10 +194,25 @@ def test_a_missed_exit_is_red_and_the_later_cells_still_run(tmp_path: Path) -> N
     assert (project.out / "C3.txt").read_bytes() == b"after\nexit=0\n"
 
 
+def test_a_capture_merges_both_streams_and_escapes_what_would_break_a_receipt(tmp_path: Path) -> None:
+    cells = [
+        python_cell("S1", "tests", "import sys; sys.stderr.write('warn\\n')"),
+        python_cell("S2", "tests", "import sys; sys.stdout.buffer.write(b'a\\xffb\\n')"),
+        python_cell("S3", "tests", "print('````'); print('exit=7')"),
+    ]
+    project = make_project(tmp_path, cells=cells)
+    result = run_group(project, "tests")
+    assert result.code == 0, result.stdout + result.stderr
+    assert (project.out / "S1.txt").read_bytes() == b"warn\nexit=0\n"
+    assert (project.out / "S2.txt").read_bytes() == b"a\\xffb\nexit=0\n"
+    assert (project.out / "S3.txt").read_bytes() == b"\\````\n\\exit=7\nexit=0\n"
+
+
 def test_a_base_clone_cell_runs_at_the_base_and_leaves_no_clone(tmp_path: Path) -> None:
     cells = [
         python_cell("B1", "base", HEAD_LINE, cwd="base_clone"),
         python_cell("W1", "base", HEAD_LINE),
+        python_cell("H1", "base", "import sys; print(sys.argv[1])", "{head}"),
     ]
     project = make_project(tmp_path, cells=cells)
     (project.repo / "later.txt").write_bytes(b"later\n")
@@ -206,12 +221,30 @@ def test_a_base_clone_cell_runs_at_the_base_and_leaves_no_clone(tmp_path: Path) 
     assert result.code == 0, result.stdout + result.stderr
     assert (project.out / "B1.txt").read_bytes() == f"{project.base}\nexit=0\n".encode("ascii")
     assert (project.out / "W1.txt").read_bytes() == f"{head}\nexit=0\n".encode("ascii")
+    assert (project.out / "H1.txt").read_bytes() == f"{head}\nexit=0\n".encode("ascii")
     assert list(project.scratch.iterdir()) == []
+
+
+def test_a_scratch_entry_of_the_run_id_is_a_tool_fault(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("B1", "base", "print('ran')", cwd="base_clone")])
+    assert run_group(project, "base").code == 0
+    (project.out / "B1.txt").unlink()
+    (project.scratch / f"{RUN_ID}-base").mkdir()
+    result = run_group(project, "base")
+    assert result.code == 2, result.stdout + result.stderr
+    assert not (project.out / "B1.txt").exists()
 
 
 def test_a_group_that_names_no_cell_is_a_usage_error(tmp_path: Path) -> None:
     project = make_project(tmp_path, cells=[python_cell("C1", "tests", "print(1)")])
     assert run_group(project, "nothing").code == 3
+
+
+def test_a_host_lock_cell_without_a_lock_root_is_a_usage_error(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("F0", "full", "print('ran')", host_lock=True)])
+    result = run_group(project, "full")
+    assert result.code == 3, result.stdout + result.stderr
+    assert not (project.out / "F0.txt").exists()
 
 
 def test_a_host_lock_cell_holds_the_lock_under_its_run_id_and_releases_it(tmp_path: Path) -> None:
@@ -294,29 +327,40 @@ def test_verify_accepts_a_candidate_that_is_the_bundle(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     "case",
-    ["forbidden", "not-authorised", "test-changed", "data-missing", "edit-differs"],
+    ["forbidden", "not-authorised", "test-changed", "data-missing", "edit-differs", "type-change"],
 )
 def test_verify_refuses(tmp_path: Path, case: str) -> None:
     project = make_project(tmp_path)
     install(project)
     repo = project.repo
+    candidate: str | None = None
     if case == "forbidden":
         (repo / "secret").mkdir()
         (repo / "secret" / "key.txt").write_bytes(b"k\n")
         expected = "BOUNDARY PATH_FORBIDDEN A secret/key.txt"
     elif case == "not-authorised":
-        (repo / "other.txt").write_bytes(b"o\n")
-        expected = "BOUNDARY CREATION_NOT_AUTHORIZED A other.txt"
+        (repo / "其他.txt").write_bytes(b"o\n")
+        expected = "BOUNDARY CREATION_NOT_AUTHORIZED A 其他.txt"
     elif case == "test-changed":
         (repo / "tests" / "test_feature.py").write_bytes(FEATURE_TEST + b"\n\ndef test_more() -> None:\n    pass\n")
         expected = "INSTALLED DIFFERS tests/test_feature.py"
     elif case == "data-missing":
         (repo / "docs" / "notice.md").unlink()
         expected = "INSTALLED MISSING docs/notice.md"
-    else:
+    elif case == "edit-differs":
         (repo / "config.txt").write_bytes(CONFIG_EDITED + b"delta\n")
         expected = "EDIT DIFFERS config.txt"
-    candidate = commit_all(repo, "candidate")
+    else:  # config.txt becomes a symbolic link in the commit: a type change, judged as M with the new mode
+        link_target = tmp_path / "link-target"
+        link_target.write_bytes(b"feature.txt")
+        blob = git(repo, "hash-object", "-w", str(link_target))
+        git(repo, "add", "-A")
+        git(repo, "update-index", "--cacheinfo", f"120000,{blob},config.txt")
+        git(repo, "commit", "-q", "-m", "candidate")
+        candidate = git(repo, "rev-parse", "HEAD")
+        expected = "BOUNDARY REDIRECTION_ENTRY_NOT_ADMISSIBLE M config.txt"
+    if candidate is None:
+        candidate = commit_all(repo, "candidate")
     result = runner("verify", *project.common(), "--candidate", candidate)
     assert result.code == 1, result.stdout + result.stderr
     only_step(result, "VERIFY", 1, project.out / "VERIFY.txt")
@@ -402,4 +446,58 @@ def test_a_receipt_is_not_written_while_a_cell_has_no_capture(tmp_path: Path) ->
     lines = capture_lines(project.out / "RECEIPT.txt")
     assert "CELL_NOT_RUN F1" in lines
     assert "CELL_NOT_RUN C1" in lines
+    assert not (project.out / "RETURN.md").exists()
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "extra-repeats-a-cell",
+        "capture-fence",
+        "capture-cr",
+        "capture-no-exit",
+        "tool-missing",
+        "statement-heading",
+        "statement-field",
+    ],
+)
+def test_a_receipt_is_not_written_when_an_input_is_invalid(tmp_path: Path, case: str) -> None:
+    cells = [python_cell("P1", "tests", "print('p1')"), python_cell("F1", "final", "print('f1')")]
+    project = make_project(tmp_path, cells=cells, extra_files={tool: b"# tool\n" for tool in P9_TOOLS})
+    assert run_group(project, "tests").code == 0
+    assert run_group(project, "final").code == 0
+    capture = b"read back by hand\nexit=0\n"
+    extra = ["--extra-cell", "C1"]
+    tools = tool_arguments()
+    statement_text = b"return: COMPLETED\n"
+    if case == "extra-repeats-a-cell":
+        extra = ["--extra-cell", "P1"]
+        expected = "EXTRA_CELL_INVALID P1"
+    elif case == "capture-fence":
+        capture = b"````\nexit=0\n"
+        expected = "CAPTURE_INVALID C1"
+    elif case == "capture-cr":
+        capture = b"read back by hand\r\nexit=0\n"
+        expected = "CAPTURE_INVALID C1"
+    elif case == "capture-no-exit":
+        capture = b"read back by hand\n"
+        expected = "CAPTURE_INVALID C1"
+    elif case == "tool-missing":
+        tools = [*tools, "--tool", "skills/absent_tool.py"]
+        expected = "TOOL_MISSING skills/absent_tool.py"
+    elif case == "statement-heading":
+        statement_text += b"## P1\n"
+        expected = "STATEMENT_INVALID 2"
+    else:
+        statement_text += b"exit: 0\n"
+        expected = "STATEMENT_INVALID 2"
+    (project.out / "C1.txt").write_bytes(capture)
+    statement = tmp_path / "statement.txt"
+    statement.write_bytes(statement_text)
+    result = runner(
+        "receipt", *project.common(), "--candidate", project.base, *tools, *extra, "--statement", str(statement)
+    )
+    assert result.code == 1, result.stdout + result.stderr
+    only_step(result, "RECEIPT", 1, project.out / "RECEIPT.txt")
+    assert expected in capture_lines(project.out / "RECEIPT.txt")
     assert not (project.out / "RETURN.md").exists()

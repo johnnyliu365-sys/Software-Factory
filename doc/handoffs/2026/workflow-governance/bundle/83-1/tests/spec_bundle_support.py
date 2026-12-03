@@ -156,7 +156,7 @@ def git_env() -> dict[str, str]:
 
 def git(repo: Path, *args: str) -> str:
     completed = subprocess.run(
-        ["git", "-c", "core.autocrlf=false", "-c", "user.useConfigOnly=false", *args],
+        ["git", "-c", "core.autocrlf=false", "-c", "user.useConfigOnly=false", "-c", "commit.gpgsign=false", *args],
         cwd=repo,
         env=git_env(),
         capture_output=True,

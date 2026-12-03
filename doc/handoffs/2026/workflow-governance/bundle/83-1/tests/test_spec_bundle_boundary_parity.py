@@ -16,6 +16,7 @@ from library.local_orchestration.document_mutation_gate import (
     BoundaryReadStatus,
     ChangeKind,
     DocumentChange,
+    DocumentMutationFailure,
     evaluate_change,
     read_boundary,
 )
@@ -99,6 +100,28 @@ ALL_VERDICTS: Final[frozenset[str]] = frozenset(
     }
 )
 
+# The gate's refusals that judge a request, a repository or a block, never one change.
+NOT_PER_CHANGE: Final[frozenset[str]] = frozenset(
+    {
+        "REQUEST_INVALID",
+        "REPOSITORY_UNREADABLE",
+        "TICKET_UNREADABLE",
+        "BOUNDARY_UNDECLARED",
+        "BOUNDARY_UNPARSABLE",
+        "INTEGRATION_FAILED",
+    }
+)
+
+# Where the block sits and how it is written, each read by the gate's own `read_boundary`.
+FOUND_BLOCKS: Final[tuple[str, ...]] = (
+    f"text {FENCE}johnny-boundary\nmodify = docs/\n{FENCE}\n",
+    f"{FENCE}johnny-boundary\r\nmodify = docs/\r\n{FENCE}\r\n",
+    f"{FENCE}johnny-boundary\nmodify = docs/\n{FENCE}\n\n{FENCE}johnny-boundary\nmodify = src/\n{FENCE}\n",
+    f"{FENCE}johnny-boundary\nmodify = docs/a.md{FENCE}\n",
+    f"{FENCE}johnny-boundary \nmodify = docs/\n{FENCE}\n",
+    f"{FENCE}johnny-boundary\n  modify  =  docs/  \n\t# an indented comment\n{FENCE}\n",
+)
+
 KINDS: Final[dict[str, ChangeKind]] = {"A": ChangeKind.CREATE, "M": ChangeKind.MODIFY, "D": ChangeKind.DELETE}
 
 
@@ -124,8 +147,32 @@ def test_every_change_is_judged_as_the_gate_judges_it(tmp_path: Path) -> None:
     result = runner("boundary", "--ticket", str(leaf), *arguments)
     expected = [(gate_verdict(MAIN_BLOCK, letter, mode, path), letter, path) for letter, mode, path in CHANGES]
     assert {verdict for verdict, _, _ in expected} == ALL_VERDICTS  # the table is not vacuous
+    # the list is the gate's own: a refusal added to the gate turns this red until the table reaches it
+    assert {failure.value for failure in DocumentMutationFailure} == (ALL_VERDICTS - {"OK"}) | NOT_PER_CHANGE
     assert judged(result.lines) == expected, result.stdout + result.stderr
     assert result.code == (0 if all(verdict == "OK" for verdict, _, _ in expected) else 1)
+
+
+@pytest.mark.parametrize(
+    "text",
+    FOUND_BLOCKS,
+    ids=["opens-mid-line", "crlf", "first-of-two", "closes-mid-line", "space-after-name", "indented"],
+)
+def test_the_block_is_found_and_read_as_the_gate_does(tmp_path: Path, text: str) -> None:
+    leaf = tmp_path / "leaf.md"
+    leaf.write_bytes(text.encode("utf-8"))
+    changes = (("M", "100644", "docs/a.md"), ("M", "100644", "src/app.py"))
+    result = runner("boundary", "--ticket", str(leaf), *[f"{letter}:{mode}:{path}" for letter, mode, path in changes])
+    status, _, _ = read_boundary(text)
+    if status is BoundaryReadStatus.DECLARED:
+        expected = [(gate_verdict(text, letter, mode, path), letter, path) for letter, mode, path in changes]
+        assert judged(result.lines) == expected, result.stdout + result.stderr
+        assert result.code == (0 if all(verdict == "OK" for verdict, _, _ in expected) else 1)
+    else:
+        word = "BOUNDARY_UNDECLARED" if status is BoundaryReadStatus.UNDECLARED else "BOUNDARY_UNPARSABLE"
+        assert result.code == 1, result.stdout + result.stderr
+        assert len(result.lines) == 1
+        assert result.lines[0] == word or result.lines[0].startswith(word + " ")
 
 
 def test_all_ok_exits_0(tmp_path: Path) -> None:

@@ -130,6 +130,50 @@ def _exit_too_large(manifest: dict[str, object], _: Path) -> None:
     entry(manifest, "cells", 0)["expect_exit"] = 256
 
 
+def _schema_two(manifest: dict[str, object], _: Path) -> None:
+    manifest["schema_version"] = 2
+
+
+def _revision_zero(manifest: dict[str, object], _: Path) -> None:
+    obj(manifest["ticket"])["revision"] = 0
+
+
+def _bad_branch(manifest: dict[str, object], _: Path) -> None:
+    manifest["branch"] = "work..tip"
+
+
+def _bad_date(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "owner_words", 0)["date"] = "2026-12-3"
+
+
+def _blank_row(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "owner_words", 0)["row"] = " "
+
+
+def _lower_id(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 0)["id"] = "p1"
+
+
+def _bad_group(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 0)["group"] = "Tests"
+
+
+def _bad_capture(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 0)["capture"] = "P1.log"
+
+
+def _short_input_digest(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 0)["input_digest"] = "sha256:" + "0" * 63
+
+
+def _empty_argv(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 0)["argv"] = []
+
+
+def _empty_program(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 0)["argv"] = ["", "-m", "pytest"]
+
+
 @pytest.mark.parametrize(
     ("code", "mutation"),
     [
@@ -145,6 +189,17 @@ def _exit_too_large(manifest: dict[str, object], _: Path) -> None:
         ("BAD_VALUE", _bad_cwd),
         ("BAD_VALUE", _short_digest),
         ("BAD_VALUE", _exit_too_large),
+        ("BAD_VALUE", _schema_two),
+        ("BAD_VALUE", _revision_zero),
+        ("BAD_VALUE", _bad_branch),
+        ("BAD_VALUE", _bad_date),
+        ("BAD_VALUE", _blank_row),
+        ("BAD_VALUE", _lower_id),
+        ("BAD_VALUE", _bad_group),
+        ("BAD_VALUE", _bad_capture),
+        ("BAD_VALUE", _short_input_digest),
+        ("BAD_VALUE", _empty_argv),
+        ("BAD_VALUE", _empty_program),
     ],
     ids=[
         "unknown-top-key",
@@ -159,6 +214,17 @@ def _exit_too_large(manifest: dict[str, object], _: Path) -> None:
         "bad-cwd",
         "short-digest",
         "exit-256",
+        "schema-2",
+        "revision-0",
+        "branch-dot-dot",
+        "date-short",
+        "row-blank",
+        "id-lower-case",
+        "group-upper-case",
+        "capture-not-txt",
+        "input-digest-63",
+        "argv-empty",
+        "program-empty",
     ],
 )
 def test_schema_refusals(tmp_path: Path, code: str, mutation: Mutation) -> None:
@@ -172,8 +238,11 @@ def test_schema_refusals(tmp_path: Path, code: str, mutation: Mutation) -> None:
         ["bash", "-c", "python -m pytest tests"],
         ["C:/Windows/System32/cmd.EXE", "/c", "dir"],
         ["pwsh", "-Command", "Get-ChildItem"],
+        ["C:\\Windows\\System32\\cmd.exe", "/c", "dir"],
+        ["/usr/bin/env", "bash", "-c", "python -m pytest tests"],
+        ["tools/run-tests.BAT"],
     ],
-    ids=["string", "bash", "cmd-exe", "pwsh"],
+    ids=["string", "bash", "cmd-exe", "pwsh", "backslash-cmd", "env", "batch-file"],
 )
 def test_shell_string(tmp_path: Path, argv: object) -> None:
     def shell(manifest: dict[str, object], _: Path) -> None:
@@ -193,8 +262,25 @@ def test_shell_string(tmp_path: Path, argv: object) -> None:
         ("data", "install_to", "docs//notice.md"),
         ("data", "file", "../outside.md"),
         ("edits", "target", "./config.txt"),
+        ("data", "install_to", "docs/notice.md:stream"),
+        ("data", "install_to", "docs/Aux.md"),
+        ("data", "install_to", "docs/notice.md."),
+        ("data", "install_to", "docs /notice.md"),
     ],
-    ids=["parent", "absolute", "drive", "backslash", "git-dir", "empty-segment", "bundle-parent", "dot-segment"],
+    ids=[
+        "parent",
+        "absolute",
+        "drive",
+        "backslash",
+        "git-dir",
+        "empty-segment",
+        "bundle-parent",
+        "dot-segment",
+        "colon",
+        "reserved-name",
+        "trailing-dot",
+        "trailing-space",
+    ],
 )
 def test_path_escapes(tmp_path: Path, key: str, field: str, value: str) -> None:
     def escape(manifest: dict[str, object], bundle: Path) -> None:
@@ -301,10 +387,11 @@ def test_owner_quote_missing(tmp_path: Path) -> None:
 
 def _leaf(tmp_path: Path, digest: str) -> Path:
     leaf = tmp_path / "leaf.md"
-    leaf.write_text(
-        "# 83\n\n| 欄位 | 內容 |\n| --- | --- |\n"
-        f"| 狀態 | `PLANNED`; dispatch=sha256:{digest} (`bundle/manifest.json`) |\n",
-        encoding="utf-8",
+    leaf.write_bytes(
+        (
+            "# 83\n\n| 欄位 | 內容 |\n| --- | --- |\n"
+            f"| 狀態 | `PLANNED`; dispatch=sha256:{digest} (`bundle/manifest.json`) |\n"
+        ).encode("utf-8")
     )
     return leaf
 
@@ -335,6 +422,17 @@ def test_usage_errors_exit_3(tmp_path: Path) -> None:
     bundle, _ = valid_bundle(tmp_path)
     empty = tmp_path / "empty"
     empty.mkdir()
-    for args in ([], [str(bundle), str(bundle)], [str(empty)], [str(bundle), "--ticket"], [str(bundle), "--fast"]):
+    leaf = str(_leaf(tmp_path, "f" * 64))
+    not_utf8 = tmp_path / "latin.md"
+    not_utf8.write_bytes(b"| \xe9tat | x |\n")
+    for args in (
+        [],
+        [str(bundle), str(bundle)],
+        [str(empty)],
+        [str(bundle), "--ticket"],
+        [str(bundle), "--fast"],
+        [str(bundle), "--ticket", leaf, "--ticket", leaf],
+        [str(bundle), "--ticket", str(not_utf8)],
+    ):
         result = run_script(LINT, *args)
         assert result.code == 3, (args, result.stdout, result.stderr)

@@ -2,13 +2,13 @@
   "schema_version": 1,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
   "seat": {
-    "profile": "implementation-elevated",
-    "model": "claude-opus-5-5",
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
     "effort": "high"
   },
   "owner_words": [
@@ -27,19 +27,19 @@
     {
       "date": "2026-12-03",
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
-      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\"), question 1",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
       "quote": "1B"
     },
     {
       "date": "2026-12-03",
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
-      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\"), question 2",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
       "quote": "2B"
     },
     {
       "date": "2026-12-03",
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
-      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\"), question 3",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
       "quote": "3A"
     }
   ],
@@ -107,6 +107,7 @@
         "tests/test_document_mutation_gate.py",
         "tests/test_tracked_path_length.py",
         "tests/test_ticket_status_pipeline.py",
+        "tests/test_state_file_templates.py",
         "-q",
         "-rfEs",
         "-p",
@@ -245,9 +246,9 @@
         "-X",
         "utf8",
         "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
-        "<AT_DISPATCH>",
+        "../../doc/handoffs/2026/workflow-governance/bundle/83-1",
         "--ticket",
-        "<AT_DISPATCH>"
+        "../../modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
       ],
       "cwd": "worktree",
       "expect_exit": 0,
