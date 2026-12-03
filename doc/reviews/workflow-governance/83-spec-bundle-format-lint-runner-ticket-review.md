@@ -96,6 +96,21 @@ Revision02 applies the reviewer's texts word for word.
    - A: reopen ticket 75 now, by your override, for this one-sentence change.
    - B: wait until ticket 84 adds the rule for reopening. Meanwhile each bundle ticket says in its own text which file its digest pins (this review's text).
 
+## Read-back, and revision03 (owner decisions)
+
+On 2026-12-03 the control plane gave the owner the plain-language read-back of revision02 and, as the owner had asked, a table that sets the owner's words beside the control plane's brief to the drafting seat. The owner answered the three questions above: "1C", "2A", "3B" (`REQ-20261120-044`, row "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, "1C", "2A", "3B")"; order item 0i).
+
+Revision03 changes only what those answers decide, and it is not reviewed again (L-19: no third round):
+
+| Answer | Change in revision03 |
+| --- | --- |
+| "1C" | 實作者, 角色指派 and decision 5 name the `implementation-elevated` seat; the Owner override record holds the exception and its scope; the manifest's `seat` is `implementation-elevated`, `claude-opus-5-5`, `high`. The reviewer stays `ticket-review` |
+| "2A" | The bullet on the red step under "Not in this ticket" names ticket 85 |
+| "3B" | The bullet on ticket 75's wording says it follows ticket 84's reopening rule |
+| (form) | The Agent Context binding row and the manifest's `ticket.revision` say 3 |
+
+The acceptance tests, the reference, the seat instruction and the data files are those of revision02, byte for byte.
+
 ## Left for later tickets (the reviewer's list; not findings)
 
 - A cell longer than 45 minutes loses the host lock, because nothing refreshes owner.txt while it runs (T13 measured 16 to 27 minutes for a full suite).

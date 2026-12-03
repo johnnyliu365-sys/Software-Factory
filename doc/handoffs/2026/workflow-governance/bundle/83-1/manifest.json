@@ -2,13 +2,13 @@
   "schema_version": 1,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
-    "revision": 2
+    "revision": 3
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
   "seat": {
-    "profile": "implementation-standard",
-    "model": "claude-sonnet-5-5",
+    "profile": "implementation-elevated",
+    "model": "claude-opus-5-5",
     "effort": "high"
   },
   "owner_words": [

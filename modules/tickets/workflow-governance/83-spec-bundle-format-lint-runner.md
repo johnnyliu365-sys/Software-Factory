@@ -8,7 +8,7 @@
 | PRD 索引 | `PRD-20261120-044` |
 | 需求變更 | `CHG-20261120-044` |
 | Sealed Context binding | 不適用 |
-| Agent Context binding | ticket revision02 / receipt under `.worktrees/83-bundle-out/` / owner implementation seat / worktree `.worktrees/83-bundle` / branch: the manifest's `branch` / baseline: the manifest's `base` |
+| Agent Context binding | ticket revision03 / receipt under `.worktrees/83-bundle-out/` / owner implementation seat / worktree `.worktrees/83-bundle` / branch: the manifest's `branch` / baseline: the manifest's `base` |
 | 實作語言 | Python 3.11; the two scripts use the standard library only（CONTEXT.md Implementation language） |
 | Closure revision | 不適用 |
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
@@ -16,7 +16,7 @@
 | XSS classification | 不適用：no browser, WebView or DOM input |
 | 狀態 | `PLANNED` |
 | 共同基準 | the manifest's `base` |
-| 實作者 | `implementation-standard` seat, worktree `.worktrees/83-bundle` |
+| 實作者 | `implementation-elevated` seat, worktree `.worktrees/83-bundle` (owner exception "1C", decision 5) |
 | 審閱者 | `ticket-review` seat, worktree `.worktrees/83-bundle-review` |
 | 責任邊界 | two new scripts, the format's reference and the seat-instruction template under `unreleased/`, `unreleased/README.md`, four new test files, an optional unit-test file of the implementer, and one new line of `.gitattributes` |
 | 禁止修改 | every published path (`skills/`, `.claude-plugin/`, `commands/`, `template/`, `hooks/`, the root documents), `library/`, `modules/`, `doc/`, `ci/`, `.github/`, every existing test |
@@ -114,13 +114,13 @@ The four files of the bundle's `tests/` are installed byte for byte at their `in
 
 ### Not in this ticket
 
-- The red step at the base in a disposable clone (reference section 5.4, reserved). `REQ-20261120-044` T20 names the runner's steps as checking the worktree, running the cells, applying each mutation and building the receipt, and order item 0h gives ticket 85 the read-back generator, the refusal of a dispatch without a confirmation on record and the mutation patches; neither names this step, so no ticket owns it yet. Until one does, the red at the base is run by hand (reference section 5.4).
+- The red step at the base in a disposable clone (reference section 5.4, reserved): ticket 85, by owner decision "2A" (2026-12-03; `REQ-20261120-044` order item 0i). T20 (3) asks for acceptance tests that fail at the base, and order item 0h did not name the step for any ticket. Until ticket 85 is integrated, the red at the base is run by hand (reference section 5.4).
 - Mutation patches, the plain-language read-back, and the refusal of a dispatch without a recorded confirmation: ticket 85.
 - The ownership block, the ownership map and the lookup check: ticket 84.
 - Skipping a cell by its input digest: T13. The manifest only reserves `input_digest`.
 - Running the lint in CI, and a lint of rule T21 (3): later wave-4 tickets.
 - Retiring or changing `dispatch_lint.py`, the existing dispatch files or any existing ticket: not planned.
-- The template's 狀態 row (`modules/tickets/TEMPLATE.md`) and the dispatch-digest rule of `modules/tickets/workflow-governance/README.md` say that `dispatch=sha256:` is the digest of the dispatch file. Saying that it may be a bundle's manifest is a change to ticket 75's feature and goes to ticket 75 (T22); until then the leaf of each bundle ticket says that its token pins the manifest.
+- The template's 狀態 row (`modules/tickets/TEMPLATE.md`) and the dispatch-digest rule of `modules/tickets/workflow-governance/README.md` say that `dispatch=sha256:` is the digest of the dispatch file. Saying that it may be a bundle's manifest is a change to ticket 75's feature and goes to ticket 75 (T22), after ticket 84 has made reopening an `INTEGRATED` ticket a listed transition (owner decision "3B", 2026-12-03; order item 0i); until then the leaf of each bundle ticket says that its token pins the manifest.
 - Any change to the published 0.5.0 package. The release ticket of the next version moves each file under `unreleased/skills/` to the same path without the prefix `unreleased/`, deletes `unreleased/README.md`, adds sections for the two scripts to `skills/johnny-project-takeover/scripts/README.md` (whose count on line 3 then reads fourteen scripts), changes the one path constant `SCRIPTS` in `tests/spec_bundle_support.py`, and rebuilds the publication. The control plane records this in the carried list of `REQ-20261120-044` when it dispatches this ticket, because no release step reads this leaf.
 - Routing agents to the reference from `Workflow.md` or `SKILL.md`: a governance ticket after the release.
 
@@ -130,7 +130,7 @@ The four files of the bundle's `tests/` are installed byte for byte at their `in
 2. **Ownership by hand (T22).** Candidates, from the paths this ticket touches and the facts it reuses. Ticket 57 (latest owner of `.gitattributes`, `modules/tickets/workflow-governance/57-state-file-templates.md:30`): this change adds one line for bundles, a tree no ticket owns, and leaves ticket 57's line and the tests that pin it (`tests/test_state_file_templates.py`, now in P1) as they are, so it is new work and not a reopening of 57. Tickets 72, 75 and 76 (owners of `dispatch_lint.py` and its rules R5, R7 and R8; ticket 75 also of the template's 狀態 row and of the dispatch-digest rule in `modules/tickets/workflow-governance/README.md`): this ticket changes none of them; it reads the state row by R7's reading and puts the manifest's sha256 under the same token, which T20 asks for ("its digest is on the ticket's state row"). That the template row and that rule still call the token the dispatch file's digest is listed under "Not in this ticket". `evidence_gate.py` and `doc/reviews/workflow-governance/evidence/48/receipt_check.py` are read, not changed. `skills/johnny-project-takeover/scripts/README.md` (latest owner ticket 76, `76-seat-model-and-effort-bound.md:30`) is not modified, by decision 1. No ticket owns spec bundles (order item 0h opens 83 for them).
 3. **Parity.** Item 6.
 4. **Size.** Source lines are not a reason to split or cut a ticket (`skills/johnny-project-takeover/references/ticket-decomposition.md`, section Closed decision). The drafting seat reported a throwaway prototype of about 370 lines for the lint and 600 for the runner that passed the 94 acceptance tests of revision01; the prototype was not kept, so this is the seat's statement, not evidence. The red step is out of this ticket for the reason given under "Not in this ticket", not for its size.
-5. **Tier, profile, difficulty.** Strict (above). `implementation-standard`, reviewer `ticket-review` (`doc/runbooks/dispatch-model-profile.md`, selection rule 2). `REQ-20261120-044` T18 (4) sends a ticket with no precedent one tier higher "as `doc/runbooks/dispatch-model-profile.md` already says", and that runbook admits `implementation-elevated` only for a ticket that cannot be split (rule 3), with a `HardTicketAssessment` and an `elevated-review` seat (rule 4). This ticket can be split (the lint; the runner and the receipt builder), and no capability gap beyond the standard seat can be named: every behaviour has a black-box acceptance test, and each part follows a pattern already in the repository (`evidence_gate.py` for the receipt grammar, `library/local_orchestration/document_mutation_gate.py` for the boundary grammar, `dispatch_lint.py` R7 for the state row, and the host lock as `doc/handoffs/2026/workflow-governance/dispatch/JAS-82-4.yaml` states it in `host_lock_acquire` to `host_lock_stale`). Difficulty high for the standard tier.
+5. **Tier, profile, difficulty.** Strict (above). `implementation-elevated`, reviewer `ticket-review`, by the owner's exception for this ticket ("1C", 2026-12-03; Owner override record below). Without that exception the runbook gives `implementation-standard` (`doc/runbooks/dispatch-model-profile.md`, selection rule 2): `REQ-20261120-044` T18 (4) sends a ticket with no precedent one tier higher "as `doc/runbooks/dispatch-model-profile.md` already says", and that runbook admits `implementation-elevated` only for a ticket that cannot be split (rule 3), with a `HardTicketAssessment` and an `elevated-review` seat (rule 4); this ticket can be split (the lint; the runner and the receipt builder), which the rule-only review found (S83R-01). The owner's exception sets rules 3 and 4 aside for this one ticket. Difficulty high: a new subprocess runner, git plumbing, a lock, and a grammar kept equal to the gate's.
 6. **What the manifest holds, against T20 (1).** T20 (1) lists boundary globs and the tier among the manifest's typed values. The boundary stays in the leaf's `johnny-boundary` block, which the boundary gate reads at integration; a copy in the manifest would be a second home of one fact (T21 rule (3)), and the runner reads the block from the leaf. "Tier" is the seat's tier, as T18 (4) uses the word, and is the manifest's `seat.profile`; the process tier is stated once, in the leaf.
 
 ## 實作範圍、依賴與 ticket elements
@@ -138,9 +138,9 @@ The four files of the bundle's `tests/` are installed byte for byte at their `in
 ### 角色指派（必填）
 
 - 流程／Grill／ticket owner：control plane.
-- implementation owner：`implementation-standard` seat in `.worktrees/83-bundle`, started with the model and effort of the manifest's `seat`.
+- implementation owner：`implementation-elevated` seat in `.worktrees/83-bundle`, started with the model and effort of the manifest's `seat`.
 - reviewer：`ticket-review` seat in `.worktrees/83-bundle-review`.
-- **Owner override record**：N/A.
+- **Owner override record**：project owner, 2026-12-03, this ticket only. The owner answered "1C" to "誰來實作票 83？", whose option C reads "Opus，由你特許。規則原本要求先拆，並配更高階的審查席位，成本最高" (`REQ-20261120-044`, row "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, "1C", "2A", "3B")"). Scope of the exception: the `implementation-elevated` seat builds this ticket without the split of `doc/runbooks/dispatch-model-profile.md` rule 3 and without the `HardTicketAssessment` and the `elevated-review` seat of rule 4; the reviewer stays `ticket-review`. Reason: the runner has no precedent in the repository, and the owner accepts the higher cost. The control plane does not implement.
 - `ImplementationHandoff`：this ticket and the bundle `doc/handoffs/2026/workflow-governance/bundle/83-1/` at the digest on the state row.
 - `ImplementationReturn`：`COMPLETED → ACTION_COMPLETED`／`BLOCKED → HALT`／`CHANGE_DETECTED → REQUIREMENT_CHANGED → Grill`。An acceptance test that cannot pass without contradicting the reference, or the reference contradicting a test, is a `CHANGE_DETECTED` return naming the test and the section; the seat changes neither.
 
