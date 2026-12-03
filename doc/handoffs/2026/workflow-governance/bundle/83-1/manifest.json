@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
+    "revision": 1
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-elevated",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "owner_words": [
+    {
+      "date": "2026-11-26",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-11-26 (T20, \"加，排第四波第一張票\")",
+      "quote": "重點還是機器之間用程式碼跟腳本的方式寫工單,盡量避免自然語言,這怎麼解"
+    },
+    {
+      "date": "2026-11-26",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-11-26 (T20, \"加，排第四波第一張票\")",
+      "quote": "加，排第四波第一張票"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\"), question 1",
+      "quote": "1B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\"), question 2",
+      "quote": "2B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\"), question 3",
+      "quote": "3A"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/spec_bundle_support.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/spec_bundle_support.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_lint.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/test_spec_bundle_lint.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_runner.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/test_spec_bundle_runner.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_boundary_parity.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/test_spec_bundle_boundary_parity.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/spec-bundle.md",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle.md"
+    },
+    {
+      "file": "data/spec-bundle-seat-instruction.md",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md"
+    },
+    {
+      "file": "data/unreleased-README.md",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "unreleased/README.md"
+    }
+  ],
+  "edits": [
+    {
+      "target": ".gitattributes",
+      "old": "data/gitattributes.old",
+      "old_sha256": "<AT_DISPATCH>",
+      "new": "data/gitattributes.new",
+      "new_sha256": "<AT_DISPATCH>"
+    }
+  ],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_lint.py",
+        "tests/test_spec_bundle_runner.py",
+        "tests/test_spec_bundle_boundary_parity.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_document_mutation_gate.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_ticket_status_pipeline.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "U1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_unit.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "U1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py",
+        "tests/spec_bundle_support.py",
+        "tests/test_spec_bundle_lint.py",
+        "tests/test_spec_bundle_runner.py",
+        "tests/test_spec_bundle_boundary_parity.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T2",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "tests/test_spec_bundle_unit.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "T2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.5.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "<AT_DISPATCH>",
+        "--ticket",
+        "<AT_DISPATCH>"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ]
+}

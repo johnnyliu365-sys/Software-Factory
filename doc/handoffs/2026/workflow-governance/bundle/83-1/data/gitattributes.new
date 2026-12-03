@@ -1,0 +1,2 @@
+doc/handoffs/*/*/dispatch/* -text
+doc/handoffs/*/*/bundle/** -text
