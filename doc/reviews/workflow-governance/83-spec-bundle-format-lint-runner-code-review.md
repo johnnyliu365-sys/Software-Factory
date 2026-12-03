@@ -182,3 +182,175 @@ The verdict is recorded as returned. `CodeReview.md` §5 keeps the ticket, the o
 - **Cells at the new candidate.** P1, U1, T1, T2, V1, D1, L1, X1, X2, VERIFY, M1, C1 (one CI run on the new head, both jobs `success`, no checker line) and F1 under the host lock. RED and F0 stand, because the base did not change. The receipt is rebuilt by the new candidate's own `receipt` group, with a true STATEMENT that covers both rounds; then P9, then E1.
 
 **The next review** is the correction review of closure revision03: the second and last review of this closure revision (`CodeReview.md` §5; rule B applies). It looks for new defects only in the diff from `6c83b94e` to the new candidate.
+
+## The correction, as returned (control plane, 2026-12-03)
+
+The correction seat (`seat:implementation-elevated/JAS83R3c`, run id `r83s2`) returned `COMPLETED` with one additive commit, `89f21d479d8fd89efb4ef2dda5f8acd5b1786621`, on `cp/wave3-83-bundle`. Before the correction review was requested the control plane checked, by its own commands:
+
+| Check | Result |
+| --- | --- |
+| P9 on the receipt as returned | `receipt defects: 0` |
+| E1 (after the `USAGE` cell was appended) | `cells=15 defects=0` |
+| `git diff --name-status 6c83b94e 89f21d47` | the lint, the runner and `tests/test_spec_bundle_unit.py` only; 188 insertions, 4 deletions |
+| D1 against the base | the leaf's ten lines and `A tests/test_spec_bundle_unit.py`, as in the first round |
+| X1, X2 (the control plane's own script) | the seven installed files equal the bundle byte for byte; `.gitattributes` is the base with the one edit |
+| Commit | author and committer `Johnny Liu <johnny.liu365@gmail.com>`; trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`; `6c83b94e` is an ancestor |
+| CI run 47049067326 on the candidate | `test (linux)` and `test (windows)` both `success`; no checker line in either log |
+| Publication | `refs/heads/publication-0.5.0` unchanged at `e08e82d3373547a5448040638fb22b1810dc9cf3` |
+| Residue of `r83s2` | none: no directory, lock or process |
+
+The review request labelled the review before it was sent: correction review of closure revision03, the second and last review of this closure revision, scope `6c83b94e..89f21d47`. It was a new agent with the `ticket-review` profile (run id `R83-2`), for the reason given for the correction seat above. The section below is that seat's `SECTION2.md`, copied unchanged except for one added row in its token table. Its captures stay in `.worktrees/83-bundle-review-out/` and are not tracked.
+
+## Correction review of closure revision03 (code review round 2), independent `ticket-review` seat R83-2
+
+- **Ticket:** `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, revision03, strict tier. Base `72aca4a1f0001ceb9d415c6cf4dca949d7673914`. Frozen bundle `doc/handoffs/2026/workflow-governance/bundle/83-1/` on `origin/cp/wave3`; I re-hashed `manifest.json`: `706b6d10f0219b9d44813c21851feee66656bc15120e6990de31255092339c23`, equal to the state row.
+- **Candidate:** `89f21d479d8fd89efb4ef2dda5f8acd5b1786621` on `origin/cp/wave3-83-bundle`. One additive commit on top of `6c83b94e`; `6c83b94e` is its parent and an ancestor (no rewrite).
+- **Label:** correction review, second and last of closure revision03 (`CodeReview.md` §5; rule B applies).
+- **Reviewer:** `ticket-review` seat, run id `R83-2`, model `claude-opus-5-5`, effort high. Worktree `.worktrees/83-bundle-review`, detached at the candidate.
+- **Scope:** new defects were looked for only in `git diff 6c83b94e 89f21d47`. The initial review of code this diff cannot affect is not repeated.
+- **Receipt reviewed:** `.worktrees/83-bundle-out/RETURN.md` and `RETURN.as-returned.md` (they differ only by the appended `USAGE` cell, 12 lines, 371 bytes), `STATEMENT.txt` (`items: 62`), and the captures beside them. The first round's copies in `.worktrees/83-bundle-out-round1/` for comparison.
+- **Rules read:** `CodeReview.md` §4 and §5 in full; `skills/johnny-project-takeover/references/review-checks.md` (dimensions, categories, reviewer counter-mutation 1 to 5); the leaf's boundary block, 禁止修改, "Not in this ticket" and 完成定義與證據; the reference `unreleased/skills/johnny-project-takeover/references/spec-bundle.md`: the opening (exit codes), section 4 (`MANIFEST_INVALID`, `STATE_DIGEST`, exit 3), 5.1 (captures and escapes), 5.5 (the lock), 5.6 (`verify`); the initial review and its "Disposition and correction handoff" on `origin/cp/wave3`; for form only, "## Revision03 correction review" of the ticket 79 record.
+- **Captures** are in `.worktrees/83-bundle-review-out/`, each named `R83-2_*`, each script beside its capture:
+
+  | capture | script | what |
+  | --- | --- | --- |
+  | `R83-2_X1.txt` | `R83-2_x1.py` (R83-1's, candidate changed, three commits) | digests; X1 and X2 from Git objects; D1 against the leaf; each change judged by the gate's own code; author, committer, trailer, order of the three commits |
+  | `R83-2_PROBE.txt` | `R83-2_probe.py` | S83-01: PR1 and PR2 (R83-1's) and PR5 to PR15 (mine) on the lint; G1 to G4 on the new guard in `main`; RN1 the runner on PR1 |
+  | `R83-2_CM.txt`, `R83-2_RUN.txt` | `R83-2_cm.py`, `R83-2_run.sh` | counter-mutations CM01, CM02, CM03, CM06, CM11, CM15 (R83-1's, unchanged), CM06b, CM16 to CM19 (mine), unfiltered; then P1, U1, T1, T2, collect-only; host lock |
+  | `R83-2_CM2.txt`, `R83-2_RUN2.txt` | `R83-2_cm.py`, `R83-2_run2.sh` | CM20: the removal of the S83-02 fix (the seat's M1 case 22, rerun); host lock |
+  | `R83-2_P1.txt`, `R83-2_U1.txt`, `R83-2_T1.txt`, `R83-2_T2.txt`, `R83-2_COLLECT.txt` | `R83-2_run.sh` | the manifest's `argv` in my worktree |
+  | `R83-2_E1.txt` | `R83-2_e1.sh` | V1 with the publication refs before and after; L1; VERIFY; P9; E1 on both copies; the receipt rebuilt by the candidate's `receipt` group; USAGE |
+  | `R83-2_RAWBLOCKS.txt` | `R83-2_rawblocks.py` | each receipt raw block against its capture (5.1); STATEMENT section against `STATEMENT.txt`; CR census |
+  | `R83-2_ci_144056075528.log`, `R83-2_ci_144056075822.log` | `gh run view --job --log` | the two job logs of CI run 47049067326 |
+  | `R83-2_MERGE.txt` | `git merge-tree --write-tree` | mergeability into `origin/cp/wave3`, overlap |
+
+**Verdict: `APPROVED`.** S83-01, S83-02 and S83-03 are closed. The diff brings no new defect. S83-04 stays carried to the next bundle revision of the reference.
+
+### Closure of the initial findings
+
+| id | class | status | evidence |
+| --- | --- | --- | --- |
+| S83-01 | `IMPLEMENTATION_DEFECT` | CLOSED | **Code.** `load_manifest` now turns a `ValueError` or `RecursionError` from `json.loads` into `ManifestInvalid`. `main` maps any other `Exception` to `traceback.print_exc()` and exit 2.<br>**PR1** (5001 digits) and **PR2** (nesting 100000): each exit 1, two lines, `MANIFEST_INVALID manifest.json: not JSON the standard library can read (ValueError: ...)` or `(RecursionError: ...)`, then `LINT FAIL (1)`, no traceback. That is what section 4 asks: a manifest the standard library cannot read is a defect of the bundle, exit 1. **RN1:** the runner on PR1 prints `LINT exit=1` and exits 1.<br>**The guard** comes after `except UsageError`, so a usage error stays 3 (G1, exit 3). It catches `Exception` only: `SystemExit(5)` exits 5 (G2), `KeyboardInterrupt` is not swallowed (G3, exit 3221225786 with its traceback). An `OSError` is exit 2 (G4). It cannot turn a red into 2: `lint` prints its lines only after the whole check, and `return 1` follows the print, so the guard sees only errors that stop the check before any verdict.<br>**`except ManifestInvalid: raise`** is needed because `ManifestInvalid` subclasses `ValueError` (`spec_bundle_lint.py:103`); without it, a hook's reason (repeated key, non-finite constant) would be re-wrapped by the new `ValueError` clause. It stands after `JSONDecodeError` and before the `ValueError` clause, which is the right order. Without it the code stays `MANIFEST_INVALID` and the exit stays 1; only the detail text changes (CM16).<br>**My odd manifests:** invalid UTF-8 (PR5), a lone surrogate as a key (PR6) and as a bundle path (PR7), `1e400` (PR8, read as infinity: `WRONG_TYPE`), a float of 5000 digits (PR9), a repeated key (PR10, and nested 50 deep, PR15), `NaN` (PR11), `-Infinity` (PR12), nesting 990 inside `cells` (PR13), an integer of 4300 digits (PR14): each exit 1 with a `LINT FAIL (n)` line, no traceback, the right code. |
+| S83-02 | `IMPLEMENTATION_DEFECT` | CLOSED | **Code.** In `release_lock`, after the rename, `FileNotFoundError` on `moved/owner.txt` gives `still_ours = False`, and the directory is renamed back to the lock path (`spec_bundle_runner.py:605-617`). Nothing is removed in that case.<br>**If the rename back fails** (`except OSError: pass`), the directory stays under the unique name `jas-fullsuite.lock.<run-id>-released-<pid>-<ns>`, and the function returns `True`. Nothing is removed. This is the rule the reference gives a stale lock in 5.5 item 2 ("leaves it under the unique name when that path has been taken again").<br>**Other `OSError` branches:** the read before the rename retries; a rename failure retries; `FileNotFoundError` on the rename returns `True`. Only one branch still removes after the rename without reading the owner: a read error other than `FileNotFoundError` (`except OSError: still_ours = True`). See the notes: it does not break 5.5 item 4, and the seat's STATEMENT states it.<br>**The unit test** loads the runner in a child interpreter and patches `os.rename`, so that the directory moved to a `-released-` name loses `owner.txt`. It asserts `True`, that the lock root holds only `jas-fullsuite.lock`, and that this holds no file. **CM20** (my rerun of the seat's M1 case 22, the two lines removed): `test_a_lock_without_its_owner_file_after_the_rename_is_given_back` red, `assert [] == ['jas-fullsuite.lock']` (the lock was removed). **CM18** (mine: the "not ours" branch returns without renaming back): the same test red, `'jas-fullsuite.lock.t83-released-...' != 'jas-fullsuite.lock'`. |
+| S83-03 | `EVIDENCE_DEFECT` | CLOSED | R83-1's mutations, unchanged, on a disposable clone of the candidate, the four test files run whole, no `-x`, output read unfiltered (`R83-2_CM.txt`). Each is now red, `1 failed, 149 passed`, for the intended reason:<br>- CM01 → `test_verify_reads_the_boundary_at_the_base_not_at_the_candidate` (`VERIFY exit=0`, `assert 0 == 1`);<br>- CM02 → `test_verify_refuses_a_deleted_file_under_a_forbidden_path` (same form);<br>- CM03 → `test_verify_refuses_a_change_of_mode_only_outside_the_boundary` (same form);<br>- CM11 → `test_the_state_cell_holds_exactly_one_digest` (`AssertionError: LINT PASS`);<br>- CM15 → `test_verify_refuses_an_added_symbolic_link_inside_the_boundary` (`VERIFY exit=0`).<br>After each: restored byte for byte `True`, porcelain (with ignored files) 0. |
+| S83-04 | `OUT_OF_SCOPE_HARDENING` | CARRIED | To the next bundle revision of the reference, with the "write in" notes, as the disposition says. The diff does not touch V7, V1 or the receipt form. |
+
+### New findings in `6c83b94e..89f21d47`
+
+No finding.
+
+The diff does three things:
+- the lint: two `except` clauses in `load_manifest`, a guard in `main`, and the docstring line for exit 2;
+- the runner: two lines in `release_lock`;
+- the unit file: nine cases and three helpers.
+
+Each was read in full and probed (above). My own counter-mutations against the new code: CM17, CM18 and CM19 are red; CM16 is green and is acceptable (see the notes).
+
+### Notes that are not findings
+
+- **The remaining `except OSError: still_ours = True` after the rename.** Reference 5.5 item 4 makes the check on `owner.txt` before the rename, and the code does that check exactly (`owner != run_id`). The read after the rename is an extra guard. `FileNotFoundError` is real evidence that the directory changed, and that case is now given back. Any other read error is not evidence of another owner.
+  - On Windows a directory with an open file in it does not rename, so the rename fails and the loop retries.
+  - On other hosts an owner write still in progress reads as a short line that does not name this run, so the lock is given back.
+  - The initial review's smallest fix kept this branch, and the seat's STATEMENT says so. Not a finding.
+- **CM06 as R83-1 wrote it (first read by prefix) stays green, as the seat says** (`150 passed`). The exact read after the rename finds `t830`, not `t83`, and gives the lock back. So the end state is masked.
+  - "Harmless" is slightly too strong. Under that mutation, the lock of a run whose id extends this one's would be moved away and back, and for that moment the lock path is free. That can only happen after this run's own lock went stale and was taken over.
+  - The property the reference states (release only when `owner.txt` still names the run) holds under it.
+  - CM06b (both reads by prefix, the seat's M1 case 23) is red: `test_a_run_id_that_only_starts_with_this_one_is_not_this_run`, `FileNotFoundError` on `owner.txt`. The production choke point, the read that decides removal, is pinned. The initial review already accepted CM06 as a note.
+- **CM16 (no `except ManifestInvalid: raise`) stays green** (`150 passed`). The hook's `ManifestInvalid` is then caught by the `ValueError` clause and wrapped as `not JSON the standard library can read (ManifestInvalid: the key ... is given twice ...)`. The code stays `MANIFEST_INVALID`, the count and exit stay `LINT FAIL (1)` and 1.
+  - Section 4 fixes the code and the line form `<CODE> <where>: <detail>`, not the detail text.
+  - So no gate decision can change, and nothing is let through that should be refused. Review-checks rule 2 is answered here: the property not pinned is wording only.
+- **CM17** (a `RecursionError` no longer caught) → `test_a_manifest_the_standard_library_cannot_read_is_manifest_invalid` red, `assert 2 == 1`, `RecursionError` traceback. So both manifests of that case are checked, not only the first.
+- **CM19** (the guard moved before the usage handler) → `tests/test_spec_bundle_lint.py::test_usage_errors_exit_3` and `test_a_lint_usage_error_is_passed_on` red, `assert 2 == 3`. The handler order is pinned.
+- **The nine new unit tests.**
+  - Each asserts an exit, a line or a file state that a mutation turns red (M1 cases 15 to 23, and my CM01, CM02, CM03, CM06b, CM11, CM15, CM17 to CM20).
+  - None restates or weakens an acceptance test: the four acceptance files equal the bundle byte for byte (X1).
+  - Each works in `tmp_path`. The child interpreter runs with `-I -X utf8` and sets `sys.dont_write_bytecode` before it loads the script. After my U1 run, `find unreleased -name __pycache__` printed 0, and porcelain (with ignored files) was 0.
+- **`verify_lines` asserts exit 1 before it reads `VERIFY.txt`.** A mutation that only changes a line still turns the case red, by the line assertion that follows.
+- **Host test processes.** At my first lock acquisition, one other test process (not mine) was running on the host, and one after. The second run's count of 5 at its start included my own first run, which still held the lock; that run waited 890 s for it.
+
+### Per-check table
+
+| # | Check | Result | Evidence |
+| --- | --- | --- | --- |
+| 1 | Scope of the correction | PASS | `git diff --name-status 6c83b94e 89f21d47`: `M` for the lint, the runner and `tests/test_spec_bundle_unit.py` only. `6c83b94e` is the parent; chain `89f21d47` → `6c83b94e` → `68324b19` → `72aca4a1`. Author and committer `Johnny Liu <johnny.liu365@gmail.com>` on all three; last line `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. `72aca4a1..89f21d47` is the leaf's D1 list plus `A tests/test_spec_bundle_unit.py`. X1: the four `tests` and three `data` entries equal the bundle files byte for byte. X2: `.gitattributes` is the base with the one edit (old text once). Leaf, dispatch and bundle not changed. Every change `OK` by the gate's own `evaluate_change`. `R83-2_X1.txt`: 51 `[ok]`, `ALL OK`. |
+| 2 | S83-01 | CLOSED | See the closure table; `R83-2_PROBE.txt`. |
+| 3 | S83-02 | CLOSED | See the closure table; CM18, CM20 (`R83-2_CM.txt`, `R83-2_CM2.txt`). |
+| 4 | S83-03, CM06 | CLOSED | CM01, CM02, CM03, CM11, CM15 red; CM06 green (masked, see notes); CM06b red. All restored byte for byte, porcelain 0. |
+| 5 | Nine new unit tests; own counter-mutations | PASS | Read in full. My CM16 to CM20: CM17, CM18, CM19, CM20 red; CM16 green and acceptable (notes). No `__pycache__` beside the scripts after U1. |
+| 6 | P0 strong types | PASS | Diff adds `hashlib`, `subprocess`, `sys`, `traceback` (standard library); 0 lines with `Any`, `type: ignore` or `cast(`. T1 `Success: no issues found in 6 source files`, T2 `... in 1 source file`, exit 0, mypy 2.3.0, manifest `argv`, `MYPY_CACHE_DIR` under `.worktrees/83-bundle-review-scratch/R83-2-mypycache`, removed. |
+| 7 | P1, U1, collect | PASS | Under the host lock `C:/Temp/claude/jas-fullsuite.lock`, owner `R83-2`, acquired 15:16:24 with no wait, released 15:37:20 by rename to a unique name after checking the owner. P1 `438 passed, 825 subtests passed`, exit 0. U1 `21 passed`, exit 0. `--collect-only` at the candidate: `3217 tests collected`. F1 read from the capture: `1 failed, 3209 passed, 7 skipped` (3217 = 3067 + 129 + 21), failure set `tests/test_atomic_conditional_replace_capability.py::test_acr2_linux_requires_an_actual_linux_kernel_and_backend`, the same one test as F0. Full suite not rerun. |
+| 8 | M1 | PASS | `M1.txt` read unfiltered: 23 cases, each names the test it turned red, each `restored byte for byte: True`, clean; cases 15 to 23 keep pytest's own lines; last line `M1 cases=23 not_red_or_not_restored=0`, `exit=0`. Cases 1 to 14 list the failed names and pytest's count line, which the disposition allowed. I reran case 22 (CM20) and the CM06 pair; mine agree. |
+| 9 | V1, L1, VERIFY | PASS | V1 `verified e08e82d3373547a5448040638fb22b1810dc9cf3`, exit 0. The 11 publication refs are unchanged before and after (the local `publication-0.5.0` at `e08e82d3`). L1 `LINT PASS`, exit 0, reading the bundle and the leaf in the main checkout through `../../`. `verify --candidate 89f21d47…` exit 0; its `VERIFY.txt` equals the seat's, every line `OK`. `R83-2_E1.txt`. |
+| 10 | CI | PASS | Run 47049067326: `headSha` the candidate, `conclusion: success`. `test (linux)` 144056075528 `success` (4 failed, the registered Linux rows, 3150 passed, 65 skipped). `test (windows)` 144056075822 `success` (1 failed, 3213 passed, 3 skipped). Each job log has 0 lines of `UNREGISTERED_FAILURE`, `REGISTERED_NOW_PASSING` and `REGISTERED_NOT_FAILING`. |
+| 11 | P9, E1, raw blocks, STATEMENT | PASS | P9 on `RETURN.as-returned.md`: `receipt defects: 0`, exit 0. E1 on both copies: `cells=15 defects=0`, exit 0. Every raw block equals its capture as written (no line needed the 5.1 escapes); the STATEMENT section equals `STATEMENT.txt`; CR 0 in both copies. The candidate's `receipt` group, rerun from copies of the captures with the seat's three tools and `STATEMENT.txt`, rebuilds `RETURN.as-returned.md` byte for byte. `RED.txt` and `F0.txt` equal the first round's. STATEMENT: see below. |
+| 12 | USAGE | Recorded | See "Seat token use". |
+| 13 | Mergeability | PASS | `git merge-tree --write-tree origin/cp/wave3 89f21d47`: exit 0, tree `33e4c1475d812a8641b27aaa2b3daefde8d57f11`, no conflict. The three control-plane commits since the base (`76870e44`, `dfe7653f`, `a92a4413`) touch eight paths under `doc/` and `modules/`. None of them is in the candidate's diff. |
+| 14 | "Not in this ticket" | PASS | The correction touches none of the listed items. No red step, no mutation patches, no ownership, no CI lint, no change to `dispatch_lint.py`, the template or anything published. S83-04 is not attempted in code. |
+
+**STATEMENT, both rounds.** I compared it with the first round's statement and with the captures, and it is true for both rounds.
+- Commits, F0 and F1 sets, counts (3067, 3217), U1 21, the C1 numbers, and the 23 M1 cases all match the captures. `items: 62` equals its 62 bullet lines.
+- The first round's notes are carried as "First round, kept". The changed sentence on the lint exit ("any other non-zero lint exit but 1 gives exit 2, now including the lint's own exit 2") is true (RN1, G4).
+- It states that `release_lock` still takes a non-`FileNotFoundError` read error as this run's.
+
+**The seat's disclosures.**
+- **The runner's `--scratch` was `r83s2-run`.** Sound. The runner refuses a scratch directory that holds an entry starting with the run id (5.5), and the seat's own files there carried `r83s2`. No cell of this round runs in `base_clone`, so no clone was made.
+- **mypy got its cache through `MYPY_CACHE_DIR`.** Sound. The manifest's `argv` has no `--cache-dir`. The environment kept the cells' `argv` as frozen and wrote nothing in the worktree. I did the same.
+- **The first round's `.mypy_cache` is left in `.worktrees/83-bundle`.** True: that worktree is at the candidate and its only ignored entry is `.mypy_cache/`. It carries no run id, so leaving it follows the residue rule. The reference revision that carries the "`--cache-dir` for the mypy cells" note will remove the cause.
+
+```review-verdict
+candidate: 89f21d479d8fd89efb4ef2dda5f8acd5b1786621
+verdict: APPROVED
+round: correction
+closure_revision: revision03
+reviewer: ticket-review seat R83-2 (claude-opus-5-5)
+reviewed_at: 2026-12-03
+```
+
+```rework-record
+candidate: 89f21d479d8fd89efb4ef2dda5f8acd5b1786621
+round: 2
+kind: CORRECTION
+verdict: APPROVED
+causes:
+```
+
+### Seat token use (runbook `dispatch-model-profile.md`)
+
+| Seat | Model | Effort | input | cache write | cache read | output | processed | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `seat:implementation-elevated/JAS83R3c` | claude-opus-5-5 | high | 212 | 225749 | 20185095 | 68919 | 20411056 | `WITHIN` |
+| `seat:ticket-review/R83-2` (added by the control plane after the review returned) | claude-opus-5-5 | high | 168 | 191357 | 12715252 | 68445 | 12906777 | `WITHIN` |
+
+`usage_report.py --expectation doc/handoffs/2026/workflow-governance/usage-expectation.json` on `RETURN.md` prints `seat:implementation-elevated/JAS83R3c implementation-elevated model=claude-opus-5-5 effort=high output=68919 processed=20411056 WITHIN` and exits 0 (`R83-2_E1.txt`). Against the `implementation-elevated` limits (130000 output, 24000000 processed): 53.0% and 85.0%. The model and effort match the profile. The control plane adds this seat's own row.
+
+### Not done here, and why
+
+- **Full suite (F1).** Not rerun, as the request says. I read F1 from the capture and confirmed the count with one `--collect-only` (check 7).
+- **RED and F0.** Not rerun: the base did not change, and both captures equal the first round's byte for byte.
+- **The seat's M1 cases 1 to 21.** Not rerun one by one. Rule 1 asks for my own doors. I reran case 22 (CM20) and the CM06 pair, and ran CM16 to CM19 of my own.
+- **The initial review's other checks** (code outside the diff, PR3 and PR4, the gate probes): not repeated. The diff cannot affect them.
+
+### Residue
+
+- **My slip, repaired.** My copy of R83-1's X1 script ran with `-I`, which ignores `PYTHONDONTWRITEBYTECODE`. Its import of the gate's module wrote four `.pyc` files under `library/__pycache__/` and `library/local_orchestration/__pycache__/` in my review worktree. Their birth times (15:13:20) fall in my run, after my first X1 call. I removed both directories at 15:14. The script now sets `sys.dont_write_bytecode` before the import, and I reran it. From then on, `git status --porcelain --ignored` in the worktree was 0 after every run, and it is 0 now (HEAD `89f21d47`).
+- **Removed:** the clones `.worktrees/83-bundle-review-scratch/R83-2-cm` and `R83-2-cm2`; `R83-2-probe`; `R83-2-verify-out`; `R83-2-rebuild`; the mypy cache `R83-2-mypycache`; two temporary ref lists; the host lock of `R83-2`, released twice by rename to `jas-fullsuite.lock.R83-2-released-<time>` after checking the owner, then removed. No `jas-fullsuite.lock` entry is left in `C:/Temp/claude`.
+- **Left:** my scripts and captures `R83-2_*` in `.worktrees/83-bundle-review-out/`, and this file. The scratch directory `.worktrees/83-bundle-review-scratch` is empty and carries no run id, so I left it. pytest's own numbered temporary directories under the user temp folder carry no run id; pytest prunes them itself.
+- **Processes:** none of mine is left (no process command line carries `R83-2`).
+
+### Disposition after the correction review (control plane, 2026-12-03)
+
+The verdict is recorded as returned: `APPROVED`, with no new finding. No `convergence-disposition` block applies, because the verdict carries no `CONVERGENCE_REVIEW_REQUIRED` (`CodeReview.md` §5).
+
+| Item | Class | Disposition |
+| --- | --- | --- |
+| S83-01, S83-02 | `IMPLEMENTATION_DEFECT` | Closed by `89f21d47` (correction review, closure table) |
+| S83-03 | `EVIDENCE_DEFECT` | Closed by `89f21d47`: nine unit cases, each turned red by its counter-mutation |
+| S83-04: a trailing space after `.bat`, the 8.3 name of `.git`, no `expect_exit` in the receipt | `OUT_OF_SCOPE_HARDENING` | Carried to the next bundle revision of the reference `spec-bundle.md` (`REQ-20261120-044`, "Carried from wave 3", row "ticket 83 code review (S83-04)") |
+| The "write in" notes of R83-1, and R83-2's note on the read error after the rename that is not `FileNotFoundError` | Notes | Carried to the same revision of the reference (`REQ-20261120-044`, row "ticket 83 code review (notes)") |
+| CM16 stays green (the wording of a `MANIFEST_INVALID` detail is not pinned) | Note | Accepted as the reviewer gives it: no gate decision can change |
+| The review seat wrote four `.pyc` files in its review worktree and removed them within a minute | Review-seat slip, repaired | The worktree is clean (the control plane read `git status --porcelain --ignored`: empty, HEAD `89f21d47`). From the next review request on, a script a seat runs with `-I` sets `sys.dont_write_bytecode`, because `-I` ignores `PYTHONDONTWRITEBYTECODE` |
+| Seat token use, correction round | Control plane | Both seats are `WITHIN`: the correction seat 20411056 processed and 68919 output; the correction review 12906777 processed and 68445 output. The whole ticket: drafting about 38.6 million processed tokens, the rule-only review about 26.3 million, the implementation 23.6 million, the initial review 24.9 million (`OVER_PROCESSED`), the correction 20.4 million, the correction review 12.9 million; about 146.7 million in all. These go to the T18 measurements |
+| Why the initial review was over its expectation | Control plane | Measured from the host transcript: 108 calls, an average context of about 230,000 tokens, from 54,405 at the first call to 320,583 at the last, and 124,887 by the eleventh call, because the review request had the two scripts, the reference and the leaf read in full before the mechanical checks; three files were read twice (about 46,000 characters). The correction review, scoped to the diff, made 83 calls at an average of about 155,000 tokens. The owner decided on 2026-12-03 to make the two remedies dispatch rules (`REQ-20261120-044`, T19 levers (7) and (8)) |
+| Residue | Control plane | After each seat returned, the control plane looked for anything carrying its run id (`r83s2`, `R83-2`): temporary directories, the host lock, running processes. It found none, and removed the two empty scratch directories. The first round's `.mypy_cache` in `.worktrees/83-bundle` carries no run id and is ignored by git; it stays until the worktree is removed |
+
+Ticket 83 is `REVIEW_APPROVED` at `89f21d479d8fd89efb4ef2dda5f8acd5b1786621`.
