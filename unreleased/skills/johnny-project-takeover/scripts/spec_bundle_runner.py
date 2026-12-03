@@ -494,12 +494,16 @@ def observe(lock: Path) -> tuple[str | None, int] | None:
 
 
 def make_writable_and_remove(path: Path) -> bool:
+    """Remove a tree the runner made; git's read-only object files get the write bit first (Windows)."""
     for _ in range(10):
         try:
             for folder, directories, files in os.walk(path):
                 for name in [*directories, *files]:
+                    entry = os.path.join(folder, name)
                     try:
-                        os.chmod(os.path.join(folder, name), stat.S_IWRITE | stat.S_IREAD)
+                        mode = os.lstat(entry).st_mode
+                        if not stat.S_ISLNK(mode):  # never follow a link out of the tree
+                            os.chmod(entry, stat.S_IMODE(mode) | stat.S_IWRITE)
                     except OSError:
                         pass
             shutil.rmtree(path)
