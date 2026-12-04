@@ -1,0 +1,2 @@
+doc/handoffs/*/*/bundle/** -text
+.githooks/* text eol=lf

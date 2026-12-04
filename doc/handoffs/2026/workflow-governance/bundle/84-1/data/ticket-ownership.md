@@ -80,6 +80,7 @@ A change to a feature whose ticket is `INTEGRATED` reopens that ticket as a new 
     python ticket_ownership.py map    --repo DIR (--write | --check)
     python ticket_ownership.py lookup --repo DIR --leaf PATH
     python ticket_ownership.py gate   --repo DIR --base REV --candidate REV
+    python ticket_ownership.py pre-push --repo DIR
 
 `--repo` is the repository's work tree. Each option is given once and has a value; `--write` and `--check` take none.
 
@@ -109,15 +110,33 @@ The last line is `OWNERSHIP PASS` (exit 0) when there is no red line, else `OWNE
 
 ### 6.4 Faults and usage
 
-Exit 2, with the reason on standard error, and no `OWNERSHIP`, `MAP` or `LOOKUP` last line: git cannot be started; a git query fails, among them a work tree that is not in a git repository and a revision that names no commit; a blob or a file cannot be read; standard output cannot be written; any unexpected error. A fault is never reported as a red.
+Exit 2, with the reason on standard error, and no `OWNERSHIP`, `MAP`, `LOOKUP` or `PUSH` last line: git cannot be started; a git query fails, among them a work tree that is not in a git repository and a revision that names no commit; a blob or a file cannot be read; standard output cannot be written; the faults of section 6.5; any unexpected error. A fault is never reported as a red.
 
 Exit 3, with nothing on standard output: no command or an unknown command; an option that is missing, unknown, given twice, without its value, or not of its command; an extra argument; `--repo` that is not a directory; a `--leaf` that is not a ticket leaf path or not a file.
 
+### 6.5 pre-push
+
+Judges the refs of one push, from the lines that git writes to the standard input of a pre-push hook. `--repo` is the only option.
+
+Standard input is read whole, as bytes, and decoded as UTF-8, each undecodable byte replaced. It is cut at each LF; a last piece that is empty is dropped, and one CR at the end of a line is removed. Each line is four fields separated by single spaces, `<local ref> <local oid> <remote ref> <remote oid>`, none of them empty, where each oid is 40 or 64 lower-case hex digits and both have the same length. An oid of zeros only names no commit.
+
+Each line, in input order, gives:
+
+1. when its remote ref does not start with refs/heads/ (the whole segment, so refs/heads-old/x is not a branch): `SKIP <remote ref>: not a branch`;
+2. else, when its local oid is zeros (a deletion): `SKIP <remote ref>: deletion`;
+3. else, when its remote oid is zeros (a new branch), its commit has no parent, and `git ls-tree <candidate> -- modules/tickets` lists nothing: `SKIP <remote ref>: no ticket tree`. A tree without that entry holds no ticket leaf and no map, so there is no ownership question; a release's publication branch is such a commit;
+4. else the line is judged. The candidate is the local oid. The base is the remote oid, or, when the remote oid is zeros (a new branch), the first parent of the candidate: the rule of the CI step (section 7). It prints `REF <remote ref> <base> <candidate>`, then every line that `gate` (section 6.3) prints for that base and candidate, its last line `OWNERSHIP PASS` or `OWNERSHIP FAIL (<n>)` included.
+
+A ref is written as a subject is (section 6). The last line is `PUSH PASS <n>`, where `<n>` is the number of judged lines (exit 0), or `PUSH FAIL (<k>)`, where `<k>` is the number of judged lines whose gate printed `OWNERSHIP FAIL` (exit 1). Empty input gives the one line `PUSH PASS 0`.
+
+Nothing is written to standard output before every line is judged. These are faults (exit 2, the reason on standard error, nothing on standard output): a line that is not of the form above, an empty line among them; a base or a candidate that is not a commit of the repository, among them a remote oid that this clone has not fetched (fetch, then push again); a new branch whose commit has no parent and whose tree has an entry under modules/tickets; and every fault of section 6.4. A fault refuses the push; it is never a red or a pass.
+
 ## 7. Where the gate runs
 
-Before a ticket is opened is the right time to look, but no program sees that moment, and a hook before a write is bound to one tool. So the gate is bound to events that happen whichever way the files were written.
+Before a ticket is opened is the right time to look, but no program sees that moment, and a hook before a write is bound to one tool. So the gate is bound to events that happen whichever way the files were written. It runs at three points, the same gate at each.
 
-- **At push.** The CI workflow runs `gate` on every push and pull request, before the tests, from the pull request's base, else from the commit the push moved the branch from, else, for a new branch, from the first parent of `HEAD`. A red fails the job. The remote runs it, so no session can skip it, and it holds on any machine.
+- **On the machine, at push.** The repository carries a git pre-push hook: the file pre-push in the folder .githooks at the top of the repository, a POSIX shell script. It finds a Python 3.11 or later, trying python3, then python, then py -3, and taking the first that runs and reports such a version (on Windows a python3 can exist and fail). It runs `pre-push` (section 6.5) with git's lines and exits with its exit, so git refuses the push unless the exit is 0. When it finds no Python, it writes one line on standard error and the push is refused. The hook is active in a clone only after `git config core.hooksPath .githooks` has been run there once. `git push --no-verify` skips it. So it stops a red before the shared branch moves, where it is set and not skipped.
+- **On the remote, at push.** The CI workflow runs `gate` on every push and pull request, before the tests, from the pull request's base, else from the commit the push moved the branch from, else, for a new branch, from the first parent of `HEAD`. A red fails the job. The remote runs it whatever the machine did, so this is the check that no session can skip; it judges a push after the branch has moved. The skip of a new branch without a ticket tree (section 6.5) belongs to `pre-push` only: the CI step fails on a commit that has no parent, and a branch whose tree holds no workflow file, such as a publication branch, starts no run.
 - **At integration.** The same command runs on the change that integration brings: in a repository that integrates by pushing the integration branch, it is the CI run of that push; in a project that integrates with integrate.py, the gate is one of the checks its `invariant_command` runs in the integration clone, with `--base HEAD^1 --candidate HEAD`, because the merged commit is checked out there with the integration tip as its first parent.
 
 ## 8. Not here

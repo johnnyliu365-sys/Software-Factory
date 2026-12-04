@@ -2,7 +2,7 @@
   "schema_version": 1,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -59,6 +59,12 @@
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
       "row": "Owner decision 2026-12-03 (ticket 84's scope, \"A\")",
       "quote": "A"
+    },
+    {
+      "date": "2026-12-04",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-12-04 (where ticket 84's check binds, \"A\")",
+      "quote": "A"
     }
   ],
   "tests": [
@@ -76,6 +82,11 @@
       "file": "tests/test_ticket_ownership_map.py",
       "sha256": "<AT_DISPATCH>",
       "install_to": "tests/test_ticket_ownership_map.py"
+    },
+    {
+      "file": "tests/test_ticket_ownership_push.py",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": "tests/test_ticket_ownership_push.py"
     }
   ],
   "data": [
@@ -83,6 +94,11 @@
       "file": "data/ticket-ownership.md",
       "sha256": "<AT_DISPATCH>",
       "install_to": "unreleased/skills/johnny-project-takeover/references/ticket-ownership.md"
+    },
+    {
+      "file": "data/pre-push",
+      "sha256": "<AT_DISPATCH>",
+      "install_to": ".githooks/pre-push"
     },
     {
       "file": "data/release-specification-ticketing.old",
@@ -133,6 +149,13 @@
       "old_sha256": "<AT_DISPATCH>",
       "new": "data/ci-readme.new",
       "new_sha256": "<AT_DISPATCH>"
+    },
+    {
+      "target": ".gitattributes",
+      "old": "data/gitattributes.old",
+      "old_sha256": "<AT_DISPATCH>",
+      "new": "data/gitattributes.new",
+      "new_sha256": "<AT_DISPATCH>"
     }
   ],
   "cells": [
@@ -145,6 +168,7 @@
         "pytest",
         "tests/test_ticket_ownership_gate.py",
         "tests/test_ticket_ownership_map.py",
+        "tests/test_ticket_ownership_push.py",
         "tests/test_ci_registered_failures.py",
         "tests/test_acceptance_lifecycle.py",
         "tests/test_plugin_payload_boundary.py",
@@ -200,7 +224,8 @@
         "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py",
         "tests/ticket_ownership_support.py",
         "tests/test_ticket_ownership_gate.py",
-        "tests/test_ticket_ownership_map.py"
+        "tests/test_ticket_ownership_map.py",
+        "tests/test_ticket_ownership_push.py"
       ],
       "cwd": "worktree",
       "expect_exit": 0,
