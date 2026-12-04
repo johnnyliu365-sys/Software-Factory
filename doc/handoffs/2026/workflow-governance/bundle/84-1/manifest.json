@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md",
     "revision": 3
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "9a6f48eaf537e1be5b910518552305d646f31374",
+  "branch": "cp/wave3-84-ownership",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
@@ -70,54 +70,54 @@
   "tests": [
     {
       "file": "tests/ticket_ownership_support.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "883bc01de665a74e412509109949923ad293a9cb4e175bcc9163a679cf7d91bc",
       "install_to": "tests/ticket_ownership_support.py"
     },
     {
       "file": "tests/test_ticket_ownership_gate.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "cb161bc42c2dc09bbd55cb7ee89e34fce09666f47f5b48b078f672b98cb7159b",
       "install_to": "tests/test_ticket_ownership_gate.py"
     },
     {
       "file": "tests/test_ticket_ownership_map.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "d98df1e1cbb5b847154d82869f7a25e1868cc8db427623e7077cf07eeeaf432a",
       "install_to": "tests/test_ticket_ownership_map.py"
     },
     {
       "file": "tests/test_ticket_ownership_push.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "9ae1562168bfa8031a27ff9055b946b01f239ef2900f600c7d378692d27effc6",
       "install_to": "tests/test_ticket_ownership_push.py"
     }
   ],
   "data": [
     {
       "file": "data/ticket-ownership.md",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "755187343c6e68a01d560b1b5678dc33b0c351d5f6ce72b2e8a8af962d3ca5bb",
       "install_to": "unreleased/skills/johnny-project-takeover/references/ticket-ownership.md"
     },
     {
       "file": "data/pre-push",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "7d1c03ec9aeb63f9579b14320094834e8ee6e5442fce71e170695088a259e0ae",
       "install_to": ".githooks/pre-push"
     },
     {
       "file": "data/release-specification-ticketing.old",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "e11d155c4f14ab3e830192675cc1f58fde84fb234ac1aeb58d331b059e0a4ab4",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.old"
     },
     {
       "file": "data/release-specification-ticketing.new",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "b42ccab535f11d9b6e258e792f7ef8e5381a4ddd032645aac9747f97586e2a39",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.new"
     },
     {
       "file": "data/release-codereview.old",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "390facf497b7d449ea7f8cbf884c488e12a4a3a8f63d44e26cc6e173c24616a5",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.old"
     },
     {
       "file": "data/release-codereview.new",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "ee4191da816a9b477bd3f0a32bcce582b7de1e65382f9ea2a03aa2cf803cff91",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.new"
     }
   ],
@@ -125,37 +125,37 @@
     {
       "target": "modules/tickets/TEMPLATE.md",
       "old": "data/template-state.old",
-      "old_sha256": "<AT_DISPATCH>",
+      "old_sha256": "0699fc406ff949af2e2c295185da9e2c1dda969bfa81eb248a9003ee4aa7750c",
       "new": "data/template-state.new",
-      "new_sha256": "<AT_DISPATCH>"
+      "new_sha256": "e2198a056b33dbe72e2996b032878c462009f4b265e5b2bb3c51de24d29903d7"
     },
     {
       "target": "modules/tickets/TEMPLATE.md",
       "old": "data/template-blocks.old",
-      "old_sha256": "<AT_DISPATCH>",
+      "old_sha256": "8d86a0d51b2f9ea6e83a99de6ce7a5ee28a947a6115577f5f5504838637d6fe4",
       "new": "data/template-blocks.new",
-      "new_sha256": "<AT_DISPATCH>"
+      "new_sha256": "04837e1433a2f038fc8a81a2c6f8167d41e629f771cce1459e6cfd86cf8ec12a"
     },
     {
       "target": ".github/workflows/ci.yml",
       "old": "data/ci-yml.old",
-      "old_sha256": "<AT_DISPATCH>",
+      "old_sha256": "6dbce0ff2c0a4acadc70624d588af396bd4f200bae88b531c95a7dc548aa6d6c",
       "new": "data/ci-yml.new",
-      "new_sha256": "<AT_DISPATCH>"
+      "new_sha256": "3e2fae137c6287f12a2a253cca7b77fd7b028d8235bb6262043275e84c3336a1"
     },
     {
       "target": "ci/README.md",
       "old": "data/ci-readme.old",
-      "old_sha256": "<AT_DISPATCH>",
+      "old_sha256": "16dedc7af77f24290cdd386b156e9922b042b1a9b652a4be513f8cd16e36fdf7",
       "new": "data/ci-readme.new",
-      "new_sha256": "<AT_DISPATCH>"
+      "new_sha256": "e02cef03e607d935d072b67cee365674612a40e5174cd544c032af5d3f69874c"
     },
     {
       "target": ".gitattributes",
       "old": "data/gitattributes.old",
-      "old_sha256": "<AT_DISPATCH>",
+      "old_sha256": "9b4e6576f6268f584fd6ecbd81664a6837398ca1b9c76a543d2ea2219eec49ca",
       "new": "data/gitattributes.new",
-      "new_sha256": "<AT_DISPATCH>"
+      "new_sha256": "7bb8579bfa7b38f048cdc143578a088038999a54dee2ec80759948e44bd4b089"
     }
   ],
   "cells": [
