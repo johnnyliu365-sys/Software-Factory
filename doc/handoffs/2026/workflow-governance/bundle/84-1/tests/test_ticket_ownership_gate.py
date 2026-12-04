@@ -238,6 +238,28 @@ def test_the_candidates_are_recomputed_and_not_taken_from_the_block(tmp_path: Pa
     assert_red(result.lines, result.code, f"CANDIDATE_MISSING {DELTA}: modules/tickets/feat/06-zeta.md")
 
 
+def test_a_leaf_added_before_the_last_commit_of_the_range_is_judged(tmp_path: Path) -> None:
+    """The whole range from the base is judged, not only the candidate's last commit."""
+    repo, base = base_repo(tmp_path / "r")
+    text = leaf("04 delta", boundary("modify = src/alpha.py"), ownership("delta report"))
+    add_and_map(repo, DELTA, text, "no lookup")
+    write(repo, "src/alpha.py", "print('alpha two')\n")
+    candidate = commit_all(repo, "code only")
+    result = gate(repo, base, candidate)
+    assert_red(result.lines, result.code, f"LOOKUP_MISSING {DELTA}: no johnny-ownership-lookup block")
+
+
+def test_the_candidates_come_from_the_leaves_and_not_from_a_stale_map(tmp_path: Path) -> None:
+    """A base whose map was not rebuilt still gives every overlapping leaf as a candidate."""
+    repo, _ = base_repo(tmp_path / "r")
+    zeta = "modules/tickets/feat/06-zeta.md"
+    write(repo, zeta, leaf("06 zeta", boundary("modify = docs/guide.md"), ownership("zeta"), lookup(REASON_BETA)))
+    stale_base = commit_all(repo, "zeta without the map")
+    candidate = add_and_map(repo, DELTA, delta_text(REASON_ALPHA, REASON_BETA), "delta, map rebuilt")
+    result = gate(repo, stale_base, candidate)
+    assert_red(result.lines, result.code, f"CANDIDATE_MISSING {DELTA}: {zeta}")
+
+
 def test_the_other_tickets_are_read_at_the_base_and_not_at_the_candidate(tmp_path: Path) -> None:
     """Narrowing an owner's boundary in the same diff does not remove it from the candidates."""
     repo, base = base_repo(tmp_path / "r")
@@ -252,13 +274,15 @@ def test_the_other_tickets_are_read_at_the_base_and_not_at_the_candidate(tmp_pat
     assert f"CANDIDATE_MISSING {DELTA}: {ALPHA}" in result.lines
 
 
-def test_a_deleted_leaf_is_refused(tmp_path: Path) -> None:
+def test_a_deleted_leaf_is_not_judged(tmp_path: Path) -> None:
+    """Whether a leaf may be deleted is the boundary gate's question (its `delete` entries), not this gate's."""
     repo, base = base_repo(tmp_path / "r")
     git(repo, "rm", "-q", GAMMA)
     write_map(repo)
     candidate = commit_all(repo, "gamma deleted")
     result = gate(repo, base, candidate)
-    assert_red(result.lines, result.code, f"LEAF_DELETED {GAMMA}")
+    assert result.code == 0, result.stdout + result.stderr
+    assert result.lines == ["OWNERSHIP PASS"]
 
 
 def test_a_renamed_leaf_is_a_deletion_and_a_new_leaf(tmp_path: Path) -> None:
@@ -269,8 +293,11 @@ def test_a_renamed_leaf_is_a_deletion_and_a_new_leaf(tmp_path: Path) -> None:
     candidate = commit_all(repo, "beta renamed")
     result = gate(repo, base, candidate)
     assert result.code == 1, result.stdout + result.stderr
-    assert f"LEAF_DELETED {BETA}" in result.lines
-    assert f"LOOKUP_MISSING {renamed}: no johnny-ownership-lookup block" in result.lines
+    assert result.lines == [
+        f"OWNERSHIP_MISSING {renamed}: no johnny-ownership block",
+        f"LOOKUP_MISSING {renamed}: no johnny-ownership-lookup block",
+        "OWNERSHIP FAIL (2)",
+    ]
 
 
 def test_a_leaf_turned_into_a_symbolic_link_is_refused(tmp_path: Path) -> None:

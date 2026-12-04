@@ -55,6 +55,18 @@ Run id `RR84-1`, model `claude-opus-5-5`, effort high. Rule-only review before d
 2. **The map's "pin".** T22 (1) says the map is pinned like an index. The draft rebuilds the map at every push and refuses it when it differs, with no separate fingerprint. A (recommended): that is enough (S84R-06 records this reading). B: also give the map a fingerprint in the index pins, as the other indexes have; that is a small extra step at every ticket change.
 3. **A new branch with several commits.** The local check judges only the last commit of a brand-new branch. A ticket file added earlier on that branch is caught when the branch joins the shared branch, not when it is first pushed. A (recommended): accept and state it (S84R-02). B: a later ticket judges a new branch from everything the remote does not have yet. That is more code, and it would change this ticket's tests.
 
+## The owner's answers, and revision03
+
+The control plane put the three questions to the owner in Chinese, each with its options, a recommendation and the effects. The wording is in `REQ-20261120-044`, the row of 2026-12-04 on this review. The owner answered "1A 2A 3A" (2026-12-04; order item 0m): the gate does not judge a deleted leaf; the map is pinned by recomputation and gets no stored digest; the limit of a new branch is accepted and stated.
+
+Revision03 applies the reviewer's texts word for word.
+
+- **The leaf, the reference and `data/ci-readme.new`.** A script read each old and new text block from the reviewer's section and replaced it; each old text occurred exactly once. The four texts the reviewer gave as insertions were placed where it said: three M1 lines and one bullet of "What the owner will see". For S84R-03 the main fix is applied, by answer "1A", and its alternative is not.
+- **The tests.** The reviewer's own script (`RR84-1_mktests.py`) was run on the bundle's `test_ticket_ownership_gate.py` and `test_ticket_ownership_push.py`: three tests added (S84R-01 two, S84R-10 one) and two changed (S84R-03). 135 cases (132 before).
+- **Changes of the control plane's own:** the Agent Context binding row says revision03, the manifest's `ticket.revision` is 3, and the leaf's 對應規格 ID row names order item 0m.
+- **Checked by the control plane after the change**, in disposable clones of `2269b52f`: the three test files collect 135 and fail 135 (128 `the script does not exist`, 5 `the hook does not exist`, 1 `the hook is not in the index`, 1 `eol: unspecified`); `mypy --strict --python-version 3.11` is clean on the four files; with a filled manifest and the digest on the state row, `spec_bundle_lint.py` gives `LINT PASS`; the runner's `check` and `install` exit 0; after `git update-index --add --chmod=+x .githooks/pre-push` the hook is `100755` with `text: set` and `eol: lf`; and these pass, one at a time: `test_ci_registered_failures.py` (39), `test_acceptance_lifecycle.py` (69), `test_governance_consistency.py` (79), `test_state_file_templates.py` (72), `test_plugin_payload_boundary.py` (56), `test_tracked_path_length.py` (19), `test_ticket_status_pipeline.py` (24).
+- **No further review round** under the strict tier (L-19). The read-back to the owner is next, then the freeze of the bundle and the dispatch.
+
 ## Residue (the reviewer's list; not findings)
 
 - The brief named line 145 of the requirement for the owner's finding of 2026-11-27. At `9670241a` that line is the row of 2026-11-26; the finding is line 146, which I read.

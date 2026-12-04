@@ -96,6 +96,21 @@ def test_a_moved_branch_with_a_leaf_without_its_lookup_block_is_refused(tmp_path
     ]
 
 
+def test_a_moved_branch_is_judged_over_every_commit_since_the_remote_commit(tmp_path: Path) -> None:
+    repo, base = base_repo(tmp_path / "r")
+    leaf_without_lookup(repo)
+    write(repo, "src/alpha.py", "print('alpha two')\n")
+    candidate = commit_all(repo, "code only")
+    result = pre_push(repo, f"refs/heads/main {candidate} refs/heads/main {base}\n")
+    assert result.code == 1, result.stdout + result.stderr
+    assert result.lines == [
+        f"REF refs/heads/main {base} {candidate}",
+        lookup_missing(),
+        "OWNERSHIP FAIL (1)",
+        "PUSH FAIL (1)",
+    ]
+
+
 def test_a_new_branch_is_judged_from_the_first_parent_of_its_commit(tmp_path: Path) -> None:
     repo, _ = base_repo(tmp_path / "r")
     parent = leaf_without_lookup(repo)
