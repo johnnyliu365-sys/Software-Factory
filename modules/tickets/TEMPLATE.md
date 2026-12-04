@@ -29,6 +29,8 @@ Two deliberate deviations from the target grammar in `template/modules/tickets/T
 - the digest is kept after `INTEGRATED` (owner decision 2026-11-19 "A"), where the target drops it;
 - the receipt path stays in the Agent Context binding row, not in the 狀態 row.
 
+**Reopening.** A change to a feature whose ticket is `INTEGRATED` reopens that ticket as a new closure revision; it does not open a new ticket. The rule, the 狀態 row of a reopened ticket and what happens to its digest token are in section 5 of `unreleased/skills/johnny-project-takeover/references/ticket-ownership.md` (at the next release, `skills/johnny-project-takeover/references/ticket-ownership.md`). The rule holds for this repository's tickets from ticket 84's integration. `CodeReview.md` §4 item 5 and the records paragraph of `skills/johnny-project-takeover/references/specification-ticketing.md` take it at the next release, by the exact edits in `doc/handoffs/2026/workflow-governance/release-edits/84/`. Until then, a follow-up ticket that either of them names, for a feature an `INTEGRATED` ticket owns, is that ticket's reopening.
+
 ## 邊界宣告（機器可讀，整合前由閘門讀取）
 
 `library/local_orchestration/document_mutation_gate.py` 在變更整合進 `main` 之前
@@ -62,6 +64,20 @@ forbid = <明確禁止的路徑；比上面三欄優先，且比對時不分大�
 
 改名同時算一次刪除與一次新增，兩邊都要授權；symlink 與 submodule 進不了閘門，因為
 它們指向的東西閘門看不到也框不住。
+
+### 歸屬宣告與歸屬查核（機器可讀，推送與整合時由閘門讀取）
+
+`unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py` reads the two blocks below. Their grammar, the map built from them and the gate are in sections 2 to 4 and 6 of the reference named in the **Reopening** paragraph above. A new leaf carries both blocks, and so does a leaf whose `johnny-boundary` or `johnny-ownership` block changes. The paths a ticket owns are its `johnny-boundary` block; the blocks below do not repeat them. After writing or changing a block, run `ticket_ownership.py lookup --repo . --leaf <leaf>` until it passes, then `ticket_ownership.py map --repo . --write`, and commit the map with the leaf.
+
+```johnny-ownership
+# 每行一個這張票擁有的功能名稱。
+feature = <功能名稱>
+```
+
+```johnny-ownership-lookup
+# lookup 印出的每一個 CANDIDATE 各寫一行，不多不少；沒有候選時區塊留空。
+candidate = <候選票的 leaf 路徑> | <為什麼它不擁有這件工作>
+```
 
 ## 使用者拍板與可觀察結果
 

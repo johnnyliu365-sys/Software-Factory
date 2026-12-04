@@ -1,0 +1,2975 @@
+{
+  "features": {
+    "ownership-lookup-gate": [
+      "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "reopening-an-integrated-ticket": [
+      "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "repository-pre-push-hook": [
+      "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "ticket-ownership-map": [
+      "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ]
+  },
+  "schema": 1,
+  "tickets": [
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/01-route-instruction-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/02a-shared-context-lifecycle-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/02b-agent-context-lease-invalidation-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/02c1-artifact-tree-resolution-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/02c2-requirement-retirement-archive-lineage.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/02c2a-requirement-lineage-source-gate-closure.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/02c3-bounded-library-selection.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/03-model-role-readiness-wake.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/09a-managed-artifact-planning-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/managed_artifact_planning.py",
+        "library/workflow_router/target_document_contracts.py",
+        "modules/element/python/adaptive-project-orchestration/09a-managed-artifact-planning/",
+        "tests/test_managed_artifact_planning.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/09b-managed-artifact-transaction.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/target_document_management.py",
+        "library/workflow_router/target_document_contracts.py",
+        "modules/element/python/adaptive-project-orchestration/09b-managed-artifact-transaction/",
+        "tests/test_managed_artifact_transaction.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/09b1-recoverable-managed-artifact-contracts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/target_document_contracts.py",
+        "modules/element/python/adaptive-project-orchestration/09b1-recoverable-managed-artifact-contracts/",
+        "tests/test_managed_artifact_recovery_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/09b2-recoverable-managed-artifact-writer.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/target_document_management.py",
+        "modules/element/python/adaptive-project-orchestration/09b2-recoverable-managed-artifact-writer/",
+        "tests/test_recoverable_managed_artifact_writer.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/cap-host-effect-grant-01-host-external-effect-gateway-capability.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "modules/element/python/adaptive-project-orchestration/cap-host-effect-grant-01-host-external-effect-gateway-capability/",
+        "tests/test_host_external_effect_grant_capability.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/cap-remote-authority-01-remote-authority-commit-capability.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "modules/element/python/adaptive-project-orchestration/cap-remote-authority-01-remote-authority-commit-capability/",
+        "tests/test_remote_authority_commit_capability.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/cap-rww6-01-atomic-conditional-replace-capability.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "modules/element/python/adaptive-project-orchestration/cap-rww6-01-atomic-conditional-replace-capability/",
+        "tests/test_atomic_conditional_replace_capability.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/project-isolation/r06-project-isolation-upstream-decision.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/adaptive-project-orchestration/project-isolation/r07a-host-capability-readback-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/__init__.py",
+        "library/local_orchestration/codex_host_capability_readback.py",
+        "library/workflow_router/__init__.py",
+        "library/workflow_router/host_gateway_contracts.py",
+        "tests/test_codex_host_capability_readback.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/antigravity-distribution/a1-antigravity-plugin-surface.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/autonomous-collaboration-audit/01-topology-dispatch-lanes.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/autonomous-collaboration-audit/02-guarded-integration-audit.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/autonomous-collaboration-audit/03-plugin-policy-and-response.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/autonomous-collaboration-audit/04-reviewer-only-orchestration-authority.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/01-claude-code-plugin.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/02-the-plugin-ships-the-whole-development-repository.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "skills/apply-reusable-modules/SKILL.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "tests/test_plugin_payload_boundary.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/03-the-pin-and-the-tree-are-unrelated.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "library/local_orchestration/plugin_publication.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/04-the-pin-is-not-bound-to-reachability.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "library/local_orchestration/plugin_publication.py",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/05-reachability-measures-the-wrong-thing.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "library/local_orchestration/plugin_publication.py",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/06-publication-repository-closure.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "library/local_orchestration/claude_plugin_cache_closure.py",
+        "library/local_orchestration/publication_repository_closure.py",
+        "tests/test_claude_plugin_cache_closure.py",
+        "tests/test_publication_repository_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/07-publication-promotion-compare-and-swap.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "library/local_orchestration/publication_promotion.py",
+        "tests/test_publication_promotion.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/08-isolated-publication-live-cutover.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "README.md",
+        "tests/test_claude_plugin_cache_closure.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_publication_repository_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/09-pin-carrier-closure-normalization.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/plugin_publication.py",
+        "library/local_orchestration/publication_repository_closure.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_publication_repository_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/10-installed-cache-symbolic-remote-head.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/claude_plugin_cache_closure.py",
+        "tests/test_claude_plugin_cache_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/11-level-one-payload-topology.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/plugin.json",
+        "AGENTS.md",
+        "library/catalog/workflow-control/README.md",
+        "library/local_orchestration/plugin_publication.py",
+        "skills/johnny-project-takeover/SKILL.md",
+        "tests/test_plugin_payload_boundary.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/12-version-specific-publication-tag-closure.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/publication_repository_closure.py",
+        "tests/test_publication_repository_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/13-installed-cache-quoted-paths.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/claude_plugin_cache_closure.py",
+        "tests/test_claude_plugin_cache_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/14-synchronous-dispatch-guidance-release.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "README.md",
+        "skills/johnny-project-takeover/references/implementation-authority.md",
+        "skills/johnny-project-takeover/references/router-control.md",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/15-codex-native-same-lifetime-dispatch-release.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "README.md",
+        "commands/johnny-project-takeover.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "skills/johnny-project-takeover/references/codex-native-same-lifetime-delegation.md",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/16-installed-cache-version-specific-tags.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/claude_plugin_cache_closure.py",
+        "library/local_orchestration/publication_repository_closure.py",
+        "tests/test_claude_plugin_cache_closure.py",
+        "tests/test_publication_repository_closure.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/claude-code-plugin-distribution/17-codex-v0414-fresh-release-readmission.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "README.md",
+        "commands/johnny-project-takeover.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "skills/johnny-project-takeover/references/codex-native-same-lifetime-delegation.md",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/01-metadata-only-telemetry.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/02-opaque-johnny-owned-storage-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/03-measure-what-routing-actually-saves.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/context_load_report.py",
+        "tests/test_context_load_report.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/04-revision-03-telemetry-architecture-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/05-opaque-storage-port-contracts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/",
+        "modules/element/python/context-load-telemetry/05-opaque-storage-port-contracts/",
+        "tests/test_telemetry_storage_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/06-johnny-owned-storage-adapter.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/",
+        "library/local_orchestration/telemetry_storage/composition.py",
+        "library/local_orchestration/telemetry_storage/johnny_owned_adapter.py",
+        "modules/element/python/context-load-telemetry/06-johnny-owned-storage-adapter/",
+        "tests/test_telemetry_storage_adapter.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/07-lock-bound-storage-contracts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/__init__.py",
+        "library/local_orchestration/telemetry_storage/contracts.py",
+        "modules/element/python/context-load-telemetry/07-lock-bound-storage-contracts/",
+        "tests/test_telemetry_storage_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/08-classified-nonblocking-file-lock.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/file_lock.py",
+        "library/功能集群/python/exclusive_file_lock/README.md",
+        "modules/element/python/context-load-telemetry/08-classified-nonblocking-file-lock/",
+        "tests/test_file_lock.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/09-local-telemetry-storage-lock-port.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/local_lock_adapter.py",
+        "modules/element/python/context-load-telemetry/09-local-telemetry-storage-lock-port/",
+        "tests/test_telemetry_storage_lock_adapter.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/10-private-ownership-ledger-cas.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/ownership_ledger.py",
+        "modules/element/python/context-load-telemetry/10-private-ownership-ledger-cas/",
+        "tests/test_telemetry_ownership_ledger.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/11-per-stream-ownership-ledger-readiness.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/ownership_ledger.py",
+        "modules/element/python/context-load-telemetry/11-per-stream-ownership-ledger-readiness/",
+        "tests/test_telemetry_ownership_ledger.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/12-lock-bound-transaction-adapter.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/johnny_owned_adapter.py",
+        "modules/element/python/context-load-telemetry/12-lock-bound-transaction-adapter/",
+        "tests/test_johnny_owned_telemetry_storage_adapter.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/13-private-storage-composition-binding.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/telemetry_storage/composition.py",
+        "modules/element/python/context-load-telemetry/13-private-storage-composition-binding/",
+        "tests/test_telemetry_storage_composition.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/context-load-telemetry/14-router-owned-provisioning-delegation-contracts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/telemetry_provisioning_contracts.py",
+        "modules/element/python/context-load-telemetry/14-router-owned-provisioning-delegation-contracts/",
+        "tests/test_telemetry_provisioning_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/controlled-verification/cve-d9-review-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/__init__.py",
+        "library/workflow_router/contracts.py",
+        "library/workflow_router/profile.py",
+        "library/workflow_router/review_admission.py",
+        "library/workflow_router/router.py",
+        "library/workflow_router/test_engineer_contracts.py",
+        "tests/test_review_admission.py",
+        "tests/test_router_review_admission.py",
+        "tests/test_test_engineer_contracts.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/event-runner-binding/e10-handoff-driven-wake.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/event-runner-binding/e11-agent-wake-channel.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/event-runner-binding/e12-wake-command-discovery.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/event-runner-binding/e13-runner-subscribe-cli.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/event-runner-binding/e14-claude-branch-wake-command.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/live-install-binding/l10-release-pin-guard.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/live-install-binding/l11-one-click-console-stream-observability.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "johnny-install.cmd",
+        "library/local_orchestration/refusal_guidance.py",
+        "tests/test_one_click_installer.py",
+        "tests/test_refusal_guidance.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/live-install-binding/l9-one-click-wrapper.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/01-owned-install-lifecycle.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/02-metadata-runtime-and-guarded-git.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/03-reversible-agent-host-lifecycle.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04-windows-setup-and-uninstaller-package.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04a-payload-manifest-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04b-inno-installer-build-source.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04c-version-one-candidate-freeze.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04d-staging-warm-backup.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04e-disposable-windows-environment-qualification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04f-windows-release-build.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04g-disposable-windows-install-verification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04h-disposable-windows-uninstall-verification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/04i-version-one-artifact-freeze.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05-codex-cli-host-adapter.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05a-codex-cli-preflight-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b-codex-cli-transactional-registration.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b1-codex-registration-contracts-and-journal.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b2-codex-command-attempt-classification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b3-codex-exhaustive-compensation.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b3a-codex-safe-port-capability.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b3b-codex-compensation-reducer.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b3b1-codex-plan-identity-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b3c-codex-compensation-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4-codex-registration-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4a-codex-registration-port-capability.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4a1-codex-plugin-identity-authority.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b-codex-registration-transaction.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b1-codex-registration-reducer.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2-codex-registration-transaction-coordinator.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2a-codex-registration-transaction-authority.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2b-codex-registration-forward-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2b1-codex-registration-terminal-claim-authority.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2b2-codex-registration-compensation-context.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2c-codex-registration-proof-settlement.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2d-codex-registration-compensation-settlement.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e-codex-registration-lifecycle-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e0-codex-oracle-logical-installed-path.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e1-codex-oracle-identity-binding.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e2-codex-registration-oracle-adapter.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e2a-codex-oracle-version-observation.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e2b-codex-registration-no-effect-failure.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e3-codex-compensation-oracle-adapter.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e3a-codex-compensation-port-finite-failure.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e3b-codex-oracle-owned-absence-preservation.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e3c-codex-compensation-request-revalidation.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e3d-codex-oracle-response-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e4-codex-registration-success-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e5-codex-registration-compensation-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e6-codex-registration-isolation-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e6a-codex-foreign-state-isolation-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e6b-codex-target-project-isolation-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05b4b2e6p-codex-compensation-acceptance-entrypoint.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c-codex-cli-receipt-removal.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c1-codex-receipt-removal-request.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2-codex-receipt-removal-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2a-codex-compensation-observation-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2b-codex-receipt-removal-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2c1-codex-oracle-installed-path-presence.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2c2-codex-compensation-adapter-path-truth.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2c2a-codex-installed-path-proof-truth-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c2c3-codex-oracle-marketplace-source-truth.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05c3-codex-receipt-removal-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s-codex-lifecycle-contract-staging.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s1-disposable-environment-core.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s1r-project-owned-disposable-runtime-root.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s1r1-temp-checkout-portability-evidence.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s2-bounded-child-process-runner.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s3-codex-protocol-fixture.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/05s4-codex-lifecycle-oracle.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06a-codex-role-profile-capability-proof.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06b-codex-role-profile-owned-lifecycle.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06c-reviewer-role-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06g0-restricted-session-transport-proof.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06g0p-role-probe-result-contract.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06g1-reviewer-gateway-authority.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06g2-restricted-profile-gateway-lifecycle.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06g3-reviewer-gateway-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/06g4-role-isolation-acceptance.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/cap-msix-01-package-lifecycle-primitives.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/cap-msix-02-build-input-qualification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/env-msix-01-disposable-hyper-v.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/env-msix-02-temporary-evaluation-activation.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/env-msix-03-sdk-archive-verification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/env-msix-04-sdk-native-qualification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/local-orchestration-installer/env-msix-05-clean-python-packaging.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/module-application-skill/01-module-catalog-skill.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/owner-visibility/v1-owner-status-surface.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/owner-visibility/v2-s1-done-goes-grey.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/owner-visibility/v2-s2-two-quiet-states.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/owner-visibility/v2-s3-open-stage-signal.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/ticket_status_template.py",
+        "tests/test_ticket_status_template.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/owner-visibility/v2-s4-naming.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/ticket_status_pipeline.py",
+        "library/local_orchestration/ticket_status_template.py",
+        "modules/tickets/owner-visibility/v2-document-sample.json",
+        "modules/tickets/owner-visibility/v2-s4-naming.md",
+        "modules/tickets/owner-visibility/v2-ticket-status-surface.md",
+        "tests/test_ticket_status_pipeline.py",
+        "tests/test_ticket_status_publish.py",
+        "tests/test_ticket_status_template.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/owner-visibility/v2-ticket-status-surface.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-adoption-quality/hda-01-host-dispatch-admission-hook.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-adoption-quality/uix-01-codesign-contracts-lifecycle.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/ui_codesign_contracts.py",
+        "modules/element/python/plugin-adoption-quality/uix-01-codesign-contracts-lifecycle/",
+        "tests/test_ui_codesign_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-adoption-quality/uix-02-reference-renderer-evidence-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/ui_reference_renderer_admission.py",
+        "modules/element/python/plugin-adoption-quality/uix-02-reference-renderer-evidence-admission/",
+        "tests/test_ui_reference_renderer_admission.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-adoption-quality/wa-01-activation-host-gate-contracts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/project_adoption_contracts.py",
+        "modules/element/python/plugin-adoption-quality/wa-01-activation-host-gate-contracts/",
+        "tests/test_project_adoption_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-adoption-quality/wa-02-project-activation-host-effect-adapter.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/project_adoption_effect_adapter.py",
+        "modules/element/python/plugin-adoption-quality/wa-02-project-activation-host-effect-adapter/",
+        "tests/test_project_adoption_effect_adapter.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-adoption-quality/wa-02b-target-activation-behavioral-hook.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/01-private-git-plugin.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/02-runtime-dependency-lock.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/03-payload-manifest.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/04-profile-cli-preflight.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/05-project-runner-registry.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/06-receipt-git-subscription.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/07-senior-review-queue.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/08-host-wake-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/09-deterministic-bundle.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/10-router-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/11-install-transaction.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/12-uninstall-transaction.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-distribution/13-telemetry-report.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/plugin-release-telemetry/01-package-current-skill.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/private-router-saas/01-private-router-metadata-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/01-authority-contract-and-lifecycle.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/project_authority/__init__.py",
+        "library/local_orchestration/project_authority/contracts.py",
+        "library/local_orchestration/project_authority/integration.py",
+        "tests/test_project_authority_contracts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/02-direct-remote-observation.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/project_authority/__init__.py",
+        "library/local_orchestration/project_authority/observation.py",
+        "tests/test_project_authority_observation.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/03-gate-push-readback-composition.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/project_authority/__init__.py",
+        "library/local_orchestration/project_authority/integration.py",
+        "tests/test_project_authority_contracts.py",
+        "tests/test_project_authority_finalization.py",
+        "tests/test_project_authority_observation.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/04-high-collaboration-evidence.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/project_authority/__init__.py",
+        "library/local_orchestration/project_authority/collaboration.py",
+        "tests/test_project_authority_collaboration.py",
+        "tests/test_project_authority_finalization.py",
+        "tests/test_project_authority_observation.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/05-profile-and-bridge-alignment.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/test_project_authority_contracts.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/06-live-provider-repository-qualification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/07-governance-reference-release.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "library/workflow_router/profile.py",
+        "skills/johnny-project-takeover/references/implementation-authority.md",
+        "skills/johnny-project-takeover/references/router-control.md",
+        "tests/test_plugin_publication.py",
+        "tests/test_workflow_router.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/project-authority-integration/08-cluster-closure.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/receipt-bound-role-supervision/R03-01A-durable-live-dispatch-metadata-boundary.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/01-library-root-and-readmes.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/02-python-nlp-contracts.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/03-python-nlp-rule-parsers.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/04-python-nlp-provider-boundaries.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/05-python-payment-contracts-ledger.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/06-python-payment-provider-reconciliation.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/07-python-reliability-core.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/08-python-line-transport-identity.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/09-python-event-timeline-audit.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/10-python-engagement-rules.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/11-kotlin-offline-geo-resolution.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/12-csharp-card-rules-engine.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/reusable-module-library/13-csharp-camouflage-state.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/review-assurance/01-adversarial-review-and-deployment-readiness-policy.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "CodeReview.md",
+        "library/workflow_router/profile.py",
+        "skills/johnny-project-takeover/SKILL.md",
+        "skills/johnny-project-takeover/references/adversarial-review.md",
+        "skills/johnny-project-takeover/references/delivery-profile.md",
+        "skills/johnny-project-takeover/references/model-role-routing.md",
+        "skills/johnny-project-takeover/references/review-checks.md",
+        "tests/test_adversarial_review_policy.py",
+        "tests/test_workflow_router.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/router-framework/01-poc-router-core.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/01-enforce-continuation-and-handoff.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/02-repo-contained-worktree-layout.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/03-suite-order-fragility.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/04-skill-implies-a-runtime-that-may-not-exist.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/05-a-blocked-rename-leaves-an-orphan.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/06-mklink-output-decoded-as-utf8.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/test_disposable_environment_core.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/07-live-tickets-to-template.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/08-document-mutation-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/09-junction-helper-decodes-as-utf8.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/test_bounded_child_process_runner.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/10-lease-family-second-intermittent.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/staging/environment_core/",
+        "tests/test_codex_lifecycle_oracle.py",
+        "tests/test_codex_receipt_removal_acceptance.py",
+        "tests/test_disposable_environment_core.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/11-readiness-check-probes-path.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/SKILL.md",
+        "tests/test_workflow_router.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/12-foreign-state-leases-taken-before-try.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/test_bounded_child_process_runner.py",
+        "tests/test_codex_registration_foreign_state_isolation_acceptance.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/13-pytest-is-declared-nowhere.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "requirements-dev.txt",
+        "tests/test_runtime_dependency_lock.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/14-non-ascii-path-turns-24-cells-red.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/test_antigravity_wake_command.py",
+        "tests/test_claude_wake_command.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/15-gitignore-does-not-cover-in-tree-venv.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".gitignore",
+        "tests/test_repository_hygiene.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/16-invariant-violation-reported-as-storage-failure.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/work_queue.py",
+        "library/local_orchestration/worker_assignment.py",
+        "tests/test_work_queue.py",
+        "tests/test_worker_assignment.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/17-reviewer-mutation-must-enter-by-another-door.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/workflow_router/profile.py",
+        "skills/johnny-project-takeover/references/review-checks.md",
+        "tests/test_workflow_router.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/18-scrub-before-publication.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".agents/",
+        "CONTEXT.md",
+        "README.md",
+        "doc/",
+        "library/",
+        "modules/",
+        "skills/",
+        "tests/"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/19-the-gate-has-never-judged-the-control-plane.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/control_plane_mutation.py",
+        "tests/test_control_plane_mutation.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/20-the-lock-is-the-only-thing-keeping-us-off-posix.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/file_lock.py",
+        "tests/test_file_lock.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/21-commit-trigger-is-windows-only-and-must-say-so.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/event_runner.py",
+        "library/local_orchestration/windows_native_git_ref.py",
+        "tests/test_event_runner_cli.py",
+        "tests/test_ref_watch_capability.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/22-a-refusal-must-carry-its-own-way-out.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "install.ps1",
+        "library/local_orchestration/refusal_guidance.py",
+        "tests/test_one_click_installer.py",
+        "tests/test_refusal_guidance.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/23-a-blocking-lock-that-gives-up-loses-work.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/file_lock.py",
+        "library/local_orchestration/work_queue.py",
+        "library/local_orchestration/worker_assignment.py",
+        "tests/test_file_lock.py",
+        "tests/test_work_queue.py",
+        "tests/test_worker_assignment.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/47-gates-first-governance-rewrite.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "AGENTS.md",
+        "CodeReview.md",
+        "Workflow.md",
+        "doc/HARNESS-CHANGELOG.md",
+        "doc/README.md",
+        "doc/requirements/active/2026/workflow-governance/README.md",
+        "doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md",
+        "doc/reviews/workflow-governance/47-gates-first-governance-rewrite-code-review.md",
+        "doc/reviews/workflow-governance/evidence/47/",
+        "doc/runbooks/dispatch-model-profile.md",
+        "doc/runbooks/handover-2026-08-22-plugin-distribution.md",
+        "library/workflow_router/profile.py",
+        "modules/spec/",
+        "modules/spec/review-assurance.md",
+        "modules/spec/workflow-governance.md",
+        "modules/tickets/workflow-governance/47-gates-first-governance-rewrite.md",
+        "modules/tickets/workflow-governance/48-port-gate-scripts.md",
+        "modules/tickets/workflow-governance/49-wording-drift-and-vendor-names.md",
+        "modules/tickets/workflow-governance/README.md",
+        "skills/johnny-project-takeover/",
+        "skills/johnny-project-takeover/SKILL.md",
+        "skills/johnny-project-takeover/references/adversarial-review.md",
+        "skills/johnny-project-takeover/references/codex-native-same-lifetime-delegation.md",
+        "skills/johnny-project-takeover/references/delivery-profile.md",
+        "skills/johnny-project-takeover/references/model-role-routing.md",
+        "skills/johnny-project-takeover/references/router-control.md",
+        "template/README.md",
+        "template/modules/tickets/README.TEMPLATE.md",
+        "tests/test_adversarial_review_policy.py",
+        "tests/test_workflow_router.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/48-port-gate-scripts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/plugin.json",
+        "doc/reviews/workflow-governance/48-port-gate-scripts-code-review.md",
+        "doc/reviews/workflow-governance/evidence/48/",
+        "modules/tickets/workflow-governance/48-port-gate-scripts.md",
+        "modules/tickets/workflow-governance/README.md",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/dispatch_lint.py",
+        "skills/johnny-project-takeover/scripts/index_pins.py",
+        "skills/johnny-project-takeover/scripts/receipt_fence_check.py",
+        "tests/test_gate_dispatch_lint.py",
+        "tests/test_gate_index_pins.py",
+        "tests/test_gate_receipt_fence_check.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/49-wording-drift-and-vendor-names.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md",
+        "doc/reviews/workflow-governance/49-wording-drift-and-vendor-names-code-review.md",
+        "doc/reviews/workflow-governance/evidence/49/",
+        "modules/spec/workflow-governance.md",
+        "modules/tickets/workflow-governance/47-gates-first-governance-rewrite.md",
+        "modules/tickets/workflow-governance/48-port-gate-scripts.md",
+        "modules/tickets/workflow-governance/49-wording-drift-and-vendor-names.md",
+        "modules/tickets/workflow-governance/README.md"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/50-merge-queue-integration.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/integrate.py",
+        "tests/test_integrate.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/51-evidence-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/evidence_gate.py",
+        "tests/test_gate_evidence.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/52-requirement-snapshot.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/requirement_snapshot.py",
+        "tests/test_gate_requirement_snapshot.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/53-contract-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/contract_gate.py",
+        "tests/test_gate_contract.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/54-coverage-map-guard.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/coverage_map.py",
+        "tests/test_gate_coverage_map.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/55-preflight-gate.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/preflight.py",
+        "tests/test_gate_preflight.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/56-tool-repair-guard.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/repair_guard.py",
+        "tests/test_gate_repair_guard.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/57-state-file-templates.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".gitattributes",
+        "template/README.md",
+        "template/doc/handoffs/governance/MERGE-QUEUE.TEMPLATE.json",
+        "template/doc/handoffs/governance/RECEIPT.TEMPLATE.md",
+        "template/doc/handoffs/governance/integration.TEMPLATE.json",
+        "template/modules/tickets/TEMPLATE.md",
+        "tests/test_state_file_templates.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/58-governance-hardening-row13.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "Workflow.md",
+        "doc/runbooks/",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/index_pins.py",
+        "skills/johnny-project-takeover/scripts/receipt_fence_check.py",
+        "tests/test_gate_index_pins.py",
+        "tests/test_gate_receipt_fence_check.py",
+        "tests/test_governance_consistency.py"
+      ]
+    },
+    {
+      "boundary": "UNPARSABLE",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/59-ci-linux-windows.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/60-gate-hardening-carried.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/contract_gate.py",
+        "skills/johnny-project-takeover/scripts/coverage_map.py",
+        "skills/johnny-project-takeover/scripts/evidence_gate.py",
+        "skills/johnny-project-takeover/scripts/preflight.py",
+        "skills/johnny-project-takeover/scripts/repair_guard.py",
+        "skills/johnny-project-takeover/scripts/requirement_snapshot.py",
+        "tests/test_gate_contract.py",
+        "tests/test_gate_coverage_map.py",
+        "tests/test_gate_evidence.py",
+        "tests/test_gate_preflight.py",
+        "tests/test_gate_repair_guard.py",
+        "tests/test_gate_requirement_snapshot.py"
+      ]
+    },
+    {
+      "boundary": "UNPARSABLE",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/61-wave2-end-to-end.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/62-registered-known-failures.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "tests/test_atomic_conditional_replace_capability.py",
+        "tests/test_file_lock.py",
+        "tests/test_guarded_integration_corrections.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_refusal_guidance.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/63-short-name-containment.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "library/local_orchestration/path_containment.py",
+        "tests/test_path_containment_short_names.py",
+        "tests/test_plugin_distribution_bundle.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/64-integrate-hook-tests-posix.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "tests/test_integrate.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/65-retire-engine-and-private-router.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "library/local_orchestration/",
+        "library/local_orchestration/johnny_router_cli.py",
+        "library/local_orchestration/johnny_router_composition.py",
+        "library/local_orchestration/telemetry_storage/__init__.py",
+        "library/local_orchestration/telemetry_storage/composition.py",
+        "library/local_orchestration/telemetry_storage/contracts.py",
+        "library/local_orchestration/telemetry_storage/johnny_owned_adapter.py",
+        "library/local_orchestration/telemetry_storage/local_lock_adapter.py",
+        "library/local_orchestration/telemetry_storage/ownership_ledger.py",
+        "library/workflow_router/",
+        "library/workflow_router/collaboration.py",
+        "library/workflow_router/context_load_report.py",
+        "library/workflow_router/graph.py",
+        "library/workflow_router/guarded_integration.py",
+        "library/workflow_router/integrations.py",
+        "library/workflow_router/model_role_readiness.py",
+        "library/workflow_router/policy_response.py",
+        "library/workflow_router/private_router.py",
+        "library/workflow_router/profile.py",
+        "library/workflow_router/review_admission.py",
+        "library/workflow_router/router.py",
+        "library/workflow_router/telemetry.py",
+        "library/workflow_router/telemetry_cli.py",
+        "library/workflow_router/telemetry_provisioning_contracts.py",
+        "library/workflow_router/temporal_runtime.py",
+        "library/workflow_router/wayfinder_gap.py",
+        "requirements-dev.txt",
+        "tests/",
+        "tests/test_autonomous_collaboration.py",
+        "tests/test_context_load_report.py",
+        "tests/test_guarded_integration_audit.py",
+        "tests/test_guarded_integration_corrections.py",
+        "tests/test_johnny_owned_telemetry_storage_adapter.py",
+        "tests/test_plugin_distribution_cli.py",
+        "tests/test_plugin_distribution_profile.py",
+        "tests/test_plugin_distribution_router_composition.py",
+        "tests/test_plugin_distribution_telemetry_report.py",
+        "tests/test_plugin_distribution_vita_qualification.py",
+        "tests/test_plugin_policy_and_response.py",
+        "tests/test_private_router_metadata_gate.py",
+        "tests/test_review_admission.py",
+        "tests/test_router_review_admission.py",
+        "tests/test_telemetry_ownership_ledger.py",
+        "tests/test_telemetry_provisioning_contracts.py",
+        "tests/test_telemetry_storage_composition.py",
+        "tests/test_telemetry_storage_contracts.py",
+        "tests/test_telemetry_storage_lock_adapter.py",
+        "tests/test_wayfinder_gap.py",
+        "tests/test_wayfinder_info_gap.py",
+        "tests/test_workflow_model_role_readiness.py",
+        "tests/test_workflow_router.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/66-retire-bridge.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "library/local_orchestration/",
+        "library/local_orchestration/antigravity_wake_command.py",
+        "library/local_orchestration/claude_wake_command.py",
+        "library/local_orchestration/codex_thread_dispatch.py",
+        "library/local_orchestration/codex_thread_host_binding.py",
+        "library/local_orchestration/command_role_wake_port.py",
+        "library/local_orchestration/commit_trigger_intake.py",
+        "library/local_orchestration/deadline_capability.py",
+        "library/local_orchestration/dispatch_authority.py",
+        "library/local_orchestration/dispatch_cli.py",
+        "library/local_orchestration/dispatch_session.py",
+        "library/local_orchestration/event_runner.py",
+        "library/local_orchestration/event_runner_main.py",
+        "library/local_orchestration/executor_routing.py",
+        "library/local_orchestration/file_lock.py",
+        "library/local_orchestration/git_handoff_event_adapter.py",
+        "library/local_orchestration/issuance_scoped_boundary.py",
+        "library/local_orchestration/live_dispatch_metadata_boundary.py",
+        "library/local_orchestration/live_dispatch_metadata_store.py",
+        "library/local_orchestration/one_shot_deadline.py",
+        "library/local_orchestration/project_runner_registry.py",
+        "library/local_orchestration/project_subscription_runtime.py",
+        "library/local_orchestration/receipt_bound_supervision.py",
+        "library/local_orchestration/review_cli.py",
+        "library/local_orchestration/review_return.py",
+        "library/local_orchestration/review_return_boundary.py",
+        "library/local_orchestration/review_return_consumption.py",
+        "library/local_orchestration/role_wake_composition.py",
+        "library/local_orchestration/runner_cli.py",
+        "library/local_orchestration/runner_lifecycle_port.py",
+        "library/local_orchestration/runner_receipt_seeding.py",
+        "library/local_orchestration/senior_review_inbox.py",
+        "library/local_orchestration/senior_review_inbox_state.py",
+        "library/local_orchestration/subscription_builder.py",
+        "library/local_orchestration/wake_candidate_inbox.py",
+        "library/local_orchestration/wake_capability.py",
+        "library/local_orchestration/wake_scoped_boundary.py",
+        "library/local_orchestration/windows_native_git_ref.py",
+        "library/local_orchestration/windows_senior_review_inbox_store.py",
+        "library/local_orchestration/windows_supervision_composition.py",
+        "library/local_orchestration/work_queue.py",
+        "library/local_orchestration/worker_assignment.py",
+        "library/local_orchestration/worktree_containment.py",
+        "library/workflow_router/",
+        "library/workflow_router/deadline_contracts.py",
+        "library/workflow_router/execution_replacement.py",
+        "library/workflow_router/git_handoff_contracts.py",
+        "library/workflow_router/live_dispatch_contracts.py",
+        "library/workflow_router/review_inbox_contracts.py",
+        "library/workflow_router/role_wake_contracts.py",
+        "library/workflow_router/supervision_policy.py",
+        "library/workflow_router/supervision_runtime_contracts.py",
+        "library/workflow_router/thread_dispatch_contracts.py",
+        "library/workflow_router/thread_host_contracts.py",
+        "requirements-dev.txt",
+        "tests/",
+        "tests/test_antigravity_wake_command.py",
+        "tests/test_claude_wake_command.py",
+        "tests/test_codex_thread_dispatch.py",
+        "tests/test_codex_thread_host_binding.py",
+        "tests/test_commit_trigger_intake.py",
+        "tests/test_dispatch_authority.py",
+        "tests/test_dispatch_session.py",
+        "tests/test_event_runner_cli.py",
+        "tests/test_event_runner_qualification.py",
+        "tests/test_execution_replacement.py",
+        "tests/test_executor_routing.py",
+        "tests/test_file_lock.py",
+        "tests/test_git_handoff_event_adapter.py",
+        "tests/test_live_dispatch_metadata_boundary.py",
+        "tests/test_live_dispatch_metadata_store.py",
+        "tests/test_one_shot_deadline.py",
+        "tests/test_parallel_worker_dispatch.py",
+        "tests/test_plugin_distribution_git_subscription.py",
+        "tests/test_plugin_distribution_runner_registry.py",
+        "tests/test_receipt_bound_supervision.py",
+        "tests/test_ref_watch_capability.py",
+        "tests/test_review_return.py",
+        "tests/test_review_return_concurrency.py",
+        "tests/test_review_return_consumption.py",
+        "tests/test_role_wake_composition.py",
+        "tests/test_runner_receipt_seeding.py",
+        "tests/test_senior_review_inbox.py",
+        "tests/test_single_handoff_review_submission.py",
+        "tests/test_subscription_builder.py",
+        "tests/test_supervision_policy.py",
+        "tests/test_wake_delivery.py",
+        "tests/test_whole_chain_qualification.py",
+        "tests/test_windows_native_git_ref_notification.py",
+        "tests/test_work_queue.py",
+        "tests/test_worker_assignment.py",
+        "tests/test_worktree_containment.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/67-governance-document-sweep.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".agents/plugins/johnny-ai-skill/rules/worktree-containment.md",
+        "AGENTS.md",
+        "CodeReview.md",
+        "README.md",
+        "Workflow.md",
+        "commands/johnny-project-takeover.md",
+        "doc/adr/ADR-20260824-019-provider-usage-telemetry-evidence.md",
+        "doc/runbooks/dispatch-model-profile.md",
+        "doc/runbooks/e7_owner_smoke.py",
+        "library/MODULE_CATALOG.md",
+        "library/catalog/capabilities/README.md",
+        "library/catalog/workflow-control/README.md",
+        "library/workflow_router/README.md",
+        "library/功能集群/python/exclusive_file_lock/README.md",
+        "library/功能集群/python/exclusive_file_lock/__init__.py",
+        "library/功能集群/python/exclusive_file_lock/file_lock.py",
+        "library/功能集群/python/path_containment/README.md",
+        "modules/spec/workflow-governance.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "skills/johnny-project-takeover/references/",
+        "template/README.md",
+        "tests/test_adversarial_review_policy.py",
+        "tests/test_antigravity_registration.py",
+        "tests/test_exclusive_file_lock.py",
+        "tests/test_governance_consistency.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/68-archive-router-specs-and-adrs.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "CONTEXT.md",
+        "ProjectSchedule.md",
+        "doc/adr/ADR-20260804-001-private-router-saas.md",
+        "doc/adr/ADR-20260805-002-autonomous-collaboration-control-plane.md",
+        "doc/adr/ADR-20260808-003-local-orchestration-installer.md",
+        "doc/adr/ADR-20260814-010-reviewer-owned-orchestration-gateway.md",
+        "doc/adr/ADR-20260814-011-tiered-model-router-lifecycle.md",
+        "doc/adr/ADR-20260815-012-receipt-bound-event-driven-completion-supervision.md",
+        "doc/adr/ADR-20260823-014-cross-lifetime-handoff-bridge.md",
+        "doc/adr/ADR-20260823-016-codex-cli-cross-lifetime-wake-bridge.md",
+        "doc/adr/ADR-20260827-029-host-bootstrap-router-provisioning-and-composition.md",
+        "doc/adr/README.md",
+        "doc/archive/README.md",
+        "doc/archive/specs/",
+        "doc/requirements/active/",
+        "modules/spec/README.md",
+        "modules/spec/autonomous-collaboration-audit.md",
+        "modules/spec/context-load-telemetry.md",
+        "modules/spec/executor-routing.md",
+        "modules/spec/plugin-release-telemetry.md",
+        "modules/spec/private-router-saas.md",
+        "modules/spec/receipt-bound-role-supervision.md",
+        "modules/spec/router-framework.md",
+        "skills/johnny-project-takeover/references/requirement-lineage.md",
+        "tests/test_governance_consistency.py",
+        "tests/test_plugin_payload_boundary.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/69-token-use-per-seat.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "doc/runbooks/dispatch-model-profile.md",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/evidence_gate.py",
+        "skills/johnny-project-takeover/scripts/usage_report.py",
+        "template/README.md",
+        "template/doc/handoffs/governance/RECEIPT.TEMPLATE.md",
+        "template/doc/handoffs/governance/usage-expectation.TEMPLATE.json",
+        "tests/test_gate_evidence.py",
+        "tests/test_state_file_templates.py",
+        "tests/test_usage_report.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/70-wave2-template-and-hygiene.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "template/README.md",
+        "template/doc/handoffs/governance/RECEIPT.TEMPLATE.md",
+        "template/modules/tickets/TEMPLATE.md",
+        "tests/test_state_file_templates.py",
+        "tests/test_tracked_path_length.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/71-publication-0-5.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "NOTICE",
+        "README.md",
+        "ci/registered-failures.json",
+        "doc/HARNESS-CHANGELOG.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/72-dispatch-lint-one-action-per-line.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/dispatch_lint.py",
+        "tests/test_gate_dispatch_lint.py",
+        "tests/test_wave2_end_to_end.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/73-review-rounds-and-rework-cause.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "CodeReview.md",
+        "doc/reviews/workflow-governance/",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/rework_report.py",
+        "tests/test_rework_report.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/74-wave3-rule-texts.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "CodeReview.md",
+        "Workflow.md",
+        "skills/johnny-project-takeover/references/implementation-authority.md",
+        "skills/johnny-project-takeover/references/router-control.md",
+        "skills/johnny-project-takeover/references/specification-ticketing.md",
+        "tests/test_governance_rule_texts.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/75-own-tickets-follow-the-harness.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "modules/tickets/TEMPLATE.md",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/dispatch_lint.py",
+        "tests/test_gate_dispatch_lint.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/76-seat-model-and-effort-bound.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "doc/handoffs/2026/workflow-governance/usage-expectation.json",
+        "doc/runbooks/dispatch-model-profile.md",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/dispatch_lint.py",
+        "skills/johnny-project-takeover/scripts/evidence_gate.py",
+        "skills/johnny-project-takeover/scripts/usage_report.py",
+        "template/README.md",
+        "template/doc/handoffs/governance/RECEIPT.TEMPLATE.md",
+        "template/doc/handoffs/governance/usage-expectation.TEMPLATE.json",
+        "tests/test_gate_dispatch_lint.py",
+        "tests/test_gate_evidence.py",
+        "tests/test_state_file_templates.py",
+        "tests/test_usage_report.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/77-acceptance-0-5-0.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".github/workflows/acceptance.yml",
+        "ci/acceptance/README.md",
+        "ci/acceptance/lifecycle.py",
+        "doc/reviews/workflow-governance/77-acceptance-0-5-0-record.md",
+        "tests/test_acceptance_lifecycle.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/78-retire-level2-live-install.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".codex-plugin/plugin.json",
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "doc/HARNESS-CHANGELOG.md",
+        "install.ps1",
+        "johnny-install.cmd",
+        "johnny-router.ps1",
+        "library/local_orchestration/bootstrap_install.py",
+        "library/local_orchestration/johnny_live_cli.py",
+        "library/local_orchestration/johnny_live_install.py",
+        "library/local_orchestration/johnny_root_layout.py",
+        "library/local_orchestration/johnny_router_contracts.py",
+        "library/local_orchestration/johnny_router_entry.py",
+        "library/local_orchestration/live_uninstall_composition.py",
+        "library/local_orchestration/payload_effect_ports.py",
+        "library/local_orchestration/plugin_bundle_builder.py",
+        "library/local_orchestration/plugin_install_transaction.py",
+        "library/local_orchestration/plugin_uninstall_transaction.py",
+        "library/local_orchestration/refusal_guidance.py",
+        "library/local_orchestration/registration_readback_port.py",
+        "library/local_orchestration/release_pin_guard.py",
+        "library/local_orchestration/runtime_dependency_lock.py",
+        "library/local_orchestration/venv_effect_port.py",
+        "library/local_orchestration/verifying_venv_port.py",
+        "library/local_orchestration/windows_package_manifest.py",
+        "modules/tickets/plugin-distribution/14-scripted-vita-qualification.md",
+        "modules/tickets/plugin-distribution/15-real-role-vita-smoke.md",
+        "modules/tickets/plugin-distribution/README.md",
+        "requirements-dev.txt",
+        "requirements-runtime.lock",
+        "tests/staging/plugin_distribution_vita/__init__.py",
+        "tests/staging/plugin_distribution_vita/harness.py",
+        "tests/test_live_cli_retired_families.py",
+        "tests/test_live_install_bootstrap.py",
+        "tests/test_live_install_qualification.py",
+        "tests/test_live_install_root.py",
+        "tests/test_live_payload_ports.py",
+        "tests/test_live_registration_readback.py",
+        "tests/test_live_uninstall_composition.py",
+        "tests/test_live_venv_port.py",
+        "tests/test_one_click_installer.py",
+        "tests/test_plugin_distribution_bundle.py",
+        "tests/test_plugin_distribution_dependency_lock.py",
+        "tests/test_plugin_distribution_install_transaction.py",
+        "tests/test_plugin_distribution_payload_manifest.py",
+        "tests/test_plugin_distribution_uninstall_transaction.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_refusal_guidance.py",
+        "tests/test_release_pin_guard.py",
+        "tests/test_review_correction_regressions.py",
+        "tests/test_runtime_dependency_lock.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/78b-retire-older-installer-line.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "doc/HARNESS-CHANGELOG.md",
+        "library/local_orchestration/README.md",
+        "library/local_orchestration/__init__.py",
+        "library/local_orchestration/codex_cli_adapter.py",
+        "library/local_orchestration/codex_command_attempts.py",
+        "library/local_orchestration/codex_compensation_composition.py",
+        "library/local_orchestration/codex_compensation_port.py",
+        "library/local_orchestration/codex_compensation_reducer.py",
+        "library/local_orchestration/codex_receipt_removal_composition.py",
+        "library/local_orchestration/codex_receipt_removal_request.py",
+        "library/local_orchestration/codex_registration_compensation_settlement.py",
+        "library/local_orchestration/codex_registration_contracts.py",
+        "library/local_orchestration/codex_registration_forward.py",
+        "library/local_orchestration/codex_registration_port.py",
+        "library/local_orchestration/codex_registration_proof_settlement.py",
+        "library/local_orchestration/codex_registration_reducer.py",
+        "library/local_orchestration/codex_registration_settlement_authority.py",
+        "library/local_orchestration/codex_registration_transaction.py",
+        "library/local_orchestration/fakes.py",
+        "library/local_orchestration/guarded_git.py",
+        "library/local_orchestration/host_contracts.py",
+        "library/local_orchestration/host_fakes.py",
+        "library/local_orchestration/host_lifecycle.py",
+        "library/local_orchestration/installation.py",
+        "library/local_orchestration/ports.py",
+        "library/local_orchestration/project_registry.py",
+        "library/local_orchestration/runtime.py",
+        "modules/tickets/local-orchestration-installer/06g0p-role-probe-result-contract.md",
+        "modules/tickets/local-orchestration-installer/README.md",
+        "tests/staging/codex_agent_profiles/__init__.py",
+        "tests/staging/codex_agent_profiles/capability_probe.py",
+        "tests/staging/codex_agent_profiles/contracts.py",
+        "tests/staging/codex_lifecycle_oracle/__init__.py",
+        "tests/staging/codex_lifecycle_oracle/compensation_adapter.py",
+        "tests/staging/codex_lifecycle_oracle/contracts.py",
+        "tests/staging/codex_lifecycle_oracle/identity_binding.py",
+        "tests/staging/codex_lifecycle_oracle/oracle.py",
+        "tests/staging/codex_lifecycle_oracle/oracle_child.py",
+        "tests/staging/codex_lifecycle_oracle/protocol_runner.py",
+        "tests/staging/codex_lifecycle_oracle/receipt_removal_acceptance.py",
+        "tests/staging/codex_lifecycle_oracle/registration_adapter.py",
+        "tests/staging/codex_lifecycle_oracle/registration_compensation_acceptance.py",
+        "tests/staging/codex_lifecycle_oracle/registration_success_acceptance.py",
+        "tests/staging/codex_lifecycle_oracle/response_admission.py",
+        "tests/staging/codex_protocol/__init__.py",
+        "tests/staging/codex_protocol/contracts.py",
+        "tests/staging/codex_protocol/fixture.py",
+        "tests/staging/codex_protocol/fixture_child.py",
+        "tests/staging/environment_core/__init__.py",
+        "tests/staging/environment_core/contracts.py",
+        "tests/staging/environment_core/environment.py",
+        "tests/staging/process_runner/__init__.py",
+        "tests/staging/process_runner/contracts.py",
+        "tests/staging/process_runner/fixture_child.py",
+        "tests/staging/process_runner/runner.py",
+        "tests/test_bounded_child_process_runner.py",
+        "tests/test_codex_agent_profile_capability.py",
+        "tests/test_codex_cli_preflight.py",
+        "tests/test_codex_command_attempts.py",
+        "tests/test_codex_compensation_composition.py",
+        "tests/test_codex_compensation_oracle_adapter.py",
+        "tests/test_codex_compensation_port.py",
+        "tests/test_codex_compensation_reducer.py",
+        "tests/test_codex_lifecycle_oracle.py",
+        "tests/test_codex_oracle_identity_binding.py",
+        "tests/test_codex_oracle_response_admission.py",
+        "tests/test_codex_protocol_fixture.py",
+        "tests/test_codex_receipt_removal_acceptance.py",
+        "tests/test_codex_receipt_removal_composition.py",
+        "tests/test_codex_receipt_removal_request.py",
+        "tests/test_codex_registration_compensation_acceptance.py",
+        "tests/test_codex_registration_compensation_settlement.py",
+        "tests/test_codex_registration_contracts.py",
+        "tests/test_codex_registration_foreign_state_isolation_acceptance.py",
+        "tests/test_codex_registration_forward.py",
+        "tests/test_codex_registration_oracle_adapter.py",
+        "tests/test_codex_registration_port.py",
+        "tests/test_codex_registration_proof_settlement.py",
+        "tests/test_codex_registration_reducer.py",
+        "tests/test_codex_registration_settlement_authority.py",
+        "tests/test_codex_registration_success_acceptance.py",
+        "tests/test_codex_registration_target_project_isolation_acceptance.py",
+        "tests/test_codex_registration_transaction.py",
+        "tests/test_disposable_environment_core.py",
+        "tests/test_metadata_runtime_and_guarded_git.py",
+        "tests/test_owned_install_lifecycle.py",
+        "tests/test_reversible_agent_host_lifecycle.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/78c-archive-retired-install-lines.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "CONTEXT.md",
+        "ProjectSchedule.md",
+        "ci/README.md",
+        "doc/adr/ADR-20260811-004-safe-codex-compensation-boundary.md",
+        "doc/adr/ADR-20260812-005-codex-registration-transaction-boundary.md",
+        "doc/adr/ADR-20260812-006-version-one-staging-and-package-convergence.md",
+        "doc/adr/ADR-20260905-038-msix-delivery-boundary.md",
+        "doc/adr/README.md",
+        "doc/archive/specs/2026/README.md",
+        "doc/archive/specs/2026/local-orchestration-installer.md",
+        "doc/archive/specs/2026/plugin-distribution.md",
+        "doc/context/README.md",
+        "doc/context/local-orchestration-installer/README.md",
+        "doc/requirements/active/2026/distribution/REQ-20260802-004.md",
+        "doc/requirements/active/2026/local-installer/REQ-20260808-011.md",
+        "doc/requirements/active/2026/local-installer/REQ-20260905-050.md",
+        "doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md",
+        "modules/spec/README.md",
+        "modules/spec/local-orchestration-installer.md",
+        "modules/spec/plugin-distribution.md",
+        "modules/tickets/live-install-binding/README.md",
+        "modules/tickets/local-orchestration-installer/04a-payload-manifest-contract.md",
+        "modules/tickets/local-orchestration-installer/04c-version-one-candidate-freeze.md",
+        "modules/tickets/local-orchestration-installer/04d-staging-warm-backup.md",
+        "modules/tickets/local-orchestration-installer/04e-disposable-windows-environment-qualification.md",
+        "modules/tickets/local-orchestration-installer/04f-windows-release-build.md",
+        "modules/tickets/local-orchestration-installer/04g-disposable-windows-install-verification.md",
+        "modules/tickets/local-orchestration-installer/04h-disposable-windows-uninstall-verification.md",
+        "modules/tickets/local-orchestration-installer/04i-version-one-artifact-freeze.md",
+        "modules/tickets/local-orchestration-installer/05b4b2b-codex-registration-forward-composition.md",
+        "modules/tickets/local-orchestration-installer/05c2c3-codex-oracle-marketplace-source-truth.md",
+        "modules/tickets/local-orchestration-installer/06g0-restricted-session-transport-proof.md",
+        "modules/tickets/local-orchestration-installer/06g1-reviewer-gateway-authority.md",
+        "modules/tickets/local-orchestration-installer/06g2-restricted-profile-gateway-lifecycle.md",
+        "modules/tickets/local-orchestration-installer/06g3-reviewer-gateway-composition.md",
+        "modules/tickets/local-orchestration-installer/06g4-role-isolation-acceptance.md",
+        "modules/tickets/local-orchestration-installer/README.md",
+        "modules/tickets/local-orchestration-installer/cap-msix-01-package-lifecycle-primitives.md",
+        "modules/tickets/local-orchestration-installer/cap-msix-02-build-input-qualification.md",
+        "modules/tickets/local-orchestration-installer/env-msix-01-disposable-hyper-v.md",
+        "modules/tickets/local-orchestration-installer/env-msix-02-temporary-evaluation-activation.md",
+        "modules/tickets/local-orchestration-installer/env-msix-03-sdk-archive-verification.md",
+        "modules/tickets/local-orchestration-installer/env-msix-04-sdk-native-qualification.md",
+        "modules/tickets/local-orchestration-installer/env-msix-05-clean-python-packaging.md",
+        "modules/tickets/plugin-distribution/README.md",
+        "modules/tickets/workflow-governance/06-mklink-output-decoded-as-utf8.md",
+        "modules/tickets/workflow-governance/09-junction-helper-decodes-as-utf8.md",
+        "tests/test_governance_consistency.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/79-read-only-lookup-goes-to-the-leaf.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "AGENTS.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "tests/test_entry_read_only_lookup.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/80-lookup-through-the-index.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "AGENTS.md",
+        "ci/registered-failures.json",
+        "doc/HARNESS-CHANGELOG.md",
+        "tests/test_entry_read_only_lookup.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/81-old-and-new-do-not-fight.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "AGENTS.md",
+        "README.md",
+        "ci/registered-failures.json",
+        "doc/HARNESS-CHANGELOG.md",
+        "doc/runbooks/release.md",
+        "skills/johnny-project-takeover/SKILL.md",
+        "tests/test_entry_read_only_lookup.py",
+        "tests/test_plugin_payload_boundary.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/82-session-hook-points-to-the-index.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "AGENTS.md",
+        "README.md",
+        "ci/registered-failures.json",
+        "doc/HARNESS-CHANGELOG.md",
+        "hooks/hooks.json",
+        "tests/test_entry_read_only_lookup.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_session_hook.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".gitattributes",
+        "tests/spec_bundle_support.py",
+        "tests/test_spec_bundle_boundary_parity.py",
+        "tests/test_spec_bundle_lint.py",
+        "tests/test_spec_bundle_runner.py",
+        "tests/test_spec_bundle_unit.py",
+        "unreleased/README.md",
+        "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md",
+        "unreleased/skills/johnny-project-takeover/references/spec-bundle.md",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "ownership-lookup-gate",
+        "reopening-an-integrated-ticket",
+        "repository-pre-push-hook",
+        "ticket-ownership-map"
+      ],
+      "leaf": "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md",
+      "ownership": "DECLARED",
+      "paths": [
+        ".gitattributes",
+        ".githooks/pre-push",
+        ".github/workflows/ci.yml",
+        "ci/README.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.old",
+        "modules/tickets/TEMPLATE.md",
+        "modules/tickets/ownership-map.json",
+        "tests/test_ticket_ownership_gate.py",
+        "tests/test_ticket_ownership_map.py",
+        "tests/test_ticket_ownership_push.py",
+        "tests/test_ticket_ownership_unit.py",
+        "tests/ticket_ownership_support.py",
+        "unreleased/skills/johnny-project-takeover/references/ticket-ownership.md",
+        "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p1-parallel-worker-dispatch.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p2-worker-assignment-binding.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/worker_assignment.py",
+        "tests/test_worker_assignment.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p3-work-queue.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/work_queue.py",
+        "tests/test_work_queue.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p4-wire-the-router-in.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/dispatch_session.py",
+        "tests/test_dispatch_session.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p5-redispatch-after-compensation.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/dispatch_authority.py",
+        "library/local_orchestration/dispatch_session.py",
+        "library/local_orchestration/live_dispatch_metadata_boundary.py",
+        "library/local_orchestration/worker_assignment.py",
+        "tests/test_dispatch_authority.py",
+        "tests/test_dispatch_session.py",
+        "tests/test_live_dispatch_metadata_boundary.py",
+        "tests/test_worker_assignment.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p6-live-functional-verification.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "doc/runbooks/live-verification-047.md"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p7-commit-event-reaches-no-queue.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/commit_trigger_intake.py",
+        "library/local_orchestration/event_runner.py",
+        "tests/test_commit_trigger_intake.py",
+        "tests/test_event_runner.py",
+        "tests/test_event_runner_cli.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p8-provider-neutral-executor-routing.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/executor_routing.py",
+        "tests/test_executor_routing.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p8-routing-is-data-not-a-runbook.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        "library/local_orchestration/executor_routing.py",
+        "tests/test_executor_routing.py"
+      ]
+    },
+    {
+      "boundary": "UNPARSABLE",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p8r-provider-neutral-executor-routing-r03.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/p8r-provider-neutral-executor-routing-r04.md",
+      "ownership": "UNDECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        "library/local_orchestration/executor_routing.py",
+        "tests/test_executor_routing.py"
+      ]
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/w1-dispatch-authority-admission.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/w2-reviewer-return-path.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/w3-router-return-consumption.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/w4-whole-chain-qualification.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    },
+    {
+      "boundary": "UNDECLARED",
+      "features": [],
+      "leaf": "modules/tickets/workstation-dispatch/w5-cross-process-exactly-once.md",
+      "ownership": "UNDECLARED",
+      "paths": []
+    }
+  ]
+}
