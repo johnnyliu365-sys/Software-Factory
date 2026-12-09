@@ -14,6 +14,7 @@ grammar keeps one home. Exit codes: 0 pass, 1 red, 2 tool fault, 3 usage error. 
 from __future__ import annotations
 
 import fnmatch
+import importlib
 import json
 import os
 import re
@@ -24,11 +25,10 @@ import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
-# With -I the script's own folder is not on sys.path; the runner's boundary reading lives beside this file.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import spec_bundle_runner as runner  # noqa: E402
+if TYPE_CHECKING:
+    import spec_bundle_runner as runner
 
 MAP_PATH: Final[str] = "modules/tickets/ownership-map.json"
 TICKET_TREE: Final[str] = "modules/tickets"
@@ -72,6 +72,22 @@ class UsageError(Exception):
 
 class BlockUnparsable(ValueError):
     """An ownership or ownership-lookup block that is there but does not parse."""
+
+
+def load_runner() -> None:
+    """Import the boundary reading that sits beside this file as `runner`; a runner that cannot be imported is a fault.
+
+    With -I the script's own folder is not on sys.path, so it is put there. This runs inside main's handlers,
+    so an absent or broken sibling exits 2 with the reason on standard error, never a traceback that exits 1.
+    """
+    folder = str(Path(__file__).resolve().parent)
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    try:
+        module = importlib.import_module("spec_bundle_runner")
+    except (Exception, SystemExit) as error:  # a runner that raises, or exits, at import is not a runner
+        raise ToolFault(f"spec_bundle_runner.py beside this script cannot be imported: {error!r}") from error
+    globals()["runner"] = module
 
 
 # ------------------------------------------------------------------------------------- small helpers
@@ -156,7 +172,7 @@ def git(repo: Path, *args: str, stdin: bytes | None = None) -> bytes:
 
 def resolve_commit(repo: Path, revision: str) -> str:
     if revision.startswith("-"):
-        raise UsageError(f"a revision cannot start with a dash: {revision!r}")
+        raise ToolFault(f"a revision cannot start with a dash, so it names no commit: {revision!r}")
     return decode(git(repo, "rev-parse", "--verify", "--quiet", f"{revision}^{{commit}}")).strip()
 
 
@@ -226,7 +242,19 @@ class DiffEntry:
 
 
 def diff_entries(repo: Path, base: str, candidate: str) -> list[DiffEntry]:
-    output = git(repo, "diff", "--raw", "-z", "--no-renames", "--no-abbrev", base, candidate, "--", TICKET_TREE)
+    output = git(
+        repo,
+        "diff",
+        "--raw",
+        "-z",
+        "--no-renames",
+        "--no-abbrev",
+        "--ignore-submodules=none",
+        base,
+        candidate,
+        "--",
+        TICKET_TREE,
+    )
     parts = output.split(b"\0")
     entries: list[DiffEntry] = []
     index = 0
@@ -716,9 +744,17 @@ def parse_arguments(argv: Sequence[str]) -> tuple[str, dict[str, str], set[str]]
     return command, values, given
 
 
+def require_top_of_work_tree(repo: Path) -> None:
+    """The pathspecs of the git queries are relative to --repo, so a subdirectory would judge nothing and pass."""
+    prefix = decode(git(repo, "rev-parse", "--show-prefix")).strip()
+    if prefix:
+        raise ToolFault(f"--repo is not the top of its work tree (it is {prefix!r} below it): {str(repo)!r}")
+
+
 def run(argv: Sequence[str]) -> int:
     command, values, given = parse_arguments(argv)
     repo = Path(values["--repo"])
+    require_top_of_work_tree(repo)
     if command == "map":
         return command_map(repo, "--write" in given)
     if command == "lookup":
@@ -737,6 +773,7 @@ def run(argv: Sequence[str]) -> int:
 
 def main(argv: Sequence[str]) -> int:
     try:
+        load_runner()
         return run(argv)
     except UsageError as error:
         print(__doc__.split("\n\n")[1] if __doc__ else "", file=sys.stderr)
