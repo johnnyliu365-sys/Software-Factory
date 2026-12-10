@@ -49,6 +49,28 @@ Run it from the repository root.
 | skills/johnny-project-takeover/scripts/rework_report.py | 06667834c7098ba3702cc7da8740ff5336a9ea1d | ef79b719f94958e94a04b76e1d0b145c704b2c88ea37865061695513ea477179 |
 | skills/johnny-project-takeover/scripts/integrate.py | 64010e6e88bc6af176f113e86fea615b36ed0b05 | 125573d541c812597c0249d823b8b841f48b67fd283b610f655402a8c288f199 |
 
+## 2026-12-10 stage summary (pointers only)
+
+This section stands above the summary of 2026-11-27, which is kept for history. Every owner decision since then is quoted verbatim in REQ-044 (order items 0e to 0p and the rows of "Owner decisions"). Read them, not this summary.
+
+**State at the end of 2026-12-10**
+- **Wave 4 so far:** tickets 78, 78b, 78c, 83 and 84 are `INTEGRATED` (row `integration`, sections "Ticket 78" to "Ticket 84"). Ticket 84 revision03 (`234ba568`) is merged at `47cb9246`; its code-review record is `doc/reviews/workflow-governance/84-change-goes-to-the-owning-ticket-code-review.md` (two rounds: `CHANGES_REQUESTED`, then `APPROVED`).
+- **The ownership gate binds in CI.** From `47cb9246` on, every push to any branch runs the step "Ownership gate of ticket 84": a new leaf, or a leaf whose boundary grows, needs its ownership-lookup block, and `modules/tickets/ownership-map.json` must be fresh. Before a push that changes a leaf, run `map --repo . --check` with `unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py`, and `map --repo . --write` when it exits 1.
+- **H1 is open.** The hook `.githooks/pre-push` is a file of the repository that no clone runs until the owner runs `git config core.hooksPath .githooks` in this checkout (given as a runnable block on 2026-12-10). Then the control plane reads the setting back and tries the refused `--dry-run` push of the leaf's H1 step. Read `git config --get core.hooksPath` first on resume.
+- **Order after ticket 84** (REQ-044, "Order"): ticket 85; the seat-cost rules ticket (T19 levers (1), (7), (8), with order items 0o and 0p); T23 stage 1; the installer of T9; T2 with T4 (f); the Claude listing; the Codex listing. Ticket 75's wording follows ticket 84 ("3B"). Ticket 83 is reopened for its carried rows (order item 0k). Ticket 84 is reopened for the push hook's second check and the notes of its code review (order item 0n).
+
+**Open with the owner** (ask before acting)
+1. H1, above.
+2. Where the reopened ticket 84 stands among the later tickets (order item 0n says it is not decided). The behaviour of a host hook that times out is measured on this host before that revision is drafted.
+3. The correction review's note on a bare repository given as `--repo` was reported to the owner on 2026-12-10 and is carried to the reopened ticket 84 (REQ-044, "Carried from wave 3", row "ticket 84 code review (notes)"). No binding reaches the case.
+
+**Practice kept**
+- The control plane's commit trailer is `Claude Fable 5.2`; a seat's trailer names the model that did the seat's work.
+- Money: until the seat-cost rules ticket is integrated, amounts are given to the owner by hand in reports and are not written into the repository (order item 0p).
+- A correction seat and a second review are started as new agents with the same profile, not by continuing the first one. A review request says to read remote refs with `git ls-remote` and not to fetch.
+- Each C2 push (a throwaway branch with a bad leaf, pushed with `--no-verify`) waits for the owner's confirmation, and the owner deletes the branch afterwards.
+- Session scratchpad tools of this stage (may be cleared by a reboot): `t84_review1.py`, `t84_approved.py`, `t84_integrated.py`, `integ84.sh`, `x84.py`, `seat_usage.py`, `append_usage.py`.
+
 ## 2026-11-27 stage summary (pointers only)
 
 This section replaces the "late evening" summary of 2026-11-26 below, which is kept for history. Every owner decision of the day is quoted verbatim in REQ-043 (rows dated 2026-11-27) and REQ-044 (Owner decisions, themes, order notes 0c and 0d). Read them, not this summary.
