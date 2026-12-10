@@ -3,3 +3,4 @@
 template/doc/handoffs/governance/* text eol=lf
 doc/handoffs/*/*/dispatch/* -text
 doc/handoffs/*/*/bundle/** -text
+.githooks/* text eol=lf

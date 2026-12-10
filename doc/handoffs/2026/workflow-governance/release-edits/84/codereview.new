@@ -1,0 +1,3 @@
+5. `OUT_OF_SCOPE_HARDENING`：不違反目前 Closure 的改善；移交擁有該功能的 ticket：該票已
+   `INTEGRATED` 時，依 `skills/johnny-project-takeover/references/ticket-ownership.md` 第 5 節重開為新的
+   closure revision；沒有 ticket 擁有該功能時，另開後續 `PLANNED` ticket。不阻擋本票。

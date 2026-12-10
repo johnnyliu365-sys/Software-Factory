@@ -1,0 +1,12 @@
+#!/bin/sh
+# The ownership gate of ticket 84 before a push (reference ticket-ownership.md, sections 6.5 and 7).
+# Active in a clone once this is set there: git config core.hooksPath .githooks
+# git gives the pushed refs on standard input; ticket_ownership.py pre-push judges them.
+root=$(git rev-parse --show-toplevel) || exit 2
+for python in python3 python "py -3"; do
+    if $python -I -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" </dev/null >/dev/null 2>&1; then
+        exec $python -I -X utf8 "$root/unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py" pre-push --repo "$root"
+    fi
+done
+echo "pre-push: no Python 3.11 or later (tried python3, python, py -3); the push is refused" >&2
+exit 2
