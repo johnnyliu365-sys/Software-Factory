@@ -1,0 +1,705 @@
+{
+  "schema_version": 2,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
+    "revision": 7
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "cp/wave3-83-reopen",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high"
+  },
+  "owner_words": [
+    {
+      "date": "2026-11-26",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-11-26 (T20, \"加，排第四波第一張票\")",
+      "quote": "重點還是機器之間用程式碼跟腳本的方式寫工單,盡量避免自然語言,這怎麼解"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
+      "quote": "1B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (the first tickets of wave 4, \"1B\", \"2B\", \"3A\", \"4A\")",
+      "quote": "2B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, \"1C\", \"2A\", \"3B\")",
+      "quote": "2A"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, \"1C\", \"2A\", \"3B\")",
+      "quote": "3B"
+    },
+    {
+      "date": "2026-12-03",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-12-03 (ticket 84's scope, \"A\")",
+      "quote": "A"
+    },
+    {
+      "date": "2026-12-10",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-12-10 (ticket 85's scope, \"A\")",
+      "quote": "A"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decision 2026-12-11 (where the refusal of a dispatch without a confirmation binds, \"C\")",
+      "quote": "C"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-11 (the read-back of the reopened ticket 83, \"AAAA\")",
+      "quote": "AAAA"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/spec_bundle_support.py",
+      "sha256": "89762ebd4629d371cb121c23101230761c07cf54e48914df01642a1d43644299",
+      "install_to": "tests/spec_bundle_support.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_lint.py",
+      "sha256": "d368c26b272448dcc29eef1637de7a3dc46674863586acb6b4ed5a7954abc0b5",
+      "install_to": "tests/test_spec_bundle_lint.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_confirmation.py",
+      "sha256": "c53dc7baa6ed5ac4e4991f90e75db6d26721d655f6a65cecb4156d6bcb6f1cc2",
+      "install_to": "tests/test_spec_bundle_confirmation.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_red.py",
+      "sha256": "fc384dbbc5bcdaa24d8ac9b62b8deeb2ab63348da7de7cab61dbecdd7321b794",
+      "install_to": "tests/test_spec_bundle_red.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_mutate.py",
+      "sha256": "0137f9173d6eabb6b13415c8395efd5609ed19f3c366bc42361a31dc12a25824",
+      "install_to": "tests/test_spec_bundle_mutate.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_receipt.py",
+      "sha256": "61578ff51e06001d80f6371e8549e472c9b85c20eb0b79a32d8af1be2cbbd6d0",
+      "install_to": "tests/test_spec_bundle_receipt.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_notes.py",
+      "sha256": "ae4bb5979f75501323f8d2ca166f8a536fe2297da1a03f06e0ab7cd6e1c24add",
+      "install_to": "tests/test_spec_bundle_notes.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_contract.py",
+      "sha256": "19c6a54961de288c8d8e000b9285e98775b0494750acd798ce048e4a73b9d564",
+      "install_to": "tests/test_spec_bundle_contract.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/spec-bundle.md",
+      "sha256": "dfb15771953505d09d2585bde6b9bde50a03022461128ff481e0bd3566a5421b",
+      "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle.md"
+    },
+    {
+      "file": "data/spec-bundle-seat-instruction.md",
+      "sha256": "9adc6aa6be58aee153ac98bbe1b7b0f638c9f6ec753d8c8f68e1c903b70c9898",
+      "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_lint.py",
+        "tests/test_spec_bundle_confirmation.py",
+        "tests/test_spec_bundle_red.py",
+        "tests/test_spec_bundle_mutate.py",
+        "tests/test_spec_bundle_receipt.py",
+        "tests/test_spec_bundle_notes.py",
+        "tests/test_spec_bundle_contract.py",
+        "tests/test_spec_bundle_runner.py",
+        "tests/test_spec_bundle_boundary_parity.py",
+        "tests/test_ticket_ownership_gate.py",
+        "tests/test_ticket_ownership_map.py",
+        "tests/test_ticket_ownership_push.py",
+        "tests/test_ticket_ownership_unit.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_document_mutation_gate.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_ticket_status_pipeline.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "U1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_unit.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "U1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py",
+        "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py",
+        "tests/spec_bundle_support.py",
+        "tests/test_spec_bundle_lint.py",
+        "tests/test_spec_bundle_confirmation.py",
+        "tests/test_spec_bundle_red.py",
+        "tests/test_spec_bundle_mutate.py",
+        "tests/test_spec_bundle_receipt.py",
+        "tests/test_spec_bundle_notes.py",
+        "tests/test_spec_bundle_contract.py",
+        "tests/test_spec_bundle_runner.py",
+        "tests/test_spec_bundle_boundary_parity.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T2",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t2",
+        "tests/test_spec_bundle_unit.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.5.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/83-3",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [
+    "tests/test_spec_bundle_lint.py::test_a_valid_bundle_passes",
+    "tests/test_spec_bundle_lint.py::test_an_input_digest_of_the_reserved_form_passes",
+    "tests/test_spec_bundle_lint.py::test_manifest_invalid[repeated-key]",
+    "tests/test_spec_bundle_lint.py::test_manifest_invalid[not-json]",
+    "tests/test_spec_bundle_lint.py::test_manifest_invalid[byte-order-mark]",
+    "tests/test_spec_bundle_lint.py::test_manifest_invalid[nan]",
+    "tests/test_spec_bundle_lint.py::test_manifest_invalid[not-an-object]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[unknown-top-key]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[unknown-cell-key]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[missing-branch]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[missing-capture]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[host-lock-text]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[exit-bool]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[argv-numbers]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[upper-case-base]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[unknown-placeholder]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[bad-cwd]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[short-digest]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[exit-256]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[schema-3]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[revision-0]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[branch-dot-dot]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[date-short]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[row-blank]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[id-lower-case]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[group-upper-case]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[capture-not-txt]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[input-digest-63]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[argv-empty]",
+    "tests/test_spec_bundle_lint.py::test_schema_refusals[program-empty]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[string]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[bash]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[cmd-exe]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[pwsh]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[backslash-cmd]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[env]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[batch-file]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[batch-file-trailing-space]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[shell-trailing-dot-and-space]",
+    "tests/test_spec_bundle_lint.py::test_shell_string[colon]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[parent]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[absolute]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[drive]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[backslash]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[git-dir]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[empty-segment]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[bundle-parent]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[dot-segment]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[colon]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[reserved-name]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[trailing-dot]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[trailing-space]",
+    "tests/test_spec_bundle_lint.py::test_path_escapes[short-name]",
+    "tests/test_spec_bundle_lint.py::test_file_missing",
+    "tests/test_spec_bundle_lint.py::test_digest_mismatch",
+    "tests/test_spec_bundle_lint.py::test_an_edit_digest_is_checked_too",
+    "tests/test_spec_bundle_lint.py::test_file_unlisted",
+    "tests/test_spec_bundle_lint.py::test_duplicates[id-twice]",
+    "tests/test_spec_bundle_lint.py::test_duplicates[id-step-name]",
+    "tests/test_spec_bundle_lint.py::test_duplicates[capture-case]",
+    "tests/test_spec_bundle_lint.py::test_duplicates[capture-step]",
+    "tests/test_spec_bundle_lint.py::test_duplicates[install-twice]",
+    "tests/test_spec_bundle_lint.py::test_duplicates[install-and-edit]",
+    "tests/test_spec_bundle_lint.py::test_seat_value[model-blank]",
+    "tests/test_spec_bundle_lint.py::test_seat_value[effort-list]",
+    "tests/test_spec_bundle_lint.py::test_seat_value[profile-dash]",
+    "tests/test_spec_bundle_lint.py::test_seat_value[effort-empty]",
+    "tests/test_spec_bundle_lint.py::test_a_seat_value_that_is_not_a_string_is_wrong_type",
+    "tests/test_spec_bundle_lint.py::test_owner_quote_blank",
+    "tests/test_spec_bundle_lint.py::test_owner_quote_missing",
+    "tests/test_spec_bundle_lint.py::test_state_digest_equal_passes",
+    "tests/test_spec_bundle_lint.py::test_state_digest[other]",
+    "tests/test_spec_bundle_lint.py::test_state_digest[upper]",
+    "tests/test_spec_bundle_lint.py::test_state_digest[short]",
+    "tests/test_spec_bundle_lint.py::test_without_ticket_the_state_row_is_not_read",
+    "tests/test_spec_bundle_lint.py::test_usage_errors_exit_3",
+    "tests/test_spec_bundle_lint.py::test_a_valid_schema_two_bundle_passes",
+    "tests/test_spec_bundle_lint.py::test_a_schema_two_bundle_with_no_case_passing_at_the_base_and_no_mutation_passes",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-id-lower-case]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-id-of-a-cell]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-id-step-name]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-capture-of-a-cell]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-test-file-not-an-acceptance-test]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-test-blank]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-test-padded]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-change-blank]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-key-missing]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutation-patch-key]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutations-not-a-list]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[mutations-missing]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[pass-at-base-missing]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[pass-at-base-other-file]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[pass-at-base-no-name]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[pass-at-base-twice]",
+    "tests/test_spec_bundle_lint.py::test_schema_two_refusals[pass-at-base-number]",
+    "tests/test_spec_bundle_lint.py::test_the_tmp_placeholder_is_refused_in_schema_one",
+    "tests/test_spec_bundle_lint.py::test_a_key_of_schema_two_is_refused_in_schema_one[pass_at_base]",
+    "tests/test_spec_bundle_lint.py::test_a_key_of_schema_two_is_refused_in_schema_one[mutations]",
+    "tests/test_spec_bundle_confirmation.py::test_check_names_the_confirmation_that_matches_the_manifest",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_no_confirmation_is_on_record",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_names_another_digest",
+    "tests/test_spec_bundle_confirmation.py::test_a_confirmation_of_the_bundle_before_a_change_does_not_confirm_it",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[not-json]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[repeated-key]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[byte-order-mark]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[owner-answer-missing]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[quote-blank]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[row-blank]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[date-malformed]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[unknown-key]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[digest-upper-case]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[schema-2]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[owner-answer-unknown-key]",
+    "tests/test_spec_bundle_confirmation.py::test_check_stops_when_the_confirmation_is_not_a_record_of_the_format[not-utf-8]",
+    "tests/test_spec_bundle_confirmation.py::test_check_finds_the_record_from_a_bundle_path_with_a_parent_step_and_a_trailing_separator",
+    "tests/test_spec_bundle_confirmation.py::test_install_writes_nothing_without_a_confirmation",
+    "tests/test_spec_bundle_confirmation.py::test_a_schema_two_bundle_needs_its_confirmation_too",
+    "tests/test_spec_bundle_confirmation.py::test_install_writes_nothing_when_the_confirmation_does_not_match[another-digest]",
+    "tests/test_spec_bundle_confirmation.py::test_install_writes_nothing_when_the_confirmation_does_not_match[not-json]",
+    "tests/test_spec_bundle_confirmation.py::test_a_digest_that_differs_from_the_manifest_s_only_in_its_last_digit_is_a_mismatch",
+    "tests/test_spec_bundle_red.py::test_red_is_valid_when_every_case_fails_at_the_base",
+    "tests/test_spec_bundle_red.py::test_red_takes_a_schema_one_bundle_as_one_with_no_case_passing_at_the_base",
+    "tests/test_spec_bundle_red.py::test_a_case_that_passes_at_the_base_and_is_not_listed_makes_the_red_invalid",
+    "tests/test_spec_bundle_red.py::test_a_listed_case_that_passes_at_the_base_keeps_the_red_valid",
+    "tests/test_spec_bundle_red.py::test_a_case_is_read_by_its_whole_node_id",
+    "tests/test_spec_bundle_red.py::test_a_listed_case_that_fails_at_the_base_makes_the_red_invalid",
+    "tests/test_spec_bundle_red.py::test_a_listed_case_that_is_not_collected_makes_the_red_invalid",
+    "tests/test_spec_bundle_red.py::test_a_test_file_that_cannot_be_collected_makes_the_red_invalid",
+    "tests/test_spec_bundle_red.py::test_a_test_file_with_no_case_makes_the_red_invalid",
+    "tests/test_spec_bundle_red.py::test_a_skipped_case_makes_the_red_invalid",
+    "tests/test_spec_bundle_red.py::test_a_red_with_no_failure_is_invalid",
+    "tests/test_spec_bundle_red.py::test_red_runs_at_the_base_with_the_tests_only",
+    "tests/test_spec_bundle_red.py::test_a_scratch_entry_of_the_run_id_is_a_tool_fault_for_red",
+    "tests/test_spec_bundle_red.py::test_a_case_in_error_xfail_or_xpass_makes_the_red_invalid[error-at-setup]",
+    "tests/test_spec_bundle_red.py::test_a_case_in_error_xfail_or_xpass_makes_the_red_invalid[xfail]",
+    "tests/test_spec_bundle_red.py::test_a_case_in_error_xfail_or_xpass_makes_the_red_invalid[xpass]",
+    "tests/test_spec_bundle_mutate.py::test_a_patch_that_turns_its_test_red_passes",
+    "tests/test_spec_bundle_mutate.py::test_a_patch_that_leaves_its_test_green_is_refused",
+    "tests/test_spec_bundle_mutate.py::test_only_the_named_test_counts",
+    "tests/test_spec_bundle_mutate.py::test_the_named_case_is_read_by_its_whole_node_id",
+    "tests/test_spec_bundle_mutate.py::test_a_patch_that_changes_an_acceptance_test_is_refused",
+    "tests/test_spec_bundle_mutate.py::test_a_patch_that_does_not_apply_is_refused",
+    "tests/test_spec_bundle_mutate.py::test_a_missing_patch_is_refused",
+    "tests/test_spec_bundle_mutate.py::test_a_mutation_that_is_not_red_does_not_stop_the_later_ones",
+    "tests/test_spec_bundle_mutate.py::test_a_bundle_without_a_mutation_is_a_usage_error",
+    "tests/test_spec_bundle_mutate.py::test_the_patch_is_applied_to_the_candidate_and_not_to_head",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[deletion]",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[mode]",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[binary]",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[rename-from-to]",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[quoted-path]",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[test-path-second]",
+    "tests/test_spec_bundle_mutate.py::test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[helper]",
+    "tests/test_spec_bundle_receipt.py::test_each_run_cell_names_the_exit_it_must_have_and_both_checkers_pass",
+    "tests/test_spec_bundle_receipt.py::test_a_receipt_is_not_written_while_a_mutation_has_no_capture",
+    "tests/test_spec_bundle_receipt.py::test_an_extra_cell_may_not_take_the_id_of_a_mutation",
+    "tests/test_spec_bundle_notes.py::test_verify_names_a_leaf_without_a_boundary_block",
+    "tests/test_spec_bundle_notes.py::test_verify_names_a_boundary_block_that_does_not_parse",
+    "tests/test_spec_bundle_notes.py::test_a_lint_usage_error_is_passed_on_as_exit_3",
+    "tests/test_spec_bundle_notes.py::test_the_lint_capture_is_written_when_the_lint_passes_and_has_no_step_line",
+    "tests/test_spec_bundle_notes.py::test_install_writes_the_check_lines_first_on_success",
+    "tests/test_spec_bundle_notes.py::test_a_refused_receipt_build_removes_an_older_receipt",
+    "tests/test_spec_bundle_notes.py::test_a_cell_names_a_directory_of_its_own_under_the_scratch_directory",
+    "tests/test_spec_bundle_contract.py::test_block_finds_the_body_of_the_first_boundary_block",
+    "tests/test_spec_bundle_contract.py::test_parse_block_gives_the_four_lists_in_the_order_written",
+    "tests/test_spec_bundle_contract.py::test_a_block_that_does_not_parse_raises_boundary_unparsable[no-modify]",
+    "tests/test_spec_bundle_contract.py::test_a_block_that_does_not_parse_raises_boundary_unparsable[twice]",
+    "tests/test_spec_bundle_contract.py::test_a_block_that_does_not_parse_raises_boundary_unparsable[unknown-key]",
+    "tests/test_spec_bundle_contract.py::test_a_block_that_does_not_parse_raises_boundary_unparsable[leading-slash]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[file]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[directory]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[wildcard]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[empty]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[leading-slash]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[backslash]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[empty-segment]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[dot-dot]",
+    "tests/test_spec_bundle_contract.py::test_pattern_components_cuts_an_entry_as_the_boundary_gate_does[inner-recursive]",
+    "tests/test_spec_bundle_contract.py::test_recursive_is_the_component_of_a_trailing_slash",
+    "tests/test_spec_bundle_contract.py::test_wildcards_are_the_three_pattern_characters"
+  ],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_spec_bundle_confirmation.py",
+      "test": "test_check_stops_when_the_confirmation_names_another_digest",
+      "change": "check takes a record of the form as a match whatever its manifest_sha256."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_spec_bundle_confirmation.py",
+      "test": "test_check_stops_when_no_confirmation_is_on_record",
+      "change": "check passes when no record lies beside the bundle."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_spec_bundle_confirmation.py",
+      "test": "test_install_writes_nothing_without_a_confirmation",
+      "change": "install no longer requires the CONFIRMATION line before it writes."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_case_that_passes_at_the_base_and_is_not_listed_makes_the_red_invalid",
+      "change": "red counts a case that passed at the base as failed."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_test_file_that_cannot_be_collected_makes_the_red_invalid",
+      "change": "red ignores the exit of the collection."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_listed_case_that_fails_at_the_base_makes_the_red_invalid",
+      "change": "red accepts an entry of pass_at_base whatever its outcome."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_red_is_valid_when_every_case_fails_at_the_base",
+      "change": "red runs the acceptance tests in the worktree in place of a clone at the base."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_red_with_no_failure_is_invalid",
+      "change": "red drops the rule that at least one case failed."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_spec_bundle_mutate.py",
+      "test": "test_a_patch_that_changes_an_acceptance_test_is_refused",
+      "change": "mutate no longer compares the paths of the patch with the tests of the bundle."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_spec_bundle_mutate.py",
+      "test": "test_only_the_named_test_counts",
+      "change": "mutate takes any failed case of the test file as the named case red."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_spec_bundle_receipt.py",
+      "test": "test_each_run_cell_names_the_exit_it_must_have_and_both_checkers_pass",
+      "change": "receipt writes no expect_exit line."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_spec_bundle_notes.py",
+      "test": "test_a_refused_receipt_build_removes_an_older_receipt",
+      "change": "receipt leaves an older RETURN.md in place when it refuses a build."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_spec_bundle_notes.py",
+      "test": "test_a_cell_names_a_directory_of_its_own_under_the_scratch_directory",
+      "change": "run leaves the directory of the placeholder tmp in the scratch directory."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_spec_bundle_lint.py",
+      "test": "test_shell_string[batch-file-trailing-space]",
+      "change": "the lint compares the first argv item without removing its trailing dots and spaces."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_spec_bundle_lint.py",
+      "test": "test_shell_string[colon]",
+      "change": "the lint accepts a colon in the first argv item."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_spec_bundle_lint.py",
+      "test": "test_path_escapes[short-name]",
+      "change": "the lint accepts a path segment that ends in a tilde and a digit."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_spec_bundle_lint.py",
+      "test": "test_schema_two_refusals[mutation-test-file-not-an-acceptance-test]",
+      "change": "the lint accepts a mutation whose test_file is not an acceptance test."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_spec_bundle_lint.py",
+      "test": "test_schema_two_refusals[pass-at-base-other-file]",
+      "change": "the lint accepts an entry of pass_at_base whose file is not an acceptance test."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_spec_bundle_contract.py",
+      "test": "test_block_finds_the_body_of_the_first_boundary_block",
+      "change": "the runner's BLOCK is renamed BOUNDARY_BLOCK."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_an_outcome_line_that_a_test_prints_gives_no_case_an_outcome",
+      "change": "red reads outcome lines anywhere in pytest's output, not only in its short test summary."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_line_after_the_count_line_leaves_every_case_unread",
+      "change": "red reads the summary although a line follows pytest's count line."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_second_summary_after_pytest_s_own_leaves_every_case_unread",
+      "change": "red reads the summary after the last summary header when the output holds more than one."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_summary_line_that_pytest_writes_from_a_reason_leaves_every_case_unread",
+      "change": "red does not compare the number of summary lines of each outcome word with pytest's count line."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_summary_line_that_names_two_cases_leaves_every_case_unread",
+      "change": "red gives a summary line that names two cases to the longest of them."
+    },
+    {
+      "id": "M25",
+      "test_file": "tests/test_spec_bundle_mutate.py",
+      "test": "test_a_failing_case_whose_summary_line_also_names_the_named_case_does_not_make_it_red",
+      "change": "mutate reads the outcomes with the named case as the only case it knows, without collecting the test file."
+    },
+    {
+      "id": "M26",
+      "test_file": "tests/test_spec_bundle_mutate.py",
+      "test": "test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused[rename-old-new]",
+      "change": "mutate takes the paths of a patch from git apply --numstat only, not also from git status after the patch is applied."
+    },
+    {
+      "id": "M27",
+      "test_file": "tests/test_spec_bundle_mutate.py",
+      "test": "test_an_outcome_line_that_a_test_prints_does_not_make_the_named_case_red",
+      "change": "mutate reads outcome lines anywhere in pytest's output, not only in its short test summary."
+    },
+    {
+      "id": "M28",
+      "test_file": "tests/test_spec_bundle_mutate.py",
+      "test": "test_the_patch_is_applied_to_the_candidate_and_not_to_head",
+      "change": "mutate clones HEAD in place of the candidate."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_spec_bundle_red.py",
+      "test": "test_a_case_in_error_xfail_or_xpass_makes_the_red_invalid[error-at-setup]",
+      "change": "red counts a case in error as failed."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_spec_bundle_confirmation.py",
+      "test": "test_install_writes_nothing_when_the_confirmation_does_not_match[another-digest]",
+      "change": "install writes the bundle after a CONFIRMATION MISMATCH line."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_spec_bundle_confirmation.py",
+      "test": "test_a_digest_that_differs_from_the_manifest_s_only_in_its_last_digit_is_a_mismatch",
+      "change": "check compares the record's digest with the manifest's on the first 63 digits only."
+    },
+    {
+      "id": "M32",
+      "test_file": "tests/test_spec_bundle_lint.py",
+      "test": "test_a_key_of_schema_two_is_refused_in_schema_one[pass_at_base]",
+      "change": "the lint drops pass_at_base and mutations from a schema 1 manifest before it judges its keys."
+    }
+  ]
+}
