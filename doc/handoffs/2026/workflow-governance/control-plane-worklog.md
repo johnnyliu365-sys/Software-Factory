@@ -18,7 +18,7 @@ Run it from the repository root.
 | workflow | governance | open | git:c2bccb7c0c8de9719cb48c40e49169bc9a2b777b | sha256:e090c065a26c4131aedf737a0161ce2cd62500bcc33a41b15d706acc8a8dba6e | Workflow.md |
 | codereview | governance | open | git:9ae502de5dbbf7e36b39179bcfbbc0a1d380519e | sha256:7665a6e41aba778fb873435841197bd2db2b2fb3a4e062bb78af088d6114dff9 | CodeReview.md |
 | req043 | requirement | open | git:a9006f14637b3797e09af1035d2f9bd36ba2216d | sha256:b525b82bfa518c6074ebb808add11b0382a4fff404f01c90ccf98fb0e79dba46 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
-| req044 | requirement | open | git:e9ed9c6f5a813974cf78f12d0a168c10e76ec3f0 | sha256:5eac2a938a4bfa4a897a2486e7a20b389310913aadd17cab784fd5c5dc790b77 | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
+| req044 | requirement | open | git:b0a7a438f8e1b1ec4a92c0c7ade82d124990b094 | sha256:1582a8150eebaa0b789c0e2b3edbdce3ae04f4cb08548dcc0337226026ac8fb9 | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
 | tickets | index | open | git:9515deae5e01c7327df6902e5487e6cdc162e1f5 | sha256:e66d18f5da7725a52ec9e4ceeb8da1aed314684ddb9fc5a0a3dabf1afcd08be8 | modules/tickets/workflow-governance/README.md |
 | t71 | ticket | open | git:0cfb563b20667af140e21f9d61a8e272aa382466 | sha256:5113d014656bfe1ea805f7edde7a2740699094145abb3213a584bf5a5e77ca41 | modules/tickets/workflow-governance/71-publication-0-5.md |
@@ -60,7 +60,7 @@ This section stands above the summary of 2026-11-27, which is kept for history. 
 - **Order after ticket 84** (REQ-044, "Order"; order item 0q, owner "A", 2026-12-10): the reopened ticket 83 first, with the mutation patches, the red step at the base, its carried rows and the runner names; then ticket 85 (the read-back generator and the refusal of a dispatch without a confirmation on record); the seat-cost rules ticket (T19 levers (1), (7), (8), with order items 0o and 0p); T23 stage 1; the installer of T9; T2 with T4 (f); the Claude listing; the Codex listing. Ticket 75's wording follows ticket 84 ("3B"). Ticket 84 is reopened for the push hook's second check and the notes of its code review (order item 0n).
 
 **Open with the owner** (ask before acting)
-1. Where the refusal of a dispatch without a confirmation binds (asked on 2026-12-10, before the reopened ticket 83 is drafted).
+1. Answered on 2026-12-11 ("C", REQ-044 order item 0r): the refusal of a dispatch without a confirmation binds at the runner's `check` (the reopened ticket 83) and at push and in CI (the reopened ticket 84). The reopened ticket 83 fixes the form of the confirmation record, because it comes before ticket 85. Next: the drafting seat writes revision04 of leaf 83 and bundle `83-2`; then the rule-only review, the read-back to the owner, and the dispatch on the owner's word.
 2. Where the reopened ticket 84 stands among the later tickets (order item 0n says it is not decided). The behaviour of a host hook that times out is measured on this host before that revision is drafted.
 3. The correction review's note on a bare repository given as `--repo` was reported to the owner on 2026-12-10 and is carried to the reopened ticket 84 (REQ-044, "Carried from wave 3", row "ticket 84 code review (notes)"). No binding reaches the case.
 
