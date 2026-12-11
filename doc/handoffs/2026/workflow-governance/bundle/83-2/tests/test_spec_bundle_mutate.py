@@ -30,6 +30,13 @@ TWO_CASES = FEATURE_TEST + (
     b"def test_config_is_kept() -> None:\n"
     b"    assert (Path(__file__).resolve().parents[1] / \"config.txt\").exists()\n"
 )
+# A case that passes under the patch and whose id starts with the id of the named case.
+PREFIX_CASE = "tests/test_feature.py::test_feature_exists_or_config_is_kept"
+PREFIX_CASES = FEATURE_TEST + (
+    b"\n\n"
+    b"def test_feature_exists_or_config_is_kept() -> None:\n"
+    b"    assert (Path(__file__).resolve().parents[1] / \"config.txt\").exists()\n"
+)
 DELETE_FEATURE = (
     b"diff --git a/feature.txt b/feature.txt\n"
     b"deleted file mode 100644\n"
@@ -147,6 +154,13 @@ def test_only_the_named_test_counts(tmp_path: Path) -> None:
     lines = mutation_lines(project, result, 1)
     assert any(line.startswith("FAILED tests/test_feature.py::test_config_is_kept") for line in lines)
     assert lines[-2] == f"MUTATION NOT_RED PASSED {FEATURE_CASE}"
+
+
+def test_the_named_case_is_read_by_its_whole_node_id(tmp_path: Path) -> None:
+    project, _, result = one_mutation(tmp_path, DELETE_FEATURE, test_body=PREFIX_CASES)
+    lines = mutation_lines(project, result, 0)
+    assert f"PASSED {PREFIX_CASE}" in lines
+    assert lines[-2] == f"MUTATION RED {FEATURE_CASE}"
 
 
 def test_a_patch_that_changes_an_acceptance_test_is_refused(tmp_path: Path) -> None:

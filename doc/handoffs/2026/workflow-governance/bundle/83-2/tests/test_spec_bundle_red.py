@@ -30,6 +30,13 @@ TWO_CASES = FEATURE_TEST + (
     b"def test_config_is_kept() -> None:\n"
     b"    assert (Path(__file__).resolve().parents[1] / \"config.txt\").exists()\n"
 )
+# A case that passes at the base and whose id starts with the id of a case that fails there.
+PREFIX_CASE = "tests/test_feature.py::test_feature_exists_or_config_is_kept"
+PREFIX_CASES = FEATURE_TEST + (
+    b"\n\n"
+    b"def test_feature_exists_or_config_is_kept() -> None:\n"
+    b"    assert (Path(__file__).resolve().parents[1] / \"config.txt\").exists()\n"
+)
 
 
 def red(project: Project) -> Result:
@@ -80,6 +87,14 @@ def test_a_listed_case_that_passes_at_the_base_keeps_the_red_valid(tmp_path: Pat
     lines = red_lines(project, red(project), 0)
     assert verdicts(lines) == ["RED VALID"]
     assert f"PASSED {KEPT_CASE}" in lines
+
+
+def test_a_case_is_read_by_its_whole_node_id(tmp_path: Path) -> None:
+    project = make_project(tmp_path, schema=2, test_body=PREFIX_CASES, pass_at_base=[PREFIX_CASE])
+    lines = red_lines(project, red(project), 0)
+    assert verdicts(lines) == ["RED VALID"]
+    assert f"PASSED {PREFIX_CASE}" in lines
+    assert any(line.startswith("FAILED " + FEATURE_CASE) for line in lines)
 
 
 def test_a_listed_case_that_fails_at_the_base_makes_the_red_invalid(tmp_path: Path) -> None:

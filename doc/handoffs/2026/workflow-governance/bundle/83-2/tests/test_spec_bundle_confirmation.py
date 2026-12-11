@@ -7,6 +7,7 @@ command line, on repositories and bundles built under the test's own temporary d
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Callable
 from pathlib import Path
 
@@ -138,6 +139,16 @@ def _schema_two(path: Path, digest: str) -> None:
     write_record(path, record)
 
 
+def _owner_answer_unknown_key(path: Path, digest: str) -> None:
+    record = confirmation(digest)
+    obj(record["owner_answer"])["confirmed_by"] = "control plane"
+    write_record(path, record)
+
+
+def _not_utf_8(path: Path, digest: str) -> None:
+    path.write_bytes(path.read_bytes().replace("派".encode("utf-8"), b"\xff"))
+
+
 def write_record(path: Path, record: dict[str, object]) -> None:
     path.write_bytes((json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8"))
 
@@ -155,6 +166,8 @@ def write_record(path: Path, record: dict[str, object]) -> None:
         _unknown_key,
         _digest_upper_case,
         _schema_two,
+        _owner_answer_unknown_key,
+        _not_utf_8,
     ],
     ids=[
         "not-json",
@@ -167,6 +180,8 @@ def write_record(path: Path, record: dict[str, object]) -> None:
         "unknown-key",
         "digest-upper-case",
         "schema-2",
+        "owner-answer-unknown-key",
+        "not-utf-8",
     ],
 )
 def test_check_stops_when_the_confirmation_is_not_a_record_of_the_format(tmp_path: Path, spoil: Spoil) -> None:
@@ -177,6 +192,16 @@ def test_check_stops_when_the_confirmation_is_not_a_record_of_the_format(tmp_pat
     invalid = [line for line in lines if line.startswith("CONFIRMATION ")]
     assert len(invalid) == 1 and invalid[0].startswith("CONFIRMATION INVALID "), lines
     assert lines[-1] == "exit=1"
+
+
+def test_check_finds_the_record_from_a_bundle_path_with_a_parent_step_and_a_trailing_separator(
+    tmp_path: Path,
+) -> None:
+    project = make_project(tmp_path)
+    given = str(project.scratch / ".." / project.bundle.name) + os.sep
+    result = runner("check", "--bundle", given, "--worktree", str(project.repo), "--out", str(project.out))
+    assert result.code == 0, result.stdout + result.stderr
+    assert capture_lines(project.out / "CHECK.txt")[3] == f"CONFIRMATION OK {manifest_digest(project)}"
 
 
 def test_install_writes_nothing_without_a_confirmation(tmp_path: Path) -> None:

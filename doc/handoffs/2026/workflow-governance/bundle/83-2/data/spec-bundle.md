@@ -159,7 +159,7 @@ Writes CHECK.txt with these lines, in this order, and exits 1 when any is not `O
 
 `STATUS` counts the lines of `git status --porcelain`, untracked files included. A detached `HEAD` is a branch mismatch.
 
-`CONFIRMATION` reads the confirmation record of section 6, for a bundle of either schema. `<sha256>` is the sha256 of the bytes of manifest.json. `MISSING` names the absolute path where the record was looked for, when no regular file is there. `INVALID` is a record that breaks the form of section 6, with the reason on the same line. `MISMATCH` is a record of the form whose `manifest_sha256` is not the manifest's. So `check` stops when no confirmation on record matches the bundle the seat was given.
+`CONFIRMATION` reads the confirmation record of section 6, for a bundle of either schema. `<sha256>` is the sha256 of the bytes of manifest.json. `MISSING` names the absolute path where the record was looked for, when no regular file is there. `INVALID` is a record that breaks the form of section 6, with the reason on the same line. `MISMATCH` is a record of the form whose `manifest_sha256` is not the manifest's. So `check` stops when no confirmation on record matches the bundle the seat was given. `install` asks it again through the four lines (section 5.3); no other command reads the record.
 
 ### 5.3 install
 
@@ -174,8 +174,8 @@ When any edit fails, nothing is written and the exit is 1. On success INSTALL.tx
 
 Proves, before the work starts, that the acceptance tests fail at the base. It makes one clone `<scratch>/<run-id>-red` of the worktree's repository (no hard links, `core.autocrlf=false`) with the base checked out, writes every entry of `tests` there byte for byte at its `install_to`, and runs in it, with the interpreter that runs the runner and the runner's environment, where `<files>` are the `install_to` of the acceptance tests in manifest order:
 
-    <python> -m pytest --collect-only -q -p no:cacheprovider <files>
-    <python> -m pytest -q -rA -p no:cacheprovider <files>
+    <python> -m pytest --collect-only -q --color=no -p no:cacheprovider <files>
+    <python> -m pytest -q -rA --color=no -p no:cacheprovider <files>
 
 The second command is not run when the first exits other than 0. The data files and the edits are not installed: they are part of the work. The worktree is not read or written; the clone is removed before the command returns.
 
@@ -253,8 +253,8 @@ Applies each mutation of the manifest to the candidate and requires its named ca
 
 1. reads the patch; a missing file is `MUTATION PATCH_MISSING <absolute path>`;
 2. makes a clone `<scratch>/<run-id>-<id>` of the worktree's repository (no hard links, `core.autocrlf=false`) with the candidate checked out;
-3. reads the paths the patch changes, old and new (`git apply --numstat -z`); a patch that git cannot read, that changes no path, or that `git apply --check` refuses at the candidate is `MUTATION NOT_APPLIED`; a patch that changes the `install_to` of an entry of `tests`, case ignored, is `MUTATION CHANGES_TEST <path>`;
-4. applies the patch and runs `<python> -m pytest -q -rA -p no:cacheprovider <test_file>` in the clone, with the interpreter that runs the runner and the runner's environment, and reads the outcomes of the case `<test_file>::<test>` as section 5.4 reads them: `MUTATION RED <node id>` when they are exactly `FAILED`, else `MUTATION NOT_RED <outcomes> <node id>`;
+3. reads the paths the patch changes, old and new (`git apply --numstat -z <patch>` in the clone); a patch that git cannot read, that changes no path, or that `git apply --check <patch>` refuses in the clone is `MUTATION NOT_APPLIED`; otherwise a patch that changes the `install_to` of an entry of `tests`, case ignored, is `MUTATION CHANGES_TEST <path>`, naming the first such path in the order `--numstat` gives;
+4. applies the patch with `git apply <patch>` in the clone, whose `core.autocrlf` is `false` (no `--index`, `--3way`, `--reject` or white-space fix), and runs `<python> -m pytest -q -rA --color=no -p no:cacheprovider <test_file>` in the clone, with the interpreter that runs the runner and the runner's environment, and reads the outcomes of the case `<test_file>::<test>` as section 5.4 reads them: `MUTATION RED <node id>` when they are exactly `FAILED`, else `MUTATION NOT_RED <outcomes> <node id>`;
 5. removes the clone.
 
 The capture `<out>/<id>.txt` holds, as far as the mutation got: `PATCH <absolute path> sha256=<sha256 of the patch's bytes>`, one line `CHANGES <path>` per path the patch changes, the output of `git apply` when it refuses the patch or of the test run, and then the one `MUTATION` line, followed by `exit=0` for `MUTATION RED` and `exit=1` for any other. The step line is `<id> exit=<0 or 1> capture=<out>/<id>.txt`. A mutation that is not red does not stop the later ones; the command exits 1 when any is not red.
@@ -267,7 +267,7 @@ Before a bundle is dispatched, the owner confirms a plain-language read-back of 
 
     doc/handoffs/<year>/<feature>/bundle/<ticket-id>-<n>.confirmation.json
 
-`check` finds it from `--bundle`: the bundle directory, with links and `..` resolved, then that name in its parent directory.
+`check` finds it from `--bundle`: the bundle directory, with a trailing separator ignored and links and `..` resolved, then that name in its parent directory.
 
 The record is one JSON object, UTF-8 without a byte-order mark; a key given twice and a non-finite constant make it invalid. It has exactly these keys:
 
@@ -275,7 +275,7 @@ The record is one JSON object, UTF-8 without a byte-order mark; a key given twic
 | --- | --- | --- |
 | `schema_version` | integer | `1` |
 | `manifest_sha256` | string | the sha256 of the bytes of the bundle's manifest.json: 64 lower-case hex digits |
-| `owner_answer` | object | `date`, `source`, `row` and `quote`, each as in an entry of `owner_words`: the owner's answer to the read-back, quoted verbatim, and the first cell of the row that records it |
+| `owner_answer` | object | exactly the keys `date`, `source`, `row` and `quote`, each as in an entry of `owner_words`: the owner's answer to the read-back, quoted verbatim, and the first cell of the row that records it |
 
 The record is written and committed after the owner's answer and before the dispatch, by whoever wrote the read-back. It is not a file of the bundle, because it names the manifest's digest, and the bundle is frozen before it. A changed bundle is a new directory, so it needs a new record.
 
