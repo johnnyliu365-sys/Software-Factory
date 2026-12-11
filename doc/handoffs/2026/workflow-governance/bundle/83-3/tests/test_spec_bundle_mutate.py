@@ -250,6 +250,12 @@ MESSAGE_IS_AN_ID = FLAGGED + (
     b"        pytest.fail('y]')\n"
     b"    pytest.skip('flag')\n"
 )
+# Under the patch the only case, `test_t[x] - y]`, fails; its summary line names `test_t[x]`, which is not collected.
+NOT_COLLECTED = FLAGGED + (
+    b"@pytest.mark.parametrize('v', ['x] - y'], ids=['x] - y'])\n"
+    b"def test_t(v: str) -> None:\n"
+    b"    assert not (ROOT / 'skipflag').exists()\n"
+)
 # Under the patch the named case is skipped and another case prints a FAILED line of the named case.
 PRINTS_THE_NAMED_ID = FLAGGED + (
     b"def test_named() -> None:\n"
@@ -276,6 +282,12 @@ def named_mutation(tmp_path: Path, test: str, body: bytes, patch: bytes) -> tupl
 
 def test_a_failing_case_whose_summary_line_also_names_the_named_case_does_not_make_it_red(tmp_path: Path) -> None:
     project, result = named_mutation(tmp_path, "test_t[x]", SHARED_IDS, ADD_SKIPFLAG)
+    lines = mutation_lines(project, result, 1)
+    assert lines[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_t[x]"
+    # The same when the named case is not collected at all: a case that is not collected has no outcome.
+    second = tmp_path / "not-collected"
+    second.mkdir()
+    project, result = named_mutation(second, "test_t[x]", NOT_COLLECTED, ADD_SKIPFLAG)
     lines = mutation_lines(project, result, 1)
     assert lines[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_t[x]"
 
@@ -336,6 +348,17 @@ RENAME_FROM_TO = (
     b"rename from tests/test_feature.py\n"
     b"rename to tests/test_moved.py\n"
 )
+# A rename that git apply reads from the two names of the `diff --git` line, with no rename header at all.
+RENAME_BY_NAMES = (
+    b"diff --git a/tests/test_feature.py b/tests/test_moved.py\n"
+    b"--- a/tests/test_feature.py\n"
+    b"+++ b/tests/test_moved.py\n"
+    b"@@ -1,3 +1,3 @@\n"
+    b" from pathlib import Path\n"
+    b"-\n"
+    b"+# moved\n"
+    b" \n"
+)
 RENAME_OLD_NEW = (
     b"diff --git a/tests/test_feature.py b/tests/test_moved.py\n"
     b"similarity index 100%\n"
@@ -369,11 +392,22 @@ HELPER = (
         (BINARY_TEST, None, "tests/test_feature.py"),
         (RENAME_FROM_TO, None, "tests/test_feature.py"),
         (RENAME_OLD_NEW, None, "tests/test_feature.py"),
+        (RENAME_BY_NAMES, None, "tests/test_feature.py"),
         (QUOTED_TEST, {UMLAUT_TEST: b"def test_u() -> None:\n    pass\n"}, UMLAUT_TEST),
         (CHANGE_CONFIG + CHANGE_TEST, None, "tests/test_feature.py"),
         (HELPER, {"tests/feature_support.py": b"VALUE = 1\n"}, "tests/feature_support.py"),
     ],
-    ids=["deletion", "mode", "binary", "rename-from-to", "rename-old-new", "quoted-path", "test-path-second", "helper"],
+    ids=[
+        "deletion",
+        "mode",
+        "binary",
+        "rename-from-to",
+        "rename-old-new",
+        "rename-by-names",
+        "quoted-path",
+        "test-path-second",
+        "helper",
+    ],
 )
 def test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused(
     tmp_path: Path, patch: bytes, extra: dict[str, bytes] | None, path: str
@@ -388,5 +422,6 @@ def test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused(
     write_patch(project, "M1", patch)
     lines = mutation_lines(project, mutate(project, candidate), 1)
     assert lines[-2] == f"MUTATION CHANGES_TEST {path}"
+    assert f"CHANGES {path}" in lines
     assert not any(line.startswith(("PASSED ", "FAILED ")) for line in lines)
     assert list(project.scratch.iterdir()) == []

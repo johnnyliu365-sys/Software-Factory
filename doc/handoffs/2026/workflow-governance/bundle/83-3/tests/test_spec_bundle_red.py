@@ -255,6 +255,17 @@ def test_a_summary_line_that_pytest_writes_from_a_reason_leaves_every_case_unrea
         lines,
         [f"RED UNEXPECTED NONE {SKIPPED_CASE}", "RED UNEXPECTED NONE tests/test_feature.py::test_fails", "RED NO_FAILURE"],
     )
+    # The same with a PASSED line, for a skipped case that is listed: the count of PASSED lines is compared too.
+    passed = reason.replace(b"\\nFAILED tests", b"\\nPASSED tests")
+    assert passed != reason
+    second = tmp_path / "passed-line"
+    second.mkdir()
+    project = make_project(second, schema=2, test_body=passed, pass_at_base=[SKIPPED_CASE])
+    lines = red_lines(project, red(project), 1)
+    invalid_with(
+        lines,
+        [f"RED UNEXPECTED NONE {SKIPPED_CASE}", "RED UNEXPECTED NONE tests/test_feature.py::test_fails", "RED NO_FAILURE"],
+    )
 
 
 def test_a_summary_line_that_names_two_cases_leaves_every_case_unread(tmp_path: Path) -> None:

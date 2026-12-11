@@ -2,7 +2,7 @@
   "schema_version": 2,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
-    "revision": 7
+    "revision": 8
   },
   "base": "<AT_DISPATCH>",
   "branch": "cp/wave3-83-reopen",
@@ -85,12 +85,12 @@
     },
     {
       "file": "tests/test_spec_bundle_red.py",
-      "sha256": "fc384dbbc5bcdaa24d8ac9b62b8deeb2ab63348da7de7cab61dbecdd7321b794",
+      "sha256": "7b1ac25e1ab68832ba82040c0b74bdae2c40d9c6bde1a1ddfc74b098fa912d12",
       "install_to": "tests/test_spec_bundle_red.py"
     },
     {
       "file": "tests/test_spec_bundle_mutate.py",
-      "sha256": "0137f9173d6eabb6b13415c8395efd5609ed19f3c366bc42361a31dc12a25824",
+      "sha256": "f430bcbf7222ac7f189c94b409e75a6edcf0a6621eb581c0d0456b5153bfa419",
       "install_to": "tests/test_spec_bundle_mutate.py"
     },
     {
@@ -112,7 +112,7 @@
   "data": [
     {
       "file": "data/spec-bundle.md",
-      "sha256": "dfb15771953505d09d2585bde6b9bde50a03022461128ff481e0bd3566a5421b",
+      "sha256": "34d91455e8d7e41018f3580e3bc2111dbc8eec4adbd8bd12bc19f713b628f2a7",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle.md"
     },
     {
