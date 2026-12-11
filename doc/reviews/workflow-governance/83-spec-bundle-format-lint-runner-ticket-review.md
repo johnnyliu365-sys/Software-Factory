@@ -230,6 +230,16 @@ The acceptance tests, the reference and the seat instruction are those of revisi
 
 The read-back had asked for the word "派" with the answers, and the owner did not write it. The control plane reads the owner's second line as the confirmation of the read-back and the word to dispatch, and as no confirmation of any later ticket's read-back. That is the control plane's reading; order item 0s records it and the next report tells the owner.
 
+## Dispatch of revision06
+
+Bundle `83-2` was frozen: the manifest's `base` is `2cc96dacb7415f62068b3a13f0147c936d7fd310`, its `branch` is `cp/wave3-83-reopen`, and it holds the sha256 of every other file of the bundle. The manifest's sha256, `87907af63520019024d4baafc03ae7cc5dabcdaa4238985fd0f19ca560ffe060`, stands on the ticket's state row, between the state and the reopening note.
+
+**RED0** (the control plane, by hand, before the dispatch): in a disposable clone at the base with the bundle's eight test files copied to their `install_to` paths, the collection of the seven acceptance files exits 0 with 164 cases, and `pytest -q -rA --color=no -p no:cacheprovider` on them gives `70 failed, 94 passed`; the `PASSED` set equals the manifest's `pass_at_base`, the `FAILED` set is every other case, and there is no `ERROR`, `SKIPPED`, `XFAIL` or `XPASS` line. The clone is removed.
+
+The confirmation record `doc/handoffs/2026/workflow-governance/bundle/83-2.confirmation.json` was written by hand, as order item 0r says until ticket 85 is integrated: `schema_version` 1, the manifest's sha256, and the owner's answer of 2026-12-11 quoted whole (both lines), with the row that records it. The owner did not write "派"; the record rests on the control plane's reading of the owner's second line (order item 0s, (a)).
+
+The dispatch file is `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-2.yaml` (linted without `--ticket`, because the state row holds the manifest's digest): the fields of the bundle's seat instruction with this host's values, for an `implementation-standard` seat (model `claude-sonnet-5-5`, effort `high`) in `.worktrees/83-reopen`, run id `JAS83-2`. Its `steps` are those of the leaf's **Order** bullet, because the base runner cannot read a schema 2 bundle: CHECK and INSTALL by hand, the code, the commit, then the candidate's `red`, `run`, `verify` and `mutate`, with X1 and BH by hand, C1 after the push, and the receipt, P9 and E1 last.
+
 ## Token use before dispatch of the reopened ticket, so far
 
 | Seat | Calls | Processed | Output | Against the expectation |

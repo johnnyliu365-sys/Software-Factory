@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `PLANNED`; reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83 |
+| 狀態 | `IN_PROGRESS`; dispatch=sha256:87907af63520019024d4baafc03ae7cc5dabcdaa4238985fd0f19ca560ffe060 (`doc/handoffs/2026/workflow-governance/bundle/83-2/manifest.json`); reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83 |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, worktree `.worktrees/83-reopen` (order item 0s, answer 3) |
 | 審閱者 | `ticket-review` seat |

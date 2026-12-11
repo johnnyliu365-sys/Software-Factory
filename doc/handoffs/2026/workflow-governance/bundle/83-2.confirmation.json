@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "87907af63520019024d4baafc03ae7cc5dabcdaa4238985fd0f19ca560ffe060",
+  "owner_answer": {
+    "date": "2026-12-11",
+    "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+    "row": "Owner decisions 2026-12-11 (the read-back of the reopened ticket 83, \"AAAA\")",
+    "quote": "AAAA\n\n可以的話直接盡量前進到1.0版"
+  }
+}

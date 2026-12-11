@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
     "revision": 6
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "2cc96dacb7415f62068b3a13f0147c936d7fd310",
+  "branch": "cp/wave3-83-reopen",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
@@ -70,54 +70,54 @@
   "tests": [
     {
       "file": "tests/spec_bundle_support.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "89762ebd4629d371cb121c23101230761c07cf54e48914df01642a1d43644299",
       "install_to": "tests/spec_bundle_support.py"
     },
     {
       "file": "tests/test_spec_bundle_lint.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "00f5bd21da97cbc6a7d298c9713708c18d11bc09aa1f7ebbdc8ecbd599e95af2",
       "install_to": "tests/test_spec_bundle_lint.py"
     },
     {
       "file": "tests/test_spec_bundle_confirmation.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "03c9b06c4448026c6940b19cdb648236c79ebadbcebe2094778c6cec69dbc0a4",
       "install_to": "tests/test_spec_bundle_confirmation.py"
     },
     {
       "file": "tests/test_spec_bundle_red.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "f1c7f10b10b0cec6698df1b78694118e9388cbc96f33da2d4f8b8c6e572b46a3",
       "install_to": "tests/test_spec_bundle_red.py"
     },
     {
       "file": "tests/test_spec_bundle_mutate.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "695538bd2aa3a767a8067602f69dfd70adbee432227204260ab79bc5dd509bf8",
       "install_to": "tests/test_spec_bundle_mutate.py"
     },
     {
       "file": "tests/test_spec_bundle_receipt.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "61578ff51e06001d80f6371e8549e472c9b85c20eb0b79a32d8af1be2cbbd6d0",
       "install_to": "tests/test_spec_bundle_receipt.py"
     },
     {
       "file": "tests/test_spec_bundle_notes.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "ae4bb5979f75501323f8d2ca166f8a536fe2297da1a03f06e0ab7cd6e1c24add",
       "install_to": "tests/test_spec_bundle_notes.py"
     },
     {
       "file": "tests/test_spec_bundle_contract.py",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "19c6a54961de288c8d8e000b9285e98775b0494750acd798ce048e4a73b9d564",
       "install_to": "tests/test_spec_bundle_contract.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle.md",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "362f61fa44f643c284b529adaa3f9e74292dfb5effbffea41b6bc19b65d020bb",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle.md"
     },
     {
       "file": "data/spec-bundle-seat-instruction.md",
-      "sha256": "<AT_DISPATCH>",
+      "sha256": "9adc6aa6be58aee153ac98bbe1b7b0f638c9f6ec753d8c8f68e1c903b70c9898",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md"
     }
   ],
