@@ -212,6 +212,24 @@ Revision05 applies the reviewer's texts word for word. No further review round f
 
 Four points wait for the owner; none is decided by the control plane or by a seat. (1) One revision or a split: the decomposition rule gives `SPLIT_REQUIRED` (ruling 15), and the owner's "A" of 2026-12-10 rests on "so that these files are changed and reviewed once"; asked on 2026-12-11. (2) to (4) are the reviewer's three questions above: who writes the mutation patches, whether the exception "1C" covers this reopening, and whether a reopened ticket's bundle may hold cases that pass at the base. The answers are recorded verbatim in `REQ-20261120-044` and a later revision changes only what they decide.
 
+## Read-back of revision05, and revision06 (owner decisions)
+
+On 2026-12-11 the control plane gave the owner the read-back of revision05 in three columns (the owner's words, what the implementing seat is given, the differences), a list of what the owner did not say and the control plane or a seat added, the result of the control plane's own rerun, the token use of the two seats, and the four questions above. The owner answered in two lines: "AAAA" and "可以的話直接盡量前進到1.0版" (`REQ-20261120-044`, row "Owner decisions 2026-12-11 (the read-back of the reopened ticket 83, "AAAA")"; order item 0s).
+
+Revision06 only records those answers, and it is not reviewed again (L-19: no further rule-review round):
+
+| Answer | Change in revision06 |
+| --- | --- |
+| 1, "A" (one revision) | Decision 12 cites order item 0s. The Owner override record stays `N/A`, as the reviewer ruled |
+| 2, "A" (the implementing seat writes the patches; the review applies at least two by hand) | Decision 2 cites it. Nothing else changes |
+| 3, "A" (the standard seat) | Decision 12 and the 實作者 row cite it. The manifest's `seat` is unchanged |
+| 4, "A" (cases that pass at the base, listed by name) | Decision 1 cites it |
+| (form) | The Agent Context binding and Closure revision rows say revision06, and the binding and 實作者 rows name the worktree `.worktrees/83-reopen`; the bullet on ticket 75's wording says "the dispatch of revision06"; the owner's words gain the row of 2026-12-11; the manifest's `ticket.revision` is 6 and its `owner_words` has a ninth entry for that row |
+
+The acceptance tests, the reference and the seat instruction are those of revision05, byte for byte.
+
+The read-back had asked for the word "派" with the answers, and the owner did not write it. The control plane reads the owner's second line as the confirmation of the read-back and the word to dispatch, and as no confirmation of any later ticket's read-back. That is the control plane's reading; order item 0s records it and the next report tells the owner.
+
 ## Token use before dispatch of the reopened ticket, so far
 
 | Seat | Calls | Processed | Output | Against the expectation |
