@@ -2,40 +2,42 @@
 
 | 欄位 | 內容 |
 | --- | --- |
-| 對應規格 ID | `SPEC-AI-WORKFLOW-WORKFLOW-GOVERNANCE-20260805-01KZ6T8V2R4Y6B8D0F2H4J6M8P`（`REQ-20261120-044` T20, T19 levers (2) and (4), T21 rules (1) and (2); order item 0h） |
-| 規格撰寫 AI | control plane; the acceptance tests and the data files of the bundle by the ticket-drafting seat (owner decision "2B") |
+| 對應規格 ID | `SPEC-AI-WORKFLOW-WORKFLOW-GOVERNANCE-20260805-01KZ6T8V2R4Y6B8D0F2H4J6M8P`（`REQ-20261120-044` T20 (3) and (4), T21 rule (0), T22 (3) and (5); order items 0h, 0i, 0k, 0q and 0r; the carried rows "ticket 83 code review (S83-04)", "ticket 83 code review (notes)" and "ticket 84 code review (runner names)", and the last sentence of "ticket 84 code review (notes)"） |
+| 規格撰寫 AI | control plane; the acceptance tests and the data files of the bundle by the ticket-drafting seat D83-2 (owner decision "2B") |
 | 第一步排查起點 | `doc/context/workflow-governance/main.md` |
 | PRD 索引 | `PRD-20261120-044` |
 | 需求變更 | `CHG-20261120-044` |
 | Sealed Context binding | 不適用 |
-| Agent Context binding | ticket revision03 / receipt under `.worktrees/83-bundle-out/` / owner implementation seat / worktree `.worktrees/83-bundle` / branch: the manifest's `branch` / baseline: the manifest's `base` |
+| Agent Context binding | ticket revision04 / receipt under `<AT_DISPATCH>` / owner implementation seat / worktree `<AT_DISPATCH>` / branch: the manifest's `branch` / baseline: the manifest's `base` |
 | 實作語言 | Python 3.11; the two scripts use the standard library only（CONTEXT.md Implementation language） |
-| Closure revision | 不適用 |
+| Closure revision | revision04, a new closure revision; its first code review is its initial review (`unreleased/skills/johnny-project-takeover/references/ticket-ownership.md` section 5 item 4) |
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `INTEGRATED`; dispatch=sha256:706b6d10f0219b9d44813c21851feee66656bc15120e6990de31255092339c23 (`doc/handoffs/2026/workflow-governance/bundle/83-1/manifest.json`)（the token pins the bundle's manifest; revision03 dispatched by `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-1.yaml` after the owner confirmed the read-back, "派", 2026-12-03） |
+| 狀態 | `PLANNED`; reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83 |
 | 共同基準 | the manifest's `base` |
-| 實作者 | `implementation-elevated` seat, worktree `.worktrees/83-bundle` (owner exception "1C", decision 5) |
-| 審閱者 | `ticket-review` seat, worktree `.worktrees/83-bundle-review` |
-| 責任邊界 | two new scripts, the format's reference and the seat-instruction template under `unreleased/`, `unreleased/README.md`, four new test files, an optional unit-test file of the implementer, and one new line of `.gitattributes` |
-| 禁止修改 | every published path (`skills/`, `.claude-plugin/`, `commands/`, `template/`, `hooks/`, the root documents), `library/`, `modules/`, `doc/`, `ci/`, `.github/`, every existing test |
+| 實作者 | `implementation-standard` seat, worktree `<AT_DISPATCH>` |
+| 審閱者 | `ticket-review` seat |
+| 責任邊界 | the two scripts, the format's reference and the seat instruction under `unreleased/`, the shared test helper, the lint's acceptance tests, six new acceptance test files and the implementer's unit-test file |
+| 禁止修改 | every published path, `ticket_ownership.py` and its reference and tests, `unreleased/README.md`, the unchanged acceptance test files of revision03, `library/`, `modules/`, `doc/`, `ci/`, `.github/`, `.githooks/`, the root documents |
 | 環境 | `LOCAL` and GitHub Actions on the development repository; nothing is published |
 
 ## 邊界宣告（機器可讀，整合前由閘門讀取）
 
 ```johnny-boundary
-modify = .gitattributes
-create = unreleased/README.md
-create = unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py
-create = unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py
-create = unreleased/skills/johnny-project-takeover/references/spec-bundle.md
-create = unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md
-create = tests/spec_bundle_support.py
-create = tests/test_spec_bundle_lint.py
-create = tests/test_spec_bundle_runner.py
-create = tests/test_spec_bundle_boundary_parity.py
-create = tests/test_spec_bundle_unit.py
+modify = unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py
+modify = unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py
+modify = unreleased/skills/johnny-project-takeover/references/spec-bundle.md
+modify = unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md
+modify = tests/spec_bundle_support.py
+modify = tests/test_spec_bundle_lint.py
+modify = tests/test_spec_bundle_unit.py
+create = tests/test_spec_bundle_confirmation.py
+create = tests/test_spec_bundle_red.py
+create = tests/test_spec_bundle_mutate.py
+create = tests/test_spec_bundle_receipt.py
+create = tests/test_spec_bundle_notes.py
+create = tests/test_spec_bundle_contract.py
 forbid = skills/
 forbid = .claude-plugin/
 forbid = commands/
@@ -46,6 +48,18 @@ forbid = modules/
 forbid = doc/
 forbid = ci/
 forbid = .github/
+forbid = .githooks/
+forbid = unreleased/README.md
+forbid = unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py
+forbid = unreleased/skills/johnny-project-takeover/references/ticket-ownership.md
+forbid = tests/test_spec_bundle_runner.py
+forbid = tests/test_spec_bundle_boundary_parity.py
+forbid = tests/ticket_ownership_support.py
+forbid = tests/test_ticket_ownership_gate.py
+forbid = tests/test_ticket_ownership_map.py
+forbid = tests/test_ticket_ownership_push.py
+forbid = tests/test_ticket_ownership_unit.py
+forbid = .gitattributes
 forbid = AGENTS.md
 forbid = Workflow.md
 forbid = CodeReview.md
@@ -53,95 +67,106 @@ forbid = README.md
 forbid = CLAUDE.md
 ```
 
+### 歸屬宣告與歸屬查核（機器可讀，推送與整合時由閘門讀取）
+
+```johnny-ownership
+feature = spec bundle format
+feature = spec bundle lint
+feature = spec bundle runner
+feature = spec bundle receipt builder
+feature = spec bundle seat instruction
+feature = confirmation record of a read-back
+```
+
+```johnny-ownership-lookup
+candidate = modules/tickets/workflow-governance/18-scrub-before-publication.md | a publication scrub whose boundary covers the whole of tests/; it owns no bundle format, lint, runner or confirmation record
+candidate = modules/tickets/workflow-governance/65-retire-engine-and-private-router.md | it retired the router library and may modify any file under tests/ for those deletions; it owns no spec bundle feature
+candidate = modules/tickets/workflow-governance/66-retire-bridge.md | it retired the cross-lifetime bridge and may modify any file under tests/ for those deletions; it owns no spec bundle feature
+```
+
+The lookup block holds what `ticket_ownership.py lookup` printed for this leaf (decision 9).
+
 ## 使用者拍板與可觀察結果
 
 Process tier: strict.
 
-The tier is strict because the ticket adds two gate scripts and tests that pin their grammar (`skills/johnny-project-takeover/references/specification-ticketing.md`, section rule-process-tier).
+The tier is strict because the revision changes two gate scripts, their grammar and exit codes, and tests that pin them (`skills/johnny-project-takeover/references/specification-ticketing.md`, section rule-process-tier).
 
 **The owner's words**, each verbatim from `doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md`; the bundle's manifest carries the same quotations in `owner_words`:
 
-- row "Owner decision 2026-11-26 (T20, "加，排第四波第一張票")": "重點還是機器之間用程式碼跟腳本的方式寫工單,盡量避免自然語言,這怎麼解", answered "加，排第四波第一張票";
-- row "Owner decisions 2026-12-03 (the first tickets of wave 4, "1B", "2B", "3A", "4A")": "1B" (ticket 83 is the bundle format, its lint, the runner and the receipt builder), "2B" (the seat that drafts the ticket writes its acceptance tests, and the rule-only review judges them), "3A" (a documents-only ticket made of exact edits is applied by the runner, with no implementation seat, and the independent review stays).
+- row "Owner decision 2026-11-26 (T20, "加，排第四波第一張票")": "重點還是機器之間用程式碼跟腳本的方式寫工單,盡量避免自然語言,這怎麼解";
+- row "Owner decisions 2026-12-03 (the first tickets of wave 4, "1B", "2B", "3A", "4A")": "1B" (ticket 83 is the bundle format, its lint, the runner and the receipt builder) and "2B" (the seat that drafts the ticket writes its acceptance tests, and the rule-only review judges them);
+- row "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, "1C", "2A", "3B")": "2A" (the red step at the base was put in ticket 85; the row of 2026-12-10 moved it here) and "3B" (ticket 75's wording on the digest token waits for ticket 84);
+- row "Owner decision 2026-12-03 (ticket 84's scope, "A")": "A" (ticket 83 is reopened for what its code review carried, once reopening is a listed transition);
+- row "Owner decision 2026-12-10 (ticket 85's scope, "A")": "A", to the option "**A（建議）：併進重開的票 83，而且先做它。**" (the mutation patches and the red step at the base join the reopened ticket 83, which comes before ticket 85);
+- row "Owner decision 2026-12-11 (where the refusal of a dispatch without a confirmation binds, "C")": "C", to the option "**C（建議）：兩層都做，分兩次。**" (layer one, the runner's `check`, is this revision).
 
-**The problem.** A dispatch today is prose that a seat reads and follows. About 59% of ticket 78c's 84 KB is fixed text (row "Owner decisions 2026-12-03 ..."). Each restatement can drift (T21), and the seat spends its calls running and reading cells one by one (T19).
+The limit that the control plane told the owner with the question of 2026-12-11, in its own words: "不論選哪個都有同一個限制：確認紀錄是版本庫裡的一個檔案，擋得住「忘了或跳過讀回」，擋不住蓄意偽造一份紀錄。" Order item 0r states it: "the check stops a read-back that was forgotten or skipped and does not stop a record that is forged".
 
-**What the owner will see after this ticket:**
+**The problem.** Ticket 83 revision03 left four things to later: the red at the base and the mutations are run by hand on every bundle ticket (`modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md:210`); nothing refuses a seat that starts on a bundle the owner never confirmed (T21 rule (0)); its code review found three doors the reference leaves open and six choices of the implementation to write into it (`doc/reviews/workflow-governance/83-spec-bundle-format-lint-runner-code-review.md:41`, `:45-57`); and `ticket_ownership.py` imports six names of the runner that no contract of ticket 83 holds (carried row "ticket 84 code review (runner names)").
 
-- A ticket can carry a bundle at `doc/handoffs/<year>/<feature>/bundle/<ticket-id>-<n>/`: one JSON manifest of typed values, each fixed text as a data file, and the acceptance tests. The ticket's state row pins the manifest with the existing `dispatch=sha256:` token, and the manifest pins every other file.
-- `spec_bundle_lint.py` refuses a bundle that breaks the format, each refusal with one code.
-- `spec_bundle_runner.py` checks the worktree, installs the bundle, runs the cells of one group per command (one line per cell), takes the host full-suite lock itself, verifies a candidate against the leaf's boundary and the bundle's bytes, and builds a receipt that `evidence_gate.py` and the ticket 48 checker accept.
-- A documents-only ticket can now be applied by the runner (`install`) and checked by it (`verify`), with no implementation seat; the independent review stays (owner decision "3A").
+**What the owner will see after this revision:**
+
+- A seat's first step stops when no confirmation of the bundle is on record: `check` and `install` print `CONFIRMATION MISSING`, `CONFIRMATION INVALID` or `CONFIRMATION MISMATCH` and exit 1. The record is a small file beside the bundle that names the manifest's digest and quotes the owner's answer to the read-back. Until ticket 85 is integrated, the control plane writes it by hand after the owner's answer. It stops a read-back that was forgotten or skipped, not a forged record. Until the reopened ticket 84 is integrated, this is the only layer in force (order item 0r).
+- `red` proves at the base, in a disposable clone, that the acceptance tests fail before the work starts, and refuses a test that cannot be collected. A reopened ticket names the cases that pass at the base because they pin kept behaviour.
+- `mutate` applies each mutation's patch in a disposable clone of the candidate, refuses a patch that does not apply or touches a test, and requires the named case red. The review still judges whether each patch is the change its sentence names.
+- The receipt names, for each run cell, the exit it must have (`expect_exit:`). The evidence gate does not refuse a missed exit yet; that stays carried (decision 6).
+- The lint refuses a first program `probe.bat ` with a trailing space, a first program holding `:`, and a path segment such as `GIT~1`.
 - The published 0.5.0 commit does not change: `--verify-only` still prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3`.
 
-The bundle is `doc/handoffs/2026/workflow-governance/bundle/83-1/`. Its files are the contract; this leaf does not restate them.
+The bundle is `doc/handoffs/2026/workflow-governance/bundle/83-2/`. Its files are the contract; this leaf does not restate them. What revision03 built is described by revision03's leaf at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529` and by the frozen bundle `doc/handoffs/2026/workflow-governance/bundle/83-1/`.
 
-### 1. The format
+### Items
 
-The reference `data/spec-bundle.md` of the bundle, installed whole to `unreleased/skills/johnny-project-takeover/references/spec-bundle.md`, is the one home of the format: place and pin (section 1), the manifest (section 2), the value rules V1 to V10 (section 3). The boundary has one home, the leaf's `johnny-boundary` block; the manifest has no boundary key.
+Each item is in the reference `data/spec-bundle.md` of the bundle, installed whole to `unreleased/skills/johnny-project-takeover/references/spec-bundle.md`, at the section named.
 
-### 2. The lint
+- **A. The red step at the base** (T20 (3); order item 0i "2A" as changed by 0q): section 5.4, and the key `pass_at_base` (section 2, rule V11).
+- **B. Mutations and their step** (T20 (4); order item 0h as changed by 0q): the key `mutations` (section 2, rule V12) and section 5.9.
+- **C. `check` stops without a confirmation on record** (T21 rule (0); order item 0r layer (1)): section 5.2, section 5.3 (install requires the same four lines), and the record's form, section 6.
+- **D. The three doors** (carried row "ticket 83 code review (S83-04)"): V7 and V1 in section 3; the `expect_exit:` line in section 5.7.
+- **E. The choices written in, and three further points** (carried row "ticket 83 code review (notes)"): `verify`'s two `BOUNDARY` lines (5.6); the lint's exits passed on (5.1); LINT.txt on a pass (5.1); a seat value that is not a string (section 4, `WRONG_TYPE`); INSTALL.txt on success (5.3); a refused receipt build removes an older RETURN.md (5.7); the mypy cells' cache directory through `{tmp}` (V7, 5.5); the lint resolves a bundle path, links included (V2); the release of the lock after a failed read (5.5 item 4).
+- **F. The six names** (carried row "ticket 84 code review (runner names)"): section 5.8.
+- **G. Two sentences of the seat instruction** (carried row "ticket 84 code review (notes)", its last sentence): `scratch_names` and `clone_git` in `data/spec-bundle-seat-instruction.md`, installed whole. That row sends its other points to the reopened ticket 84; the seat instruction is a file of ticket 83, so this sentence is taken here. This placing is the control plane's reading of the ownership rule, not the owner's words.
 
-`unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py`, standard library only, exactly as section 4 of the reference states. The acceptance tests are `tests/test_spec_bundle_lint.py`.
+The schema is 2 (decision 4). The acceptance tests are the eight files of the bundle's `tests/` (decision 5).
 
-### 3. The runner
+### Not in this revision
 
-`unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py`, standard library only, with the groups `check`, `install`, `run`, `verify`, `receipt` and `boundary` exactly as section 5 of the reference states. The host full-suite lock (section 5.5) becomes a rule of the runner: its path, its stale time of 45 minutes and its owner file. `--lock-root` has no default: a group with a host-lock cell needs it, and every seat on one host passes the same directory. On this host the existing seats take the lock under `C:/Temp/claude`, so a dispatch sets the seat instruction's `lock_root` to `C:/Temp/claude`. The acceptance tests are `tests/test_spec_bundle_runner.py`.
-
-### 4. The receipt builder
-
-The `receipt` group (section 5.7). A built receipt passes `evidence_gate.py`. The frozen checker `doc/reviews/workflow-governance/evidence/48/receipt_check.py` is not edited: it needs the digests of its three scripts in every run cell (`receipt_check.py:17-19`) and exactly one cell named `F1` (`receipt_check.py:131-132`), so a built receipt passes it when the `--tool` paths are those three scripts and the manifest has one `F1` cell. `tests/test_spec_bundle_runner.py` runs both checkers on a built receipt.
-
-### 5. The seat's instruction
-
-`data/spec-bundle-seat-instruction.md`, installed whole to `unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md`: a fixed template of 17 machine-form lines (it passes `dispatch_lint.py`). It names the manifest's path and digest, the host values a command needs (the worktree, the out and scratch directories, the run id, the lock root and the receipt's tool paths), and the order of the groups; T20 asks for about ten lines, and these six values take six of the 17; it names no rule that the runner, the lint or a gate already enforces.
-
-### 6. One grammar, two homes, held equal
-
-The runner needs the `johnny-boundary` grammar with the standard library only; the gate's copy (`library/local_orchestration/document_mutation_gate.py:317-431`) imports pydantic (`:68`). `tests/test_spec_bundle_boundary_parity.py` judges one table of blocks and changes with the gate's own `read_boundary` and `evaluate_change` and with the runner's `boundary` command, and requires the two to agree; the table reaches every verdict.
-
-### 7. Nothing published changes
-
-The scripts, the reference and the template wait under `unreleased/`, at the path below it that each takes in the published tree; `unreleased/README.md` (`data/unreleased-README.md`) says so. The evidence is under "Decisions" below.
-
-### 8. Bundle files keep their bytes
-
-`.gitattributes` gains one line, `doc/handoffs/*/*/bundle/** -text`, after the dispatch line, so a bundle's digests hold in every checkout (the exact edit is `data/gitattributes.old` to `data/gitattributes.new`). `git check-attr text` gives `unset` for a file at any depth of a bundle and `unspecified` for `doc/handoffs/2026/workflow-governance/bundlex/a.md` (reproduced by the rule-only review seat RR83-1 at `b2e597fa`).
-
-### 9. The acceptance tests, unchanged
-
-The four files of the bundle's `tests/` are installed byte for byte at their `install_to` paths. The implementer may add its own unit tests in `tests/test_spec_bundle_unit.py` only; it may not change the four files. Cell X1 checks it.
-
-### Not in this ticket
-
-- The red step at the base in a disposable clone (reference section 5.4, reserved): ticket 85, by owner decision "2A" (2026-12-03; `REQ-20261120-044` order item 0i). T20 (3) asks for acceptance tests that fail at the base, and order item 0h did not name the step for any ticket. Until ticket 85 is integrated, the red at the base is run by hand (reference section 5.4).
-- Mutation patches, the plain-language read-back, and the refusal of a dispatch without a recorded confirmation: ticket 85.
-- The ownership block, the ownership map and the lookup check: ticket 84.
-- Skipping a cell by its input digest: T13. The manifest only reserves `input_digest`.
-- Running the lint in CI, and a lint of rule T21 (3): later wave-4 tickets.
-- Retiring or changing `dispatch_lint.py`, the existing dispatch files or any existing ticket: not planned.
-- The template's 狀態 row (`modules/tickets/TEMPLATE.md`) and the dispatch-digest rule of `modules/tickets/workflow-governance/README.md` say that `dispatch=sha256:` is the digest of the dispatch file. Saying that it may be a bundle's manifest is a change to ticket 75's feature and goes to ticket 75 (T22), after ticket 84 has made reopening an `INTEGRATED` ticket a listed transition (owner decision "3B", 2026-12-03; order item 0i); until then the leaf of each bundle ticket says that its token pins the manifest.
-- Any change to the published 0.5.0 package. The release ticket of the next version moves each file under `unreleased/skills/` to the same path without the prefix `unreleased/`, deletes `unreleased/README.md`, adds sections for the two scripts to `skills/johnny-project-takeover/scripts/README.md` (whose count on line 3 then reads fourteen scripts), changes the one path constant `SCRIPTS` in `tests/spec_bundle_support.py`, and rebuilds the publication. The control plane records this in the carried list of `REQ-20261120-044` when it dispatches this ticket, because no release step reads this leaf.
-- Routing agents to the reference from `Workflow.md` or `SKILL.md`: a governance ticket after the release.
+- The read-back generator: ticket 85 (order items 0q and 0r). Until it is integrated, the control plane writes the read-back and the confirmation record by hand.
+- The refusal at push and in CI of a leaf moved to its dispatched state without a confirmation on record: the reopened ticket 84 (order item 0r, layer (2)).
+- A `check` that reads the model and the effort the seat runs on: order item 0o puts it in the seat-cost rules ticket, whose drafting settles which ticket carries it.
+- The evidence gate's refusal of a required cell whose exit differs from its `expect_exit:` line (decision 6).
+- Skipping a cell by its input digest: T13.
+- Running the bundle lint in CI, and the lint of T21 rule (3): later tickets.
+- The wording of ticket 75 (the template's 狀態 row and the dispatch-digest rule): ticket 75, by order item 0i ("3B"). Until then this leaf says what its digest pins: the dispatch of revision04 writes a `dispatch=sha256:` token that pins the manifest of bundle `83-2`.
+- Any change to `skills/johnny-project-takeover/scripts/evidence_gate.py`, to the frozen checker `doc/reviews/workflow-governance/evidence/48/receipt_check.py`, to `ticket_ownership.py` and its tests, to `dispatch_lint.py`, or to a published path. The published 0.5.0 commit stays `e08e82d3373547a5448040638fb22b1810dc9cf3`.
 
 ### Decisions, with their evidence
 
-1. **Publication.** `--verify-only` compares the payload as it stands on disk with the pinned commit (`library/local_orchestration/plugin_publication.py:805-832`, `:1148-1157`), and the payload takes every file under `skills/` (`:463-482`). `tests/test_plugin_publication.py:798-808` asserts that difference is empty. In the drafting seat's clone at `94d4f97f` (its observation; the clone was not kept), one new file `skills/johnny-project-takeover/scripts/bundle_dummy.py` made `--verify-only` raise `PublicationMismatchError: the pinned commit is missing declared paths` (exit 1) and turned `test_l5_stale_candidate_pin_is_named_before_generation` red; a new reference holding a backticked dispatch path turned four `PayloadClosureTests` red (`tests/test_plugin_payload_boundary.py:143-157`, `:191-208`). `doc/runbooks/release.md:5` says a published version is never published twice. So no file of this ticket is under a published path, and the reference avoids backticked file names that would resolve nowhere once it moves into `skills/`.
-2. **Ownership by hand (T22).** Candidates, from the paths this ticket touches and the facts it reuses. Ticket 57 (latest owner of `.gitattributes`, `modules/tickets/workflow-governance/57-state-file-templates.md:30`): this change adds one line for bundles, a tree no ticket owns, and leaves ticket 57's line and the tests that pin it (`tests/test_state_file_templates.py`, now in P1) as they are, so it is new work and not a reopening of 57. Tickets 72, 75 and 76 (owners of `dispatch_lint.py` and its rules R5, R7 and R8; ticket 75 also of the template's 狀態 row and of the dispatch-digest rule in `modules/tickets/workflow-governance/README.md`): this ticket changes none of them; it reads the state row by R7's reading and puts the manifest's sha256 under the same token, which T20 asks for ("its digest is on the ticket's state row"). That the template row and that rule still call the token the dispatch file's digest is listed under "Not in this ticket". `evidence_gate.py` and `doc/reviews/workflow-governance/evidence/48/receipt_check.py` are read, not changed. `skills/johnny-project-takeover/scripts/README.md` (latest owner ticket 76, `76-seat-model-and-effort-bound.md:30`) is not modified, by decision 1. No ticket owns spec bundles (order item 0h opens 83 for them).
-3. **Parity.** Item 6.
-4. **Size.** Source lines are not a reason to split or cut a ticket (`skills/johnny-project-takeover/references/ticket-decomposition.md`, section Closed decision). The drafting seat reported a throwaway prototype of about 370 lines for the lint and 600 for the runner that passed the 94 acceptance tests of revision01; the prototype was not kept, so this is the seat's statement, not evidence. The red step is out of this ticket for the reason given under "Not in this ticket", not for its size.
-5. **Tier, profile, difficulty.** Strict (above). `implementation-elevated`, reviewer `ticket-review`, by the owner's exception for this ticket ("1C", 2026-12-03; Owner override record below). Without that exception the runbook gives `implementation-standard` (`doc/runbooks/dispatch-model-profile.md`, selection rule 2): `REQ-20261120-044` T18 (4) sends a ticket with no precedent one tier higher "as `doc/runbooks/dispatch-model-profile.md` already says", and that runbook admits `implementation-elevated` only for a ticket that cannot be split (rule 3), with a `HardTicketAssessment` and an `elevated-review` seat (rule 4); this ticket can be split (the lint; the runner and the receipt builder), which the rule-only review found (S83R-01). The owner's exception sets rules 3 and 4 aside for this one ticket. Difficulty high: a new subprocess runner, git plumbing, a lock, and a grammar kept equal to the gate's.
-6. **What the manifest holds, against T20 (1).** T20 (1) lists boundary globs and the tier among the manifest's typed values. The boundary stays in the leaf's `johnny-boundary` block, which the boundary gate reads at integration; a copy in the manifest would be a second home of one fact (T21 rule (3)), and the runner reads the block from the leaf. "Tier" is the seat's tier, as T18 (4) uses the word, and is the manifest's `seat.profile`; the process tier is stated once, in the leaf.
+The drafting seat ran each probe below in a disposable clone of `55868099` (`cp/wave3`), with the bundle's tests installed, and with a throwaway prototype of the two scripts that was not kept; a prototype result is the seat's statement, not evidence.
+
+1. **A valid red for a reopened ticket.** Rule: the cases are what `pytest --collect-only -q` lists at the base, with the bundle's `tests` installed; every acceptance file must have a case and the collection must exit 0, so a test that cannot be collected stays refused (pitfall C14); each case listed in `pass_at_base` must pass, every other case must fail, and at least one must fail (section 5.4). For a new ticket the list is empty, which is revision03's rule. Run by hand at `55868099`: the collection exits 0 with 159 cases in the seven acceptance files; the run reports 65 `FAILED` and 94 `PASSED` lines and no `ERROR`, `SKIPPED`, `XFAIL` or `XPASS` line (`65 failed, 94 passed`). The 94 passing cases are the manifest's `pass_at_base`: 73 of the 96 cases of the lint file (its 71 cases of revision03, `schema-3` among them, and two new pins of behaviour the base already has), four pins of written-in choices in `tests/test_spec_bundle_notes.py`, and the 17 cases of `tests/test_spec_bundle_contract.py`, which pin names that exist at the base. The prototype's `red` on the filled bundle printed `RED VALID`.
+2. **Where a mutation patch comes from.** The bundle names each mutation by typed values (`id`, `test_file`, `test`, `change`) and holds no patch; the implementing seat writes `<out>/<id>.patch` after its commit, and `mutate` applies it (section 5.9). This is a deviation from T20 (4)'s words, which list "each mutation as a patch file" among the parts of a bundle: a bundle is frozen before dispatch, and the code that this revision's mutations change (the red step, the mutation step, the confirmation) does not exist at the base. One form is kept for every ticket, so a reopened or documents ticket also writes its patches after the commit. The receipt holds, per mutation, a run cell with the patch's path and sha256, the paths it changes, pytest's own lines and the verdict; the review reads the patch from the out directory. The prototype ran M02, M11 and M14 on a throwaway candidate: each `MUTATION RED`.
+3. **The confirmation record.** Path: the bundle directory's name followed by .confirmation.json, beside the directory (`doc/handoffs/2026/workflow-governance/bundle/83-2.confirmation.json` for this revision); `check` finds it from `--bundle`. It cannot be a file of the bundle: it names the manifest's digest, and the lint refuses an unlisted file (`FILE_UNLISTED`). Keys: `schema_version`, `manifest_sha256`, `owner_answer` with `date`, `source`, `row` and `quote`, the form of an `owner_words` entry (section 6). The control plane writes and commits it after the owner's answer and before the dispatch (order item 0r). `check` prints one `CONFIRMATION` line, exit 1 on each refusal (section 5.2); `git check-attr text` gives `unset` for the record's path, so `.gitattributes` keeps it byte for byte like the bundle.
+4. **The format's version.** Schema 2: the keys `pass_at_base` and `mutations` and the placeholder `{tmp}` exist in schema 2 only, and the lint takes the keys of schema 1 for any other `schema_version`. The frozen bundles `83-1` and `84-1` keep `schema_version` 1 and stay valid. `red` reads a schema 1 bundle with an empty `pass_at_base`; `mutate` on it is a usage error. `check` asks a confirmation of every bundle, schema 1 included, because a guard counts only if it can refuse (T22 (5)) and a new bundle in schema 1 would otherwise pass unconfirmed; the frozen bundles belong to integrated revisions, and nothing runs `check` on them again.
+5. **The existing acceptance tests.** The helper `tests/spec_bundle_support.py` writes a matching record for every project it builds (`make_project(..., confirmed=True)`), so `tests/test_spec_bundle_runner.py` and `tests/test_spec_bundle_boundary_parity.py` stay byte for byte and are not in the bundle; the boundary forbids them. In `tests/test_spec_bundle_lint.py` one case changes: `schema-2` becomes `schema-3`, because schema 2 is now valid; the other cases keep their names and bodies, and new cases are added. With the prototype, the unchanged runner, parity and ticket 84 files passed (229 cases); one case of the implementer's `tests/test_spec_bundle_unit.py`, `test_install_names_a_target_absent_at_the_base`, failed, because it rewrites the manifest and `install` then finds no matching record. That file is the implementer's (`modify`), and the seat updates it.
+6. **The `expect_exit:` line.** `evidence_gate.py` reads only `cell:`, `candidate:`, `capture:` and `exit:` as run fields (`skills/johnny-project-takeover/scripts/evidence_gate.py:117`, `:678-684`), and the frozen checker matches `^(cell|candidate|capture|exit):` (`doc/reviews/workflow-governance/evidence/48/receipt_check.py:85`). Both pass over the new line: with the prototype, a receipt whose eight run cells carry it passed both (`cells=8 defects=0`, `receipt defects: 0`). So this revision closes the receipt's part of the door: every run cell carries the exit it must have. The refusal stays carried for the ticket that owns the evidence gate's verdict, `modules/tickets/workflow-governance/51-evidence-gate.md` (tickets 60, 69 and 76 also list the file), as its reopening; the control plane records the carried row.
+7. **The mypy cells' cache directory.** A schema 2 placeholder `{tmp}`: the directory `<scratch>/<run-id>-tmp`, made empty before the group's first cell and removed before the command returns (section 5.5). The manifest's T1 and T2 pass `--cache-dir {tmp}/mypy-t1` and `{tmp}/mypy-t2`, so no `.mypy_cache` is left in the worktree.
+8. **Which runner runs this revision's own cells.** The base runner cannot read bundle `83-2`: its lint prints `LINT FAIL (5)` (two `UNKNOWN_KEY`, `schema_version` and `{tmp}` twice as `BAD_VALUE`). So the seat's first step is by hand (CHECK, INSTALL), and every later step is run by the candidate's runner from the worktree. A tool does not prove itself, so a by-hand cell stands beside each step that proves the candidate's own work: RED0 beside RED, X1, D1 and BH beside VERIFY, MH beside the mutations, and P9 and E1 beside the receipt (完成定義與證據).
+9. **The boundary and the ownership blocks.** The files revision03 created are under `modify` now, because the boundary gate judges from the merge base, where they exist (carried row "ticket 82 revision08 review, N10"). The six new test files are `create`. The lookup, run in a clone of `55868099` with this leaf added to the index, printed three candidates, tickets 18, 65 and 66, each through its `modify = tests/` entry; each reason is in the block, and the lookup then passed. Ticket 84 is not a candidate: none of its `modify`, `create` or `delete` entries overlaps this revision's, and a `forbid` entry is never ownership. After the leaf is committed the control plane runs `ticket_ownership.py map --repo . --write` and commits the map with it.
+10. **The users of the runner.** `ticket_ownership.py` imports the runner from its own folder (`unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py:77-90`) and uses the six names (`:341-376`, `:394-400`). Cell P1 runs `tests/test_ticket_ownership_gate.py`, `_map.py`, `_push.py` and `_unit.py`; T1 type-checks `ticket_ownership.py` with the runner. `tests/test_spec_bundle_contract.py` pins the six names, and M19 shows a renamed `BLOCK` red there.
+11. **Publication.** Every new or changed file is under `unreleased/`, `tests/` or the bundle; cell V1 prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3`. The reference keeps no inline-code token that would resolve nowhere once it moves into `skills/` (`tests/test_plugin_payload_boundary.py:143-157`). This revision adds no file under `unreleased/skills/`, and the new test files find the scripts through the constant `SCRIPTS` of `tests/spec_bundle_support.py`, so the moves of the carried release row (S83R-17) stay as they are. The control plane adds one point to that row: the sections of `spec_bundle_lint.py` and `spec_bundle_runner.py` in `skills/johnny-project-takeover/scripts/README.md` describe schema 2, the steps `red` and `mutate`, and the confirmation record that `check` reads.
+12. **Decomposition, tier, profile, difficulty.** One revision: order item 0q records the owner's "A" of 2026-12-10, "so that these files are changed and reviewed once". `skills/johnny-project-takeover/references/ticket-decomposition.md` (Fail-closed routing) would give `SPLIT_REQUIRED`, since the red step, the mutation step and the confirmation are each independently verifiable; the drafting seat reports that rule and drafts the revision whole. Strict tier (above). `implementation-standard` with the reviewer `ticket-review` (`doc/runbooks/dispatch-model-profile.md`, selection rule 2); the manifest's `seat` takes the host values recorded at `doc/runbooks/dispatch-model-profile.md:124-127`. The owner's exception "1C" was for revision03's dispatch only (order item 0i). Difficulty high: pytest's output read per case, `git apply` in clones, and a contract for another script.
 
 ## 實作範圍、依賴與 ticket elements
 
 ### 角色指派（必填）
 
 - 流程／Grill／ticket owner：control plane.
-- implementation owner：`implementation-elevated` seat in `.worktrees/83-bundle`, started with the model and effort of the manifest's `seat`.
-- reviewer：`ticket-review` seat in `.worktrees/83-bundle-review`.
-- **Owner override record**：project owner, 2026-12-03, this ticket only. The owner answered "1C" to "誰來實作票 83？", whose option C reads "Opus，由你特許。規則原本要求先拆，並配更高階的審查席位，成本最高" (`REQ-20261120-044`, row "Owner decisions 2026-12-03 (ticket 83 after its rule-only review and read-back, "1C", "2A", "3B")"). Scope of the exception: the `implementation-elevated` seat builds this ticket without the split of `doc/runbooks/dispatch-model-profile.md` rule 3 and without the `HardTicketAssessment` and the `elevated-review` seat of rule 4; the reviewer stays `ticket-review`. Reason: the runner has no precedent in the repository, and the owner accepts the higher cost. The control plane does not implement.
-- `ImplementationHandoff`：this ticket and the bundle `doc/handoffs/2026/workflow-governance/bundle/83-1/` at the digest on the state row.
+- implementation owner：`implementation-standard` seat in the worktree of the Agent Context binding, started with the model and effort of the manifest's `seat`.
+- reviewer：`ticket-review` seat in its own worktree.
+- **Owner override record**：`N/A`
+- `ImplementationHandoff`：this ticket and the bundle `doc/handoffs/2026/workflow-governance/bundle/83-2/` at the digest on the state row, with its confirmation record beside it.
 - `ImplementationReturn`：`COMPLETED → ACTION_COMPLETED`／`BLOCKED → HALT`／`CHANGE_DETECTED → REQUIREMENT_CHANGED → Grill`。An acceptance test that cannot pass without contradicting the reference, or the reference contradicting a test, is a `CHANGE_DETECTED` return naming the test and the section; the seat changes neither.
 
 ### 前端組合與依賴注入
@@ -150,73 +175,56 @@ The four files of the bundle's `tests/` are installed byte for byte at their `in
 
 - element 路徑：不適用
 - 實際原始碼路徑：the paths in the boundary block
-- 公開契約／資料模型：the manifest of reference section 2, the lint codes of section 4, the step lines, captures and groups of section 5.
+- 公開契約／資料模型：the manifest of schema 2 (reference section 2), the lint codes (section 4), the step lines, captures and commands (section 5), the six names (section 5.8), the confirmation record (section 6).
 
 ## TDD 設計
 
-The acceptance tests are written; the seat makes them pass and does not change them.
+The acceptance tests are written; the seat makes them pass and does not change them. The implementer may add unit tests in `tests/test_spec_bundle_unit.py`.
 
-1. 正常行為：the green tests of the three test files, among them `test_a_valid_bundle_passes`, `test_check_passes_at_the_base`, `test_install_writes_the_bundle_byte_for_byte_and_commits_nothing`, `test_run_executes_one_group_in_order_with_lf_captures`, `test_verify_accepts_a_candidate_that_is_the_bundle`, `test_a_built_receipt_passes_the_evidence_gate_and_the_ticket_48_checker`, `test_every_change_is_judged_as_the_gate_judges_it`.
-2. 規則違反／輸入錯誤：one red case per lint code (`test_manifest_invalid` to `test_state_digest`), and per runner group (`test_check_refuses_*`, `test_install_writes_nothing_*`, `test_a_missed_exit_is_red_*`, `test_verify_refuses`, `test_a_receipt_is_not_written_*`, `test_a_block_the_gate_cannot_read_*`).
-3. 外部失敗／fail-closed：a fresh lock of another run (exit 2, no cell runs), a program that cannot start (`NOT_STARTED`, exit 127), usage errors (exit 3), the lint run first by every group.
-4. 回歸保護：`tests/test_plugin_payload_boundary.py`, `tests/test_plugin_publication.py`, `tests/test_document_mutation_gate.py`, `tests/test_tracked_path_length.py`, `tests/test_ticket_status_pipeline.py` and `tests/test_state_file_templates.py` (which pins `.gitattributes`) pass unchanged (P1), and V1.
+1. 正常行為：`test_check_names_the_confirmation_that_matches_the_manifest`, `test_red_is_valid_when_every_case_fails_at_the_base`, `test_a_listed_case_that_passes_at_the_base_keeps_the_red_valid`, `test_a_patch_that_turns_its_test_red_passes`, `test_each_run_cell_names_the_exit_it_must_have_and_both_checkers_pass`, `test_a_valid_schema_two_bundle_passes`, `test_a_cell_names_a_directory_of_its_own_under_the_scratch_directory`.
+2. 規則違反／輸入錯誤：one red case per new refusal: the confirmation (`test_check_stops_*`, `test_install_writes_nothing_without_a_confirmation`), the red (`test_a_*_makes_the_red_invalid`, `test_a_red_with_no_failure_is_invalid`), the mutation (`test_a_patch_that_*_is_refused`, `test_only_the_named_test_counts`, `test_a_missing_patch_is_refused`), the receipt (`test_a_receipt_is_not_written_while_a_mutation_has_no_capture`, `test_an_extra_cell_may_not_take_the_id_of_a_mutation`, `test_a_refused_receipt_build_removes_an_older_receipt`), the lint (`test_schema_two_refusals`, the new cases of `test_shell_string` and `test_path_escapes`).
+3. 外部失敗／fail-closed：a scratch entry of the run id (`red`, exit 2); a test file that cannot be collected; a bundle without a mutation (`mutate`, exit 3); a lint usage error passed on as 3.
+4. 回歸保護：`tests/test_spec_bundle_runner.py` and `tests/test_spec_bundle_boundary_parity.py` unchanged, the ticket 84 tests, the payload, publication, boundary-gate, path-length and status-pipeline tests (cell P1); the six names (`tests/test_spec_bundle_contract.py`); V1.
 
 ### 適用的缺陷類別
 
 | # | 類別 | 是否適用 | 本工單的必要案例 |
 | --- | --- | --- | --- |
-| 1 | 路徑前綴誤匹配 | 是 | the parity table: equal, one character more, trailing slash, case, `%2F`, `..` inside and leaving the root, empty, backslash, leading slash, drive letter; lint `test_path_escapes` |
-| 2 | null／空字串／陣列 | 是 | `expect_exit` `null` against `true`; an empty `owner_words`; a blank quotation; an empty seat value; an empty change path |
-| 3 | 權限繞過 | 是 | a candidate path outside the boundary and a forbidden path (`test_verify_refuses`); a lock released only by its owner |
-| 4 | Token 格式與比較 | 是 | digests: upper-case, 63 characters, another value (`test_state_digest`); a base in upper case; capture names compared without case |
-| 5 | 錯誤碼是否一致 | 是 | one lint code per defect (`assert_lint_red`); exits 0, 1, 2, 3 as reference sections 4 and 5 state |
-| 6 | 例外是否會拋出 | 是 | a program that cannot start is a capture, not a traceback; a lock wait that runs out is exit 2 |
+| 1 | 路徑前綴誤匹配 | 是 | a case id that starts with another (`outcomes` read by the whole id or the id and ` - `); a patch path equal to a test path; `GIT~1`; `tools:probe` |
+| 2 | null／空字串／陣列 | 是 | an empty `pass_at_base` and `mutations`; a blank `test`, `change`, `quote` or `row`; a file with no case; a red with no failure |
+| 3 | 權限繞過 | 是 | a patch that changes an acceptance test; a red run in the worktree in place of the base (M07); a record of an older manifest; `install` without the record |
+| 4 | Token 格式與比較 | 是 | the record's digest in upper case and another digest; `expect_exit:` values `0` and `null` |
+| 5 | 錯誤碼是否一致 | 是 | one `CONFIRMATION`, `RED` or `MUTATION` word per refusal; exits 0, 1, 2 and 3 as reference section 5 states |
+| 6 | 例外是否會拋出 | 是 | a record that is not JSON is `CONFIRMATION INVALID`, not a traceback; a clone that cannot be made or removed is exit 2 |
 
 ## 完成定義與證據
 
-The runner does not exist at the base, so this ticket is dispatched by hand. The state row carries the manifest's sha256 (reference section 1); the dispatch file `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-1.yaml` names the manifest's path and sha256 and is linted by `dispatch_lint.py` without `--ticket`. The cells run in this order: F0 and RED before the first edit; P1, U1, T1 and T2; the commit; V1, D1, L1, X1, X2 and VERIFY at the candidate; M1; C1; F1; the receipt, P9 and E1. The cells of the manifest are run with their `argv` (placeholders filled by hand: `{python}` the venv interpreter, `{base}` the manifest's base, `{head}` the candidate), the others as written here. Every capture is written as reference section 5.1 states.
+Before the dispatch, the control plane fills the manifest's `<AT_DISPATCH>` values, writes the confirmation record after the owner's answer to the read-back, and runs **RED0** by hand at the base (below). Bundle `83-2` is schema 2, so the base runner cannot run it (decision 8).
 
-- **F0**: the manifest's cell F0 at the base in a disposable clone, under the host lock, before the first edit.
-- **RED** (reference section 5.4; not a first-red claim of the implementer, which `skills/johnny-project-takeover/references/implementation-tdd.md` rules out for new behaviour, but a check, repeatable at the base, that no acceptance test passes without this ticket's change): at the base, in a disposable clone, the four files of the manifest's `tests` copied to their `install_to` paths, then `{python} -m pytest tests/test_spec_bundle_lint.py tests/test_spec_bundle_runner.py tests/test_spec_bundle_boundary_parity.py -q -p no:cacheprovider` run once, its capture written as RED.txt: exit 1, and its last line reports as many failed tests as `--collect-only -q` collects from the same three files at the base, with none passed, skipped or in error. The rule-only review saw this at `b2e597fa` with the tests of revision02 (129 collected, 129 failed).
-- **P1**, **T1**: the manifest's cells; exit 0. **U1**, **T2**: exit 0 when `tests/test_spec_bundle_unit.py` exists; the STATEMENT says when it does not.
-- **X1** (the acceptance tests and data files unchanged): for each entry of the manifest's `tests` and `data`, `git rev-parse <candidate>:<install_to>` equals `git hash-object --no-filters <bundle file>`, the bundle read in the control plane's checkout.
-- **X2**: `.gitattributes` at the candidate equals the base file with `data/gitattributes.old` replaced by `data/gitattributes.new`, byte for byte, and the old text occurs once at the base.
-- **V1**: the manifest's cell V1 at the candidate: exit 0 and `verified e08e82d3373547a5448040638fb22b1810dc9cf3`.
-- **D1**: the manifest's cell D1 prints exactly these lines, plus `A	tests/test_spec_bundle_unit.py` when that file exists:
+- **CHECK**, **INSTALL** (the seat, by hand, before the first edit): the three lines of reference section 5.2 from `git rev-parse HEAD`, `git symbolic-ref HEAD` and `git status --porcelain`, and `CONFIRMATION OK <sha256>` when the record beside the bundle has `manifest_sha256` equal to the sha256 of manifest.json; then each entry of `tests` and `data` copied byte for byte to its `install_to`. Each capture is written in the form of section 5.1 as CHECK.txt and INSTALL.txt. Any line that is not `OK` or `CLEAN` is a `BLOCKED` return.
+- **P1**, **U1**, **T1**, **T2**, **F0**, **V1** (`verified e08e82d3373547a5448040638fb22b1810dc9cf3`), **L1** (`LINT PASS`), **F1**: the manifest's cells, run by the candidate's `run`; exit 0 where the manifest says so; F1's failure set is a subset of F0's.
+- **RED**: the candidate's `red`: `RED VALID`. **RED0** beside it (the control plane, before the dispatch, by hand): in a disposable clone at the base with the bundle's `tests` installed, the collection of the seven acceptance files exits 0, and `pytest -q -rA -p no:cacheprovider` on them prints `PASSED` for exactly the cases of `pass_at_base`, `FAILED` for every other case, and no `ERROR`, `SKIPPED`, `XFAIL` or `XPASS` line. At `55868099` the drafting seat saw 159 cases, 65 failed and 94 passed.
+- **D1**: the manifest's cell D1 prints exactly these lines, plus `M	tests/test_spec_bundle_unit.py` when the seat changed that file:
 
 ```text
-M	.gitattributes
-A	tests/spec_bundle_support.py
-A	tests/test_spec_bundle_boundary_parity.py
-A	tests/test_spec_bundle_lint.py
-A	tests/test_spec_bundle_runner.py
-A	unreleased/README.md
-A	unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md
-A	unreleased/skills/johnny-project-takeover/references/spec-bundle.md
-A	unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py
-A	unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py
+M	tests/spec_bundle_support.py
+A	tests/test_spec_bundle_confirmation.py
+A	tests/test_spec_bundle_contract.py
+M	tests/test_spec_bundle_lint.py
+A	tests/test_spec_bundle_mutate.py
+A	tests/test_spec_bundle_notes.py
+A	tests/test_spec_bundle_receipt.py
+A	tests/test_spec_bundle_red.py
+M	unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md
+M	unreleased/skills/johnny-project-takeover/references/spec-bundle.md
+M	unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py
+M	unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py
 ```
 
-- **L1**: the manifest's cell L1 at the candidate: the candidate's lint on this ticket's own bundle with `--ticket` on this leaf, both read in the control plane's checkout through `../../`, which holds because every worktree is `.worktrees/<ticket-id>` under the repository root (`AGENTS.md`, P0：權限與所有權): `LINT PASS`.
-- **VERIFY**: the candidate's runner, `verify --candidate <candidate>` on this ticket's own bundle: exit 0. X1, X2 and D1 stay, because a tool does not prove itself.
-- **反向突變證據** (M1), each in a disposable clone of the candidate, each test file run whole, then restored byte for byte. Each change below must turn the named test red:
-  - the lint accepts a shell as the first item of `argv` → `test_shell_string`;
-  - the lint accepts a `.git` segment → `test_path_escapes`;
-  - the lint compares capture names with case → `test_duplicates`;
-  - the lint ignores an unlisted file → `test_file_unlisted`;
-  - the runner compares the allow lists without case → `test_every_change_is_judged_as_the_gate_judges_it`;
-  - the runner checks the entry mode of a deletion → the same test;
-  - the runner keeps CR bytes in a capture → `test_run_executes_one_group_in_order_with_lf_captures`;
-  - the runner never finds a lock stale → `test_a_stale_lock_is_broken_and_the_cell_runs`;
-  - the runner releases a lock whose owner file names another run → `test_a_lock_whose_owner_file_names_another_run_is_not_released`;
-  - `install` accepts an old text found more than once → `test_install_writes_nothing_when_an_old_text_is_not_found_exactly_once`;
-  - `verify` judges an installed file by its presence only → `test_verify_refuses`;
-  - `receipt` builds without a manifest cell's capture → `test_a_receipt_is_not_written_while_a_cell_has_no_capture`.
-  - `verify` judges every change with the mode `100644` → `test_verify_refuses`;
-  - the runner writes an output line of four backticks unescaped → `test_a_capture_merges_both_streams_and_escapes_what_would_break_a_receipt`.
-- **CI evidence** (C1): one run on a commit of this branch with both jobs `success`, and `ci/check_registered_failures.py` printing no `UNREGISTERED_FAILURE`, `REGISTERED_NOW_PASSING` or `REGISTERED_NOT_FAILING` line on either job.
-- **F1**: the manifest's cell F1 under the host lock: its failure set is a subset of F0's, and it collects F0's tests plus the new ones.
-- **Receipt**: built by the candidate's own `receipt` group from the captures in the out directory (RED, the manifest's cells, VERIFY), with `--extra-cell` for X1, X2, M1 and C1 in that order, `--tool` for the three scripts of the ticket 48 checker, and a `--statement` whose first line is `return:` and which lists each M1 case with the test it turned red, the F0 and F1 failure sets side by side, and the residue removed. It passes P9 (`python -I -X utf8 doc/reviews/workflow-governance/evidence/48/receipt_check.py <receipt> <worktree>`) and then E1 (`evidence_gate.py <receipt> --repo <worktree> --candidate <candidate> --tool skills/johnny-project-takeover/scripts/index_pins.py --tool skills/johnny-project-takeover/scripts/receipt_fence_check.py --evidence-root <out> --require-cell P1 --require-cell T1 --require-cell M1 --require-cell F1`), E1 last.
+- **VERIFY**: the candidate's `verify --candidate <candidate>`: exit 0. Beside it: **X1**, for each entry of the manifest's `tests` and `data`, `git rev-parse <candidate>:<install_to>` equals `git hash-object --no-filters <bundle file>`, the bundle read in the control plane's checkout; **BH**, the base runner's `boundary` (`unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py` read in the control plane's checkout, unchanged since the base) on this leaf at the base, with each entry of `git diff --raw --no-renames <base> <candidate>` as a change `<letter>:<mode>:<path>` (the candidate's mode for `A` and `M`, the base's for `D`): exit 0.
+- **反向突變證據**: the manifest's `mutations` M01 to M19, each patch written by the seat after its last commit, run by the candidate's `mutate`: each `MUTATION RED`. The STATEMENT lists each with its sentence. Beside it: **MH**, the reviewer applies at least two patches by hand with `git apply` in a disposable clone of the candidate and runs the named test file whole; the named case fails.
+- **CI evidence** (C1): one run on a commit of this branch with both jobs `success`, the ownership gate step printing `OWNERSHIP PASS`, and `ci/check_registered_failures.py` printing no mismatch line on either job.
+- **Receipt**: built by the candidate's `receipt` from the captures in the out directory (CHECK, INSTALL, RED, the manifest's cells, the mutations, VERIFY), with `--extra-cell` for X1, BH and C1 in that order, `--tool` for the three scripts of the ticket 48 checker (`doc/reviews/workflow-governance/evidence/48/receipt_check.py:17-19`), and a `--statement` whose first line is `return:` and which lists each mutation with its sentence, the F0 and F1 failure sets side by side, and the residue removed. It passes P9 (`python -I -X utf8 doc/reviews/workflow-governance/evidence/48/receipt_check.py <receipt> <worktree>`) and then E1 (`evidence_gate.py <receipt> --repo <worktree> --candidate <candidate> --tool skills/johnny-project-takeover/scripts/index_pins.py --tool skills/johnny-project-takeover/scripts/receipt_fence_check.py --evidence-root <out> --require-cell P1 --require-cell T1 --require-cell RED --require-cell M01 --require-cell F1`), E1 last.
 
 ## 正式環境移植 SOP
 

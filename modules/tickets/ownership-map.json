@@ -1,5 +1,8 @@
 {
   "features": {
+    "confirmation-record-of-a-read-back": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
     "ownership-lookup-gate": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
     ],
@@ -8,6 +11,21 @@
     ],
     "repository-pre-push-hook": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "spec-bundle-format": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
+    "spec-bundle-lint": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
+    "spec-bundle-receipt-builder": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
+    "spec-bundle-runner": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
+    "spec-bundle-seat-instruction": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
     ],
     "ticket-ownership-map": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
@@ -2776,17 +2794,26 @@
     },
     {
       "boundary": "DECLARED",
-      "features": [],
+      "features": [
+        "confirmation-record-of-a-read-back",
+        "spec-bundle-format",
+        "spec-bundle-lint",
+        "spec-bundle-receipt-builder",
+        "spec-bundle-runner",
+        "spec-bundle-seat-instruction"
+      ],
       "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
-      "ownership": "UNDECLARED",
+      "ownership": "DECLARED",
       "paths": [
-        ".gitattributes",
         "tests/spec_bundle_support.py",
-        "tests/test_spec_bundle_boundary_parity.py",
+        "tests/test_spec_bundle_confirmation.py",
+        "tests/test_spec_bundle_contract.py",
         "tests/test_spec_bundle_lint.py",
-        "tests/test_spec_bundle_runner.py",
+        "tests/test_spec_bundle_mutate.py",
+        "tests/test_spec_bundle_notes.py",
+        "tests/test_spec_bundle_receipt.py",
+        "tests/test_spec_bundle_red.py",
         "tests/test_spec_bundle_unit.py",
-        "unreleased/README.md",
         "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md",
         "unreleased/skills/johnny-project-takeover/references/spec-bundle.md",
         "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
