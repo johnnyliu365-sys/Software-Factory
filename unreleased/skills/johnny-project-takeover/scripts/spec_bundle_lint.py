@@ -46,6 +46,8 @@ OWNER_KEYS: Final[tuple[str, ...]] = ("date", "source", "row", "quote")
 FILE_KEYS: Final[tuple[str, ...]] = ("file", "sha256", "install_to")
 EDIT_KEYS: Final[tuple[str, ...]] = ("target", "old", "old_sha256", "new", "new_sha256")
 CELL_KEYS: Final[tuple[str, ...]] = ("id", "group", "argv", "cwd", "expect_exit", "capture", "host_lock")
+SCHEMA_TWO_KEYS: Final[tuple[str, ...]] = ("pass_at_base", "mutations")
+MUTATION_KEYS: Final[tuple[str, ...]] = ("id", "test_file", "test", "change")
 CELL_OPTIONAL: Final[tuple[str, ...]] = ("input_digest",)
 
 FULL_SHA: Final[re.Pattern[str]] = re.compile(r"[0-9a-f]{40}")
@@ -59,6 +61,8 @@ GROUP: Final[re.Pattern[str]] = re.compile(r"[a-z][a-z0-9-]{0,31}")
 CAPTURE: Final[re.Pattern[str]] = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.txt")
 PLACEHOLDER: Final[re.Pattern[str]] = re.compile(r"\{([a-z_]+)\}")
 DRIVE: Final[re.Pattern[str]] = re.compile(r"[A-Za-z]:")
+SHORT_NAME: Final[re.Pattern[str]] = re.compile(r"[^/]*~[0-9]")
+ACCEPTANCE_FILE: Final[re.Pattern[str]] = re.compile(r"test_.*\.py")
 
 STEP_NAMES: Final[frozenset[str]] = frozenset(
     {"CHECK", "INSTALL", "LINT", "RED", "VERIFY", "RECEIPT", "STATEMENT", "USAGE"}
@@ -67,6 +71,7 @@ STEP_CAPTURES: Final[frozenset[str]] = frozenset(
     name.casefold() for name in ("CHECK.txt", "INSTALL.txt", "LINT.txt", "RED.txt", "VERIFY.txt", "RECEIPT.txt")
 )
 PLACEHOLDERS: Final[frozenset[str]] = frozenset({"python", "base", "head"})
+SCHEMA_TWO_PLACEHOLDERS: Final[frozenset[str]] = PLACEHOLDERS | {"tmp"}
 CWD_VALUES: Final[frozenset[str]] = frozenset({"worktree", "base_clone"})
 SHELLS: Final[frozenset[str]] = frozenset(
     {
@@ -150,6 +155,8 @@ def repository_path_problem(path: str) -> str | None:
             return f"the segment {shown(segment)} ends in a dot or a space"
         if segment.split(".", 1)[0].casefold() in RESERVED_NAMES:
             return f"the segment {shown(segment)} is a reserved device name"
+        if SHORT_NAME.fullmatch(segment) is not None:
+            return f"the segment {shown(segment)} may be a short name"
     return None
 
 
@@ -190,9 +197,20 @@ def is_blank(text: str) -> bool:
     return not text.strip()
 
 
+def case_name_problem(name: str) -> str | None:
+    """V11: None when `name` can follow `<test_file>::`, else the reason it cannot."""
+    if not name:
+        return "the name is empty"
+    if any(ord(character) < 32 or ord(character) == 127 for character in name):
+        return "the name holds a control character"
+    if name != name.strip():
+        return "the name has white space at one end"
+    return None
+
+
 def shell_program(first: str) -> bool:
     """V7: the first argv item names a shell or a program that starts another."""
-    last = re.split(r"[/\\]", first)[-1].casefold()
+    last = re.split(r"[/\\]", first)[-1].rstrip(". ").casefold()
     if last.endswith((".bat", ".cmd")):
         return True
     if last.endswith(".exe"):
@@ -259,6 +277,11 @@ class Checker:
         self.listed_real: set[str] = set()
         self.install_targets: list[tuple[str, str]] = []
         self.edit_targets: list[tuple[str, str]] = []
+        schema = manifest.get("schema_version")
+        self.schema_two = is_integer(schema) and schema == 2
+        self.acceptance: set[str] = set()
+        self.used_ids: set[str] = set()
+        self.used_captures: set[str] = set()
 
     # -- shared shapes
 
@@ -332,7 +355,7 @@ class Checker:
 
     def check(self) -> list[str]:
         manifest = self.manifest
-        self.keys(manifest, "manifest", TOP_KEYS)
+        self.keys(manifest, "manifest", (*TOP_KEYS, *SCHEMA_TWO_KEYS) if self.schema_two else TOP_KEYS)
         self.check_schema()
         self.check_ticket()
         self.check_base_and_branch()
@@ -342,6 +365,9 @@ class Checker:
         self.check_files("data")
         self.check_edits()
         self.check_cells()
+        if self.schema_two:
+            self.check_pass_at_base()
+            self.check_mutations()
         self.check_targets()
         self.check_listed_files()
         return self.defects.lines
@@ -352,8 +378,8 @@ class Checker:
         value = self.manifest["schema_version"]
         if not is_integer(value):
             self.defects.add("WRONG_TYPE", "schema_version", f"{shown(value)} is not an integer")
-        elif value != 1:
-            self.defects.add("BAD_VALUE", "schema_version", f"{shown(value)} is not 1")
+        elif value not in (1, 2):
+            self.defects.add("BAD_VALUE", "schema_version", f"{shown(value)} is neither 1 nor 2")
 
     def check_ticket(self) -> None:
         if "ticket" not in self.manifest:
@@ -431,6 +457,8 @@ class Checker:
             target = self.string(entry, "install_to", where)
             if target is not None and self.repository_path(target, f"{where}.install_to"):
                 self.install_targets.append((f"{where}.install_to", target))
+                if key == "tests" and ACCEPTANCE_FILE.fullmatch(target.rsplit("/", 1)[-1]) is not None:
+                    self.acceptance.add(target)
 
     def check_edits(self) -> None:
         entries = self.array("edits")
@@ -452,8 +480,8 @@ class Checker:
         entries = self.array("cells")
         if entries is None:
             return
-        ids: set[str] = set()
-        captures: set[str] = set()
+        ids = self.used_ids
+        captures = self.used_captures
         for index, item in enumerate(entries):
             where = f"cells[{index}]"
             entry = self.obj(item, where)
@@ -524,13 +552,77 @@ class Checker:
         if not items[0]:
             self.defects.add("BAD_VALUE", place, "the first item is empty")
             return
+        if ":" in items[0]:
+            self.defects.add("SHELL_STRING", place, f"the program {shown(items[0])} holds a colon")
+            return
         if shell_program(items[0]):
             self.defects.add("SHELL_STRING", place, f"the program {shown(items[0])} is a shell or starts another")
             return
+        allowed = SCHEMA_TWO_PLACEHOLDERS if self.schema_two else PLACEHOLDERS
         for item in items:
             for name in PLACEHOLDER.findall(item):
-                if name not in PLACEHOLDERS:
+                if name not in allowed:
                     self.defects.add("BAD_VALUE", place, f"the placeholder {{{name}}} is not defined")
+
+    def check_pass_at_base(self) -> None:
+        cases = self.array("pass_at_base")
+        if cases is None:
+            return
+        seen: set[str] = set()
+        for index, item in enumerate(cases):
+            where = f"pass_at_base[{index}]"
+            if not isinstance(item, str):
+                self.defects.add("WRONG_TYPE", where, f"{shown(item)} is not a string")
+                continue
+            test_file, separator, name = item.partition("::")
+            if not separator:
+                self.defects.add("BAD_VALUE", where, f"{shown(item)} is not written <test_file>::<name>")
+                continue
+            if test_file not in self.acceptance:
+                self.defects.add("BAD_VALUE", where, f"{shown(test_file)} is not the install_to of an acceptance test")
+            problem = case_name_problem(name)
+            if problem is not None:
+                self.defects.add("BAD_VALUE", where, f"{shown(item)}: {problem}")
+            elif item in seen:
+                self.defects.add("BAD_VALUE", where, f"{shown(item)} is given twice")
+            seen.add(item)
+
+    def check_mutations(self) -> None:
+        entries = self.array("mutations")
+        if entries is None:
+            return
+        for index, item in enumerate(entries):
+            where = f"mutations[{index}]"
+            entry = self.obj(item, where)
+            if entry is None:
+                continue
+            self.keys(entry, where, MUTATION_KEYS)
+            mutation_id = self.string(entry, "id", where)
+            if mutation_id is not None:
+                self.check_mutation_id(mutation_id, f"{where}.id")
+            test_file = self.string(entry, "test_file", where)
+            if test_file is not None and test_file not in self.acceptance:
+                self.defects.add("BAD_VALUE", f"{where}.test_file", f"{shown(test_file)} is not the install_to of an acceptance test")
+            test = self.string(entry, "test", where)
+            problem = None if test is None else case_name_problem(test)
+            if problem is not None:
+                self.defects.add("BAD_VALUE", f"{where}.test", f"{shown(test)}: {problem}")
+            change = self.string(entry, "change", where)
+            if change is not None and is_blank(change):
+                self.defects.add("BAD_VALUE", f"{where}.change", "the change is blank")
+
+    def check_mutation_id(self, mutation_id: str, where: str) -> None:
+        if CELL_ID.fullmatch(mutation_id) is None:
+            self.defects.add("BAD_VALUE", where, f"{shown(mutation_id)} is not an id of V5")
+            return
+        if mutation_id in STEP_NAMES or mutation_id in self.used_ids:
+            self.defects.add("DUPLICATE_ID", where, f"{shown(mutation_id)} is a step name or used twice")
+            return
+        self.used_ids.add(mutation_id)
+        capture = f"{mutation_id}.txt".casefold()
+        if capture in STEP_CAPTURES or capture in self.used_captures:
+            self.defects.add("DUPLICATE_CAPTURE", where, f"the capture {shown(capture)} of the mutation is used twice")
+        self.used_captures.add(capture)
 
     def check_targets(self) -> None:
         seen: dict[str, str] = {}

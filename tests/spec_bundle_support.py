@@ -35,6 +35,8 @@ STEP_LINE: Final[re.Pattern[str]] = re.compile(
     r"(?P<id>[A-Z][A-Z0-9]*) exit=(?P<exit>[0-9]+)(?: expected=(?P<expected>[0-9]+))? capture=(?P<capture>.+)"
 )
 LINT_CODE: Final[re.Pattern[str]] = re.compile(r"([A-Z][A-Z_]+) ")
+# The confirmation record of a bundle lies beside the bundle directory (reference section 6).
+CONFIRMATION_SUFFIX: Final[str] = ".confirmation.json"
 
 BOUNDARY_BLOCK: Final[str] = (
     "```johnny-boundary\n"
@@ -133,6 +135,11 @@ def assert_lint_red(result: Result, code: str) -> None:
     assert result.lines[-1] == f"LINT FAIL ({len(defect_lines)})", result.stdout
 
 
+def capture_lines(path: Path) -> list[str]:
+    """The lines of a capture written by the runner, each without its line feed."""
+    return path.read_bytes().decode("utf-8").split("\n")[:-1]
+
+
 def same_path(printed: str, expected: Path) -> bool:
     return Path(printed).resolve() == expected.resolve()
 
@@ -219,13 +226,22 @@ def build_bundle(
     test_body: bytes = FEATURE_TEST,
     old: bytes = b"beta\n",
     new: bytes = b"beta two\n",
+    schema: int = 1,
+    pass_at_base: list[str] | None = None,
+    mutations: list[dict[str, object]] | None = None,
+    extra_tests: dict[str, bytes] | None = None,
 ) -> dict[str, object]:
-    """A bundle with one acceptance test, one whole-file data file and one exact edit."""
+    """A bundle with one acceptance test, one whole-file data file and one exact edit.
+
+    Schema 2 adds the keys `pass_at_base` and `mutations`; `extra_tests` adds test files, each installed
+    at the path it has in the bundle.
+    """
     files = {
         "tests/test_feature.py": test_body,
         "data/notice.md": NOTICE,
         "data/config.old": old,
         "data/config.new": new,
+        **(extra_tests or {}),
     }
     for relative, data in files.items():
         target = bundle / relative
@@ -259,8 +275,45 @@ def build_bundle(
         ],
         "cells": cells,
     }
+    for relative, data in (extra_tests or {}).items():
+        items(manifest["tests"]).append({"file": relative, "sha256": sha256_bytes(data), "install_to": relative})
+    if schema != 1:
+        manifest["schema_version"] = schema
+        manifest["pass_at_base"] = list(pass_at_base or [])
+        manifest["mutations"] = list(mutations or [])
     write_manifest(bundle, manifest)
     return manifest
+
+
+def confirmation_path(bundle: Path) -> Path:
+    return bundle.parent / (bundle.name + CONFIRMATION_SUFFIX)
+
+
+def confirmation(digest: str) -> dict[str, object]:
+    """A valid confirmation record naming the manifest digest `digest`."""
+    return {
+        "schema_version": 1,
+        "manifest_sha256": digest,
+        "owner_answer": {
+            "date": "2026-12-11",
+            "source": "doc/requirement.md",
+            "row": "Owner decision 2026-12-11 (read-back)",
+            "quote": "派",
+        },
+    }
+
+
+def write_confirmation(bundle: Path, record: dict[str, object] | None = None) -> Path:
+    """Write the record beside the bundle; by default one that matches the manifest as it is now."""
+    if record is None:
+        record = confirmation(sha256_bytes((bundle / "manifest.json").read_bytes()))
+    path = confirmation_path(bundle)
+    path.write_bytes((json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    return path
+
+
+def mutation(mutation_id: str, test: str, change: str, *, test_file: str = "tests/test_feature.py") -> dict[str, object]:
+    return {"id": mutation_id, "test_file": test_file, "test": test, "change": change}
 
 
 @dataclass(frozen=True)
@@ -285,8 +338,16 @@ def make_project(
     test_body: bytes = FEATURE_TEST,
     old: bytes = b"beta\n",
     extra_files: dict[str, bytes] | None = None,
+    confirmed: bool = True,
+    schema: int = 1,
+    pass_at_base: list[str] | None = None,
+    mutations: list[dict[str, object]] | None = None,
+    extra_tests: dict[str, bytes] | None = None,
 ) -> Project:
-    """A git repository on branch `work` at its base commit, and a bundle outside it."""
+    """A git repository on branch `work` at its base commit, and a bundle outside it.
+
+    Unless `confirmed` is False, the bundle's confirmation record is written beside it.
+    """
     repo = tmp_path / "repo"
     repo.mkdir()
     git(repo, "init", "-q")
@@ -301,7 +362,19 @@ def make_project(
     base = commit_all(repo, "base")
     bundle = tmp_path / "bundle"
     bundle.mkdir()
-    build_bundle(bundle, base=base, cells=cells if cells is not None else [], test_body=test_body, old=old)
+    build_bundle(
+        bundle,
+        base=base,
+        cells=cells if cells is not None else [],
+        test_body=test_body,
+        old=old,
+        schema=schema,
+        pass_at_base=pass_at_base,
+        mutations=mutations,
+        extra_tests=extra_tests,
+    )
+    if confirmed:
+        write_confirmation(bundle)
     out = tmp_path / "out"
     scratch = tmp_path / "scratch"
     scratch.mkdir()

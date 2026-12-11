@@ -24,14 +24,19 @@ from spec_bundle_support import (
     Project,
     Result,
     assert_lint_red,
+    commit_all,
+    confirmation,
+    confirmation_path,
     git,
     lint,
     make_project,
+    mutation,
     obj,
     python_cell,
     runner,
     same_path,
     steps,
+    write_confirmation,
     write_manifest,
 )
 
@@ -172,6 +177,7 @@ def test_install_names_a_target_absent_at_the_base(tmp_path: Path) -> None:
     assert isinstance(edits, list)
     obj(edits[0])["target"] = "absent.txt"
     write_manifest(project.bundle, manifest)
+    write_confirmation(project.bundle)  # the record names the digest of the manifest as it is now
     result = runner("install", *project.common())
     assert result.code == 1, result.stdout + result.stderr
     assert "EDIT MISSING absent.txt" in capture_lines(project.out / "INSTALL.txt")
@@ -359,3 +365,100 @@ def test_the_state_cell_holds_exactly_one_digest(tmp_path: Path) -> None:
     for cell in (f"{token} {token}", f"{token} dispatch=sha256:{'0' * 64}"):
         leaf.write_bytes(f"| 欄位 | 內容 |\n| --- | --- |\n| 狀態 | `IN_PROGRESS` {cell} |\n".encode("utf-8"))
         assert_lint_red(lint(project.bundle, "--ticket", str(leaf)), "STATE_DIGEST")
+
+
+# ----------------------------------------------------------------------------- revision06: confirmation, red, mutate, receipt
+
+
+def confirmation_line(project: Project) -> str:
+    result = runner("check", *project.common())
+    assert result.code == 1, result.stdout + result.stderr
+    lines = [line for line in capture_lines(project.out / "CHECK.txt") if line.startswith("CONFIRMATION ")]
+    assert len(lines) == 1, lines
+    return lines[0]
+
+
+def test_the_source_and_the_date_of_the_owners_answer_are_judged(tmp_path: Path) -> None:
+    project = make_project(tmp_path, confirmed=False)
+    digest = hashlib.sha256((project.bundle / "manifest.json").read_bytes()).hexdigest()
+    for key, value in (("source", "../outside.md"), ("source", "doc\\a.md"), ("date", "20261211"), ("date", "2026-02-30")):
+        record = confirmation(digest)
+        obj(record["owner_answer"])[key] = value
+        confirmation_path(project.bundle).write_bytes(json.dumps(record).encode("utf-8"))
+        assert confirmation_line(project).startswith("CONFIRMATION INVALID "), (key, value)
+
+
+def test_a_confirmation_that_is_a_directory_is_missing(tmp_path: Path) -> None:
+    project = make_project(tmp_path, confirmed=False)
+    confirmation_path(project.bundle).mkdir()
+    assert confirmation_line(project).startswith("CONFIRMATION MISSING ")
+
+
+def test_mutate_on_a_schema_one_bundle_is_a_usage_error(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    result = runner("mutate", *project.common(), *project.clones(), "--candidate", project.base)
+    assert result.code == 3, result.stdout + result.stderr
+    assert steps(result) == []
+
+
+RENAME_TEST = (
+    b"diff --git a/tests/test_feature.py b/tests/test_moved.py\n"
+    b"similarity index 100%\n"
+    b"rename from tests/test_feature.py\n"
+    b"rename to tests/test_moved.py\n"
+)
+CHANGE_CONFIG = (
+    b"diff --git a/config.txt b/config.txt\n"
+    b"--- a/config.txt\n"
+    b"+++ b/config.txt\n"
+    b"@@ -1,3 +1,3 @@\n"
+    b" alpha\n"
+    b"-beta two\n"
+    b"+beta three\n"
+    b" gamma\n"
+)
+
+
+def mutated_project(tmp_path: Path, test: str, patch: bytes) -> tuple[Project, Result]:
+    project = make_project(tmp_path, schema=2, mutations=[mutation("M1", test, "The patch changes a file.")])
+    assert runner("install", *project.common()).code == 0
+    candidate = commit_all(project.repo, "candidate")
+    project.out.mkdir(parents=True, exist_ok=True)
+    (project.out / "M1.patch").write_bytes(patch)
+    return project, runner("mutate", *project.common(), *project.clones(), "--candidate", candidate)
+
+
+def test_a_patch_that_renames_an_acceptance_test_is_refused_naming_the_old_path(tmp_path: Path) -> None:
+    project, result = mutated_project(tmp_path, "test_feature_exists", RENAME_TEST)
+    assert result.code == 1, result.stdout + result.stderr
+    lines = capture_lines(project.out / "M1.txt")
+    assert lines[1:3] == ["CHANGES tests/test_moved.py", "CHANGES tests/test_feature.py"]  # git gives the new path
+    assert lines[-2] == "MUTATION CHANGES_TEST tests/test_feature.py"
+    assert list(project.scratch.iterdir()) == []
+
+
+def test_a_named_case_that_is_not_collected_is_not_red(tmp_path: Path) -> None:
+    project, result = mutated_project(tmp_path, "test_absent", CHANGE_CONFIG)
+    assert result.code == 1, result.stdout + result.stderr
+    assert capture_lines(project.out / "M1.txt")[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_absent"
+
+
+def test_a_cell_without_the_tmp_placeholder_makes_no_directory_for_it(tmp_path: Path) -> None:
+    project = make_project(tmp_path, cells=[python_cell("S1", "tests", "print('plain')")], schema=2)
+    seen = run_group(project, "tests")
+    assert seen.code == 0, seen.stdout + seen.stderr
+    assert list(project.scratch.iterdir()) == []
+
+
+def test_a_receipt_that_is_refused_for_a_statement_removes_the_older_one(tmp_path: Path) -> None:
+    cells = [python_cell("P1", "tests", "print('p1')"), python_cell("F1", "final", "print('f1')", expect_exit=None)]
+    project = make_project(tmp_path, cells=cells, extra_files={tool: b"# tool\n" for tool in P9_TOOLS})
+    assert run_group(project, "tests").code == 0
+    assert run_group(project, "final").code == 0
+    tools = [argument for tool in P9_TOOLS for argument in ("--tool", tool)]
+    assert runner("receipt", *project.common(), "--candidate", project.base, *tools).code == 0
+    statement = tmp_path / "statement.txt"
+    statement.write_bytes(b"## not a section\n")
+    refused = runner("receipt", *project.common(), "--candidate", project.base, *tools, "--statement", str(statement))
+    assert refused.code == 1, refused.stdout + refused.stderr
+    assert not (project.out / "RETURN.md").exists()

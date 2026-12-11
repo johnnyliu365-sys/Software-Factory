@@ -19,6 +19,7 @@ from spec_bundle_support import (
     entry,
     items,
     lint,
+    mutation,
     obj,
     run_script,
     sha256_bytes,
@@ -130,8 +131,8 @@ def _exit_too_large(manifest: dict[str, object], _: Path) -> None:
     entry(manifest, "cells", 0)["expect_exit"] = 256
 
 
-def _schema_two(manifest: dict[str, object], _: Path) -> None:
-    manifest["schema_version"] = 2
+def _schema_three(manifest: dict[str, object], _: Path) -> None:
+    manifest["schema_version"] = 3
 
 
 def _revision_zero(manifest: dict[str, object], _: Path) -> None:
@@ -189,7 +190,7 @@ def _empty_program(manifest: dict[str, object], _: Path) -> None:
         ("BAD_VALUE", _bad_cwd),
         ("BAD_VALUE", _short_digest),
         ("BAD_VALUE", _exit_too_large),
-        ("BAD_VALUE", _schema_two),
+        ("BAD_VALUE", _schema_three),
         ("BAD_VALUE", _revision_zero),
         ("BAD_VALUE", _bad_branch),
         ("BAD_VALUE", _bad_date),
@@ -214,7 +215,7 @@ def _empty_program(manifest: dict[str, object], _: Path) -> None:
         "bad-cwd",
         "short-digest",
         "exit-256",
-        "schema-2",
+        "schema-3",
         "revision-0",
         "branch-dot-dot",
         "date-short",
@@ -241,8 +242,22 @@ def test_schema_refusals(tmp_path: Path, code: str, mutation: Mutation) -> None:
         ["C:\\Windows\\System32\\cmd.exe", "/c", "dir"],
         ["/usr/bin/env", "bash", "-c", "python -m pytest tests"],
         ["tools/run-tests.BAT"],
+        ["tools/probe.bat "],
+        ["bash.exe. "],
+        ["tools:probe"],
     ],
-    ids=["string", "bash", "cmd-exe", "pwsh", "backslash-cmd", "env", "batch-file"],
+    ids=[
+        "string",
+        "bash",
+        "cmd-exe",
+        "pwsh",
+        "backslash-cmd",
+        "env",
+        "batch-file",
+        "batch-file-trailing-space",
+        "shell-trailing-dot-and-space",
+        "colon",
+    ],
 )
 def test_shell_string(tmp_path: Path, argv: object) -> None:
     def shell(manifest: dict[str, object], _: Path) -> None:
@@ -266,6 +281,7 @@ def test_shell_string(tmp_path: Path, argv: object) -> None:
         ("data", "install_to", "docs/Aux.md"),
         ("data", "install_to", "docs/notice.md."),
         ("data", "install_to", "docs /notice.md"),
+        ("data", "install_to", "GIT~1/hooks/post-checkout"),
     ],
     ids=[
         "parent",
@@ -280,6 +296,7 @@ def test_shell_string(tmp_path: Path, argv: object) -> None:
         "reserved-name",
         "trailing-dot",
         "trailing-space",
+        "short-name",
     ],
 )
 def test_path_escapes(tmp_path: Path, key: str, field: str, value: str) -> None:
@@ -371,6 +388,13 @@ def test_seat_value(tmp_path: Path, field: str, value: str) -> None:
     assert_lint_red(lint(mutated(tmp_path, seat)), "SEAT_VALUE")
 
 
+def test_a_seat_value_that_is_not_a_string_is_wrong_type(tmp_path: Path) -> None:
+    def seat(manifest: dict[str, object], _: Path) -> None:
+        obj(manifest["seat"])["effort"] = ["high"]
+
+    assert_lint_red(lint(mutated(tmp_path, seat)), "WRONG_TYPE")
+
+
 def test_owner_quote_blank(tmp_path: Path) -> None:
     def blank(manifest: dict[str, object], _: Path) -> None:
         entry(manifest, "owner_words", 0)["quote"] = " \t"
@@ -436,3 +460,168 @@ def test_usage_errors_exit_3(tmp_path: Path) -> None:
     ):
         result = run_script(LINT, *args)
         assert result.code == 3, (args, result.stdout, result.stderr)
+
+
+# ----------------------------------------------------------------------------- schema 2
+
+
+def valid_schema_two(tmp_path: Path) -> tuple[Path, dict[str, object]]:
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    cells = [
+        cell("P1", "tests", ["{python}", "-m", "pytest", "tests/test_feature.py", "-q"]),
+        cell("T1", "tests", ["{python}", "-m", "mypy", "--cache-dir", "{tmp}/mypy", "tests/test_feature.py"]),
+    ]
+    manifest = build_bundle(
+        bundle,
+        base=BASE,
+        cells=cells,
+        schema=2,
+        pass_at_base=["tests/test_feature.py::test_feature_exists"],
+        mutations=[mutation("M1", "test_feature_exists", "The patch deletes feature.txt.")],
+    )
+    return bundle, manifest
+
+
+def mutated_schema_two(tmp_path: Path, change: Mutation) -> Path:
+    bundle, manifest = valid_schema_two(tmp_path)
+    change(manifest, bundle)
+    write_manifest(bundle, manifest)
+    return bundle
+
+
+def test_a_valid_schema_two_bundle_passes(tmp_path: Path) -> None:
+    bundle, _ = valid_schema_two(tmp_path)
+    result = lint(bundle)
+    assert result.code == 0, result.stdout + result.stderr
+    assert result.lines == ["LINT PASS"]
+
+
+def test_a_schema_two_bundle_with_no_case_passing_at_the_base_and_no_mutation_passes(tmp_path: Path) -> None:
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    build_bundle(bundle, base=BASE, cells=[cell("P1", "tests", ["{python}", "-m", "pytest", "-q"])], schema=2)
+    result = lint(bundle)
+    assert result.code == 0, result.stdout + result.stderr
+    assert result.lines == ["LINT PASS"]
+
+
+def _mutation_id_lower(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["id"] = "m1"
+
+
+def _mutation_id_of_a_cell(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["id"] = "P1"
+
+
+def _mutation_id_step_name(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["id"] = "RED"
+
+
+def _mutation_capture_of_a_cell(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "cells", 1)["capture"] = "m1.txt"
+
+
+def _mutation_test_file_unknown(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["test_file"] = "tests/test_other.py"
+
+
+def _mutation_test_blank(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["test"] = " "
+
+
+def _mutation_test_padded(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["test"] = "test_feature_exists "
+
+
+def _mutation_change_blank(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["change"] = ""
+
+
+def _mutation_key_missing(manifest: dict[str, object], _: Path) -> None:
+    del entry(manifest, "mutations", 0)["change"]
+
+
+def _mutation_patch_key(manifest: dict[str, object], _: Path) -> None:
+    entry(manifest, "mutations", 0)["patch"] = "data/m1.patch"
+
+
+def _mutations_not_a_list(manifest: dict[str, object], _: Path) -> None:
+    manifest["mutations"] = {}
+
+
+def _mutations_missing(manifest: dict[str, object], _: Path) -> None:
+    del manifest["mutations"]
+
+
+def _pass_at_base_missing(manifest: dict[str, object], _: Path) -> None:
+    del manifest["pass_at_base"]
+
+
+def _pass_at_base_other_file(manifest: dict[str, object], _: Path) -> None:
+    manifest["pass_at_base"] = ["tests/test_other.py::test_feature_exists"]
+
+
+def _pass_at_base_no_name(manifest: dict[str, object], _: Path) -> None:
+    manifest["pass_at_base"] = ["tests/test_feature.py::"]
+
+
+def _pass_at_base_twice(manifest: dict[str, object], _: Path) -> None:
+    case = "tests/test_feature.py::test_feature_exists"
+    manifest["pass_at_base"] = [case, case]
+
+
+def _pass_at_base_number(manifest: dict[str, object], _: Path) -> None:
+    manifest["pass_at_base"] = [3]
+
+
+@pytest.mark.parametrize(
+    ("code", "change"),
+    [
+        ("BAD_VALUE", _mutation_id_lower),
+        ("DUPLICATE_ID", _mutation_id_of_a_cell),
+        ("DUPLICATE_ID", _mutation_id_step_name),
+        ("DUPLICATE_CAPTURE", _mutation_capture_of_a_cell),
+        ("BAD_VALUE", _mutation_test_file_unknown),
+        ("BAD_VALUE", _mutation_test_blank),
+        ("BAD_VALUE", _mutation_test_padded),
+        ("BAD_VALUE", _mutation_change_blank),
+        ("MISSING_KEY", _mutation_key_missing),
+        ("UNKNOWN_KEY", _mutation_patch_key),
+        ("WRONG_TYPE", _mutations_not_a_list),
+        ("MISSING_KEY", _mutations_missing),
+        ("MISSING_KEY", _pass_at_base_missing),
+        ("BAD_VALUE", _pass_at_base_other_file),
+        ("BAD_VALUE", _pass_at_base_no_name),
+        ("BAD_VALUE", _pass_at_base_twice),
+        ("WRONG_TYPE", _pass_at_base_number),
+    ],
+    ids=[
+        "mutation-id-lower-case",
+        "mutation-id-of-a-cell",
+        "mutation-id-step-name",
+        "mutation-capture-of-a-cell",
+        "mutation-test-file-not-an-acceptance-test",
+        "mutation-test-blank",
+        "mutation-test-padded",
+        "mutation-change-blank",
+        "mutation-key-missing",
+        "mutation-patch-key",
+        "mutations-not-a-list",
+        "mutations-missing",
+        "pass-at-base-missing",
+        "pass-at-base-other-file",
+        "pass-at-base-no-name",
+        "pass-at-base-twice",
+        "pass-at-base-number",
+    ],
+)
+def test_schema_two_refusals(tmp_path: Path, code: str, change: Mutation) -> None:
+    assert_lint_red(lint(mutated_schema_two(tmp_path, change)), code)
+
+
+def test_the_tmp_placeholder_is_refused_in_schema_one(tmp_path: Path) -> None:
+    def tmp(manifest: dict[str, object], _: Path) -> None:
+        entry(manifest, "cells", 0)["argv"] = ["{python}", "-m", "mypy", "--cache-dir", "{tmp}/mypy"]
+
+    assert_lint_red(lint(mutated(tmp_path, tmp)), "BAD_VALUE")

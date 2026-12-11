@@ -1,11 +1,14 @@
-"""Spec bundle runner: check a worktree, install a bundle, run its cells, verify a candidate, build a receipt.
+"""Spec bundle runner: check a worktree and the owner's confirmation, install a bundle, prove the acceptance tests
+red at the base, run its cells, apply its mutations, verify a candidate, build a receipt.
 
 usage:
   python spec_bundle_runner.py check    --bundle DIR --worktree DIR --out DIR
   python spec_bundle_runner.py install  --bundle DIR --worktree DIR --out DIR
+  python spec_bundle_runner.py red      --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID
   python spec_bundle_runner.py run      --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID --group NAME
                                         [--lock-root DIR] [--lock-wait SECONDS]
   python spec_bundle_runner.py verify   --bundle DIR --worktree DIR --out DIR --candidate SHA
+  python spec_bundle_runner.py mutate   --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID --candidate SHA
   python spec_bundle_runner.py receipt  --bundle DIR --worktree DIR --out DIR --candidate SHA --tool PATH [--tool PATH ...]
                                         [--extra-cell ID ...] [--statement FILE]
   python spec_bundle_runner.py boundary --ticket FILE CHANGE [CHANGE ...]
@@ -17,6 +20,7 @@ line per step. Exit codes: 0 pass, 1 red, 2 tool fault, 3 usage error. Standard 
 
 from __future__ import annotations
 
+import datetime
 import fnmatch
 import hashlib
 import io
@@ -29,12 +33,12 @@ import subprocess
 import sys
 import time
 import traceback
-from collections.abc import Iterator, Sequence
+from collections.abc import Collection, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Final
+from typing import Final, TypeVar
 
 LINT_SCRIPT: Final[str] = "spec_bundle_lint.py"
 MANIFEST_NAME: Final[str] = "manifest.json"
@@ -48,9 +52,22 @@ STATEMENT_FIELD: Final[re.Pattern[str]] = re.compile(r"(cell|candidate|capture|e
 CHANGE: Final[re.Pattern[str]] = re.compile(r"([AMD]):([0-9]{6}):(.*)", re.DOTALL)
 OBJECT_HEADER: Final[re.Pattern[str]] = re.compile(r"([0-9a-f]{40}|[0-9a-f]{64}) ([a-z]+) ([0-9]+)")
 DRIVE: Final[re.Pattern[str]] = re.compile(r"[A-Za-z]:")
+DIGEST: Final[re.Pattern[str]] = re.compile(r"[0-9a-f]{64}")
+DATE: Final[re.Pattern[str]] = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+SHORT_NAME: Final[re.Pattern[str]] = re.compile(r"[^/]*~[0-9]")
+ACCEPTANCE_FILE: Final[re.Pattern[str]] = re.compile(r"test_.*\.py")
 STEP_NAMES: Final[frozenset[str]] = frozenset(
     {"CHECK", "INSTALL", "LINT", "RED", "VERIFY", "RECEIPT", "STATEMENT", "USAGE"}
 )
+CONFIRMATION_SUFFIX: Final[str] = ".confirmation.json"
+CONFIRMATION_KEYS: Final[tuple[str, ...]] = ("schema_version", "manifest_sha256", "owner_answer")
+ANSWER_KEYS: Final[tuple[str, ...]] = ("date", "source", "row", "quote")
+RESERVED_NAMES: Final[frozenset[str]] = frozenset(
+    {"con", "prn", "aux", "nul"} | {f"com{n}" for n in range(1, 10)} | {f"lpt{n}" for n in range(1, 10)}
+)
+OUTCOMES: Final[tuple[str, ...]] = ("PASSED", "FAILED", "ERROR", "XFAIL", "XPASS")
+COLLECT_FLAGS: Final[tuple[str, ...]] = ("--collect-only", "-q", "--color=no", "-p", "no:cacheprovider")
+RUN_FLAGS: Final[tuple[str, ...]] = ("-q", "-rA", "--color=no", "-p", "no:cacheprovider")
 LOCK_NAME: Final[str] = "jas-fullsuite.lock"
 OWNER_FILE: Final[str] = "owner.txt"
 STALE_NANOSECONDS: Final[int] = 2700 * 1_000_000_000
@@ -152,10 +169,10 @@ def git_environment() -> dict[str, str]:
     return {key: value for key, value in os.environ.items() if key not in GIT_REPOSITORY_VARIABLES}
 
 
-def git(repo: Path, *args: str, stdin: bytes | None = None, accept: tuple[int, ...] = (0,)) -> tuple[int, bytes]:
+def git_complete(repo: Path, *args: str, stdin: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
     argv = ["git", "-C", str(repo), "-c", "core.autocrlf=false", "-c", "core.quotepath=false", *args]
     try:
-        completed = subprocess.run(
+        return subprocess.run(
             argv,
             input=b"" if stdin is None else stdin,
             capture_output=True,
@@ -164,6 +181,10 @@ def git(repo: Path, *args: str, stdin: bytes | None = None, accept: tuple[int, .
         )
     except (OSError, ValueError) as error:
         raise ToolFault(f"git cannot be started: {error}") from error
+
+
+def git(repo: Path, *args: str, stdin: bytes | None = None, accept: tuple[int, ...] = (0,)) -> tuple[int, bytes]:
+    completed = git_complete(repo, *args, stdin=stdin)
     if completed.returncode not in accept:
         detail = completed.stderr.decode("utf-8", errors="replace").strip()
         raise ToolFault(f"git {' '.join(args)} exited {completed.returncode}: {printable(detail)}")
@@ -237,7 +258,16 @@ class Cell:
 
 
 @dataclass(frozen=True)
+class Mutation:
+    id: str
+    test_file: str
+    test: str
+    change: str
+
+
+@dataclass(frozen=True)
 class Manifest:
+    schema: int
     leaf: str
     base: str
     branch: str
@@ -245,6 +275,8 @@ class Manifest:
     data: tuple[FileEntry, ...]
     edits: tuple[EditEntry, ...]
     cells: tuple[Cell, ...]
+    pass_at_base: tuple[str, ...]
+    mutations: tuple[Mutation, ...]
 
 
 def _object(value: object, where: str) -> dict[str, object]:
@@ -315,7 +347,25 @@ def read_manifest(bundle: Path) -> Manifest:
                 host_lock is True,
             )
         )
+    schema = top.get("schema_version")
+    schema_two = isinstance(schema, int) and not isinstance(schema, bool) and schema == 2
+    cases: list[str] = []
+    mutations: list[Mutation] = []
+    if schema_two:
+        cases = [case for case in _list(top.get("pass_at_base"), "pass_at_base") if isinstance(case, str)]
+        for index, item in enumerate(_list(top.get("mutations"), "mutations")):
+            where = f"mutations[{index}]"
+            entry = _object(item, where)
+            mutations.append(
+                Mutation(
+                    _string(entry, "id", where),
+                    _string(entry, "test_file", where),
+                    _string(entry, "test", where),
+                    _string(entry, "change", where),
+                )
+            )
     return Manifest(
+        2 if schema_two else 1,
         _string(ticket, "leaf", "ticket"),
         _string(top, "base", "top level"),
         _string(top, "branch", "top level"),
@@ -323,6 +373,8 @@ def read_manifest(bundle: Path) -> Manifest:
         files("data"),
         tuple(edits),
         tuple(cells),
+        tuple(cases),
+        tuple(mutations),
     )
 
 
@@ -352,10 +404,123 @@ def run_lint(bundle: Path, out: Path) -> int | None:
     return {1: 1, 3: 3}.get(code, 2)
 
 
+# ----------------------------------------------------------------------------- the confirmation record
+
+
+class RecordInvalid(Exception):
+    """The confirmation record breaks the form of reference section 6."""
+
+
+def record_path_problem(path: str) -> str | None:
+    """Rule V1 for the `source` of the owner's answer: None when it is a repository path."""
+    if not path:
+        return "empty"
+    if "\\" in path or any(ord(character) < 32 or ord(character) == 127 for character in path):
+        return "a backslash or a control character"
+    if path.startswith("/") or DRIVE.match(path):
+        return "a leading slash or a drive letter"
+    for segment in path.split("/"):
+        if segment in ("", ".", "..") or segment.casefold() == ".git":
+            return f"the segment {segment!r}"
+        if any(character in '<>:"|?*' for character in segment) or segment.endswith((".", " ")):
+            return f"the segment {segment!r} is not a name on Windows"
+        if segment.split(".", 1)[0].casefold() in RESERVED_NAMES or SHORT_NAME.fullmatch(segment) is not None:
+            return f"the segment {segment!r} is a device name or a short name"
+    return None
+
+
+def record_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    built: dict[str, object] = {}
+    for key, value in pairs:
+        if key in built:
+            raise RecordInvalid(f"the key {key!r} is given twice")
+        built[key] = value
+    return built
+
+
+def record_constant(name: str) -> object:
+    raise RecordInvalid(f"the constant {name} is not finite JSON")
+
+
+def record_text(answer: dict[str, object], key: str) -> str:
+    value = answer.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise RecordInvalid(f"owner_answer.{key} is not a string that holds text")
+    return value
+
+
+def recorded_digest(raw: bytes) -> str:
+    """The `manifest_sha256` of a record that has the form of section 6; RecordInvalid with the reason otherwise."""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raise RecordInvalid("a byte-order mark")
+    try:
+        loaded: object = json.loads(raw.decode("utf-8"), object_pairs_hook=record_pairs, parse_constant=record_constant)
+    except RecordInvalid:
+        raise
+    except (ValueError, RecursionError) as error:
+        raise RecordInvalid(f"not UTF-8 JSON ({type(error).__name__})") from error
+    if not isinstance(loaded, dict):
+        raise RecordInvalid("not an object")
+    record = {str(key): item for key, item in loaded.items()}
+    if sorted(record) != sorted(CONFIRMATION_KEYS):
+        raise RecordInvalid(f"the keys are not exactly {', '.join(CONFIRMATION_KEYS)}")
+    version = record["schema_version"]
+    if not isinstance(version, int) or isinstance(version, bool) or version != 1:
+        raise RecordInvalid("schema_version is not 1")
+    digest = record["manifest_sha256"]
+    if not isinstance(digest, str) or DIGEST.fullmatch(digest) is None:
+        raise RecordInvalid("manifest_sha256 is not 64 lower-case hex digits")
+    given = record["owner_answer"]
+    if not isinstance(given, dict):
+        raise RecordInvalid("owner_answer is not an object")
+    answer = {str(key): item for key, item in given.items()}
+    if sorted(answer) != sorted(ANSWER_KEYS):
+        raise RecordInvalid(f"owner_answer does not have exactly the keys {', '.join(ANSWER_KEYS)}")
+    date = record_text(answer, "date")
+    try:
+        datetime.date.fromisoformat(date)
+    except ValueError as error:
+        raise RecordInvalid(f"owner_answer.date {date!r} is not a date") from error
+    if DATE.fullmatch(date) is None:
+        raise RecordInvalid(f"owner_answer.date {date!r} is not YYYY-MM-DD")
+    problem = record_path_problem(record_text(answer, "source"))
+    if problem is not None:
+        raise RecordInvalid(f"owner_answer.source is not a repository path: {problem}")
+    record_text(answer, "row")
+    record_text(answer, "quote")
+    return digest
+
+
+def confirmation_path(bundle: Path) -> Path:
+    """Reference section 6: the bundle directory's name and `.confirmation.json`, in the directory's parent."""
+    real = Path(os.path.realpath(bundle))
+    return real.parent / (real.name + CONFIRMATION_SUFFIX)
+
+
+def confirmation_line(bundle: Path) -> tuple[str, bool]:
+    """The CONFIRMATION line of `check` and whether it is OK."""
+    path = confirmation_path(bundle)
+    try:
+        digest = hashlib.sha256((bundle / MANIFEST_NAME).read_bytes()).hexdigest()
+    except OSError as error:
+        raise ToolFault(f"cannot read the manifest of {bundle}: {error}") from error
+    if not path.is_file():
+        return f"CONFIRMATION MISSING {os.path.abspath(path)}", False
+    try:
+        recorded = recorded_digest(path.read_bytes())
+    except OSError as error:
+        raise ToolFault(f"cannot read the confirmation record {path}: {error}") from error
+    except RecordInvalid as error:
+        return f"CONFIRMATION INVALID {printable(str(error))}", False
+    if recorded != digest:
+        return f"CONFIRMATION MISMATCH {recorded} manifest={digest}", False
+    return f"CONFIRMATION OK {digest}", True
+
+
 # ----------------------------------------------------------------------------- check and install
 
 
-def check_lines(worktree: Path, manifest: Manifest) -> tuple[list[str], bool]:
+def check_lines(worktree: Path, bundle: Path, manifest: Manifest) -> tuple[list[str], bool]:
     head = git_text(worktree, "rev-parse", "--verify", "HEAD")
     code, raw = git(worktree, "symbolic-ref", "-q", "HEAD", accept=(0, 1))
     reference = raw.decode("utf-8", errors="replace").strip() if code == 0 else ""
@@ -367,7 +532,9 @@ def check_lines(worktree: Path, manifest: Manifest) -> tuple[list[str], bool]:
         f"BRANCH OK {name}" if reference == f"refs/heads/{manifest.branch}" else f"BRANCH MISMATCH {name} expected={manifest.branch}",
         "STATUS CLEAN" if dirty == 0 else f"STATUS DIRTY {dirty}",
     ]
-    return lines, head == manifest.base and reference == f"refs/heads/{manifest.branch}" and dirty == 0
+    confirmation, confirmed = confirmation_line(bundle)
+    lines.append(confirmation)
+    return lines, head == manifest.base and reference == f"refs/heads/{manifest.branch}" and dirty == 0 and confirmed
 
 
 def command_check(options: Options) -> int:
@@ -376,7 +543,7 @@ def command_check(options: Options) -> int:
     if failed is not None:
         return failed
     manifest = read_manifest(bundle)
-    lines, ok = check_lines(worktree, manifest)
+    lines, ok = check_lines(worktree, bundle, manifest)
     code = 0 if ok else 1
     step_line("CHECK", code, write_capture(out, "CHECK.txt", lines_output(lines), code))
     return code
@@ -428,7 +595,7 @@ def command_install(options: Options) -> int:
     if failed is not None:
         return failed
     manifest = read_manifest(bundle)
-    lines, ok = check_lines(worktree, manifest)
+    lines, ok = check_lines(worktree, bundle, manifest)
     if not ok:
         step_line("INSTALL", 1, write_capture(out, "INSTALL.txt", lines_output(lines), 1))
         return 1
@@ -618,18 +785,32 @@ def release_lock(lock: Path, run_id: str) -> bool:
     return False
 
 
-# ----------------------------------------------------------------------------- run
+# ----------------------------------------------------------------------------- disposable clones and directories
 
 
 @dataclass
-class ClonePlace:
-    """The one disposable clone `<scratch>/<run-id>-base` of a command, made when a cell first needs it."""
+class Disposable:
+    """An entry `<scratch>/<run-id>-<name>` of a command, made when first needed and removed before it returns."""
 
     path: Path
     made: bool = False
     left: bool = False
 
-    def ensure(self, source: Path, base: str) -> Path:
+    def ensure_directory(self) -> Path:
+        if not self.made:
+            self.made = True
+            try:
+                self.path.mkdir()
+            except OSError as error:
+                raise ToolFault(f"cannot make the directory {self.path}: {error}") from error
+        return self.path
+
+
+@dataclass
+class ClonePlace(Disposable):
+    """A disposable clone of the worktree's repository."""
+
+    def ensure(self, source: Path, revision: str) -> Path:
         if not self.made:
             self.made = True
             try:
@@ -657,18 +838,147 @@ class ClonePlace:
             if completed.returncode != 0:
                 detail = completed.stderr.decode("utf-8", errors="replace").strip()
                 raise ToolFault(f"the clone {self.path} cannot be made: {printable(detail)}")
-            git(self.path, "checkout", "-q", "--detach", base)
+            git(self.path, "checkout", "-q", "--detach", revision)
         return self.path
 
 
+PlaceT = TypeVar("PlaceT", bound=Disposable)
+
+
 @contextmanager
-def base_clone(scratch: Path, run_id: str) -> Iterator[ClonePlace]:
-    place = ClonePlace(scratch / f"{run_id}-base")
+def disposable(place: PlaceT) -> Iterator[PlaceT]:
     try:
         yield place
     finally:
         if place.made and not make_writable_and_remove(place.path):
             place.left = True
+
+
+def require_removed(*places: Disposable) -> None:
+    for place in places:
+        if place.left:
+            raise ToolFault(f"the entry {place.path} cannot be removed")
+
+
+def prepare_scratch(scratch: Path, run_id: str) -> None:
+    """Reference section 5: an entry of the run id already in the scratch directory is a tool fault."""
+    try:
+        scratch.mkdir(parents=True, exist_ok=True)
+        present = [entry.name for entry in scratch.iterdir() if entry.name.startswith(f"{run_id}-")]
+    except OSError as error:
+        raise ToolFault(f"cannot read the scratch directory {scratch}: {error}") from error
+    if present:
+        raise ToolFault(f"the scratch directory already holds {', '.join(sorted(present))} of run {run_id}")
+
+
+def acceptance_files(manifest: Manifest) -> list[str]:
+    """The `install_to` of the acceptance tests, in manifest order (reference section 3)."""
+    return [entry.install_to for entry in manifest.tests if ACCEPTANCE_FILE.fullmatch(entry.install_to.rsplit("/", 1)[-1])]
+
+
+def normalized(output: bytes) -> str:
+    return output.replace(b"\r\n", b"\n").replace(b"\r", b"\n").decode("utf-8", errors="backslashreplace")
+
+
+def named_case(rest: str, cases: Collection[str]) -> str | None:
+    """The case that the text after an outcome word names, as a whole node id alone or before ` - `."""
+    if rest in cases:
+        return rest
+    position = rest.find(" - ")
+    while position != -1:
+        if rest[:position] in cases:
+            return rest[:position]
+        position = rest.find(" - ", position + 1)
+    return None
+
+
+def read_outcomes(text: str, cases: Collection[str]) -> dict[str, set[str]]:
+    """Reference section 5.4: the outcome words of the lines that name each case."""
+    found: dict[str, set[str]] = {case: set() for case in cases}
+    for line in text.split("\n"):
+        word, space, rest = line.partition(" ")
+        if space and word in OUTCOMES:
+            case = named_case(rest, found)
+            if case is not None:
+                found[case].add(word)
+    return found
+
+
+def outcome_words(outcomes: Collection[str]) -> str:
+    return "+".join(word for word in OUTCOMES if word in outcomes) or "NONE"
+
+
+def pytest_argv(*extra: str) -> list[str]:
+    return [sys.executable, "-m", "pytest", *extra]
+
+
+def terminated(output: bytes) -> bytes:
+    return output if not output or output.endswith(b"\n") else output + b"\n"
+
+
+# ----------------------------------------------------------------------------- red
+
+
+def command_red(options: Options) -> int:
+    bundle, worktree, out = options.bundle(), options.worktree(), options.out()
+    scratch = options.path("--scratch")
+    run_id = options.run_id()
+    failed = run_lint(bundle, out)
+    if failed is not None:
+        return failed
+    manifest = read_manifest(bundle)
+    prepare_scratch(scratch, run_id)
+    files = acceptance_files(manifest)
+    with disposable(ClonePlace(scratch / f"{run_id}-red")) as clone:
+        path = clone.ensure(worktree, manifest.base)
+        for entry in manifest.tests:
+            target = path / entry.install_to
+            try:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(bundle_bytes(bundle, entry.file, entry.sha256))
+            except OSError as error:
+                raise ToolFault(f"cannot write {target}: {error}") from error
+        collected, collection_code = execute(pytest_argv(*COLLECT_FLAGS, *files), path)
+        output = terminated(collected)
+        defects: list[str] = []
+        if collection_code != 0:
+            defects.append(f"RED COLLECTION_FAILED {collection_code}")
+        else:
+            ran, _ = execute(pytest_argv(*RUN_FLAGS, *files), path)
+            output += terminated(ran)
+            defects.extend(red_defects(manifest, files, normalized(collected), normalized(ran)))
+    require_removed(clone)
+    verdict = "RED VALID" if not defects else f"RED INVALID ({len(defects)})"
+    code = 0 if not defects else 1
+    step_line("RED", code, write_capture(out, "RED.txt", output + lines_output([*defects, verdict]), code))
+    return code
+
+
+def red_defects(manifest: Manifest, files: Sequence[str], collected: str, ran: str) -> list[str]:
+    """The defect lines of reference section 5.4 for the output of the two pytest commands."""
+    cases: list[str] = []
+    for line in collected.split("\n"):
+        if not line:
+            break
+        cases.append(line)
+    outcomes = read_outcomes(ran, cases)
+    defects: list[str] = []
+    for file in files:
+        if not any(case.startswith(f"{file}::") for case in cases):
+            defects.append(f"RED NOT_COLLECTED {file}")
+    for case in manifest.pass_at_base:
+        if case not in outcomes:
+            defects.append(f"RED NOT_COLLECTED {case}")
+    for case in cases:
+        expected = {"PASSED"} if case in manifest.pass_at_base else {"FAILED"}
+        if outcomes[case] != expected:
+            defects.append(f"RED UNEXPECTED {outcome_words(outcomes[case])} {case}")
+    if not any("FAILED" in found for found in outcomes.values()):
+        defects.append("RED NO_FAILURE")
+    return defects
+
+
+# ----------------------------------------------------------------------------- run
 
 
 def substitute(item: str, values: dict[str, str]) -> str:
@@ -693,16 +1003,13 @@ def command_run(options: Options) -> int:
         raise UsageError(f"the group {group!r} names no cell")
     if lock_root is None and any(cell.host_lock for cell in cells):
         raise UsageError(f"the group {group!r} has a host-lock cell and no --lock-root is given")
-    try:
-        scratch.mkdir(parents=True, exist_ok=True)
-        present = [entry.name for entry in scratch.iterdir() if entry.name.startswith(f"{run_id}-")]
-    except OSError as error:
-        raise ToolFault(f"cannot read the scratch directory {scratch}: {error}") from error
-    if present:
-        raise ToolFault(f"the scratch directory already holds {', '.join(sorted(present))} of run {run_id}")
+    prepare_scratch(scratch, run_id)
     values = {"python": sys.executable, "base": manifest.base, "head": git_text(worktree, "rev-parse", "--verify", "HEAD")}
+    uses_tmp = any("{tmp}" in item for cell in cells for item in cell.argv)
     missed = False
-    with base_clone(scratch, run_id) as clone:
+    with disposable(ClonePlace(scratch / f"{run_id}-base")) as clone, disposable(Disposable(scratch / f"{run_id}-tmp")) as tmp:
+        if uses_tmp:
+            values["tmp"] = os.path.abspath(tmp.ensure_directory())
         for cell in cells:
             cwd = worktree if cell.cwd == "worktree" else clone.ensure(worktree, manifest.base)
             argv = [substitute(item, values) for item in cell.argv]
@@ -724,8 +1031,135 @@ def command_run(options: Options) -> int:
             step_line(cell.id, code, capture, cell.expect_exit)
             if cell.expect_exit is not None and code != cell.expect_exit:
                 missed = True
-    if clone.left:
-        raise ToolFault(f"the clone {clone.path} cannot be removed")
+    require_removed(clone, tmp)
+    return 1 if missed else 0
+
+
+# ----------------------------------------------------------------------------- mutate
+
+
+QUOTED_ESCAPES: Final[dict[bytes, bytes]] = {
+    b"a": b"\a",
+    b"b": b"\b",
+    b"f": b"\f",
+    b"n": b"\n",
+    b"r": b"\r",
+    b"t": b"\t",
+    b"v": b"\v",
+    b"\\": b"\\",
+    b'"': b'"',
+}
+QUOTED_ESCAPE: Final[re.Pattern[bytes]] = re.compile(rb"\\([0-7]{3}|.)", re.DOTALL)
+
+
+def unquoted_path(text: bytes) -> bytes:
+    """A path as git writes it in a patch header: plain, or in double quotes with C escapes."""
+    if not (len(text) >= 2 and text.startswith(b'"') and text.endswith(b'"')):
+        return text
+
+    def one(found: re.Match[bytes]) -> bytes:
+        code = found.group(1)
+        return bytes([int(code, 8) & 0xFF]) if len(code) == 3 and code.isdigit() else QUOTED_ESCAPES.get(code, code)
+
+    return QUOTED_ESCAPE.sub(one, text[1:-1])
+
+
+def patch_paths(numstat: bytes, patch: bytes) -> list[str]:
+    """The paths a patch changes, each once: `git apply --numstat -z` gives them (the new path of a rename), and
+    the source of a rename, which numstat does not give, is read from the patch's `rename from` line."""
+    found: list[bytes] = []
+    tokens = numstat.split(b"\x00")
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        index += 1
+        if not token:
+            continue
+        fields = token.split(b"\t", 2)
+        if len(fields) != 3:
+            raise ToolFault("git apply --numstat -z gave an entry the runner cannot read")
+        if fields[2]:
+            found.append(fields[2])
+        else:
+            found.extend(tokens[index : index + 2])
+            index += 2
+    if found:
+        for line in patch.replace(b"\r\n", b"\n").split(b"\n"):
+            if line.startswith(b"rename from "):
+                found.append(unquoted_path(line[len(b"rename from ") :]))
+    return list(dict.fromkeys(name.decode("utf-8", errors="replace") for name in found))
+
+
+def mutate_one(manifest: Manifest, mutation: Mutation, worktree: Path, out: Path, scratch: Path, run_id: str, candidate: str) -> int:
+    """Reference section 5.9 for one mutation; writes its capture and prints its step line."""
+    patch = Path(os.path.abspath(out / f"{mutation.id}.patch"))
+    node = f"{mutation.test_file}::{mutation.test}"
+    report = bytearray()
+
+    def say(line: str) -> None:
+        report.extend(f"{line}\n".encode("utf-8"))
+
+    def pour(output: bytes) -> None:
+        report.extend(output if output.endswith(b"\n") or not output else output + b"\n")
+
+    verdict = ""
+    if not patch.is_file():
+        verdict = f"MUTATION PATCH_MISSING {patch}"
+    else:
+        try:
+            data = patch.read_bytes()
+        except OSError as error:
+            raise ToolFault(f"cannot read the patch {patch}: {error}") from error
+        say(f"PATCH {patch} sha256={hashlib.sha256(data).hexdigest()}")
+        with disposable(ClonePlace(scratch / f"{run_id}-{mutation.id}")) as clone:
+            path = clone.ensure(worktree, candidate)
+            listed = git_complete(path, "apply", "--numstat", "-z", str(patch))
+            changed = patch_paths(listed.stdout, data) if listed.returncode == 0 else []
+            for name in changed:
+                say(f"CHANGES {printable(name)}")
+            refusal = listed if not changed else git_complete(path, "apply", "--check", str(patch))
+            tests = {entry.install_to.casefold() for entry in manifest.tests}
+            touched = [name for name in changed if name.casefold() in tests]
+            if not changed or refusal.returncode != 0:
+                pour(refusal.stdout + refusal.stderr)
+                verdict = "MUTATION NOT_APPLIED"
+            elif touched:
+                verdict = f"MUTATION CHANGES_TEST {printable(touched[0])}"
+            else:
+                applied = git_complete(path, "apply", str(patch))
+                if applied.returncode != 0:
+                    pour(applied.stdout + applied.stderr)
+                    verdict = "MUTATION NOT_APPLIED"
+                else:
+                    output, _ = execute(pytest_argv(*RUN_FLAGS, mutation.test_file), path)
+                    pour(output)
+                    found = read_outcomes(normalized(output), [node])[node]
+                    verdict = "MUTATION RED " + node if found == {"FAILED"} else f"MUTATION NOT_RED {outcome_words(found)} {node}"
+        require_removed(clone)
+    say(verdict)
+    code = 0 if verdict.startswith("MUTATION RED ") else 1
+    capture = write_capture(out, f"{mutation.id}.txt", bytes(report), code)
+    step_line(mutation.id, code, capture)
+    return code
+
+
+def command_mutate(options: Options) -> int:
+    bundle, worktree, out = options.bundle(), options.worktree(), options.out()
+    scratch = options.path("--scratch")
+    run_id = options.run_id()
+    candidate = options.candidate()
+    failed = run_lint(bundle, out)
+    if failed is not None:
+        return failed
+    manifest = read_manifest(bundle)
+    if not manifest.mutations:
+        raise UsageError("the bundle names no mutation (a bundle of schema 1 has none)")
+    require_commit(worktree, candidate)
+    prepare_scratch(scratch, run_id)
+    missed = False
+    for mutation in manifest.mutations:
+        if mutate_one(manifest, mutation, worktree, out, scratch, run_id, candidate) != 0:
+            missed = True
     return 1 if missed else 0
 
 
@@ -1006,6 +1440,7 @@ def command_verify(options: Options) -> int:
 class ReceiptCell:
     id: str
     capture: str
+    expect_exit: str
 
 
 def capture_problem(data: bytes) -> str | None:
@@ -1061,18 +1496,22 @@ def command_receipt(options: Options) -> int:
     cells: list[ReceiptCell] = []
     for step in ("CHECK", "INSTALL", "RED"):
         if (out / f"{step}.txt").is_file():
-            cells.append(ReceiptCell(step, f"{step}.txt"))
-    manifest_ids = {cell.id for cell in manifest.cells}
-    cells.extend(ReceiptCell(manifest_cell.id, manifest_cell.capture) for manifest_cell in manifest.cells)
+            cells.append(ReceiptCell(step, f"{step}.txt", "0"))
+    manifest_ids = {cell.id for cell in manifest.cells} | {mutation.id for mutation in manifest.mutations}
+    cells.extend(
+        ReceiptCell(manifest_cell.id, manifest_cell.capture, "null" if manifest_cell.expect_exit is None else str(manifest_cell.expect_exit))
+        for manifest_cell in manifest.cells
+    )
+    cells.extend(ReceiptCell(mutation.id, f"{mutation.id}.txt", "0") for mutation in manifest.mutations)
     seen_extras: set[str] = set()
     for extra in extras:
         if CELL_ID.fullmatch(extra) is None or extra in STEP_NAMES or extra in manifest_ids or extra in seen_extras:
             problems.append(f"EXTRA_CELL_INVALID {printable(extra)}")
         else:
-            cells.append(ReceiptCell(extra, f"{extra}.txt"))
+            cells.append(ReceiptCell(extra, f"{extra}.txt", "null"))
         seen_extras.add(extra)
     if (out / "VERIFY.txt").is_file():
-        cells.append(ReceiptCell("VERIFY", "VERIFY.txt"))
+        cells.append(ReceiptCell("VERIFY", "VERIFY.txt", "0"))
     captures: dict[str, bytes] = {}
     for cell in cells:
         path = out / cell.capture
@@ -1098,7 +1537,12 @@ def command_receipt(options: Options) -> int:
     for number, line in enumerate(statement_lines or [], 1):
         if statement_problem(line):
             problems.append(f"STATEMENT_INVALID {number}")
+    receipt = out / "RETURN.md"
     if problems:
+        try:
+            receipt.unlink(missing_ok=True)  # no reader may take an older receipt for this build
+        except OSError as error:
+            raise ToolFault(f"cannot remove the older receipt {receipt}: {error}") from error
         step_line("RECEIPT", 1, write_capture(out, "RECEIPT.txt", lines_output(problems), 1))
         return 1
     parts: list[str] = []
@@ -1119,10 +1563,10 @@ def command_receipt(options: Options) -> int:
             *[f"- {tool}={digest}" for tool, digest in digests.items()],
             f"capture: {cell.capture}",
             f"exit: {','.join(exits)}",
+            f"expect_exit: {cell.expect_exit}",
             FENCE,
         ]
         parts.append("\n".join(header) + "\n" + data.decode("utf-8") + FENCE + "\n\n")
-    receipt = out / "RETURN.md"
     try:
         receipt.write_bytes("".join(parts).rstrip("\n").encode("utf-8") + b"\n")
     except OSError as error:
@@ -1148,8 +1592,10 @@ class CommandSpec:
 COMMANDS: Final[dict[str, CommandSpec]] = {
     "check": CommandSpec(COMMON),
     "install": CommandSpec(COMMON),
+    "red": CommandSpec((*COMMON, "--scratch", "--run-id")),
     "run": CommandSpec((*COMMON, "--scratch", "--run-id", "--group"), ("--lock-root", "--lock-wait")),
     "verify": CommandSpec((*COMMON, "--candidate")),
+    "mutate": CommandSpec((*COMMON, "--scratch", "--run-id", "--candidate")),
     "receipt": CommandSpec((*COMMON, "--candidate"), ("--statement",), ("--tool", "--extra-cell")),
     "boundary": CommandSpec(("--ticket",), positional=True),
 }
@@ -1249,8 +1695,10 @@ def parse_arguments(argv: Sequence[str]) -> tuple[str, Options]:
 HANDLERS: Final = {
     "check": command_check,
     "install": command_install,
+    "red": command_red,
     "run": command_run,
     "verify": command_verify,
+    "mutate": command_mutate,
     "receipt": command_receipt,
     "boundary": command_boundary,
 }
