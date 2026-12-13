@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `REVIEW_APPROVED`; dispatch=sha256:84e80455384491b710091380a136e937c5d0460beefd72e455de8ae6038e717f (`doc/handoffs/2026/workflow-governance/bundle/83-3/manifest.json`); reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83（closure revision08 after the initial code review of closure revision06 returned `CHANGES_REQUESTED` with the `TICKET_DEFECT` S83R6-02） |
+| 狀態 | `INTEGRATED`; dispatch=sha256:84e80455384491b710091380a136e937c5d0460beefd72e455de8ae6038e717f (`doc/handoffs/2026/workflow-governance/bundle/83-3/manifest.json`); reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83（closure revision08 after the initial code review of closure revision06 returned `CHANGES_REQUESTED` with the `TICKET_DEFECT` S83R6-02） |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, a new agent, worktree `.worktrees/83-reopen` (order item 0s, answer 3; the code review's disposition) |
 | 審閱者 | `ticket-review` seat |
@@ -283,6 +283,6 @@ M	unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py
 
 ## 完成回寫
 
-- 實際檔案：`<paths>`
-- commit：`<SHA>`
+- 實際檔案：`unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py`、`unreleased/skills/johnny-project-takeover/references/spec-bundle.md`、`tests/test_spec_bundle_lint.py`、`tests/test_spec_bundle_confirmation.py`、`tests/test_spec_bundle_red.py`、`tests/test_spec_bundle_mutate.py`、`tests/test_spec_bundle_unit.py`（revision08, from the base `609883fb16728ade6e0768b28188a527c7241332`; what revision06 changed is in the diff from `2cc96dacb7415f62068b3a13f0147c936d7fd310` to `6ac8a4e08bbb29247660b724d2526b18d2185e5f`）
+- commit：`a5d022fa8d3154d64c0609be46963c02c7c05e7a`, integrated at `9a8674e04cd79a06814ccbdca293c68027c3745a`
 - WorkProgress：不適用
