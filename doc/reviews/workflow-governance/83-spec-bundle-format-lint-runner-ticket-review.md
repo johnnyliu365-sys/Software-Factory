@@ -334,6 +334,19 @@ Revision08 applies the reviewer's texts word for word (`skills/johnny-project-ta
 
 The reviewer's two questions above wait for the owner; neither is decided by the control plane or by a seat. (1) How the read-back of this revision carries a plain sentence for each new test, when the bundle format cannot hold them before ticket 85 and no review has judged them. (2) Whether the base merge is made as S83R7-01 fixes it, or whether the owner allows an exception to P0 for this revision. The answers are recorded verbatim in `REQ-20261120-044`, and a later revision changes only what they decide.
 
+## Read-back of revision08 (owner decisions)
+
+The control plane gave the owner the read-back of revision08 in three columns (the owner's earlier decisions on which each part rests, what the implementing seat is given, the differences), with a plain sentence for each of the 27 new acceptance cases (9 of the red file, 13 of the mutate file, 3 of the confirmation file, 2 of the lint file), a list of what the owner did not say and the control plane or a seat added, the naming of the revisions (the code review's disposition says "revision07" for the rebuilt closure; the revision that is dispatched is revision08), the token use of the rule-only review, and the reviewer's two questions. The plain sentences were those of the drafting seat D83-3, and three that the control plane wrote for the scenarios the rule-only review added (a rename given only by the two names of the `diff --git` line; a named case that is not collected; a `PASSED` line written from a skip reason); the read-back said that no review had judged any of them.
+
+The owner answered on 2026-12-13, in two lines: "1B" and "2A" (`REQ-20261120-044`, row "Owner decisions 2026-12-13 (the read-back of ticket 83 revision08, "1B", "2A")"; order item 0u).
+
+| Answer | What it decides | Change |
+| --- | --- | --- |
+| 1, "B" | The read-back carries the plain sentences as sent, marked as judged by no review; a sentence per acceptance test in the bundle begins with ticket 85 (order item 0t, (1)) | None: bundle `83-3` holds no such sentence (decision R9) |
+| 2, "A" | The base merge is made by the control plane in a worktree and on a branch of its own, and the seat fast-forwards to it; no exception to P0 | None: decision R2 already says so (finding S83R7-01) |
+
+Neither answer changes the leaf or bundle `83-3`, so no further revision is made and revision08 is dispatched: the leaf, the acceptance tests, the reference and the seat instruction are those the rule-only review's fixes left, byte for byte. The manifest's `owner_words` keeps its nine entries, because revision08's content rests on no new words of the owner; the answer is held by the confirmation record of bundle `83-3`, which quotes it word for word (order item 0t, (2)). That reading is the control plane's; order item 0u records it and the next report tells the owner.
+
 ## Token use before the dispatch of the rebuilt closure, so far
 
 | Seat | Calls | Processed | Output | Against the expectation |
