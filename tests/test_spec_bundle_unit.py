@@ -498,3 +498,34 @@ def test_a_fault_in_red_after_its_clone_is_made_leaves_no_clone_in_the_scratch_d
     assert "clone seen" in result.stdout
     assert "a crafted fault" in result.stderr
     assert list(project.scratch.iterdir()) == []
+
+
+# ----------------------------------------------------------------------------- revision08, correction (S83R8-02)
+
+# The header exactly as pytest writes it for a terminal of 79 columns; a test that prints a second summary can copy it.
+SUMMARY_HEADER = "=========================== short test summary info ============================"
+SUMMARY_BLOCK = (
+    f"{SUMMARY_HEADER}\n"
+    "PASSED tests/test_a.py::test_a\n"
+    "FAILED tests/test_a.py::test_b - AssertionError: no\n"
+    "1 failed, 1 passed in 0.01s\n"
+)
+
+
+def test_output_with_two_byte_equal_summary_headers_gives_no_case_an_outcome() -> None:
+    """Reference section 5.4: exactly one summary header; two equal ones are two headers, and nothing is read."""
+    once = SUMMARY_BLOCK
+    twice = f"{SUMMARY_HEADER}\nPASSED tests/test_a.py::test_a\n1 passed in 0.01s\n{SUMMARY_BLOCK}"
+    assert twice.count(SUMMARY_HEADER) == 2
+    body = (
+        "cases = ['tests/test_a.py::test_a', 'tests/test_a.py::test_b']\n"
+        f"for text in ({once!r}, {twice!r}):\n"
+        "    found = module.read_outcomes(text, cases)\n"
+        "    print(' '.join(f'{case}={\"+\".join(sorted(found[case])) or \"NONE\"}' for case in cases))\n"
+    )
+    result = in_child(RUNNER, body)
+    assert result.code == 0, result.stdout + result.stderr
+    assert result.lines == [
+        "tests/test_a.py::test_a=PASSED tests/test_a.py::test_b=FAILED",  # one header: the summary is read
+        "tests/test_a.py::test_a=NONE tests/test_a.py::test_b=NONE",  # two equal headers: every case has no outcome
+    ]
