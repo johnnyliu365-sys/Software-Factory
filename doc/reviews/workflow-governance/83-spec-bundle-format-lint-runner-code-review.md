@@ -682,3 +682,149 @@ The verdict is recorded as returned. No finding is a `TICKET_DEFECT` or an `IMPL
 **Correction handoff.** The implementing seat of the correction is an `implementation-standard` seat, run id `JAS83-4`, in the same worktree `.worktrees/83-reopen` on the same branch, starting from the candidate `d264e2a462f20667b6158ef6ddf53d448cf8f0ca`. The dispatch `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-3.yaml`, bundle `83-3` and its confirmation record still bind it, with one sentence of the dispatch's `contracts` read for this round as follows: after the correction commit every step is run again except CHECK, INSTALL and RED, which are of the base, and F0, whose capture is of the base and stands. The first round's out directory is kept as returned in `.worktrees/83-reopen-r08-out-round1/`. The seat changes one file, `tests/test_spec_bundle_unit.py`, and writes one patch anew, `M27.patch`; a patch other than M27 is written again only if it no longer applies. D1 keeps its seven lines.
 
 **The next review** is the correction review of closure revision08, by a `ticket-review` seat: the one correction review that `CodeReview.md` §5 allows for this closure revision.
+
+## The reopened ticket: correction review of closure revision08 (control plane, 2026-12-14)
+
+The correction seat, run id `JAS83-4`, returned the candidate `a5d022fa8d3154d64c0609be46963c02c7c05e7a` on `cp/wave3-83-reopen`: one additive commit on the first candidate `d264e2a462f20667b6158ef6ddf53d448cf8f0ca`, which changes `tests/test_spec_bundle_unit.py` only. The patch M27 was written again, all 32 mutations were run again on the new commit, and the receipt was rebuilt.
+
+The section below is the independent review seat's `SECTION2.md`, copied unchanged except for one thing: two rows are added to its token table, the usage of the two review seats. Its `rework-record` block says `round: 5`, this record's own counter. The review is round 2 of closure revision08 for the count of `CodeReview.md` §5. The seat's captures stay in `.worktrees/83-r08-review-out/` and are not tracked.
+
+Before the review, the control plane checked the return by its own commands: the branch is at the candidate locally and on the remote, one commit on the first candidate, with the commit identity and a trailer naming the model that did the work; the name-status from the first candidate is `M tests/test_spec_bundle_unit.py`, and from the base it is the leaf's seven lines; P9 gives `receipt defects: 0`; E1 gives `cells=48 defects=0`; CI run 49162862350 is on the candidate, with both jobs `success`; the scratch directory is empty and the host lock was absent; the round-1 copy of the out directory was not changed. It read `M27.patch` whole (one hunk in `mutate_one`, with the line break written as an escape) and the last lines of `M27.txt` (`3 failed, 19 passed`, `MUTATION RED`), and compared the other 31 patches with round 1's bytes. At the first return the control plane had counted the 32 `MUTATION RED` lines without reading the patches, and so did not see that M27 did not parse; the first review did. It appended the two seats' `USAGE` cells to `RETURN.md` and kept the receipt as returned beside it.
+
+## Correction review of closure revision08 (the reopened ticket, code review round 2 of this closure revision), independent `ticket-review` seat R83-5
+
+- **Ticket:** `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, revision08, a reopened ticket, strict tier. On `origin/cp/wave3` (`0c50cef0`) the leaf's sha256 is `14e87747…`.
+- **Bundle:** `doc/handoffs/2026/workflow-governance/bundle/83-3/` on `origin/cp/wave3`. I re-hashed `manifest.json`: sha256 `84e80455384491b710091380a136e937c5d0460beefd72e455de8ae6038e717f`, equal to the request. The confirmation record `83-3.confirmation.json` has sha256 `3e601650…` and names that digest. (`R83-5_A1.txt`)
+- **Dispatch:** `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-3.yaml`, re-hashed from `origin/cp/wave3`: sha256 `21a0a79126c733d0c0dd3536ecccf69f2d666151a3dd984178a36463b6907016`, equal to the request.
+- **Base:** `609883fb16728ade6e0768b28188a527c7241332`.
+- **First candidate:** `d264e2a462f20667b6158ef6ddf53d448cf8f0ca`.
+- **New candidate:** `a5d022fa8d3154d64c0609be46963c02c7c05e7a` on `origin/cp/wave3-83-reopen`, one commit on the first candidate, by seat `JAS83-4`.
+- **Label:** correction review of closure revision08, the second and last of this closure revision (CodeReview §5).
+- **Reviewer:** `ticket-review` seat, run id `R83-5`, model `claude-opus-5-5`, effort high. My worktree is `.worktrees/83-r08-review`, detached at the new candidate. It was clean before and after (ignored files included).
+- **Receipt reviewed:** `.worktrees/83-reopen-r08-out/RETURN.md` and `RETURN.as-returned.md`. They differ only by the two appended `USAGE` cells (24 lines at the end). I also reviewed `STATEMENT-JAS83-4.txt`, the captures and the 32 patches beside them.
+- **Rules read:** `CodeReview.md` §3 (the `rework-record` causes), §4 and §5. Reference `spec-bundle.md` 5.1 and 5.4. The diff `d264e2a4..a5d022fa`. In the runner, `read_outcomes`, `summary_lines`, `is_summary_header`, `count_of` and `normalized`. In the unit file, `in_child` and `LOAD_SCRIPT`. The first review's findings, its notes and the control plane's handoff. The correction brief `JAS83-4_BRIEF.md`. The "Known and decided" paragraph of `R83-4_BRIEF.md`.
+- **Captures** are in `.worktrees/83-r08-review-out/`. Each file is named `R83-5_*`, and the script that made it sits beside it:
+
+  | capture | script | what |
+  | --- | --- | --- |
+  | `R83-5_A1.txt` | `R83-5_a1.py` | checks 1, 2, 9: digests, the commit, D1, CR bytes, X1 from Git objects, residue, refs |
+  | `R83-5_A3.txt`, `R83-5_{D1,L1,T1,T2,U1}.txt` | `R83-5_a3.py` | check 3 |
+  | `R83-5_C1.txt`, `R83-5_C1-view.json`, `R83-5_C1-log-*.txt` | `R83-5_a4.sh` | check 4 |
+  | `R83-5_C5.txt` | `R83-5_c5.py` | check 5: raw blocks against their captures, `expect_exit`, the commits each capture names, CR census, the captures that are equal to round 1's |
+  | `R83-5_A6.txt`, `R83-5_pubrefs-*.txt`, `R83-5_payload.txt` | `R83-5_a6.sh` | checks 5, 6, 7: P9, E1, USAGE, V1 |
+  | `R83-5_C8.txt` | `R83-5_c8.py` | check 8 |
+  | `R83-5_M27.txt`, `R83-5_M27-byhand.txt`, `R83-5_IMP.txt` | `R83-5_b.py m27`, `R83-5_imp.py` | check 10: M27 by hand |
+  | `R83-5_P32.txt`, `R83-5_M31.txt` | `R83-5_b.py all32`, `R83-5_m31.py` | check 10: the 32 patches; check 11: the header width |
+  | `R83-5_CM.txt`, `R83-5_CM-*.txt` | `R83-5_b.py cm` | checks 11 and 12: CMc, CMn1, CMd |
+  | `R83-5_correction.diff` | git | the diff I read |
+  | `R83-5_lock.py`, `R83-5_common.py` | — | host lock and shared helpers (copies of the first review's, with the run id and the candidate changed) |
+
+### The first review's findings
+
+| id | state | evidence |
+| --- | --- | --- |
+| S83R8-01 | `CLOSED` | The new `M27.patch` (sha256 `271ea6cc…`; round 1 was `0fe6fb58…`) changes only the runner, +6 −1, in `mutate_one`. It replaces `read_outcomes(normalized(ran), cases)[node]` with the set of first words of every output line whose first word is an outcome word and whose rest is the node id, alone or followed by ` - `. That is the change its sentence names. The literal is a real `"\n"`. The patched runner passes `ast.parse`. It imports when the module is registered as the unit file's `LOAD_SCRIPT` registers it (`R83-5_IMP.txt`). Applied by hand with `git -c core.autocrlf=false apply` and run whole without `-x`: `3 failed, 19 passed`, with no `SyntaxError`, `ImportError` or failed collection. The named case fails with `M1 exit=0` where 1 is expected: a printed `FAILED` line is taken as red. The other two failures are `test_a_failing_case_whose_summary_line_also_names_the_named_case_does_not_make_it_red` and `test_a_summary_line_that_is_the_whole_id_of_the_named_case_and_names_another_does_not_make_it_red`. Each fails the same way (`M1 exit=0`) and tests the same property: outcomes are read only by the rules of the summary. My failed set equals the one in the seat's `M27.txt`. (`R83-5_M27.txt`, `R83-5_M27-byhand.txt`) |
+| S83R8-02 | `CLOSED` | The new case gives `read_outcomes` two texts. `once` is one header, two summary lines and the count line `1 failed, 1 passed in 0.01s`. `twice` is a header, `PASSED …::test_a`, `1 passed in 0.01s`, then the same block as `once`, with a byte-equal header. It asserts that `once` reads `PASSED`/`FAILED` and that `twice` gives both cases `NONE`. In `twice`'s last block the counts match, the count line is last and no case is named twice. So the only rule that leaves it unread is "exactly one header". With the first review's CMc (two or more equal headers accepted, read after the last), the eight files give `1 failed, 221 passed`. The only failure is the new case, at index 1 of its list: `test_a=PASSED test_b=FAILED` where `NONE` is expected. That is the reason the finding names. The case runs no pytest, uses only `in_child` (a child interpreter with `-I`, no bytecode written, standard input empty) and writes no file. It has no `Any`, `cast` or `type: ignore`, and T2 is clean. The header width is described wrongly (S83R8-06), but `is_summary_header` does not depend on width, so this does not weaken the case. (`R83-5_CM.txt`, `R83-5_CM-CMc.txt`) |
+
+S83R8-03 to S83R8-05 (`OUT_OF_SCOPE_HARDENING`) are carried as the handoff decided. The correction did not touch them, and I did not review them again.
+
+### Findings
+
+| id | §4 class | severity | rule-B side | location | finding | evidence | smallest fix |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S83R8-06 | OUT_OF_SCOPE_HARDENING | Low | Not blocking. The candidate behaves correctly, the case pins the property whatever the width, and no exit class or boundary changes. | `tests/test_spec_bundle_unit.py` at `a5d022fa`, the comment above `SUMMARY_HEADER`; `STATEMENT-JAS83-4.txt`, the S83R8-02 paragraph ("79 columns, as pytest writes it") | **The new case's header is 80 characters, not 79, and the comment and the statement say 79.**<br>`SUMMARY_HEADER` is 27 `=`, the name with its two spaces, and 28 `=`: 80 characters. pytest writes 79 on this Windows host, with 27 `=` at the end (`RED.txt`, `M27.txt`). It writes 80 on the Linux CI job (`R83-4_C1-log-*.txt`). So the header is a form pytest writes, the 80-column Linux form. The words "for a terminal of 79 columns" and "79 columns" are untrue. I do not file this as an `EVIDENCE_DEFECT`, because the evidence for the frozen item is complete: `is_summary_header` strips `=` and spaces, so the width cannot change what the case proves, and CMc turns it red for the right reason. If the control plane reads the statement's sentence as a receipt statement that the evidence contradicts, the class would be `EVIDENCE_DEFECT` with cause `RETURN_UNTRUE`. It would still be on the not-blocking side of rule B. | `R83-5_M31.txt` (`unit SUMMARY_HEADER length 80`; `RED.txt: header lines [(79, False)]`); the two CI header lines compared byte for byte in this review | At the next change of this file, change the comment to say "as pytest writes it for an 80-column terminal on Linux; on Windows it writes 79". The control plane notes the correction of the statement's sentence in its disposition. No rerun is needed. |
+
+### Notes that are not findings
+
+- **CMd, mine, is green and harmless.** It accepts any number of headers and reads after the first. The unit file gives `31 passed`. It is an equivalent mutant. With two or more headers, the summary after the first header ends at the second header or before it. That ending line must be the last line, else the output is unread. If it is the second header, `count_of` gives 0 for every word, so no outcome line is accepted. So no case ever gets an outcome, as with the candidate. The only door is reading after the last header, which is CMc, and the new case pins it.
+- **CMn1, mine, is red.** `read_outcomes` with nothing read turns the new case red at index 0 (`NONE` where `PASSED`/`FAILED` is expected). So its first line is not vacuous, as the statement says.
+- **The receipt's `candidate:` line** names `a5d022fa` on every cell, CHECK, INSTALL, RED and F0 included. That is the runner's receipt format, and round 1 did the same with `d264e2a4`. The captures say which commit they are of: CHECK and INSTALL name `609883fb`, and the statement says which four captures are of the base. CHECK, INSTALL, RED, F0, T1, T2, V1, D1, L1, X1, BH, VERIFY, LINT and E1 are byte-equal to round 1's copies. For CHECK, INSTALL, RED and F0 that is expected. The others are the same output again: their mtimes come after the correction commit (03:52:49), and their content names no commit.
+- **The 31 kept patches** are byte-equal to round 1's. Each new capture has the same failed set as the round-1 capture of the same patch. Only M27's changed, from 22 to 3. (`R83-5_M31.txt`)
+- **My first import probe** of the patched runner exited 1 (`R83-5_M27.txt`). My helper did not register the module in `sys.modules`, as the unit file's `LOAD_SCRIPT` does. With it registered, the unpatched and the patched runner both import (`R83-5_IMP.txt`). The 19 passing cases of the by-hand run also import it.
+- **Statement item 2** (an ignored `__pycache__` in the seat's worktree from before this round) is not checked. I may not read that worktree.
+- **CI** run 49162862350 shows one more passed case on each job than round 1's run (Windows 3494, Linux 3431). The registered failures are unchanged, and both compare steps are `success`.
+- **The host.** Two Python processes that are not mine were running when I finished. I counted them and did not name them. My pytest runs used pytest's own base temp under the host's `TMP`, as the suite always does. Those directories are pytest's, and they do not carry my run id.
+
+### Per-check table
+
+| # | check | result | evidence |
+| --- | --- | --- | --- |
+| 1 | The commit | PASS | One commit `a5d022fa`, parent `d264e2a4`. Author and committer `Johnny Liu <johnny.liu365@gmail.com>`. The brief's subject. Last line `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. `d264e2a4` is an ancestor (no amend, reset or force). `d264e2a4..a5d022fa` is exactly `M tests/test_spec_bundle_unit.py`, +31 −0. From the base it is the leaf's seven D1 lines, the same as from the first candidate. 0 CR bytes in the changed file. (`R83-5_A1.txt`) |
+| 2 | X1 | PASS | All 10 `tests` and `data` entries are byte-equal to the bundle at `install_to`, each with the manifest's sha256. The runner, the lint and the reference are byte-equal to the first candidate's. |
+| 3 | Cells rerun | PASS | D1 exit 0, equal to the seat's. L1 `LINT PASS`. T1 13 files and T2 1 file, `Success: no issues found`. U1 `31 passed` (round 1: 30). All exit 0. Read from the captures: P1 `637 passed, 605 subtests passed`, exit 0. F0 (round 1, base) `1 failed, 3460 passed`. F1 `1 failed, 3490 passed` (round 1: 3489). The failure is the same single case in both, `test_acr2_linux_requires_an_actual_linux_kernel_and_backend`. U1 ran under the host lock. (`R83-5_A3.txt`) |
+| 4 | CI | PASS | Run 49162862350: head `a5d022fa`, `success`. `test (windows)` and `test (linux)` are both `success`. Each log has one `OWNERSHIP PASS` and 0 lines of `UNREGISTERED_FAILURE`, `REGISTERED_NOW_PASSING` or `REGISTERED_NOT_FAILING`. It matches `C1.txt`. (`R83-5_C1.txt`) |
+| 5 | P9 and E1 | PASS | P9 on `RETURN.as-returned.md`: `receipt defects: 0`. On `RETURN.md` it gives 14 defects, 7 for each `USAGE` cell, which are outside its grammar, as in round 1. E1 gives `cells=48 defects=0` on both copies. All 48 raw blocks equal their captures byte for byte. Every `exit:` and `expect_exit:` is right. CR bytes: only `P9.txt` (50), which is not a cell. The statement is true for both rounds, which captures are of which commit included, except the width sentence (S83R8-06). It claims of the 32 patches only what was read: M27 by the seat itself, the 31 others by the first review's check 16, since they are the same bytes. (`R83-5_C5.txt`, `R83-5_A6.txt`) |
+| 6 | USAGE | RECORDED | Two lines, exit 1: JAS83-3 `OVER_PROCESSED`, JAS83-4 `WITHIN`. See "Seat token use". |
+| 7 | V1 | PASS | `verified e08e82d3373547a5448040638fb22b1810dc9cf3`, exit 0. Publication refs and tags are the same before and after. No changed path is among the 150 paths of the payload. |
+| 8 | Mergeability | PASS | In clone `R83-5-c8m` at `0c50cef0`: `merge --no-ff --no-commit a5d022fa` exit 0. `map --check`: `MAP OK 278`, exit 0. Merge commit `1209ddf8…` (clone only). `gate --base 0c50cef0 --candidate 1209ddf8`: `OWNERSHIP PASS`, exit 0. The candidate's lint on `83-3` with `--ticket` the leaf: `LINT PASS`, exit 0. (`R83-5_C8.txt`) |
+| 9 | Residue and refs | PASS | `.worktrees/83-reopen-r08-scratch/` is empty. No name under `C:/Temp/claude` carries `JAS83-4`. In `.worktrees/83-reopen-r08-out-round1/` the newest of the 86 files dates from 03:50:26, before the correction brief (03:51:32) and the commit (03:52:49). Its `M27.patch` is `0fe6fb58…`, the one the first review judged. `cp/wave3-83-reopen` is at `a5d022fa` locally, as a remote-tracking ref and on `ls-remote`. |
+| 10 | S83R8-01 | `CLOSED` | See the first table. For all 32 patches: each passes `git apply --check` and applies to `a5d022fa`. Each changes one script and no test. Each patched script passes `ast.parse`. The 31 others are byte-equal to round 1's. Each capture ends in `MUTATION RED`, names the named case as failed, and has no `SyntaxError`, `ImportError`, `IndentationError` or failed collection. No capture has every case failed: the most is M09, `10 failed, 12 passed`. (`R83-5_P32.txt`) |
+| 11 | S83R8-02 | `CLOSED` | See the first table. CMc: `1 failed, 221 passed`, only the new case, for the reason the finding names. The seat's statement ("1 failed, 30 passed" on the unit file) agrees. |
+| 12 | New defects | 1 finding (S83R8-06), not blocking | Three counter-mutations of mine in clone `R83-5-cm`: CMc (the first review's, eight files), CMn1 (red), CMd (green, an equivalent mutant; see Notes). Nothing else is wrong in the 31 lines or in the new patch. |
+
+```review-verdict
+candidate: a5d022fa8d3154d64c0609be46963c02c7c05e7a
+verdict: APPROVED
+round: correction
+closure_revision: revision08
+reviewer: ticket-review seat R83-5 (claude-opus-5-5)
+reviewed_at: 2026-12-14
+```
+
+```rework-record
+candidate: a5d022fa8d3154d64c0609be46963c02c7c05e7a
+round: 5
+kind: CORRECTION
+verdict: APPROVED
+causes:
+```
+
+### Seat token use (runbook `dispatch-model-profile.md`)
+
+| Seat | Model | Effort | input | cache write | cache read | output | processed | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `seat:implementation-standard/JAS83-3` | claude-sonnet-5-5 | high | 256 | 281337 | 29174066 | 60375 | 29455659 | `OVER_PROCESSED` |
+| `seat:implementation-standard/JAS83-4` | claude-sonnet-5-5 | high | 144 | 1476699 | 7831065 | 36601 | 9307908 | `WITHIN` |
+| `seat:ticket-review/R83-4` (added by the control plane) | claude-opus-5-5 | high | 320 | 397561 | 37924451 | 142833 | 38322332 | `OVER_OUTPUT`, `OVER_PROCESSED` |
+| `seat:ticket-review/R83-5` (added by the control plane after the review returned) | claude-opus-5-5 | high | 134 | 199565 | 9010523 | 50661 | 9210222 | `WITHIN` |
+
+**The report.** `usage_report.py --expectation doc/handoffs/2026/workflow-governance/usage-expectation.json` on `RETURN.md` prints the two lines `… output=60375 processed=29455659 OVER_PROCESSED` and `… output=36601 processed=9307908 WITHIN`, and exits 1 (`R83-5_A6.txt`). The sums check: 144 + 1476699 + 7831065 = 9307908. JAS83-4's output is 28.2% of 130000 and its processed count is 38.8% of 24000000. The models and efforts match the dispatch.
+
+### Not done here, and why
+
+- **P1, RED and the full suite.** Not rerun, as the brief says. They were read from the captures, and CI ran the suite on both systems.
+- **The 32 `mutate` runs.** Not rerun through `mutate`. M27 was applied and run by hand. The 32 were checked for apply, parse, bytes and the reading of their captures.
+- **What the first review judged and the correction left unchanged.** Not reviewed again: the runner, the reference, the acceptance tests, the 31 kept patches, and S83R8-03 to S83R8-05.
+- **The seat's worktree.** Not read (statement item 2), as the brief limits.
+
+### Residue
+
+- **In `.worktrees/83-r08-review-out/`:** this `SECTION2.md`, `R83-5_BRIEF.md`, and the `R83-5_*` captures, consoles and scripts listed above. I changed no `R83-4_*` file, no `SECTION.md` and no brief.
+- **Scratch.** I removed the clones `R83-5-c8m`, `R83-5-m27`, `R83-5-imp`, `R83-5-p32` and `R83-5-cm`, and the directory `R83-5-celltmp`. `.worktrees/83-r08-review-scratch/` is empty.
+- **My worktree.** `git status --porcelain --ignored` is empty, and `HEAD` is `a5d022fa`.
+- **Host lock.** I took `C:/Temp/claude/jas-fullsuite.lock` with `owner.txt` `R83-5` around each pytest run. Each time I released it by renaming it to a unique `R83-5` name and removing that. No lock and no `R83-5` name is left under `C:/Temp/claude`.
+- **Repository.** No commit, push, merge, fetch or moved ref, and no `git config` in any worktree of this repository. The merge commit `1209ddf8…` existed only in a removed clone.
+- **Processes.** None of mine is left. `PROCESSES_LEFT=0`.
+
+### Disposition after the correction review (control plane, 2026-12-14)
+
+The verdict is recorded as returned: `APPROVED`. No `convergence-disposition` block applies, because the verdict carries no `CONVERGENCE_REVIEW_REQUIRED` (`CodeReview.md` §5).
+
+| Item | Class | Disposition |
+| --- | --- | --- |
+| S83R6-01 to S83R6-04 (closure revision06) | `IMPLEMENTATION_DEFECT`, `TICKET_DEFECT`, `IMPLEMENTATION_DEFECT`, `EVIDENCE_DEFECT` | Closed by `d264e2a4` under closure revision08: the initial review of revision08 ran the earlier review's own probes, and each is refused now (its check 12) |
+| S83R8-01: the patch M27 did not parse | `EVIDENCE_DEFECT` | Closed: M27 written again, all 32 mutations run again on `a5d022fa`, the receipt rebuilt (correction review, first table) |
+| S83R8-02: two byte-equal summary headers were not pinned | `EVIDENCE_DEFECT` | Closed by `a5d022fa`: one unit case, turned red by the counter-mutation CMc and by nothing else |
+| S83R8-03: a patch that adds a root `pytest.py` or a `tests/__init__.py` | `OUT_OF_SCOPE_HARDENING` | Carried to a later revision of the reference `spec-bundle.md` (`REQ-20261120-044`, "Carried from wave 3", row "ticket 83 code reviews of closure revisions 06 and 08 (the reference)") |
+| S83R8-04: `PYTEST_ADDOPTS` can deselect a case and `red` still prints `RED VALID` | `OUT_OF_SCOPE_HARDENING` | Carried in the same row. Until that revision, RED0 by hand beside RED catches it by its case count. Told to the owner on 2026-12-14 |
+| S83R8-05: a run in which a subtest fails is unread | `OUT_OF_SCOPE_HARDENING` | Carried in the same row |
+| S83R8-06: the new unit case's header has 80 characters, and its comment and the statement say 79 | `OUT_OF_SCOPE_HARDENING` | Recorded as the reviewer gives it. The case proves the same at either width. The comment is corrected at the next change of `tests/test_spec_bundle_unit.py`; carried in the same row |
+| The notes of both reviews for the reference (a record that is a link; a refused receipt that keeps an older `RETURN.md`; a path segment that starts with `-`; a forged or rewritten summary; a failure message that ends in CR; no time limit; CM14) | Notes | Carried in the same row |
+| The notes of the review of closure revision06 for the runner (the manifest read twice in `install`; the host lock is not renewed while a cell runs) | Notes | Carried to a later revision of the runner (`REQ-20261120-044`, row "ticket 83 code review of closure revision06 (the runner)"). Until then the control plane runs one seat at a time that takes this repository's host lock |
+| The counter-mutation CMd of the correction review stays green | Note | Accepted as the reviewer gives it: an equivalent mutant, no outcome can be read either way |
+| The receipt's `candidate:` line names the last commit on the cells of the base too | Note | The runner's receipt format, as in round 1; the statement says which four captures are of the base |
+| An ignored `__pycache__` directory in the seat's worktree, left by test subprocesses of round 1 | Note | It carries no run id and is ignored by git; it goes with the worktree |
+| Seat token use, correction round | Control plane | Both seats are `WITHIN`: the correction seat 9307908 processed and 36601 output; the correction review 9210222 processed and 50661 output. The rebuilt closure after dispatch: implementation 29455659 (`OVER_PROCESSED`), initial review 38322332 (`OVER_OUTPUT`, `OVER_PROCESSED`), correction 9307908, correction review 9210222; before dispatch, drafting 51616380 and rule-only review 22845193. These go to the T18 measurements. The initial review of a closure revision has been over its expectation on four tickets in a row |
+| Residue | Control plane | After each seat returned, the control plane looked for anything carrying its run id (`JAS83-3`, `R83-4`, `JAS83-4`, `R83-5`): the scratch directories (empty), the host lock (absent), the review worktree (clean at the candidate, ignored files included). It found none |
+
+Ticket 83 revision08 is `REVIEW_APPROVED` at `a5d022fa8d3154d64c0609be46963c02c7c05e7a`.
