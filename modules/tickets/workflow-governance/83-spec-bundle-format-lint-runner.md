@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `CONVERGENCE_REPLANNED`; reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83（closure revision08 after the initial code review of closure revision06 returned `CHANGES_REQUESTED` with the `TICKET_DEFECT` S83R6-02） |
+| 狀態 | `IN_PROGRESS`; dispatch=sha256:84e80455384491b710091380a136e937c5d0460beefd72e455de8ae6038e717f (`doc/handoffs/2026/workflow-governance/bundle/83-3/manifest.json`); reopened from `INTEGRATED` at `50b8dacfa5d293df51a8fb1cc2b3e071012f4529`; reason: the runner gains the red step at the base, the mutation step and the stop of `check` without a confirmation on record, and the reference takes the carried rows of the code reviews of tickets 83 and 84, as order items 0q and 0r of `REQ-20261120-044` assign them to the reopened ticket 83（closure revision08 after the initial code review of closure revision06 returned `CHANGES_REQUESTED` with the `TICKET_DEFECT` S83R6-02） |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, a new agent, worktree `.worktrees/83-reopen` (order item 0s, answer 3; the code review's disposition) |
 | 審閱者 | `ticket-review` seat |
