@@ -67,7 +67,16 @@ RESERVED_NAMES: Final[frozenset[str]] = frozenset(
 )
 OUTCOMES: Final[tuple[str, ...]] = ("PASSED", "FAILED", "ERROR", "XFAIL", "XPASS")
 COLLECT_FLAGS: Final[tuple[str, ...]] = ("--collect-only", "-q", "--color=no", "-p", "no:cacheprovider")
-RUN_FLAGS: Final[tuple[str, ...]] = ("-q", "-rA", "--color=no", "-p", "no:cacheprovider")
+RUN_FLAGS: Final[tuple[str, ...]] = ("-q", "-rA", "--color=no", "--force-short-summary", "-p", "no:cacheprovider")
+SUMMARY_WORDS: Final[tuple[str, ...]] = (*OUTCOMES, "SKIPPED")
+COUNT_NAMES: Final[dict[str, str]] = {
+    "PASSED": "passed",
+    "FAILED": "failed",
+    "ERROR": "errors?",
+    "XFAIL": "xfailed",
+    "XPASS": "xpassed",
+}
+SUMMARY_NAME: Final[str] = "short test summary info"
 LOCK_NAME: Final[str] = "jas-fullsuite.lock"
 OWNER_FILE: Final[str] = "owner.txt"
 STALE_NANOSECONDS: Final[int] = 2700 * 1_000_000_000
@@ -880,27 +889,63 @@ def normalized(output: bytes) -> str:
     return output.replace(b"\r\n", b"\n").replace(b"\r", b"\n").decode("utf-8", errors="backslashreplace")
 
 
-def named_case(rest: str, cases: Collection[str]) -> str | None:
-    """The case that the text after an outcome word names, as a whole node id alone or before ` - `."""
-    if rest in cases:
-        return rest
-    position = rest.find(" - ")
-    while position != -1:
-        if rest[:position] in cases:
-            return rest[:position]
-        position = rest.find(" - ", position + 1)
+def is_summary_header(line: str) -> bool:
+    return line.startswith("=") and line.strip("= ") == SUMMARY_NAME
+
+
+def count_of(count_line: str, word: str) -> int:
+    """The count that pytest's count line gives an outcome word; a name the line does not hold gives 0."""
+    found = re.search(rf"(?<![0-9])([0-9]+) {COUNT_NAMES[word]}(?=[, ]|$)", count_line)
+    return int(found.group(1)) if found is not None else 0
+
+
+def summary_lines(lines: Sequence[str]) -> list[str] | None:
+    """Reference section 5.4: the summary lines of output that can be read, else None.
+
+    One summary header; the summary lines follow it up to pytest's count line, which is the last line;
+    the number of lines of each outcome word equals the count that the count line gives it.
+    """
+    headers = [index for index, line in enumerate(lines) if is_summary_header(line)]
+    if len(headers) != 1:
+        return None
+    summary: list[str] = []
+    for index in range(headers[0] + 1, len(lines)):
+        word, space, _ = lines[index].partition(" ")
+        if not space or word not in SUMMARY_WORDS:
+            if index != len(lines) - 1:
+                return None
+            for outcome in OUTCOMES:
+                if sum(1 for line in summary if line.startswith(f"{outcome} ")) != count_of(lines[index], outcome):
+                    return None
+            return summary
+        summary.append(lines[index])
     return None
 
 
 def read_outcomes(text: str, cases: Collection[str]) -> dict[str, set[str]]:
-    """Reference section 5.4: the outcome words of the lines that name each case."""
+    """Reference section 5.4: the outcome words of the summary lines that name each case.
+
+    Output that cannot be read gives no case an outcome.
+    """
     found: dict[str, set[str]] = {case: set() for case in cases}
-    for line in text.split("\n"):
-        word, space, rest = line.partition(" ")
-        if space and word in OUTCOMES:
-            case = named_case(rest, found)
-            if case is not None:
-                found[case].add(word)
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    summary = summary_lines(lines)
+    if summary is None:
+        return found
+    named: list[tuple[str, str]] = []
+    for line in summary:
+        word, _, rest = line.partition(" ")
+        if word not in OUTCOMES:
+            continue
+        names = [case for case in found if rest == case or rest.startswith(f"{case} - ")]
+        if len(names) > 1:
+            return {case: set() for case in found}
+        if names:
+            named.append((word, names[0]))
+    for word, case in named:
+        found[case].add(word)
     return found
 
 
@@ -1038,35 +1083,8 @@ def command_run(options: Options) -> int:
 # ----------------------------------------------------------------------------- mutate
 
 
-QUOTED_ESCAPES: Final[dict[bytes, bytes]] = {
-    b"a": b"\a",
-    b"b": b"\b",
-    b"f": b"\f",
-    b"n": b"\n",
-    b"r": b"\r",
-    b"t": b"\t",
-    b"v": b"\v",
-    b"\\": b"\\",
-    b'"': b'"',
-}
-QUOTED_ESCAPE: Final[re.Pattern[bytes]] = re.compile(rb"\\([0-7]{3}|.)", re.DOTALL)
-
-
-def unquoted_path(text: bytes) -> bytes:
-    """A path as git writes it in a patch header: plain, or in double quotes with C escapes."""
-    if not (len(text) >= 2 and text.startswith(b'"') and text.endswith(b'"')):
-        return text
-
-    def one(found: re.Match[bytes]) -> bytes:
-        code = found.group(1)
-        return bytes([int(code, 8) & 0xFF]) if len(code) == 3 and code.isdigit() else QUOTED_ESCAPES.get(code, code)
-
-    return QUOTED_ESCAPE.sub(one, text[1:-1])
-
-
-def patch_paths(numstat: bytes, patch: bytes) -> list[str]:
-    """The paths a patch changes, each once: `git apply --numstat -z` gives them (the new path of a rename), and
-    the source of a rename, which numstat does not give, is read from the patch's `rename from` line."""
+def numstat_paths(numstat: bytes) -> list[str]:
+    """The paths `git apply --numstat -z` gives, each once, in the order git gives them (the new path of a rename)."""
     found: list[bytes] = []
     tokens = numstat.split(b"\x00")
     index = 0
@@ -1083,11 +1101,31 @@ def patch_paths(numstat: bytes, patch: bytes) -> list[str]:
         else:
             found.extend(tokens[index : index + 2])
             index += 2
-    if found:
-        for line in patch.replace(b"\r\n", b"\n").split(b"\n"):
-            if line.startswith(b"rename from "):
-                found.append(unquoted_path(line[len(b"rename from ") :]))
     return list(dict.fromkeys(name.decode("utf-8", errors="replace") for name in found))
+
+
+def status_paths(status: bytes) -> list[str]:
+    """The paths `git status --porcelain=v1 -z --no-renames` gives, in the order git gives them."""
+    found: list[str] = []
+    for token in status.split(b"\x00"):
+        if len(token) > 3:
+            found.append(token[3:].decode("utf-8", errors="replace"))
+    return found
+
+
+def first_test_path(names: Sequence[str], manifest: Manifest) -> str | None:
+    tests = {entry.install_to.casefold() for entry in manifest.tests}
+    return next((name for name in names if name.casefold() in tests), None)
+
+
+def collected_cases(collected: str) -> list[str]:
+    """The cases of a `--collect-only -q` output: the lines before its first empty line."""
+    cases: list[str] = []
+    for line in collected.split("\n"):
+        if not line:
+            break
+        cases.append(line)
+    return cases
 
 
 def mutate_one(manifest: Manifest, mutation: Mutation, worktree: Path, out: Path, scratch: Path, run_id: str, candidate: str) -> int:
@@ -1114,27 +1152,42 @@ def mutate_one(manifest: Manifest, mutation: Mutation, worktree: Path, out: Path
         with disposable(ClonePlace(scratch / f"{run_id}-{mutation.id}")) as clone:
             path = clone.ensure(worktree, candidate)
             listed = git_complete(path, "apply", "--numstat", "-z", str(patch))
-            changed = patch_paths(listed.stdout, data) if listed.returncode == 0 else []
+            changed = numstat_paths(listed.stdout) if listed.returncode == 0 else []
             for name in changed:
                 say(f"CHANGES {printable(name)}")
             refusal = listed if not changed else git_complete(path, "apply", "--check", str(patch))
-            tests = {entry.install_to.casefold() for entry in manifest.tests}
-            touched = [name for name in changed if name.casefold() in tests]
+            touched = first_test_path(changed, manifest)
             if not changed or refusal.returncode != 0:
                 pour(refusal.stdout + refusal.stderr)
                 verdict = "MUTATION NOT_APPLIED"
-            elif touched:
-                verdict = f"MUTATION CHANGES_TEST {printable(touched[0])}"
+            elif touched is not None:
+                verdict = f"MUTATION CHANGES_TEST {printable(touched)}"
             else:
                 applied = git_complete(path, "apply", str(patch))
                 if applied.returncode != 0:
                     pour(applied.stdout + applied.stderr)
                     verdict = "MUTATION NOT_APPLIED"
                 else:
-                    output, _ = execute(pytest_argv(*RUN_FLAGS, mutation.test_file), path)
-                    pour(output)
-                    found = read_outcomes(normalized(output), [node])[node]
-                    verdict = "MUTATION RED " + node if found == {"FAILED"} else f"MUTATION NOT_RED {outcome_words(found)} {node}"
+                    status = git_complete(path, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all")
+                    if status.returncode != 0:
+                        raise ToolFault(f"git status failed in {path}: {printable(status.stderr.decode('utf-8', errors='replace'))}")
+                    added = [name for name in dict.fromkeys(status_paths(status.stdout)) if name not in changed]
+                    for name in added:
+                        say(f"CHANGES {printable(name)}")
+                    touched = first_test_path(added, manifest)
+                    if touched is not None:
+                        verdict = f"MUTATION CHANGES_TEST {printable(touched)}"
+                    else:
+                        found: set[str] = set()
+                        collected, collection_code = execute(pytest_argv(*COLLECT_FLAGS, mutation.test_file), path)
+                        pour(collected)
+                        if collection_code == 0:
+                            ran, _ = execute(pytest_argv(*RUN_FLAGS, mutation.test_file), path)
+                            pour(ran)
+                            cases = collected_cases(normalized(collected))
+                            if node in cases:
+                                found = read_outcomes(normalized(ran), cases)[node]
+                        verdict = "MUTATION RED " + node if found == {"FAILED"} else f"MUTATION NOT_RED {outcome_words(found)} {node}"
         require_removed(clone)
     say(verdict)
     code = 0 if verdict.startswith("MUTATION RED ") else 1

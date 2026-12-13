@@ -175,11 +175,20 @@ When any edit fails, nothing is written and the exit is 1. On success INSTALL.tx
 Proves, before the work starts, that the acceptance tests fail at the base. It makes one clone `<scratch>/<run-id>-red` of the worktree's repository (no hard links, `core.autocrlf=false`) with the base checked out, writes every entry of `tests` there byte for byte at its `install_to`, and runs in it, with the interpreter that runs the runner and the runner's environment, where `<files>` are the `install_to` of the acceptance tests in manifest order:
 
     <python> -m pytest --collect-only -q --color=no -p no:cacheprovider <files>
-    <python> -m pytest -q -rA --color=no -p no:cacheprovider <files>
+    <python> -m pytest -q -rA --color=no --force-short-summary -p no:cacheprovider <files>
 
 The second command is not run when the first exits other than 0. The data files and the edits are not installed: they are part of the work. The worktree is not read or written; the clone is removed before the command returns.
 
-The cases are the lines of the first command's output before its first empty line; each is a node id. A line of the second command's output names a case when it is a word, one space and the case's node id, alone or followed by ` - `. The outcomes of a case are the words of the lines that name it, among `PASSED`, `FAILED`, `ERROR`, `XFAIL` and `XPASS`.
+The cases are the lines of the first command's output before its first empty line; each is a node id.
+
+The outcomes of the cases are read from the second command's output, and only from pytest's short test summary. For each of the two commands, its standard output and its standard error share one pipe, as a cell's do (section 5.1), and its output is what that pipe holds. The output is read as lines: every CR LF and every lone CR ends a line, and an empty last piece is not a line. The outcome words are `PASSED`, `FAILED`, `ERROR`, `XFAIL` and `XPASS`; with `SKIPPED` they are the summary words. The output can be read when all of these hold:
+
+- it holds exactly one summary header: a line that starts with `=` and is `short test summary info` once the `=` signs and spaces at both ends are removed;
+- the summary lines are the lines after the header, up to the first line whose text before its first space is not a summary word, or that holds no space; that line is pytest's count line, and it is the last line of the output; output in which no line ends the summary lines this way cannot be read;
+- for each outcome word, the number of summary lines that start with the word and one space equals the count that the count line gives it: the integer written directly before one space and `passed` for `PASSED`, `failed` for `FAILED`, `error` or `errors` for `ERROR`, `xfailed` for `XFAIL` and `xpassed` for `XPASS`, that name followed by a comma, a space or the end of the line; a name the count line does not hold gives 0;
+- no summary line names two or more cases. A summary line names a case when it is an outcome word, one space and the case's node id, alone or followed by ` - `.
+
+When the output can be read, the outcomes of a case are the words of the summary lines that name it. When it cannot, no line names a case, and every case has no outcome. So a line that a test prints, before pytest's summary or after it, and a line that pytest writes from a test's message or reason, give no case an outcome: such a line is outside the summary, or it is a second header, or it follows the count line, or it makes a count disagree, or it names two cases. `--force-short-summary` keeps each `FAILED` and `ERROR` summary line to one line, which pytest otherwise does not do when the environment variable `CI` or `BUILD_NUMBER` is set.
 
 The red is valid when all of these hold:
 
@@ -253,11 +262,17 @@ Applies each mutation of the manifest to the candidate and requires its named ca
 
 1. reads the patch; a missing file is `MUTATION PATCH_MISSING <absolute path>`;
 2. makes a clone `<scratch>/<run-id>-<id>` of the worktree's repository (no hard links, `core.autocrlf=false`) with the candidate checked out;
-3. reads the paths the patch changes, old and new (`git apply --numstat -z <patch>` in the clone); a patch that git cannot read, that changes no path, or that `git apply --check <patch>` refuses in the clone is `MUTATION NOT_APPLIED`; otherwise a patch that changes the `install_to` of an entry of `tests`, case ignored, is `MUTATION CHANGES_TEST <path>`, naming the first such path in the order `--numstat` gives;
-4. applies the patch with `git apply <patch>` in the clone, whose `core.autocrlf` is `false` (no `--index`, `--3way`, `--reject` or white-space fix), and runs `<python> -m pytest -q -rA --color=no -p no:cacheprovider <test_file>` in the clone, with the interpreter that runs the runner and the runner's environment, and reads the outcomes of the case `<test_file>::<test>` as section 5.4 reads them: `MUTATION RED <node id>` when they are exactly `FAILED`, else `MUTATION NOT_RED <outcomes> <node id>`;
-5. removes the clone.
+3. reads the paths that `git apply --numstat -z <patch>` gives in the clone; for a rename git gives only the new path, and step 4 adds the old one. A patch that git cannot read, that changes no path, or that `git apply --check <patch>` refuses in the clone is `MUTATION NOT_APPLIED`; otherwise a patch one of whose paths is the `install_to` of an entry of `tests`, case ignored, is `MUTATION CHANGES_TEST <path>`, naming the first such path in the order `--numstat` gives;
+4. applies the patch with `git apply <patch>` in the clone, whose `core.autocrlf` is `false` (no `--index`, `--3way`, `--reject` or white-space fix); a patch that this command refuses is `MUTATION NOT_APPLIED`. Then it adds to the paths of step 3, each once and in the order git gives them, the paths that `git status --porcelain=v1 -z --no-renames --untracked-files=all` gives in the clone, so that the old path of a rename is read whatever form of header the patch uses; when one of the added paths is the `install_to` of an entry of `tests`, case ignored, the mutation is `MUTATION CHANGES_TEST <path>`, naming the first such path, and no test runs;
+5. runs in the clone, with the interpreter that runs the runner and the runner's environment,
 
-The capture `<out>/<id>.txt` holds, as far as the mutation got: `PATCH <absolute path> sha256=<sha256 of the patch's bytes>`, one line `CHANGES <path>` per path the patch changes, the output of `git apply` when it refuses the patch or of the test run, and then the one `MUTATION` line, followed by `exit=0` for `MUTATION RED` and `exit=1` for any other. The step line is `<id> exit=<0 or 1> capture=<out>/<id>.txt`. A mutation that is not red does not stop the later ones; the command exits 1 when any is not red.
+        <python> -m pytest --collect-only -q --color=no -p no:cacheprovider <test_file>
+        <python> -m pytest -q -rA --color=no --force-short-summary -p no:cacheprovider <test_file>
+
+   the second only when the first exits 0, and reads the outcomes of the case `<test_file>::<test>` as section 5.4 reads them, the cases being the lines of the first command's output before its first empty line: `MUTATION RED <node id>` when they are exactly `FAILED`, else `MUTATION NOT_RED <outcomes> <node id>`. When the first command exits other than 0, or `<test_file>::<test>` is not one of those cases, the case has no outcome;
+6. removes the clone.
+
+The capture `<out>/<id>.txt` holds, as far as the mutation got: `PATCH <absolute path> sha256=<sha256 of the patch's bytes>`, one line `CHANGES <path>` per path of step 3 and then per path that step 4 adds, the output of `git apply` when it refuses the patch, or of the two test commands, and then the one `MUTATION` line, followed by `exit=0` for `MUTATION RED` and `exit=1` for any other. The step line is `<id> exit=<0 or 1> capture=<out>/<id>.txt`. A mutation that is not red does not stop the later ones; the command exits 1 when any is not red.
 
 The runner judges that a patch applies, leaves the tests alone and turns its case red. The review judges whether the patch is the change its sentence names.
 

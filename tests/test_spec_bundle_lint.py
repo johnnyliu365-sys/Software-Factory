@@ -625,3 +625,15 @@ def test_the_tmp_placeholder_is_refused_in_schema_one(tmp_path: Path) -> None:
         entry(manifest, "cells", 0)["argv"] = ["{python}", "-m", "mypy", "--cache-dir", "{tmp}/mypy"]
 
     assert_lint_red(lint(mutated(tmp_path, tmp)), "BAD_VALUE")
+
+
+# ----------------------------------------------------------------------------- revision07
+# A pin of behaviour that the candidate of revision06 has and no case held (code review S83R6-04, CM13B).
+
+
+@pytest.mark.parametrize("key", ["pass_at_base", "mutations"])
+def test_a_key_of_schema_two_is_refused_in_schema_one(tmp_path: Path, key: str) -> None:
+    def add(manifest: dict[str, object], _: Path) -> None:
+        manifest[key] = []
+
+    assert_lint_red(lint(mutated(tmp_path, add)), "UNKNOWN_KEY")

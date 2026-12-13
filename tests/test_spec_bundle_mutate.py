@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from spec_bundle_support import (
     FEATURE_TEST,
     Project,
@@ -211,3 +213,215 @@ def test_a_bundle_without_a_mutation_is_a_usage_error(tmp_path: Path) -> None:
     result = mutate(project, candidate)
     assert result.code == 3, result.stdout + result.stderr
     assert steps(result) == []
+
+
+# ----------------------------------------------------------------------------- revision07
+# Reference section 5.9: the outcomes are read as section 5.4 reads them, after the test file is collected,
+# and the test guard holds for every form of patch that `git apply` takes.
+
+ADD_SKIPFLAG = (
+    b"diff --git a/skipflag b/skipflag\n"
+    b"new file mode 100644\n"
+    b"--- /dev/null\n"
+    b"+++ b/skipflag\n"
+    b"@@ -0,0 +1 @@\n"
+    b"+1\n"
+)
+FLAGGED = b"from pathlib import Path\n\nimport pytest\n\nROOT = Path(__file__).resolve().parents[1]\n\n\n"
+# `test_t[x]` is skipped under the patch and `test_t[x] - y]` fails; the failing case's summary line names both.
+SHARED_IDS = FLAGGED + (
+    b"@pytest.mark.parametrize('v', ['x', 'x] - y'], ids=['x', 'x] - y'])\n"
+    b"def test_t(v: str) -> None:\n"
+    b"    flag = (ROOT / 'skipflag').exists()\n"
+    b"    if v == 'x':\n"
+    b"        if flag:\n"
+    b"            pytest.skip('flag')\n"
+    b"        return\n"
+    b"    assert not flag\n"
+)
+# Under the patch `test_t[x]` fails with the message `y]`, so its summary line is the whole id of the other
+# case, which is skipped.
+MESSAGE_IS_AN_ID = FLAGGED + (
+    b"@pytest.mark.parametrize('v', ['x', 'x] - Failed: y'], ids=['x', 'x] - Failed: y'])\n"
+    b"def test_t(v: str) -> None:\n"
+    b"    if not (ROOT / 'skipflag').exists():\n"
+    b"        return\n"
+    b"    if v == 'x':\n"
+    b"        pytest.fail('y]')\n"
+    b"    pytest.skip('flag')\n"
+)
+# Under the patch the only case, `test_t[x] - y]`, fails; its summary line names `test_t[x]`, which is not collected.
+NOT_COLLECTED = FLAGGED + (
+    b"@pytest.mark.parametrize('v', ['x] - y'], ids=['x] - y'])\n"
+    b"def test_t(v: str) -> None:\n"
+    b"    assert not (ROOT / 'skipflag').exists()\n"
+)
+# Under the patch the named case is skipped and another case prints a FAILED line of the named case.
+PRINTS_THE_NAMED_ID = FLAGGED + (
+    b"def test_named() -> None:\n"
+    b"    if (ROOT / 'skipflag').exists():\n"
+    b"        pytest.skip('flag')\n\n\n"
+    b"def test_other() -> None:\n"
+    b"    if (ROOT / 'skipflag').exists():\n"
+    b"        print('FAILED tests/test_feature.py::test_named')\n"
+    b"        assert False\n"
+)
+
+
+def named_mutation(tmp_path: Path, test: str, body: bytes, patch: bytes) -> tuple[Project, Result]:
+    project = make_project(
+        tmp_path,
+        schema=2,
+        test_body=body,
+        mutations=[mutation("M1", test, "The patch adds the file skipflag.")],
+    )
+    candidate = candidate_of(project)
+    write_patch(project, "M1", patch)
+    return project, mutate(project, candidate)
+
+
+def test_a_failing_case_whose_summary_line_also_names_the_named_case_does_not_make_it_red(tmp_path: Path) -> None:
+    project, result = named_mutation(tmp_path, "test_t[x]", SHARED_IDS, ADD_SKIPFLAG)
+    lines = mutation_lines(project, result, 1)
+    assert lines[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_t[x]"
+    # The same when the named case is not collected at all: a case that is not collected has no outcome.
+    second = tmp_path / "not-collected"
+    second.mkdir()
+    project, result = named_mutation(second, "test_t[x]", NOT_COLLECTED, ADD_SKIPFLAG)
+    lines = mutation_lines(project, result, 1)
+    assert lines[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_t[x]"
+
+
+def test_a_summary_line_that_is_the_whole_id_of_the_named_case_and_names_another_does_not_make_it_red(
+    tmp_path: Path,
+) -> None:
+    project, result = named_mutation(tmp_path, "test_t[x] - Failed: y]", MESSAGE_IS_AN_ID, ADD_SKIPFLAG)
+    lines = mutation_lines(project, result, 1)
+    assert lines[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_t[x] - Failed: y]"
+
+
+def test_an_outcome_line_that_a_test_prints_does_not_make_the_named_case_red(tmp_path: Path) -> None:
+    project, result = named_mutation(tmp_path, "test_named", PRINTS_THE_NAMED_ID, ADD_SKIPFLAG)
+    lines = mutation_lines(project, result, 1)
+    assert lines[-2] == "MUTATION NOT_RED NONE tests/test_feature.py::test_named"
+
+
+def test_the_patch_is_applied_to_the_candidate_and_not_to_head(tmp_path: Path) -> None:
+    project = make_project(
+        tmp_path, schema=2, mutations=[mutation("M1", "test_feature_exists", "The patch removes feature.txt.")]
+    )
+    candidate = candidate_of(project)
+    (project.repo / "feature.txt").unlink()
+    later = commit_all(project.repo, "after the candidate: feature.txt is removed, so the patch does not apply here")
+    write_patch(project, "M1", DELETE_FEATURE)
+    lines = mutation_lines(project, mutate(project, candidate), 0)
+    assert lines[-2] == f"MUTATION RED {FEATURE_CASE}"
+    assert git(project.repo, "rev-parse", "HEAD") == later
+
+
+UMLAUT_TEST = "tests/test_\u00fc.py"
+DELETE_TEST = (
+    b"diff --git a/tests/test_feature.py b/tests/test_feature.py\n"
+    b"deleted file mode 100644\n"
+    b"--- a/tests/test_feature.py\n"
+    b"+++ /dev/null\n"
+    b"@@ -1,5 +0,0 @@\n" + b"".join(b"-" + line for line in FEATURE_TEST.splitlines(keepends=True))
+)
+MODE_OF_TEST = b"diff --git a/tests/test_feature.py b/tests/test_feature.py\nold mode 100644\nnew mode 100755\n"
+# Written by `git diff --binary` for FEATURE_TEST replaced by nine bytes that are not text.
+BINARY_TEST = (
+    b'diff --git a/tests/test_feature.py b/tests/test_feature.py\n'
+    b'index 2ab6a8c6f11ed4341a9b40573d667306a5896ab2..57ac8dfea0a9e139b853b7046845ac161d6d2bd5 100644\n'
+    b'GIT binary patch\n'
+    b'literal 9\n'
+    b'QcmZQzOv=nlEUIJx01GDqhX4Qo\n'
+    b'\n'
+    b'literal 136\n'
+    b'zcmXwxu?hk)5C!{u#d1|r7_qhR6U1I*$>9qIa+k2X%6+~Oyy>Qx$<h|;$zHY0RF>Yv\n'
+    b'z=r+_j_e3Ux8fPSX3m98bQy=JXp=(=lb~H$;7?J-~o;jBa<`4zi>IXi=o&>Au{q&$C\n'
+    b'OP5)W6&886drTYSYFfGmi\n'
+    b'\n'
+)
+RENAME_FROM_TO = (
+    b"diff --git a/tests/test_feature.py b/tests/test_moved.py\n"
+    b"similarity index 100%\n"
+    b"rename from tests/test_feature.py\n"
+    b"rename to tests/test_moved.py\n"
+)
+# A rename that git apply reads from the two names of the `diff --git` line, with no rename header at all.
+RENAME_BY_NAMES = (
+    b"diff --git a/tests/test_feature.py b/tests/test_moved.py\n"
+    b"--- a/tests/test_feature.py\n"
+    b"+++ b/tests/test_moved.py\n"
+    b"@@ -1,3 +1,3 @@\n"
+    b" from pathlib import Path\n"
+    b"-\n"
+    b"+# moved\n"
+    b" \n"
+)
+RENAME_OLD_NEW = (
+    b"diff --git a/tests/test_feature.py b/tests/test_moved.py\n"
+    b"similarity index 100%\n"
+    b"rename old tests/test_feature.py\n"
+    b"rename new tests/test_moved.py\n"
+)
+QUOTED_TEST = (
+    b'diff --git "a/tests/test_\\303\\274.py" "b/tests/test_\\303\\274.py"\n'
+    b'--- "a/tests/test_\\303\\274.py"\n'
+    b'+++ "b/tests/test_\\303\\274.py"\n'
+    b"@@ -1,2 +1,2 @@\n"
+    b" def test_u() -> None:\n"
+    b"-    pass\n"
+    b"+    assert False\n"
+)
+HELPER = (
+    b"diff --git a/tests/feature_support.py b/tests/feature_support.py\n"
+    b"--- a/tests/feature_support.py\n"
+    b"+++ b/tests/feature_support.py\n"
+    b"@@ -1 +1 @@\n"
+    b"-VALUE = 1\n"
+    b"+VALUE = 2\n"
+)
+
+
+@pytest.mark.parametrize(
+    ("patch", "extra", "path"),
+    [
+        (DELETE_TEST, None, "tests/test_feature.py"),
+        (MODE_OF_TEST, None, "tests/test_feature.py"),
+        (BINARY_TEST, None, "tests/test_feature.py"),
+        (RENAME_FROM_TO, None, "tests/test_feature.py"),
+        (RENAME_OLD_NEW, None, "tests/test_feature.py"),
+        (RENAME_BY_NAMES, None, "tests/test_feature.py"),
+        (QUOTED_TEST, {UMLAUT_TEST: b"def test_u() -> None:\n    pass\n"}, UMLAUT_TEST),
+        (CHANGE_CONFIG + CHANGE_TEST, None, "tests/test_feature.py"),
+        (HELPER, {"tests/feature_support.py": b"VALUE = 1\n"}, "tests/feature_support.py"),
+    ],
+    ids=[
+        "deletion",
+        "mode",
+        "binary",
+        "rename-from-to",
+        "rename-old-new",
+        "rename-by-names",
+        "quoted-path",
+        "test-path-second",
+        "helper",
+    ],
+)
+def test_every_form_of_patch_that_changes_a_file_of_the_tests_is_refused(
+    tmp_path: Path, patch: bytes, extra: dict[str, bytes] | None, path: str
+) -> None:
+    project = make_project(
+        tmp_path,
+        schema=2,
+        extra_tests=extra,
+        mutations=[mutation("M1", "test_feature_exists", "The patch changes a file of the tests.")],
+    )
+    candidate = candidate_of(project)
+    write_patch(project, "M1", patch)
+    lines = mutation_lines(project, mutate(project, candidate), 1)
+    assert lines[-2] == f"MUTATION CHANGES_TEST {path}"
+    assert f"CHANGES {path}" in lines
+    assert not any(line.startswith(("PASSED ", "FAILED ")) for line in lines)
+    assert list(project.scratch.iterdir()) == []

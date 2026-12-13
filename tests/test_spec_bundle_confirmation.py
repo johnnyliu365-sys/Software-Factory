@@ -226,3 +226,42 @@ def test_a_schema_two_bundle_needs_its_confirmation_too(tmp_path: Path) -> None:
     code, lines = check_lines(project)
     assert code == 0, lines
     assert f"CONFIRMATION OK {manifest_digest(project)}" in lines
+
+
+# ----------------------------------------------------------------------------- revision07
+# Pins of behaviour that the candidate of revision06 has and no case held (code review S83R6-04).
+
+
+def _another_digest(path: Path, _: str) -> None:
+    write_record(path, confirmation("f" * 64))
+
+
+@pytest.mark.parametrize(
+    ("spoil", "word"),
+    [(_another_digest, "MISMATCH"), (_not_json, "INVALID")],
+    ids=["another-digest", "not-json"],
+)
+def test_install_writes_nothing_when_the_confirmation_does_not_match(tmp_path: Path, spoil: Spoil, word: str) -> None:
+    project = make_project(tmp_path)
+    spoil(confirmation_path(project.bundle), manifest_digest(project))
+    result = runner("install", *project.common())
+    assert result.code == 1, result.stdout + result.stderr
+    assert [step.id for step in steps(result)] == ["INSTALL"]
+    lines = capture_lines(project.out / "INSTALL.txt")
+    found = [line for line in lines if line.startswith("CONFIRMATION ")]
+    assert len(found) == 1 and found[0].startswith(f"CONFIRMATION {word} "), lines
+    assert lines[-1] == "exit=1"
+    assert not (project.repo / "tests" / "test_feature.py").exists()
+    assert not (project.repo / "docs" / "notice.md").exists()
+    assert (project.repo / "config.txt").read_bytes() == CONFIG_BASE
+
+
+def test_a_digest_that_differs_from_the_manifest_s_only_in_its_last_digit_is_a_mismatch(tmp_path: Path) -> None:
+    project = make_project(tmp_path, confirmed=False)
+    digest = manifest_digest(project)
+    near = digest[:63] + ("1" if digest[63] == "0" else "0")
+    write_confirmation(project.bundle, confirmation(near))
+    code, lines = check_lines(project)
+    assert code == 1
+    assert f"CONFIRMATION MISMATCH {near} manifest={digest}" in lines
+    assert lines[-1] == "exit=1"

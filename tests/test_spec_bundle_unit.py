@@ -462,3 +462,39 @@ def test_a_receipt_that_is_refused_for_a_statement_removes_the_older_one(tmp_pat
     refused = runner("receipt", *project.common(), "--candidate", project.base, *tools, "--statement", str(statement))
     assert refused.code == 1, refused.stdout + refused.stderr
     assert not (project.out / "RETURN.md").exists()
+
+
+# ----------------------------------------------------------------------------- revision08 (decision R6)
+# Two behaviours that the candidate of revision06 has and that no acceptance test holds: both are residue that
+# the scratch check would refuse at the next run.
+
+
+def test_a_cell_that_misses_its_exit_leaves_no_tmp_directory_in_the_scratch_directory(tmp_path: Path) -> None:
+    """CM12: after `run` whose cell holding `{tmp}` misses its `expect_exit`, the scratch directory is empty."""
+    code = "import sys, pathlib; pathlib.Path(sys.argv[1], 'made').write_text('1'); sys.exit(3)"
+    project = make_project(tmp_path, schema=2, cells=[python_cell("S1", "tests", code, "{tmp}")])
+    result = run_group(project, "tests")
+    assert result.code == 1, result.stdout + result.stderr
+    assert [(step.id, step.exit, step.expected) for step in steps(result)] == [("S1", 3, 0)]
+    assert list(project.scratch.iterdir()) == []
+
+
+def test_a_fault_in_red_after_its_clone_is_made_leaves_no_clone_in_the_scratch_directory(tmp_path: Path) -> None:
+    """CM17: after a fault in `red` once its clone is made, the scratch directory is empty."""
+    project = make_project(tmp_path, schema=2)
+    body = (
+        "execute = module.execute\n"
+        "def fail(argv: object, cwd: object) -> object:\n"
+        "    if cwd is None:\n"
+        "        return execute(argv, cwd)\n"
+        "    assert Path(str(cwd)).is_dir()\n"
+        "    print('clone seen')\n"
+        "    raise module.ToolFault('a crafted fault')\n"
+        "module.execute = fail\n"
+        "raise SystemExit(module.main(sys.argv[2:]))\n"
+    )
+    result = in_child(RUNNER, body, "red", *project.common(), *project.clones())
+    assert result.code == 2, result.stdout + result.stderr
+    assert "clone seen" in result.stdout
+    assert "a crafted fault" in result.stderr
+    assert list(project.scratch.iterdir()) == []
