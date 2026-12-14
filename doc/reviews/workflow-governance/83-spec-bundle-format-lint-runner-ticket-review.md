@@ -367,3 +367,84 @@ The dispatch file is `doc/handoffs/2026/workflow-governance/dispatch/JAS-83-3.ya
 | Rule-only review (`RR83-3`) | 101 | 22845193 | 150495 | `ticket-review`: under 23000000 processed; 40495 over 110000 output |
 
 Both seats ran on `claude-opus-5-5` at effort `high`, as started. For T18: the drafting run processed 51.6 million tokens, against 36.2 million for the drafting of revision04; it probed pytest's output and built a prototype of the new reading before it wrote the tests.
+
+## Second reopening, 2026-12-14: revision09 and bundle `83-4`
+
+Ticket 83 was `INTEGRATED` with revision08 at `9a8674e04cd79a06814ccbdca293c68027c3745a`. On 2026-12-14 the owner answered "1A" and "2A" (`REQ-20261120-044`, order item 0v): the plain-language sentence of each acceptance test is a key of the manifest, so ticket 83 is reopened once more before ticket 85, with the two rows that the code reviews of closure revisions 06 and 08 carried; and layer (1) of order item 0o joins if a seat can read the model and the effort it runs on.
+
+A ticket-drafting seat (run `D83-4`, `claude-opus-5-5`, effort `high`) wrote revision09 of the leaf and bundle `83-4` from a brief of the control plane (`.worktrees/83r9-draft-out/D83-4_BRIEF.md`, not tracked). The control plane copied the drafted files in unchanged. The leaf's 狀態 is `PLANNED`, reopened from `INTEGRATED` at the integration commit of revision08.
+
+### The measurement for order item 0v (2)
+
+The control plane made it before the draft and gave it to the drafting seat as a file that is not tracked. Its text, whole:
+
+> Measurement of 2026-12-14 by the control plane, for REQ-20261120-044 order item 0v (2): can a seat read the model and the effort it runs on?
+>
+> Host: the agent host of this repository's control plane, as it runs today (the variable AI_AGENT reads claude-code_2-1-334_agent). No other host was measured.
+>
+> Method: the control plane started two seats with the host's agent tool, each with a model and an effort of its own and a nonce in its prompt, and each ran one shell script once. The script printed a few environment values, then looked in the host's own record directory of the session for a seat record file that holds the nonce, and printed the distinct "model" and "effort" values found in that file and the key names of the meta file beside it. The script is beside this file's writer and is not tracked; its output follows, verbatim.
+>
+> Seat A, started with model haiku and effort low:
+>
+>     nonce=MEASURE-0v-ALPHA-7731
+>     CLAUDE_EFFORT=low
+>     ANTHROPIC_MODEL=<unset>
+>     CLAUDE_MODEL=<unset>
+>     names: AI_AGENT CLAUDE_AGENT_SDK_MCP_NO_PREFIX CLAUDE_AGENT_SDK_VERSION CLAUDE_EFFORT
+>     session_dir_exists=yes
+>     transcripts_holding_nonce=1
+>     file=agent-a15f3433e047e20e4.jsonl
+>     models:       3 "model":"claude-haiku-5-5"       1 "model":"claude-opus-5-5"
+>     efforts:       4 "effort":"low"
+>     meta_keys: "agentType": "description": "effort": "isBuiltIn": "model": "pickedEffortModel": "requestNonInteractive": "requestShape": "spawnDepth": "toolUseId":
+>
+> Seat B, started with model sonnet and effort medium:
+>
+>     nonce=MEASURE-0v-BRAVO-4418
+>     CLAUDE_EFFORT=medium
+>     ANTHROPIC_MODEL=<unset>
+>     CLAUDE_MODEL=<unset>
+>     names: AI_AGENT CLAUDE_AGENT_SDK_MCP_NO_PREFIX CLAUDE_AGENT_SDK_VERSION CLAUDE_EFFORT
+>     session_dir_exists=yes
+>     transcripts_holding_nonce=1
+>     file=agent-af0aca1e8ca6407d2.jsonl
+>     models:       1 "model":"claude-opus-5-5"       2 "model":"claude-sonnet-5-5"
+>     efforts:       3 "effort":"medium"
+>     meta_keys: "agentType": "description": "effort": "isBuiltIn": "model": "pickedEffortModel": "requestNonInteractive": "requestShape": "spawnDepth": "toolUseId":
+>
+> The control plane's own shell, for comparison: CLAUDE_EFFORT=high, no variable that names a model, and a variable CLAUDE_CODE_SESSION_ID that equals the name of the session's record directory.
+>
+> What this shows, and what it does not:
+>
+> - The effort: a seat's shell holds a variable CLAUDE_EFFORT whose value was the effort the seat was started with, in both seats.
+> - The model: no environment variable names it. The host's record file of the seat holds it. A seat can find its own record file by a string that only its own prompt holds. Each file also held one "model" value that is not the seat's (claude-opus-5-5, in both); which line holds it was not looked at.
+> - The directory of those record files is under the user's home directory, in a layout that the host does not state as a contract. The path the script used is specific to this machine and this session.
+> - A seat's process can set an environment variable itself, so the variable stops a seat that was started wrongly or by mistake, not a seat that forges it.
+> - Nothing here was measured on another agent host.
+
+The leaf's decision S10 and "The problem" paragraph cite that file by its untracked path; this section is the tracked copy.
+
+### What the brief said that is not in the owner's words
+
+The drafting seat lists these sentences of the leaf as resting on the brief's wording: that the reopening starts from `cp/wave3` and the branch `cp/wave3-83-reopen` is not used again, with a new worktree (the new worktree is the seat's inference); that ticket 85 writes the generator and no part of the format; the placing in "Not in this revision" of layer (2) of order items 0o and 0r and of ticket 51's reopening; that a bundle must still be usable on a host where the effort cannot be read; and, the seat's own, that a new bundle is written in schema 3. The brief also asked that the format hold the list of what is not built, because order item 0t (1) names it as an input of ticket 85's generator.
+
+### What the drafting seat chose where no rule decides
+
+- A sentence is required for exactly the cases that are not in `pass_at_base` (58 of the bundle's 260), not for every acceptance case.
+- A sentence or an entry of `not_built` holds no line break, no `|`, no markup character and no invisible format character, and at most 200 characters; `not_built` has at least one entry.
+- The sentences of bundle `83-4` are in Traditional Chinese (`zh-Hant`), stated by the key `sentence_language`.
+- A patch that adds or changes a file that pytest reads before the test is `MUTATION CHANGES_TEST`, with no new verdict word; `RED DESELECTED` is added beside the rule on the pytest environment.
+- A failing subtest names its case; the `unittest` form then reads `PASSED` and `FAILED` at once and is never valid. This differs from the code review's smallest fix, with the seat's probe as the reason.
+- The defaults: 1800 seconds for `--pytest-timeout`, 60 seconds for `--lock-renew`.
+- A confirmation record that is a link counts; a receipt refused by a usage error or by the lint keeps an older `RETURN.md`.
+- The effort joins `check`; the model is left out, because it is readable only from the host's record files.
+- The 32 mutations of bundle `83-3` are kept, and M33 to M47 are added.
+- In the leaf, the decisions, the TDD lists and the completion section of revisions 06 and 08 are replaced by pointers to the leaf at `9a8674e0`.
+
+### The drafting seat's runs, as it reports them
+
+The red rule by hand at `cp/wave3` (`73b94391`) with the bundle's twelve test files installed: the collection exits 0 with 260 cases, and the run gives `58 failed, 202 passed`; the failed set is the 58 cases of `sentences` and the passed set is `pass_at_base`. The base's lint on the draft with `base` and `branch` filled prints `LINT FAIL (9)`, because it reads schema 1 and 2 only. With a throwaway prototype of the two scripts, the acceptance, runner, parity and unit files gave `1 failed, 348 passed`; the one failure is a unit case of the implementer's file that the seat must update. `ticket_ownership.py lookup` on the leaf: three candidates (tickets 18, 65 and 66) and `LOOKUP PASS 3`. These are the seat's statements; the rule-only review repeats what it needs.
+
+### Questions the drafting seat leaves for the owner
+
+(1) The language of the sentences: Traditional Chinese as drafted, or English. (2) Whether bundle `83-4` names `CLAUDE_EFFORT` as its effort variable, or `null`. (3) Effort only, without the model, or neither until the seat-cost rules ticket. (4) One revision although the decomposition rule gives `SPLIT_REQUIRED`. (5) A sentence for the new cases only, or for every acceptance case. None is decided by the control plane or by a seat; they go to the owner with the read-back, after the rule-only review.
