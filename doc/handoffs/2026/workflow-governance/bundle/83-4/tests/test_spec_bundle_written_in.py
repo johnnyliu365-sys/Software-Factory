@@ -12,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from spec_bundle_support import (
     P9_TOOLS,
     RUNNER,
@@ -135,7 +137,10 @@ runpy.run_path(runner, run_name='__main__')
 """
 
 
-def test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest(tmp_path: Path) -> None:
+@pytest.mark.parametrize("confirmed_first", [False, True], ids=["changed-first", "confirmed-first"])
+def test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest(
+    tmp_path: Path, confirmed_first: bool
+) -> None:
     project = make_project(tmp_path)
     confirmed = (project.bundle / "manifest.json").read_bytes()
     other = read_manifest(project.bundle)
@@ -144,6 +149,7 @@ def test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest(
     (project.bundle / "manifest.json").write_bytes(confirmed)
     (tmp_path / "changed.json").write_bytes(changed)
     (tmp_path / "confirmed.json").write_bytes(confirmed)
+    first, second = ("confirmed.json", "changed.json") if confirmed_first else ("changed.json", "confirmed.json")
     completed = subprocess.run(
         [
             sys.executable,
@@ -153,8 +159,8 @@ def test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest(
             "-c",
             SWAP_ON_OPEN,
             str(project.bundle / "manifest.json"),
-            str(tmp_path / "changed.json"),
-            str(tmp_path / "confirmed.json"),
+            str(tmp_path / first),
+            str(tmp_path / second),
             str(RUNNER),
             "install",
             *project.common(),
@@ -162,24 +168,32 @@ def test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest(
         capture_output=True,
         check=False,
     )
-    assert completed.returncode == 1, (completed.stdout + completed.stderr).decode("utf-8", errors="backslashreplace")
-    mismatch = f"CONFIRMATION MISMATCH {sha256_bytes(confirmed)} manifest={sha256_bytes(changed)}"
-    assert mismatch in capture_lines(project.out / "INSTALL.txt")
-    assert not (project.repo / "docs").exists()
-    assert not (project.repo / "tests" / "test_feature.py").exists()
+    shown = (completed.stdout + completed.stderr).decode("utf-8", errors="backslashreplace")
+    lines = capture_lines(project.out / "INSTALL.txt")
+    assert not (project.repo / "docs" / "other.md").exists()
+    if confirmed_first:
+        assert completed.returncode == 0, shown
+        assert f"CONFIRMATION OK {sha256_bytes(confirmed)}" in lines
+        assert (project.repo / "tests" / "test_feature.py").is_file()
+    else:
+        assert completed.returncode == 1, shown
+        assert f"CONFIRMATION MISMATCH {sha256_bytes(confirmed)} manifest={sha256_bytes(changed)}" in lines
+        assert not (project.repo / "docs").exists()
+        assert not (project.repo / "tests" / "test_feature.py").exists()
 
 
 # ----------------------------------------------------------------------------- the host lock is renewed while a cell runs
 
-# A cell held under the host lock: it makes the lock look three hours old, waits, reads whether the lock was
-# renewed, then starts a second run that asks for the same lock and does not wait.
+# A cell held under the host lock: twice, it makes the lock look three hours old, waits, and reads whether the
+# lock was renewed; then it starts a second run that asks for the same lock and does not wait.
 HELD = (
     "import os, subprocess, sys, time\n"
     "owner, runner, bundle, worktree, out, scratch, root = sys.argv[1:8]\n"
-    "past = time.time() - 3 * 3600\n"
-    "os.utime(owner, (past, past))\n"
-    "time.sleep(4)\n"
-    "print('renewed' if time.time() - os.stat(owner).st_mtime < 60 else 'not renewed')\n"
+    "for _ in range(2):\n"
+    "    past = time.time() - 3 * 3600\n"
+    "    os.utime(owner, (past, past))\n"
+    "    time.sleep(4)\n"
+    "    print('renewed' if time.time() - os.stat(owner).st_mtime < 60 else 'not renewed')\n"
     "second = subprocess.run([sys.executable, '-I', '-X', 'utf8', runner, 'run', '--bundle', bundle,"
     " '--worktree', worktree, '--out', out, '--scratch', scratch, '--run-id', 't83b', '--group', 'second',"
     " '--lock-root', root, '--lock-wait', '0'], capture_output=True, stdin=subprocess.DEVNULL)\n"
@@ -207,6 +221,12 @@ def test_the_host_lock_is_renewed_while_a_cell_runs(tmp_path: Path) -> None:
     project = make_project(tmp_path, cells=[held, second])
     result = runner("run", *project.common(), *project.clones(), "--group", "held", "--lock-root", str(root), "--lock-renew", "1")
     assert result.code == 0, result.stdout + result.stderr
-    assert capture_lines(project.out / "H1.txt") == ["renewed", "second run 2", "S1 lock=timeout capture=-", "exit=0"]
+    assert capture_lines(project.out / "H1.txt") == [
+        "renewed",
+        "renewed",
+        "second run 2",
+        "S1 lock=timeout capture=-",
+        "exit=0",
+    ]
     assert not (root / "jas-fullsuite.lock").exists()
     assert list(project.scratch.iterdir()) == []

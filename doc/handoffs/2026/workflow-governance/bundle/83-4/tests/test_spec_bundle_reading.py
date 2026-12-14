@@ -19,6 +19,7 @@ from spec_bundle_support import (
     commit_all,
     make_project,
     mutation,
+    python_cell,
     runner,
     runner_with,
     steps,
@@ -83,12 +84,19 @@ def added_file(path: str, data: bytes) -> bytes:
     return header + b"".join(b"+" + line + b"\n" for line in lines)
 
 
-def mutate_one(tmp_path: Path, patch: bytes, *extra: str, test_body: bytes = FEATURE_TEST) -> tuple[Result, list[str]]:
+def mutate_one(
+    tmp_path: Path,
+    patch: bytes,
+    *extra: str,
+    test_body: bytes = FEATURE_TEST,
+    extra_files: dict[str, bytes] | None = None,
+) -> tuple[Result, list[str]]:
     """A candidate on which every acceptance test passes, one mutation M1 naming the feature case, its capture."""
     project = make_project(
         tmp_path,
         schema=2,
         test_body=test_body,
+        extra_files=extra_files,
         mutations=[mutation("M1", "test_feature_exists", "The patch makes feature.txt look absent.")],
     )
     assert runner("install", *project.common()).code == 0
@@ -134,6 +142,28 @@ def test_a_pytest_found_through_pythonpath_does_not_run_in_place_of_pytest(tmp_p
 def test_a_pytest_py_at_the_top_of_the_base_does_not_run_in_place_of_pytest(tmp_path: Path) -> None:
     project = make_project(tmp_path, schema=2, test_body=TWO_CASES, extra_files={"pytest.py": FORGED_PYTEST})
     assert red(project) == [f"RED UNEXPECTED PASSED {KEPT_CASE}", "RED INVALID (1)"]
+
+
+# An acceptance test that imports a package of the base's own from the top of the clone, as this repository's do.
+TOP_PACKAGE = {"t83_top/__init__.py": b"MARK = 'top'\n"}
+TOP_PACKAGE_TEST = (
+    b"from pathlib import Path\n\n"
+    b"from t83_top import MARK\n\n\n"
+    b"def test_feature_exists() -> None:\n"
+    b"    assert MARK == 'top'\n"
+    b"    assert (Path(__file__).resolve().parents[1] / \"feature.txt\").exists()\n"
+)
+
+
+def test_an_acceptance_test_that_imports_a_package_at_the_top_of_the_base_is_collected(tmp_path: Path) -> None:
+    project = make_project(tmp_path, schema=2, test_body=TOP_PACKAGE_TEST, extra_files=TOP_PACKAGE)
+    assert red(project) == ["RED VALID"]
+
+
+def test_a_mutation_whose_test_imports_a_package_at_the_top_of_the_clone_is_red(tmp_path: Path) -> None:
+    result, lines = mutate_one(tmp_path, DELETE_FEATURE, test_body=TOP_PACKAGE_TEST, extra_files=TOP_PACKAGE)
+    assert result.code == 0, result.stdout + result.stderr
+    assert lines[-2] == f"MUTATION RED {FEATURE_CASE}"
 
 
 def test_a_case_that_a_setting_of_the_base_deselects_makes_the_red_invalid(tmp_path: Path) -> None:
@@ -274,3 +304,23 @@ def test_a_pytest_command_of_mutate_that_runs_past_its_time_limit_gives_the_case
     assert result.code == 1, result.stdout + result.stderr
     assert "TIMEOUT 5" in lines
     assert lines[-2] == f"MUTATION NOT_RED NONE {FEATURE_CASE}"
+
+
+@pytest.mark.parametrize(
+    ("option", "value"),
+    [("--pytest-timeout", "0"), ("--pytest-timeout", "inf"), ("--lock-renew", "0"), ("--lock-renew", "2700")],
+    ids=["timeout-zero", "timeout-infinite", "renew-zero", "renew-too-long"],
+)
+def test_an_option_value_out_of_its_range_is_a_usage_error(tmp_path: Path, option: str, value: str) -> None:
+    project = make_project(tmp_path, schema=2, cells=[python_cell("H1", "held", "print('h1')", host_lock=True)])
+    if option == "--pytest-timeout":
+        command = ["red", *project.common(), *project.clones()]
+        good = "1800"
+    else:
+        locks = str(tmp_path / "locks")
+        command = ["run", *project.common(), *project.clones(), "--group", "held", "--lock-root", locks]
+        good = "2699"
+    accepted = runner(*command, option, good)
+    assert accepted.code == 0, accepted.stdout + accepted.stderr
+    refused = runner(*command, option, value)
+    assert refused.code == 3, refused.stdout + refused.stderr

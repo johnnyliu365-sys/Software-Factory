@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
-    "revision": 9
+    "revision": 10
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -133,19 +133,19 @@
     },
     {
       "file": "tests/test_spec_bundle_reading.py",
-      "sha256": "f6229fba20259ba90cd4b2f209156c91ed7d5c4a6a1b8b905327d93e3405706c",
+      "sha256": "d1c344d03de8b1f71af009b504a151ecc18d8bba8a4900d815812eb4256f7cc6",
       "install_to": "tests/test_spec_bundle_reading.py"
     },
     {
       "file": "tests/test_spec_bundle_written_in.py",
-      "sha256": "c79124f295e39df6e1c489af1a338025b6477a90bf96e97409532a08140eee00",
+      "sha256": "160055425198c974221ee0507b338fe49c8661792db2173f83a9e938b15f069a",
       "install_to": "tests/test_spec_bundle_written_in.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle.md",
-      "sha256": "b071d247205b073f93a6849e50a9183ba35e4bef132a97db8ac8359a74e5ffb4",
+      "sha256": "b2fd82acb4f95014b75a833577b31e69134fd1caa85925f6af8c5c7963a0705b",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle.md"
     },
     {
@@ -565,6 +565,8 @@
     "tests/test_spec_bundle_sentences.py::test_the_effort_variable_is_refused_in_schema_two",
     "tests/test_spec_bundle_sentences.py::test_red_asks_no_sentence_of_a_schema_two_bundle",
     "tests/test_spec_bundle_seat.py::test_a_schema_two_bundle_has_no_effort_line",
+    "tests/test_spec_bundle_reading.py::test_an_acceptance_test_that_imports_a_package_at_the_top_of_the_base_is_collected",
+    "tests/test_spec_bundle_reading.py::test_a_mutation_whose_test_imports_a_package_at_the_top_of_the_clone_is_red",
     "tests/test_spec_bundle_reading.py::test_a_conftest_beside_the_tests_is_not_a_file_of_the_tests",
     "tests/test_spec_bundle_reading.py::test_a_case_whose_subtests_pass_reads_passed_with_the_subtests_fixture",
     "tests/test_spec_bundle_reading.py::test_a_unittest_case_whose_subtests_pass_reads_passed",
@@ -839,7 +841,7 @@
     {
       "id": "M45",
       "test_file": "tests/test_spec_bundle_written_in.py",
-      "test": "test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest",
+      "test": "test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest[changed-first]",
       "change": "install reads manifest.json again for the digest of its CONFIRMATION line."
     },
     {
@@ -853,6 +855,18 @@
       "test_file": "tests/test_spec_bundle_lint.py",
       "test": "test_path_escapes[leading-dash]",
       "change": "the lint accepts a path segment that starts with a dash."
+    },
+    {
+      "id": "M48",
+      "test_file": "tests/test_spec_bundle_reading.py",
+      "test": "test_an_acceptance_test_that_imports_a_package_at_the_top_of_the_base_is_collected",
+      "change": "The pytest commands of red run without putting the top of the clone on the import path."
+    },
+    {
+      "id": "M49",
+      "test_file": "tests/test_spec_bundle_written_in.py",
+      "test": "test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest[confirmed-first]",
+      "change": "install reads manifest.json for the digest of its CONFIRMATION line, then again for the entries it writes."
     }
   ],
   "sentences": [
@@ -906,7 +920,7 @@
     },
     {
       "case": "tests/test_spec_bundle_sentences.py::test_schema_three_refusals[sentence-markup]",
-      "text": "白話句子裡有反引號這類排版符號時，檢查工具會拒絕。"
+      "text": "白話句子裡有反引號這個排版符號時，檢查工具會拒絕。"
     },
     {
       "case": "tests/test_spec_bundle_sentences.py::test_schema_three_refusals[sentence-format-character]",
@@ -1010,11 +1024,11 @@
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[conftest]",
-      "text": "突變補丁在專案最上層加了 conftest.py 時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了測試工具會先載入的設定程式檔（conftest.py）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[tests-conftest]",
-      "text": "突變補丁在測試資料夾加了 conftest.py 時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在測試資料夾加了測試工具會先載入的設定程式檔（conftest.py）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[init]",
@@ -1026,35 +1040,35 @@
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[pytest-ini]",
-      "text": "突變補丁在專案最上層加了 pytest.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了測試工具的設定檔（pytest.ini）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[tests-pytest-ini]",
-      "text": "突變補丁在測試資料夾加了 pytest.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在測試資料夾加了測試工具的設定檔（pytest.ini）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[dot-pytest-ini]",
-      "text": "突變補丁加了 .pytest.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了測試工具的隱藏設定檔（.pytest.ini）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[pytest-toml]",
-      "text": "突變補丁加了 pytest.toml 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了另一種格式的測試工具設定檔（pytest.toml）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[dot-pytest-toml]",
-      "text": "突變補丁加了 .pytest.toml 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了另一種格式的測試工具隱藏設定檔（.pytest.toml）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[tox-ini]",
-      "text": "突變補丁加了 tox.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了測試工具也會讀的共用設定檔（tox.ini）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[setup-cfg]",
-      "text": "突變補丁加了 setup.cfg 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了測試工具也會讀的安裝設定檔（setup.cfg）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[pyproject-toml]",
-      "text": "突變補丁加了 pyproject.toml 設定檔時，突變步驟會拒絕這個補丁，不跑測試。"
+      "text": "突變補丁在專案最上層加了測試工具也會讀的專案設定檔（pyproject.toml）時，突變步驟會拒絕這個補丁，不跑測試。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_pytest_py_that_a_patch_adds_at_the_top_does_not_run_in_place_of_pytest",
@@ -1062,7 +1076,7 @@
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_case_whose_subtest_fails_reads_failed_with_the_subtests_fixture",
-      "text": "一個測試裡的子測試失敗時，紅燈步驟會把那個測試讀成失敗，而不是讀不出來。"
+      "text": "用 pytest 的子測試寫法，一個測試裡的子測試失敗時，紅燈步驟會把那個測試讀成失敗，而不是讀不出來。"
     },
     {
       "case": "tests/test_spec_bundle_reading.py::test_a_unittest_case_whose_subtest_fails_is_never_read_as_passed",
@@ -1077,12 +1091,32 @@
       "text": "突變步驟裡的測試跑超過時間上限時會被停掉，這個突變不算紅燈，並寫明逾時。"
     },
     {
+      "case": "tests/test_spec_bundle_reading.py::test_an_option_value_out_of_its_range_is_a_usage_error[timeout-zero]",
+      "text": "測試時間上限設成 0 秒時，紅燈步驟會當成指令寫錯而拒絕執行；設成 1800 秒則照常執行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_reading.py::test_an_option_value_out_of_its_range_is_a_usage_error[timeout-infinite]",
+      "text": "測試時間上限設成無限大時，紅燈步驟會當成指令寫錯而拒絕執行；設成 1800 秒則照常執行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_reading.py::test_an_option_value_out_of_its_range_is_a_usage_error[renew-zero]",
+      "text": "主機鎖的更新間隔設成 0 秒時，執行步驟會當成指令寫錯而拒絕執行；設成 2699 秒則照常執行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_reading.py::test_an_option_value_out_of_its_range_is_a_usage_error[renew-too-long]",
+      "text": "主機鎖的更新間隔設成 2700 秒（45 分鐘）時，執行步驟會當成指令寫錯而拒絕執行；設成 2699 秒則照常執行。"
+    },
+    {
       "case": "tests/test_spec_bundle_written_in.py::test_a_record_whose_source_has_a_segment_that_starts_with_a_dash_is_invalid",
       "text": "確認紀錄的來源路徑有一段以減號開頭時，第一步檢查會說紀錄格式不對，然後停下。"
     },
     {
-      "case": "tests/test_spec_bundle_written_in.py::test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest",
+      "case": "tests/test_spec_bundle_written_in.py::test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest[changed-first]",
       "text": "安裝進行中規格包清單被換掉時，安裝步驟會發現確認紀錄對不上，一個檔案都不寫。"
+    },
+    {
+      "case": "tests/test_spec_bundle_written_in.py::test_install_takes_the_entries_and_the_digest_from_one_read_of_the_manifest[confirmed-first]",
+      "text": "安裝步驟只讀一次規格包清單：清單在那次讀取之後才被換掉時，它照你確認過的那份寫入，不會寫進換上來那份的檔案。"
     },
     {
       "case": "tests/test_spec_bundle_written_in.py::test_the_host_lock_is_renewed_while_a_cell_runs",
@@ -1093,9 +1127,10 @@
     "這次不做讀回產生器：把這些句子、你的原話和沒做的事排成三欄的程式，是票 85 的工作。",
     "這次不檢查席位用的模型：主機沒有一個程式能穩定讀到的地方寫出模型，所以只檢查強度。",
     "這次不在整合時檢查每個席位實際用的模型和強度，那是席位成本規則那張票的工作。",
-    "這次不在推送和 CI 擋下沒有確認紀錄的派工，那是重開的票 84 的工作。",
-    "這次不讓證據閘門拒絕結束碼不符的步驟，那是重開的票 51 的工作。",
-    "這次不發布新版本：所有改動都留在未發布的資料夾和測試裡，已發布的 0.5.0 不變。"
+    "這次不在推送和遠端自動檢查時擋下沒有確認紀錄的派工，那是重開的票 84 的工作。",
+    "這次不讓證據檢查拒絕結果和預期不符的步驟，那是重開的票 51 的工作。",
+    "這次不發布新版本：所有改動都留在未發布的資料夾和測試裡，已發布的 0.5.0 不變。",
+    "這次不擋下故意偽造測試結果的測試：程式分辨不出來，由審查者在派工前逐一讀過驗收測試來把關。"
   ],
   "sentence_language": "zh-Hant"
 }

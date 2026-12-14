@@ -448,3 +448,105 @@ The red rule by hand at `cp/wave3` (`73b94391`) with the bundle's twelve test fi
 ### Questions the drafting seat leaves for the owner
 
 (1) The language of the sentences: Traditional Chinese as drafted, or English. (2) Whether bundle `83-4` names `CLAUDE_EFFORT` as its effort variable, or `null`. (3) Effort only, without the model, or neither until the seat-cost rules ticket. (4) One revision although the decomposition rule gives `SPLIT_REQUIRED`. (5) A sentence for the new cases only, or for every acceptance case. None is decided by the control plane or by a seat; they go to the owner with the read-back, after the rule-only review.
+
+## Revision09 (commit `324bd1a1`), independent `ticket-review` seat
+
+Run `RR83-4`, model `claude-opus-5-5`, effort `high`. Rule-only review before dispatch of the leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md` (revision09) and bundle `doc/handoffs/2026/workflow-governance/bundle/83-4/`. Captures and scripts are in `.worktrees/83r9-rr-out/`, named `RR83-4_*`; they are not tracked.
+
+**verdict: CHANGES_REQUESTED**
+
+### What is correct
+
+- The seven files the leaf calls byte for byte those of `cp/wave3` (six acceptance files and the seat instruction) have the same sha256 as the installed files at `324bd1a1` (`RR83-4_A1.txt`).
+- `tests/spec_bundle_support.py` differs from the installed file by added lines only (0 removed lines). `tests/test_spec_bundle_lint.py` differs exactly as decision S12 says: `_schema_three` to `_schema_four`, `[schema-3]` to `[schema-4]`, and the case `[leading-dash]`.
+- The reference differs from the installed one in its opening paragraph and in sections 2, 3, 4, 5 (the usage and exit paragraphs), 5.2, 5.3, 5.4, 5.5, 5.7, 5.9, 6 and 7. Sections 1, 5.1, 5.6 and 5.8 are unchanged (`diff` hunks, `RR83-4_A1.txt`).
+- The first nine `owner_words` entries equal bundle `83-3`'s. The two new ones ("1A", "2A") and all eleven owner quotations of the leaf occur verbatim in `REQ-20261120-044` (`RR83-4_A1_owner.txt`, `RR83-4_A1_quotes.txt`; the four strings not found there are section names and a term, not quotations).
+- Every fixed field of `TEMPLATE.md` is present, in order, and none is invented. No rule read forbids the pointers of decision S12; each pointed section exists at `9a8674e0` under the name the leaf gives.
+- The 狀態 row has the form of `ticket-ownership.md` section 5 item 2, with no digest token (item 3). `9a8674e0` is the commit the integration record names. The row that the dispatch will write holds one token; the bundle lint's `STATE_DIGEST` compares it with the manifest, so the dispatch file is linted without `--ticket` (R7 would compare it with the dispatch file), as decision S1 says.
+- The `johnny-boundary` block reads as `DECLARED` with the base's `read_boundary`, and `evaluate_change` admits the ten changes of the D1 list and nothing else among every entry of the block and six near paths (`RR83-4_A4.txt`). `lookup` prints the three listed candidates and `LOOKUP PASS 3`; `map --check` prints `MAP OK 278`; `gate --base 73b94391 --candidate 324bd1a1` prints `OWNERSHIP PASS` (`RR83-4_A4_own.txt`).
+- The base's lint on a copy of bundle `83-4` with `base` and `branch` filled prints the nine lines decision S3 lists and `LINT FAIL (9)`. It gives `LINT PASS` for `83-1`, `83-2`, `83-3` and `84-1`; with the leaf at `9a8674e0`, `83-3` passes and `83-1` and `83-2` give `STATE_DIGEST`, as they must, because that leaf pins `83-3` (`RR83-4_A5.txt`). Cell V1 prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3` in a clone that has the branch `publication-0.5.0`.
+- My own reading script of the manifest (`RR83-4_a5_manifest.py`): every key of schema 3 is present and of its type; `effort_variable` and `sentence_language` have their forms; the 58 `sentences` cases are exactly the collected cases that are not in `pass_at_base`, none twice; every text and `not_built` entry obeys V13 (at most 57 and 43 code points).
+- RED0 at the base with the bundle's tests installed: the collection exits 0 with 260 cases; the run prints one summary header, the count line `58 failed, 202 passed` last, no `ERROR`, `SKIPPED`, `XFAIL`, `XPASS`, deselected or subtest line; `PASSED` is exactly `pass_at_base` and `FAILED` exactly the cases of `sentences` (`RR83-4_A6_red_summary.txt`). Each failure is an absent behaviour: the base's lint refuses schema 3 (and so writes no CHECK.txt or RED.txt), the base takes neither new option, the base's `red` passes the seat's environment and reads no subtest line, the base's `mutate` has no guard, the base's V1 and record accept a leading `-`, the base's `install` reads the manifest twice.
+- `mypy --strict --python-version 3.11` is clean on the twelve test files; none holds `Any`, `cast` or `type: ignore`. The tests name the effort variable `T83_SEAT_EFFORT`, which no host sets, so `CLAUDE_EFFORT`, `CI` and `BUILD_NUMBER` of a shell change nothing. The tests that sleep or set a time limit are the two time-limit cases (a 30-second sleep under a 5-second limit) and the lock case (4-second sleeps under a 1-second renewal); a slow runner gives the same lines in each, because a collection that runs past 5 seconds gives the same `TIMEOUT` result.
+- The probes of S6, S7 and S8, repeated with pytest 9.1.1 (`RR83-4_A7_probes.txt`), agree with the leaf: each of the seven settings files is read at the top and in `tests/`; a conftest.py and an __init__.py at the top or in `tests/` act, and in `docs/` do not; pytest.py, sitecustomize.py, usercustomize.py and a `.pth` file at the top have no effect under `-I`; the two subtest styles write the lines and count lines decision S8 gives (`2 failed, 1 passed` with `SUBFAILED(i=0)` and `FAILED ... - contains 1 failed subtest`; `1 failed, 1 passed` with `PASSED` beside `SUBFAILED`; passing subtests only as `<n> subtests passed`). One result differs from the leaf: finding S83R9-01.
+- The Linux job, by reading: paths are built with `pathlib`; the directory link is a junction on Windows and `os.symlink` on Linux; the audit hook reads the `open` event, which both systems raise; the lock case's threads and times do not depend on the system; the effort tests do not read `CLAUDE_EFFORT`.
+- M01 to M32 are those of bundle `83-3`, and their sentences still describe code that revision09 keeps. Each of M33 to M47 names a case that the change of its sentence turns red, by reading the case.
+- The carried rows close as follows. Runner row: `install` reads once (5.3, the install case, made sharper by S83R9-04); the lock is renewed (5.5 item 4, the lock case, made sharper by S83R9-05). Reference row: S83R8-03 by 5.9 and its twelve forms; S83R8-04 by 5.4, the four environment cases and `RED DESELECTED`; S83R8-05 by 5.4 and the four subtest cases; a record that is a link by section 6 and the unit case of S9 (S83R9-07); a refused receipt by 5.7 and a case that passes at the base; a leading `-` by V1 and two cases; the forge and the CR line by 5.4, with the leaf saying why neither is pinned; the time limit by 5.4, 5.9 and two cases; CM14 by section 6 and the junction case; S83R8-06 by S9. Each door of `R83-4_P13.txt`, `R83-4_P13b.txt` and `R83-4_P14b.txt` is closed by the new text or written in as a limit. Decision S8 is right to depart from the reviewers' smallest fix: that fix reads a `unittest` case `PASSED` when its subtest fails.
+- `ticket-decomposition.md` gives `SPLIT_REQUIRED` for items K to O, as decision S17 says. Selection rule 2 of the runbook gives `implementation-standard` with `ticket-review`; no elevation is made, so rules 3 and 4 do not apply. The `seat` values are the host values the runbook records. The `Owner override record` `N/A` stands: the control plane does not implement.
+- Scope: items K to O, and nothing else of weight. `--pytest-timeout` and `--lock-renew` are kept, because the two time-limit cases and the lock case need short values; `RED DESELECTED` is the second fix that S83R8-04 names; the 200-character limit and the character set of V13 are kept, because order item 0t (1) has a script set the sentences into table cells; the `null` form of `effort_variable` is kept, because "2A" ties the check to what a host can give. "Not in this revision" agrees with the dispositions and with order item 0v.
+- The by-hand first step: CHECK by hand reads the record and returns `BLOCKED` without one; each later step has a by-hand cell beside it (RED0, X1, D1, BH, MH, P9, E1, CK); the order is stated.
+
+### Findings
+
+| id | severity | kind (T21) | location | finding |
+| --- | --- | --- | --- | --- |
+| S83R9-01 | major | (b) | reference 5.4 and 5.9; leaf item L, S6, S7, TDD 4; `tests/test_spec_bundle_reading.py`; manifest | `-I` takes the top of the clone off the import path. 47 of the 90 files `tests/*.py` of this repository import `library` from there, and under `-I -X utf8 -m pytest --collect-only` `tests/test_document_mutation_gate.py` and `tests/test_plugin_publication.py` give `1 error during collection` (`RR83-4_A7_I.txt`). A later bundle whose acceptance tests import `library` could never have a valid red. The leaf checked only the eleven acceptance files of this bundle. |
+| S83R9-02 | minor | (b) | reference 5.2 | `EFFORT MISMATCH` writes the value "as section 5 writes a subject", and section 5 says nowhere how a subject is written. |
+| S83R9-03 | minor | (b) | reference 5.3 | `install` refuses "unless they all hold"; whether `EFFORT NOT_CHECKED` holds is not said, and no case decides it. |
+| S83R9-04 | minor | (b) | `tests/test_spec_bundle_written_in.py`; leaf S11, TDD 2; manifest | The install case swaps the changed manifest in at the first open only. An `install` that hashes first and parses at a second read prints `CONFIRMATION MISMATCH` and passes, yet reads twice. |
+| S83R9-05 | minor | (b) | `tests/test_spec_bundle_written_in.py`; leaf S11 | The lock case ages the lock once, so a renewal made once, one interval after the cell starts, passes. |
+| S83R9-06 | minor | (b) | reference 5 (exit 3); `tests/test_spec_bundle_reading.py`; leaf S9, TDD 2; manifest | Exit 3 for a `--pytest-timeout` that is not a finite number above 0 and for a `--lock-renew` outside 0 to 2700 has no case. |
+| S83R9-07 | minor | (b) | leaf S9, TDD 4, 完成定義 "Unit cases" | The CI job runs pytest with `-rf`, which lists failures only, so "C1's Linux log shows the link case `PASSED`" cannot be seen; a case skipped wherever the link cannot be made could also be skipped on Linux unseen. |
+| S83R9-08 | minor | (c) | leaf "The problem", S10 | The leaf cites `.worktrees/83r9-draft-out/MEASURE-0v.txt`, which is not tracked; the tracked copy is a section of the ticket-review record. |
+| S83R9-09 | minor | (a) | leaf S3 | The first sentence lists four `UNKNOWN_KEY` lines; the run in the same decision, and mine, give six, and two `BAD_VALUE` lines for `{tmp}`. |
+| S83R9-10 | minor | (a) | reference 2 and 6 | The four keys are said to hold "every input of the read-back", but 5.2 has the read-back state `EFFORT NOT_CHECKED`, which comes from `seat`, and T22 (3)(b) has it show whether the revision reopens a ticket, which is in the leaf's 狀態 row (check 11). |
+| S83R9-11 | minor | (a) | leaf S10, S17 | Questions 2 and 4 of the drafting seat are put to the owner, but "2A" and "1A" decide them. |
+| S83R9-12 | minor | (a) | manifest `sentences`, `not_built` | Twelve sentences name a file that a reader outside the project cannot follow, or say more than their case; two `not_built` entries use terms the owner has not been given; `not_built` leaves out the forge limit that "Not in this revision" states. |
+
+The exact fix of each finding (old and new text for prose, a diff for each test file, the JSON fragment for the manifest) is in the seat's `SECTION.md`, with the seat's own fixed copies of the leaf, the reference, the two test files and the manifest beside it, in `.worktrees/83r9-rr-out/`; they are not tracked. What they changed is the difference between `324bd1a1` and the commit of revision10.
+
+### Sentences replaced
+
+| case | old text | new text | reason |
+| --- | --- | --- | --- |
+| `test_schema_three_refusals[sentence-markup]` | 白話句子裡有反引號這類排版符號時，檢查工具會拒絕。 | 白話句子裡有反引號這個排版符號時，檢查工具會拒絕。 | the case tries one character, not a class |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[conftest]` | 突變補丁在專案最上層加了 conftest.py 時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了測試工具會先載入的設定程式檔（conftest.py）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[tests-conftest]` | 突變補丁在測試資料夾加了 conftest.py 時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在測試資料夾加了測試工具會先載入的設定程式檔（conftest.py）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[pytest-ini]` | 突變補丁在專案最上層加了 pytest.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了測試工具的設定檔（pytest.ini）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[tests-pytest-ini]` | 突變補丁在測試資料夾加了 pytest.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在測試資料夾加了測試工具的設定檔（pytest.ini）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[dot-pytest-ini]` | 突變補丁加了 .pytest.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了測試工具的隱藏設定檔（.pytest.ini）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[pytest-toml]` | 突變補丁加了 pytest.toml 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了另一種格式的測試工具設定檔（pytest.toml）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[dot-pytest-toml]` | 突變補丁加了 .pytest.toml 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了另一種格式的測試工具隱藏設定檔（.pytest.toml）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[tox-ini]` | 突變補丁加了 tox.ini 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了測試工具也會讀的共用設定檔（tox.ini）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[setup-cfg]` | 突變補丁加了 setup.cfg 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了測試工具也會讀的安裝設定檔（setup.cfg）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_patch_that_adds_a_file_pytest_reads_before_the_test_is_refused[pyproject-toml]` | 突變補丁加了 pyproject.toml 設定檔時，突變步驟會拒絕這個補丁，不跑測試。 | 突變補丁在專案最上層加了測試工具也會讀的專案設定檔（pyproject.toml）時，突變步驟會拒絕這個補丁，不跑測試。 | names a file a reader outside the project cannot follow; now said in plain words first |
+| `test_a_case_whose_subtest_fails_reads_failed_with_the_subtests_fixture` | 一個測試裡的子測試失敗時，紅燈步驟會把那個測試讀成失敗，而不是讀不出來。 | 用 pytest 的子測試寫法，一個測試裡的子測試失敗時，紅燈步驟會把那個測試讀成失敗，而不是讀不出來。 | the case is the pytest style only; the unittest style reads otherwise |
+| `not_built` entry 4 | 這次不在推送和 CI 擋下沒有確認紀錄的派工，那是重開的票 84 的工作。 | 這次不在推送和遠端自動檢查時擋下沒有確認紀錄的派工，那是重開的票 84 的工作。 | CI is a term the owner was not given |
+| `not_built` entry 5 | 這次不讓證據閘門拒絕結束碼不符的步驟，那是重開的票 51 的工作。 | 這次不讓證據檢查拒絕結果和預期不符的步驟，那是重開的票 51 的工作。 | 證據閘門 and 結束碼 are project terms |
+| `not_built` entry 7 (new) | (none) | 這次不擋下故意偽造測試結果的測試：程式分辨不出來，由審查者在派工前逐一讀過驗收測試來把關。 | the forge limit of "Not in this revision" was missing |
+
+New sentences for new cases (S83R9-04, S83R9-06) are in the fragment; the old sentence of the install case is kept for `[changed-first]`.
+
+### Questions only the owner can answer
+
+1. **The language of the sentences.** The read-back shows each sentence as written. (A) Traditional Chinese, as drafted: you read it without translation; an English-only reader cannot. (B) English: every reader of the repository can read it; you read a translation in your head, which is the misunderstanding the read-back is meant to catch.
+2. **Which part of the seat check joins this reopening.** "2A" said: join if a seat can read its model and effort. The measurement found the effort readable and the model not. (A) Join the effort only, as drafted: a seat started with the wrong effort stops at its first step; a wrong model is not caught until the seat-cost rules ticket. (B) Join neither: the seat-cost rules ticket takes the whole check later, and ticket 83 is reopened once more for it.
+3. **Which tests get a sentence.** (A) Only the tests this revision adds or changes, as drafted: 63 sentences, all about new work. (B) Every acceptance test: about 267 sentences, most about work already confirmed; the read-back becomes long, against "short" in T21 rule (0).
+
+### Residue
+
+- `<program>` (S83R9-01) lets a module at the top of the clone that no installed package names be imported by pytest itself, for an optional import; with the pinned requirements, every optional import of pytest 9.1.1 on Windows (colorama, pygments) is installed. The review judges such a patch.
+- `install` copies each bundle file without hashing it again; a file changed between the lint and the copy is written unhashed. Not in the carried rows; not raised as a finding.
+- A `unittest` acceptance case whose subtest fails at the base can never make a red valid (decision S8); a drafting seat must use the `subtests` fixture for such a case.
+- A renewal that reads owner.txt and then sets its time can, in a race, refresh once a lock that another run has just taken; that lock is new anyway, and the next renewal stops.
+- My new and changed cases were run at the base only, not against an implementation; the `-c` program was probed on Windows only.
+- Scratch clone and directories removed; no process of mine is left.
+
+## Revision10 (the reviewer's fixes, applied)
+
+The control plane applied the twelve findings word for word, by taking the seat's own fixed files: the leaf with its edits, the reference (sha256 `b2fd82acb4f95014b75a833577b31e69134fd1caa85925f6af8c5c7963a0705b`), `tests/test_spec_bundle_reading.py` (`d1c344d03de8b1f71af009b504a151ecc18d8bba8a4900d815812eb4256f7cc6`), `tests/test_spec_bundle_written_in.py` (`160055425198c974221ee0507b338fe49c8661792db2173f83a9e938b15f069a`) and the manifest (as the seat wrote it, sha256 `522deb93ddb8a320ce9265618cd5eb720b58fbbdd29f2e45f16034c0d1850694`). The control plane checked that the seat's starting leaf is the committed draft byte for byte, that each of the fourteen files the manifest lists has the sha256 the manifest gives, and the counts: 63 `sentences`, 204 cases in `pass_at_base`, 7 entries of `not_built`, 49 mutations, 11 `owner_words`.
+
+Because a rule-only review that asks for changes gives a new ticket revision before dispatch (`skills/johnny-project-takeover/references/specification-ticketing.md`), the leaf is revision10: the label `revision09` became `revision10` in its 20 places, and the manifest's `ticket.revision` is 10 (so the manifest's sha256 is no longer the seat's; it is fixed at the dispatch). The comments of the bundle's test files still say "revision09"; they name the reopening's draft, and the dispatched closure revision is revision10. The control plane did not run the tests again after applying; it runs RED0 by hand at the base before the dispatch, as the leaf says.
+
+## Open with the owner before the read-back of revision10 is confirmed
+
+Three questions wait for the owner; none is decided by the control plane or by a seat. (1) The language of the sentences: Traditional Chinese as drafted, or English. (2) Which part of the seat check joins this reopening: the effort only, or neither. (3) Which tests get a sentence: only those the revision adds or changes, or every acceptance test. The drafting seat's questions 2 and 4 are not asked again: the reviewer found that the owner's "2A" and "1A" decide them (S83R9-11). The answers are recorded verbatim in `REQ-20261120-044`, and a later revision changes only what they decide.
+
+## Token use before the dispatch of the second reopening, so far
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision09 (`D83-4`) | 113 | 40021885 | 185823 | no expectation is recorded for a drafting seat |
+| Rule-only review (`RR83-4`) | 169 | 39343649 | 143370 | `ticket-review`: 16343649 over 23000000 processed; 33370 over 110000 output |
+
+Both seats ran on `claude-opus-5-5` at effort `high`, as started. For T18: the rule-only review repeated the drafting seat's probes of pytest and wrote and ran the fix of each finding at the base, the changed test files among them; it is the third rule-only review of this ticket in a row over its expected output.
