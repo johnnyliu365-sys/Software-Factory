@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import traceback
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -42,11 +43,14 @@ TOP_KEYS: Final[tuple[str, ...]] = (
 )
 TICKET_KEYS: Final[tuple[str, ...]] = ("leaf", "revision")
 SEAT_KEYS: Final[tuple[str, ...]] = ("profile", "model", "effort")
+SCHEMA_THREE_SEAT_KEY: Final[str] = "effort_variable"
 OWNER_KEYS: Final[tuple[str, ...]] = ("date", "source", "row", "quote")
 FILE_KEYS: Final[tuple[str, ...]] = ("file", "sha256", "install_to")
 EDIT_KEYS: Final[tuple[str, ...]] = ("target", "old", "old_sha256", "new", "new_sha256")
 CELL_KEYS: Final[tuple[str, ...]] = ("id", "group", "argv", "cwd", "expect_exit", "capture", "host_lock")
 SCHEMA_TWO_KEYS: Final[tuple[str, ...]] = ("pass_at_base", "mutations")
+SCHEMA_THREE_KEYS: Final[tuple[str, ...]] = ("sentences", "not_built", "sentence_language")
+SENTENCE_KEYS: Final[tuple[str, ...]] = ("case", "text")
 MUTATION_KEYS: Final[tuple[str, ...]] = ("id", "test_file", "test", "change")
 CELL_OPTIONAL: Final[tuple[str, ...]] = ("input_digest",)
 
@@ -63,6 +67,8 @@ PLACEHOLDER: Final[re.Pattern[str]] = re.compile(r"\{([a-z_]+)\}")
 DRIVE: Final[re.Pattern[str]] = re.compile(r"[A-Za-z]:")
 SHORT_NAME: Final[re.Pattern[str]] = re.compile(r"[^/]*~[0-9]")
 ACCEPTANCE_FILE: Final[re.Pattern[str]] = re.compile(r"test_.*\.py")
+LANGUAGE_TAG: Final[re.Pattern[str]] = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{1,8})*")
+EFFORT_VARIABLE_NAME: Final[re.Pattern[str]] = re.compile(r"[A-Z][A-Z0-9_]{0,63}")
 
 STEP_NAMES: Final[frozenset[str]] = frozenset(
     {"CHECK", "INSTALL", "LINT", "RED", "VERIFY", "RECEIPT", "STATEMENT", "USAGE"}
@@ -72,6 +78,9 @@ STEP_CAPTURES: Final[frozenset[str]] = frozenset(
 )
 PLACEHOLDERS: Final[frozenset[str]] = frozenset({"python", "base", "head"})
 SCHEMA_TWO_PLACEHOLDERS: Final[frozenset[str]] = PLACEHOLDERS | {"tmp"}
+SENTENCE_LIMIT: Final[int] = 200
+SENTENCE_CATEGORIES: Final[frozenset[str]] = frozenset({"Cc", "Cf", "Co", "Cs", "Cn", "Zl", "Zp"})
+SENTENCE_CHARACTERS: Final[str] = "|`*_<>[]\\~&"
 CWD_VALUES: Final[frozenset[str]] = frozenset({"worktree", "base_clone"})
 SHELLS: Final[frozenset[str]] = frozenset(
     {
@@ -149,6 +158,8 @@ def repository_path_problem(path: str) -> str | None:
             return f"the segment {shown(segment)}"
         if segment.casefold() == ".git":
             return "a .git segment"
+        if segment.startswith("-"):
+            return f"the segment {shown(segment)} starts with a dash"
         if any(character in SEGMENT_FORBIDDEN for character in segment):
             return f"the segment {shown(segment)} holds one of {SEGMENT_FORBIDDEN}"
         if segment.endswith((".", " ")):
@@ -205,6 +216,22 @@ def case_name_problem(name: str) -> str | None:
         return "the name holds a control character"
     if name != name.strip():
         return "the name has white space at one end"
+    return None
+
+
+def sentence_problem(text: str) -> str | None:
+    """V13: None when `text` is a plain sentence a program can set into a table cell, else the reason it is not."""
+    if not text.strip():
+        return "the text is blank"
+    if text != text.strip():
+        return "the text has white space at one end"
+    if len(text) > SENTENCE_LIMIT:
+        return f"the text has {len(text)} characters, more than {SENTENCE_LIMIT}"
+    for character in text:
+        if unicodedata.category(character) in SENTENCE_CATEGORIES:
+            return f"the text holds the character U+{ord(character):04X}, which has no printed form"
+        if character in SENTENCE_CHARACTERS:
+            return f"the text holds the character {shown(character)}, which a table or its markup reads"
     return None
 
 
@@ -279,6 +306,8 @@ class Checker:
         self.edit_targets: list[tuple[str, str]] = []
         schema = manifest.get("schema_version")
         self.schema_two = is_integer(schema) and schema == 2
+        self.schema_three = is_integer(schema) and schema == 3
+        self.cases_listed: set[str] = set()
         self.acceptance: set[str] = set()
         self.used_ids: set[str] = set()
         self.used_captures: set[str] = set()
@@ -355,7 +384,7 @@ class Checker:
 
     def check(self) -> list[str]:
         manifest = self.manifest
-        self.keys(manifest, "manifest", (*TOP_KEYS, *SCHEMA_TWO_KEYS) if self.schema_two else TOP_KEYS)
+        self.keys(manifest, "manifest", self.top_keys())
         self.check_schema()
         self.check_ticket()
         self.check_base_and_branch()
@@ -365,12 +394,21 @@ class Checker:
         self.check_files("data")
         self.check_edits()
         self.check_cells()
-        if self.schema_two:
+        if self.schema_two or self.schema_three:
             self.check_pass_at_base()
             self.check_mutations()
+        if self.schema_three:
+            self.check_sentences()
+            self.check_not_built()
+            self.check_language()
         self.check_targets()
         self.check_listed_files()
         return self.defects.lines
+
+    def top_keys(self) -> tuple[str, ...]:
+        if self.schema_three:
+            return (*TOP_KEYS, *SCHEMA_TWO_KEYS, *SCHEMA_THREE_KEYS)
+        return (*TOP_KEYS, *SCHEMA_TWO_KEYS) if self.schema_two else TOP_KEYS
 
     def check_schema(self) -> None:
         if "schema_version" not in self.manifest:
@@ -378,8 +416,8 @@ class Checker:
         value = self.manifest["schema_version"]
         if not is_integer(value):
             self.defects.add("WRONG_TYPE", "schema_version", f"{shown(value)} is not an integer")
-        elif value not in (1, 2):
-            self.defects.add("BAD_VALUE", "schema_version", f"{shown(value)} is neither 1 nor 2")
+        elif value not in (1, 2, 3):
+            self.defects.add("BAD_VALUE", "schema_version", f"{shown(value)} is none of 1, 2 and 3")
 
     def check_ticket(self) -> None:
         if "ticket" not in self.manifest:
@@ -412,11 +450,18 @@ class Checker:
         seat = self.obj(self.manifest["seat"], "seat")
         if seat is None:
             return
-        self.keys(seat, "seat", SEAT_KEYS)
+        self.keys(seat, "seat", (*SEAT_KEYS, SCHEMA_THREE_SEAT_KEY) if self.schema_three else SEAT_KEYS)
         for key in SEAT_KEYS:
             value = self.string(seat, key, "seat")
             if value is not None and SEAT_VALUE.fullmatch(value) is None:
                 self.defects.add("SEAT_VALUE", f"seat.{key}", f"{shown(value)} is not one item of V4")
+        if self.schema_three and SCHEMA_THREE_SEAT_KEY in seat:
+            variable = seat[SCHEMA_THREE_SEAT_KEY]
+            where = f"seat.{SCHEMA_THREE_SEAT_KEY}"
+            if variable is not None and not isinstance(variable, str):
+                self.defects.add("WRONG_TYPE", where, f"{shown(variable)} is neither a string nor null")
+            elif isinstance(variable, str) and EFFORT_VARIABLE_NAME.fullmatch(variable) is None:
+                self.defects.add("BAD_VALUE", where, f"{shown(variable)} is not a variable name [A-Z][A-Z0-9_]{{0,63}}")
 
     def check_owner_words(self) -> None:
         words = self.array("owner_words")
@@ -558,7 +603,7 @@ class Checker:
         if shell_program(items[0]):
             self.defects.add("SHELL_STRING", place, f"the program {shown(items[0])} is a shell or starts another")
             return
-        allowed = SCHEMA_TWO_PLACEHOLDERS if self.schema_two else PLACEHOLDERS
+        allowed = SCHEMA_TWO_PLACEHOLDERS if self.schema_two or self.schema_three else PLACEHOLDERS
         for item in items:
             for name in PLACEHOLDER.findall(item):
                 if name not in allowed:
@@ -586,6 +631,7 @@ class Checker:
             elif item in seen:
                 self.defects.add("BAD_VALUE", where, f"{shown(item)} is given twice")
             seen.add(item)
+        self.cases_listed = seen
 
     def check_mutations(self) -> None:
         entries = self.array("mutations")
@@ -610,6 +656,62 @@ class Checker:
             change = self.string(entry, "change", where)
             if change is not None and is_blank(change):
                 self.defects.add("BAD_VALUE", f"{where}.change", "the change is blank")
+
+    def check_sentences(self) -> None:
+        entries = self.array("sentences")
+        if entries is None:
+            return
+        seen: set[str] = set()
+        for index, item in enumerate(entries):
+            where = f"sentences[{index}]"
+            entry = self.obj(item, where)
+            if entry is None:
+                continue
+            self.keys(entry, where, SENTENCE_KEYS)
+            case = self.string(entry, "case", where)
+            if case is not None:
+                self.check_sentence_case(case, f"{where}.case", seen)
+            text = self.string(entry, "text", where)
+            problem = None if text is None else sentence_problem(text)
+            if problem is not None:
+                self.defects.add("BAD_VALUE", f"{where}.text", problem)
+
+    def check_sentence_case(self, case: str, where: str, seen: set[str]) -> None:
+        test_file, separator, name = case.partition("::")
+        if not separator:
+            self.defects.add("BAD_VALUE", where, f"{shown(case)} is not written <test_file>::<name>")
+            return
+        if test_file not in self.acceptance:
+            self.defects.add("BAD_VALUE", where, f"{shown(test_file)} is not the install_to of an acceptance test")
+            return
+        problem = case_name_problem(name)
+        if problem is not None:
+            self.defects.add("BAD_VALUE", where, f"{shown(case)}: {problem}")
+        elif case in self.cases_listed:
+            self.defects.add("BAD_VALUE", where, f"{shown(case)} is in pass_at_base, so it has no sentence")
+        elif case in seen:
+            self.defects.add("BAD_VALUE", where, f"{shown(case)} has two sentences")
+        seen.add(case)
+
+    def check_not_built(self) -> None:
+        entries = self.array("not_built")
+        if entries is None:
+            return
+        if not entries:
+            self.defects.add("BAD_VALUE", "not_built", "the list is empty: say what the revision does not build")
+        for index, item in enumerate(entries):
+            where = f"not_built[{index}]"
+            if not isinstance(item, str):
+                self.defects.add("WRONG_TYPE", where, f"{shown(item)} is not a string")
+                continue
+            problem = sentence_problem(item)
+            if problem is not None:
+                self.defects.add("BAD_VALUE", where, problem)
+
+    def check_language(self) -> None:
+        language = self.string(self.manifest, "sentence_language", "manifest")
+        if language is not None and LANGUAGE_TAG.fullmatch(language) is None:
+            self.defects.add("BAD_VALUE", "sentence_language", f"{shown(language)} is not a language tag")
 
     def check_mutation_id(self, mutation_id: str, where: str) -> None:
         if CELL_ID.fullmatch(mutation_id) is None:

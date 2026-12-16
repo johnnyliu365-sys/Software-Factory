@@ -386,3 +386,66 @@ def python_cell(cell_id: str, group: str, code: str, *args: str, **options: obje
     for key, value in options.items():
         built[key] = value
     return built
+
+
+# ----------------------------------------------------------------------------- revision09: schema 3 and a chosen environment
+
+# The variable a test bundle of schema 3 names for the seat's effort; no host sets it.
+EFFORT_VARIABLE: Final[str] = "T83_SEAT_EFFORT"
+NOT_BUILT: Final[str] = "這次不做讀回產生器。"
+
+
+def runner_environment(changes: dict[str, str | None]) -> dict[str, str]:
+    """This process's environment with each name of `changes` set to its value, or removed for None."""
+    env = dict(os.environ)
+    for name, value in changes.items():
+        if value is None:
+            env.pop(name, None)
+        else:
+            env[name] = value
+    return env
+
+
+def runner_with(changes: dict[str, str | None], *args: str) -> Result:
+    """The runner as a command line, in this process's environment with `changes` applied."""
+    completed = subprocess.run(
+        [sys.executable, "-I", "-X", "utf8", str(RUNNER), *args],
+        capture_output=True,
+        check=False,
+        env=runner_environment(changes),
+    )
+    return Result(
+        completed.returncode,
+        completed.stdout.decode("utf-8", errors="backslashreplace").replace("\r\n", "\n"),
+        completed.stderr.decode("utf-8", errors="backslashreplace").replace("\r\n", "\n"),
+    )
+
+
+def read_manifest(bundle: Path) -> dict[str, object]:
+    loaded: object = json.loads((bundle / "manifest.json").read_bytes().decode("utf-8"))
+    return obj(loaded)
+
+
+def to_schema_three(
+    project: Project,
+    sentences: dict[str, str],
+    *,
+    not_built: list[str] | None = None,
+    language: str = "zh-Hant",
+    effort_variable: str | None = None,
+    confirmed: bool = True,
+) -> dict[str, object]:
+    """Turn the project's schema 2 bundle into schema 3, with one sentence per case of `sentences`.
+
+    The confirmation record is written again for the new manifest unless `confirmed` is False.
+    """
+    manifest = read_manifest(project.bundle)
+    manifest["schema_version"] = 3
+    obj(manifest["seat"])["effort_variable"] = effort_variable
+    manifest["sentences"] = [{"case": case, "text": text} for case, text in sentences.items()]
+    manifest["not_built"] = list(not_built if not_built is not None else [NOT_BUILT])
+    manifest["sentence_language"] = language
+    write_manifest(project.bundle, manifest)
+    if confirmed:
+        write_confirmation(project.bundle)
+    return manifest
