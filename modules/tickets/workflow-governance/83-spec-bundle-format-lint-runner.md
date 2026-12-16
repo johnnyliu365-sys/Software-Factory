@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input |
-| 狀態 | `IN_PROGRESS`; dispatch=sha256:e4378de075241fc157d59beef7d901fbec67d3baf7d97801dccb4bd0c62c7872 (`doc/handoffs/2026/workflow-governance/bundle/83-4/manifest.json`); reopened from `INTEGRATED` at `9a8674e04cd79a06814ccbdca293c68027c3745a`; reason: the bundle format gains, as keys of the manifest, the plain-language sentence of each new acceptance test and the list of what is not built, `check` gains the stop on the seat's effort, and the reference and the runner take the rows that the code reviews of closure revisions 06 and 08 carried, as order item 0v of `REQ-20261120-044` assigns them to ticket 83 before ticket 85 |
+| 狀態 | `REVIEW_APPROVED`; dispatch=sha256:e4378de075241fc157d59beef7d901fbec67d3baf7d97801dccb4bd0c62c7872 (`doc/handoffs/2026/workflow-governance/bundle/83-4/manifest.json`); reopened from `INTEGRATED` at `9a8674e04cd79a06814ccbdca293c68027c3745a`; reason: the bundle format gains, as keys of the manifest, the plain-language sentence of each new acceptance test and the list of what is not built, `check` gains the stop on the seat's effort, and the reference and the runner take the rows that the code reviews of closure revisions 06 and 08 carried, as order item 0v of `REQ-20261120-044` assigns them to ticket 83 before ticket 85 |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, a new agent, in the worktree of the Agent Context binding (order item 0s, answer 3) |
 | 審閱者 | `ticket-review` seat |
