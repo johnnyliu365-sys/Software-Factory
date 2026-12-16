@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "e4378de075241fc157d59beef7d901fbec67d3baf7d97801dccb4bd0c62c7872",
+  "owner_answer": {
+    "date": "2026-12-16",
+    "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+    "row": "Owner decisions 2026-12-16 (the read-back of ticket 83 revision10, \"1A\", \"2A\", \"3A\", and a remark on model names)",
+    "quote": "1A\n2A\n3A\n\n\n2有一個問題 模型迭代很快\n現在給的模型名稱可能會失效,核心是希望以當代最新模型的能力去分配工作"
+  }
+}

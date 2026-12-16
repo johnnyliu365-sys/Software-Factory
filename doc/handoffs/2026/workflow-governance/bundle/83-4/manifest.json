@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
     "revision": 10
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "41b31720d5cfbe265961aa5cb9532475fe0a6fe7",
+  "branch": "cp/wave3-83-reopen2",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
