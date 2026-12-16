@@ -13,6 +13,8 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 from spec_bundle_support import (
     BOUNDARY_BLOCK,
     LEAF,
@@ -483,14 +485,11 @@ def test_a_fault_in_red_after_its_clone_is_made_leaves_no_clone_in_the_scratch_d
     """CM17: after a fault in `red` once its clone is made, the scratch directory is empty."""
     project = make_project(tmp_path, schema=2)
     body = (
-        "execute = module.execute\n"
-        "def fail(argv: object, cwd: object) -> object:\n"
-        "    if cwd is None:\n"
-        "        return execute(argv, cwd)\n"
+        "def fail(argv: object, cwd: object, limit: object) -> object:\n"
         "    assert Path(str(cwd)).is_dir()\n"
         "    print('clone seen')\n"
         "    raise module.ToolFault('a crafted fault')\n"
-        "module.execute = fail\n"
+        "module.run_pytest = fail\n"
         "raise SystemExit(module.main(sys.argv[2:]))\n"
     )
     result = in_child(RUNNER, body, "red", *project.common(), *project.clones())
@@ -502,7 +501,8 @@ def test_a_fault_in_red_after_its_clone_is_made_leaves_no_clone_in_the_scratch_d
 
 # ----------------------------------------------------------------------------- revision08, correction (S83R8-02)
 
-# The header exactly as pytest writes it for a terminal of 79 columns; a test that prints a second summary can copy it.
+# The header as pytest writes it for an 80-column terminal on Linux (on Windows pytest writes 79 columns); a test
+# that prints a second summary can copy it.
 SUMMARY_HEADER = "=========================== short test summary info ============================"
 SUMMARY_BLOCK = (
     f"{SUMMARY_HEADER}\n"
@@ -529,3 +529,24 @@ def test_output_with_two_byte_equal_summary_headers_gives_no_case_an_outcome() -
         "tests/test_a.py::test_a=PASSED tests/test_a.py::test_b=FAILED",  # one header: the summary is read
         "tests/test_a.py::test_a=NONE tests/test_a.py::test_b=NONE",  # two equal headers: every case has no outcome
     ]
+
+
+# ----------------------------------------------------------------------------- revision10 (reference section 6)
+
+
+def test_a_record_that_is_a_file_link_reads_as_the_file_it_names(tmp_path: Path) -> None:
+    """Decision S9: a record that is a link to a file is read as that file; skipped only where this Windows host cannot link."""
+    project = make_project(tmp_path)
+    record = confirmation_path(project.bundle)
+    named = tmp_path / "record-named-by-the-link.json"
+    record.rename(named)
+    try:
+        os.symlink(named, record)
+    except OSError as error:
+        if sys.platform == "win32":
+            pytest.skip(f"this Windows host cannot make a file link: {error}")
+        raise
+    digest = hashlib.sha256((project.bundle / "manifest.json").read_bytes()).hexdigest()
+    result = runner("check", *project.common())
+    assert result.code == 0, result.stdout + result.stderr
+    assert capture_lines(project.out / "CHECK.txt")[3] == f"CONFIRMATION OK {digest}"

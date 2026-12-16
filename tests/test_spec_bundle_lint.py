@@ -131,8 +131,8 @@ def _exit_too_large(manifest: dict[str, object], _: Path) -> None:
     entry(manifest, "cells", 0)["expect_exit"] = 256
 
 
-def _schema_three(manifest: dict[str, object], _: Path) -> None:
-    manifest["schema_version"] = 3
+def _schema_four(manifest: dict[str, object], _: Path) -> None:
+    manifest["schema_version"] = 4
 
 
 def _revision_zero(manifest: dict[str, object], _: Path) -> None:
@@ -190,7 +190,7 @@ def _empty_program(manifest: dict[str, object], _: Path) -> None:
         ("BAD_VALUE", _bad_cwd),
         ("BAD_VALUE", _short_digest),
         ("BAD_VALUE", _exit_too_large),
-        ("BAD_VALUE", _schema_three),
+        ("BAD_VALUE", _schema_four),
         ("BAD_VALUE", _revision_zero),
         ("BAD_VALUE", _bad_branch),
         ("BAD_VALUE", _bad_date),
@@ -215,7 +215,7 @@ def _empty_program(manifest: dict[str, object], _: Path) -> None:
         "bad-cwd",
         "short-digest",
         "exit-256",
-        "schema-3",
+        "schema-4",
         "revision-0",
         "branch-dot-dot",
         "date-short",
@@ -282,6 +282,7 @@ def test_shell_string(tmp_path: Path, argv: object) -> None:
         ("data", "install_to", "docs/notice.md."),
         ("data", "install_to", "docs /notice.md"),
         ("data", "install_to", "GIT~1/hooks/post-checkout"),
+        ("data", "install_to", "docs/-notice.md"),
     ],
     ids=[
         "parent",
@@ -297,6 +298,7 @@ def test_shell_string(tmp_path: Path, argv: object) -> None:
         "trailing-dot",
         "trailing-space",
         "short-name",
+        "leading-dash",
     ],
 )
 def test_path_escapes(tmp_path: Path, key: str, field: str, value: str) -> None:
