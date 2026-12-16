@@ -18,6 +18,9 @@
     "spec-bundle-lint": [
       "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
     ],
+    "spec-bundle-read-back-generator": [
+      "modules/tickets/workflow-governance/85-read-back-generator.md"
+    ],
     "spec-bundle-receipt-builder": [
       "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
     ],
@@ -29,6 +32,9 @@
     ],
     "ticket-ownership-map": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "writer-of-the-confirmation-record": [
+      "modules/tickets/workflow-governance/85-read-back-generator.md"
     ]
   },
   "schema": 1,
@@ -2845,6 +2851,23 @@
         "tests/ticket_ownership_support.py",
         "unreleased/skills/johnny-project-takeover/references/ticket-ownership.md",
         "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "spec-bundle-read-back-generator",
+        "writer-of-the-confirmation-record"
+      ],
+      "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
+      "ownership": "DECLARED",
+      "paths": [
+        "tests/spec_bundle_readback_support.py",
+        "tests/test_spec_bundle_readback_record.py",
+        "tests/test_spec_bundle_readback_show.py",
+        "tests/test_spec_bundle_readback_unit.py",
+        "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py"
       ]
     },
     {
