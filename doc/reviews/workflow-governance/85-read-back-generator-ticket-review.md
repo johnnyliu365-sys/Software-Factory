@@ -529,3 +529,9 @@ The review leaves three questions that only the owner can answer (its section, "
 | Rule-only review of revision02 (`RR85-1`) | 71 | 13814928 | 99096 | within both limits of `ticket-review` (110000 output, 23000000 processed) |
 
 For T18: this is the first rule-only review of wave 4 within its expectation. Its brief told the seat to do the mechanical checks by script first and to write each finding once; the ticket is also smaller than ticket 83's revisions (three test files against twelve).
+
+## The owner's answers to the review's questions (2026-12-18)
+
+The control plane put the three questions to the owner in Chinese, each with its options, a recommendation and the effects; the wording is in `REQ-20261120-044`, the row of 2026-12-18 on this review. The owner answered "1A2A3B" (order item 0z): a bundle in a third language gets no read-back, as drafted, and this is now the owner's decision and no longer the brief's; a row of the owner's words shows the quotation alone, as drafted; the read-back ends with one more line that says any reply is recorded word for word as the confirmation.
+
+The third answer changes the bytes of every read-back, so a new drafting run revises the reference, the two acceptance files, the sentences and the manifest to revision04. The review worded the line in Traditional Chinese only; the drafting seat words the English one. No further review round under the strict tier (L-19): the code review judges revision04's change.
