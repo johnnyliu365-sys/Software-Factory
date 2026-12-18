@@ -94,3 +94,438 @@ The six files hold no CR byte and end in a line break; the seat's scratch direct
 | Drafting, revision02 (`D85-2`) | 53 | 8914760 | 84826 | no expectation is recorded for a drafting seat |
 
 For T18: the revision by a new seat with a narrow brief and the files copied to its output directory took about a third of the first drafting run.
+
+## Revision02 (commit `6da4c972`), independent `ticket-review` seat
+
+Run `RR85-1`, profile `ticket-review`, effort `high`.
+
+**verdict: CHANGES_REQUESTED**
+
+### What is correct, and what was run or read
+
+- Owner's words: each of the eleven `owner_words` entries names a `row` that is the first cell of exactly one table row of REQ-044, and its `quote` occurs in that row (script `RR85-1_a1.py`). The leaf's quotations (lines 104 to 112) match the same rows.
+- Template: every fixed row of `modules/tickets/TEMPLATE.md` is present, in order, and none is invented. The leaf's extra subheadings ("Items", "Not in this ticket", "Decisions, with their evidence") follow tickets 83 and 84. No rule decides the Closure revision row of a revision before its first dispatch. The template's value is `<revision of the finite Acceptance Closure Set>` and has no `不適用` form, so the leaf's row naming its own revision agrees with the template. Ticket 84's `不適用` is a precedent, not a rule.
+- State row: `PLANNED`, with no token and no note, as `TEMPLATE.md` and `ticket-ownership.md` section 5 ask for a new ticket. A probe leaf carrying `` `IN_PROGRESS`; dispatch=sha256:<filled manifest> (`.../85-1/manifest.json`) `` passes R7's reading and the lint's `STATE_DIGEST`.
+- Boundary: `read_boundary` gives `DECLARED`. `evaluate_change` admits all six D1 paths as `A`, and admits `M` only for the script and the reference. It refuses all 27 tracked files of tickets 83 and 84 under `tests/` and `unreleased/` with `PATH_FORBIDDEN`, and refuses a stray new file with `CREATION_NOT_AUTHORIZED`. `lookup` prints tickets 18, 65 and 66 and `LOOKUP PASS 3`, equal to the block. `map --check` prints `MAP OK 279`.
+- Lint at the base: the draft gives `LINT FAIL (2)`, the two `<AT_DISPATCH>` lines. With `base` and `branch` filled it gives `LINT PASS`. With `--ticket` it gives one `STATE_DIGEST` line, then `LINT PASS` with the probe leaf. `83-1` to `83-4` and `84-1` give `LINT PASS`, and so do `83-4` and `84-1` with `--ticket` on their leaves. V1 prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3` in a clone that holds `refs/heads/publication-0.5.0`.
+- Manifest: schema 3 keys and types pass the lint. There are 65 collected cases, one sentence each, no duplicate and no stray sentence. All 65 sentences and all 10 `not_built` entries meet V13 (longest 124 and 97 code points). Each of M01 to M28 names a collected case (`RR85-1_a5b.py`).
+- RED0: the base runner's `red` on a filled copy prints `RED VALID`, `65 failed`. Each of the 65 fails at `AssertionError: the script does not exist` in the helper, before any other assertion. `mypy --strict --python-version 3.11` is clean on the three files, with no `Any`, `cast` or `type: ignore`. No test sleeps or sets a time limit. No test reads the host's paths, locale, user git settings, the network, `CI` or `CLAUDE_EFFORT`: fixtures set `user.useConfigOnly=false`, `commit.gpgsign=false`, `core.autocrlf=false` and the author and committer names, and the record test uses `effort_variable` null.
+- Real leaves through the grammar of reference section 2 (`RR85-1_a7.py`):
+  - 85 at HEAD and 83 and 84 at their first bases read as new.
+  - 83 at the bases of `83-2`, `83-3` and `83-4`, and at the parent of its dispatch (`79382377`), reads as reopened, `PLANNED` and `CONVERGENCE_REPLANNED` alike.
+  - 83 and 84 at HEAD (`INTEGRATED`) are refused, as intended.
+  - No honest leaf is refused.
+  - `git show <commit>:<path>` prints the same `does not exist in` error for an absent path and for a base that is no commit. The script must test the base first, which the fault test pins.
+- Bundle `83-4`: its record equals `json.dumps(record, ensure_ascii=False, indent=2) + "\n"`. Its row is the first cell of one row of REQ-044. None of its quotations or rows holds a character of the refused categories.
+- Linux CI (read): `fetch-depth: 0` keeps base `41b31720`; Python 3.11; paths are built with `pathlib`; no mode or line-end dependence; the console test sets `PYTHONIOENCODING=ascii`, which is valid on Linux; nothing needs `CLAUDE_EFFORT`.
+- Scope: items A to C only. The third form of the ownership line is needed, because without it a ticket replanned before its first integration (ticket 57's history) could never be read back. The refusal to write over a record is needed, because a record holds an answer that was given, and spec-bundle.md section 6 says a changed bundle gets a new record. Every header line is kept for a reason. Seat and effort check: spec-bundle.md section 2 makes the seat an input and asks the read-back to state a `null` `effort_variable`. Digest: the record names it. Base: the ownership line is read at the base, and the comparison RB needs it. Language and row counts: one line each. "Not in this ticket" covers order items 0b, 0n, 0o, 0q, 0r, 0t and 0y, and `not_built` N1 to N10 match it.
+- Brief point 10: the script imports nothing of ticket 83 and runs the lint as a command. It takes no name beyond spec-bundle.md section 5.8.
+- Decomposition and profile: `ticket-decomposition.md` gives the criteria of `READY_LOW_MODEL` (see S85R2-16). Selection rule 2 of the runbook gives `implementation-standard`, bound with `ticket-review`. Nothing calls for a `HardTicketAssessment`.
+- The fixes below were run at the base: the revised files type-check clean, the lint passes, and `red` prints `RED VALID` with 67 cases, each failing at the missing script (`RR85-1_red2/RED.txt`).
+
+### Findings
+
+| Id | Severity | Kind | Location | Finding |
+| --- | --- | --- | --- | --- |
+| S85R2-01 | major | (b) | record test `test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_refused`; mutation M27 | The case's read-back is made from a manifest whose tag and digest differ, so `record` refuses it whatever words it uses. M27 can never turn the case red. A `record` that compares only the digest line also passes every test. |
+| S85R2-02 | minor | (b) | reference section 5; `test_a_bundle_whose_read_back_is_refused_gets_no_record` | The reference does not say whether the checks after the read-back still run when the read-back cannot be made. Two readings are possible and no test decides. |
+| S85R2-03 | minor | (b) | reference section 2; `test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back` | The tests pin the three detail texts of `OWNERSHIP_UNREADABLE`, but the reference does not state them. "Not a file" has no red case, and a script that reads a link's target text passes. |
+| S85R2-04 | minor | (b) | `test_a_quotation_with_a_character_that_cannot_be_seen_is_refused` | Several promises have no red case: `UNSHOWABLE ...row`, `UNSHOWABLE state`, and the order "leaf line, quotation, row". |
+| S85R2-05 | minor | (b) | `test_a_bundle_that_the_lint_refuses_gives_no_read_back` | A lint exit of 3 becomes `LINT exit=3` and exit 1, but no case tests it. A script that passes 3 through passes. |
+| S85R2-06 | minor | (b) | `test_a_bundle_in_another_language_gets_no_read_back` | The reference refuses another case of the same letters (`zh-hant`), but no case tests it. A comparison that ignores case passes. |
+| S85R2-07 | minor | (b) | reference section 3, "How a text is written" | The order of escaping is not stated: escaping after the `<br>` gives `\<br\>`. The test pins the other reading. |
+| S85R2-08 | minor | (a) | reference section 3, closing sentence; two show tests | "No sentence answers the words on another row" claims a meaning: every sentence comes from tests that come from the owner's words. The layout only shows that a row's place pairs nothing. |
+| S85R2-09 | minor | (a) | reference section 6 | "The source is a file of the repository" claims more than the check does. The check reads a regular file in the work tree, which may be uncommitted. |
+| S85R2-10 | minor | (b) | reference section 3, the `UNSHOWABLE` remedy | "Corrects the quotation against its source" can be read as changing a verbatim quotation. An honest quotation that holds an emoji joiner or a tab would then have no way through. |
+| S85R2-11 | minor | (a) | sentences S2, S3, S17, S38, S42 | S2, S17 and S42 use English terms (`UTF-8`, `ASCII`). S2 and S38 use jargon (歸位字元, 位元組順序記號). S3 says the text is shown "照原樣", but the bytes carry backslashes and `<br>`. |
+| S85R2-12 | minor | (a) | leaf decision 4 | The leaf cites the prototype's read-back of `83-4` as evidence that its quotations hold no hidden character. |
+| S85R2-13 | minor | (b) | leaf decision 3 | Reading `ticket` and `base` is wider than spec-bundle.md section 2. The leaf leaves the point open without a disposition. |
+| S85R2-14 | minor | (c) | leaf header rows, decisions 1, 10, 12, 13, 15, 17, TDD, 完成定義, defect table; manifest `ticket.revision` | These counts, form lists and revision names are restated, and the fixes above change them. |
+| S85R2-15 | minor | (b) | `test_the_runner_reads_the_written_record_as_the_confirmation_of_the_bundle` | No case shows, with the real runner, that a manifest changed after the record is refused. |
+| S85R2-16 | minor | (b) | leaf decision 15 | The leaf does not name the decomposition decision, and leaves out its criterion "zero unresolved design decisions". The third-language point is open with the owner. |
+
+### Exact fixes
+
+#### S85R2-01, S85R2-02 to S85R2-08, S85R2-09, S85R2-10, S85R2-15: the two test files and the reference
+
+One unified diff against the bundle files at `6da4c972` (old side: `doc/handoffs/2026/workflow-governance/bundle/85-1/`). It is type-checked (`mypy --strict --python-version 3.11`, clean) and red at the base (`RED VALID`, 67 failed, each at the missing script). `tests/spec_bundle_readback_support.py` is unchanged. Two literal U+200B characters become the escape `​`, so that the fix text holds no invisible character. What each hunk does:
+
+- S85R2-01: rewrites the English-words test. It makes the read-back of the same manifest, swaps only the fixed words for the English ones, and requires `READBACK_DIFFERS`. M27 is red on it, and so is a digest-only comparison. M27's sentence stays.
+- S85R2-02: the reference states that every later check still runs; the record test adds a bad date.
+- S85R2-03: the reference states the four details; a new case `[not-a-file]` adds a link whose target text holds a state row.
+- S85R2-04: the quotation test also puts the character in the row and a U+200B in the reopening reason.
+- S85R2-05: the lint test also removes manifest.json and requires `LINT exit=3`.
+- S85R2-06: a new case `[zh-hant]`.
+- S85R2-07: the reference states that `<br>` is not escaped.
+- S85R2-08: the closing sentence, in the reference and in both golden tests.
+- S85R2-09: the reference section 6 bullet.
+- S85R2-10: the reference remedy for `UNSHOWABLE`.
+- S85R2-15: the runner test also changes the manifest and requires `CONFIRMATION MISMATCH`.
+
+```diff
+diff --git a/doc/handoffs/2026/workflow-governance/bundle/85-1/tests/test_spec_bundle_readback_show.py b/.worktrees/85-rr-out/RR85-1_new/tests/test_spec_bundle_readback_show.py
+index d13f99dc..a576e196 100644
+--- a/doc/handoffs/2026/workflow-governance/bundle/85-1/tests/test_spec_bundle_readback_show.py
++++ b/.worktrees/85-rr-out/RR85-1_new/tests/test_spec_bundle_readback_show.py
+@@ -30,4 +30,5 @@ from spec_bundle_readback_support import (
+     Project,
+     commit_all,
++    git,
+     header_value,
+     items,
+@@ -87,5 +88,5 @@ def test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns(tmp_path:
+         "| N2 |  |  | 這次不發布新版本。 |\n"
+         "\n"
+-        "每一列只放一項：沒有哪一句是在回答別一列的原話。\n"
++        "每一列只放一項：列的位置不表示哪一句對應你的哪一句原話。\n"
+         "\n"
+         "## 每一列的出處\n"
+@@ -131,5 +132,5 @@ def test_an_english_bundle_gets_its_read_back_in_english_words(tmp_path: Path) -
+         "| N2 |  |  | No new version is published. |\n"
+         "\n"
+-        "Each row holds one entry: no sentence answers the words on another row.\n"
++        "Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words.\n"
+         "\n"
+         "## Where each row comes from\n"
+@@ -182,5 +183,10 @@ def test_the_line_on_ownership_and_the_effort_check_of_an_english_bundle_are_in_
+ @pytest.mark.parametrize(
+     "language",
+-    [pytest.param("ja", id="ja"), pytest.param("zh-Hant-TW", id="zh-Hant-TW"), pytest.param("en-GB", id="en-GB")],
++    [
++        pytest.param("ja", id="ja"),
++        pytest.param("zh-Hant-TW", id="zh-Hant-TW"),
++        pytest.param("en-GB", id="en-GB"),
++        pytest.param("zh-hant", id="zh-hant"),
++    ],
+ )
+ def test_a_bundle_in_another_language_gets_no_read_back(tmp_path: Path, language: str) -> None:
+@@ -221,5 +227,5 @@ def test_a_quotation_is_shown_as_written_with_its_line_breaks_and_markup_charact
+         pytest.param("\t", "U+0009", id="tab"),
+         pytest.param("\r", "U+000D", id="carriage-return"),
+-        pytest.param("​", "U+200B", id="zero-width-space"),
++        pytest.param("\u200b", "U+200B", id="zero-width-space"),
+     ],
+ )
+@@ -228,6 +234,12 @@ def test_a_quotation_with_a_character_that_cannot_be_seen_is_refused(
+ ) -> None:
+     quote = f"1A{character}2A"
+-    project = make_project(tmp_path, words=[owner_word("2026-12-16", "Owner decisions 2026-12-16", quote)])
+-    assert refused(project, tmp_path / "read-back.md") == [f"UNSHOWABLE owner_words[0].quote: {code_point}"]
++    row = f"Owner decisions{character}2026-12-16"
++    cell = f"`PLANNED`; reopened from `INTEGRATED` at `{INTEGRATION}`; reason: the sample\u200bchanges"
++    project = make_project(tmp_path, state_cell=cell, words=[owner_word("2026-12-16", row, quote)])
++    assert refused(project, tmp_path / "read-back.md") == [
++        "UNSHOWABLE state: U+200B",
++        f"UNSHOWABLE owner_words[0].quote: {code_point}",
++        f"UNSHOWABLE owner_words[0].row: {code_point}",
++    ]
+ 
+ 
+@@ -307,18 +319,30 @@ def test_a_state_row_that_says_neither_new_nor_reopened_refuses_the_read_back(
+ 
+ 
+-@pytest.mark.parametrize("case", ["absent", "not-utf8", "no-state-row"])
++@pytest.mark.parametrize("case", ["absent", "not-utf8", "no-state-row", "not-a-file"])
+ def test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back(tmp_path: Path, case: str) -> None:
+     project = make_project(tmp_path)
+     leaf = project.repo / LEAF
+-    if case == "absent":
++    if case == "not-a-file":
++        # A link (mode 120000) whose target text holds a state row: read as a blob it would pass.
++        target = tmp_path / "link-target.txt"
++        target.write_bytes(leaf_text(PLANNED).encode("utf-8"))
++        blob = git(project.repo, "hash-object", "-w", str(target))
++        git(project.repo, "rm", "-q", "--cached", LEAF)
+         leaf.unlink()
+-        detail = "absent at the base"
+-    elif case == "not-utf8":
+-        leaf.write_bytes(b"| \xe7\x8b | `PLANNED` |\n\xff\n")
+-        detail = "not UTF-8 at the base"
++        git(project.repo, "update-index", "--add", "--cacheinfo", f"120000,{blob},{LEAF}")
++        git(project.repo, "commit", "-q", "-m", "the leaf becomes a link")
++        new_base = git(project.repo, "rev-parse", "HEAD")
++        detail = "not a file at the base"
+     else:
+-        leaf.write_bytes(leaf_text(PLANNED).replace("狀態", "State").encode("utf-8"))
+-        detail = "no state row at the base"
+-    new_base = commit_all(project.repo, "change the leaf")
++        if case == "absent":
++            leaf.unlink()
++            detail = "absent at the base"
++        elif case == "not-utf8":
++            leaf.write_bytes(b"| \xe7\x8b | `PLANNED` |\n\xff\n")
++            detail = "not UTF-8 at the base"
++        else:
++            leaf.write_bytes(leaf_text(PLANNED).replace("狀態", "State").encode("utf-8"))
++            detail = "no state row at the base"
++        new_base = commit_all(project.repo, "change the leaf")
+     manifest = read_manifest(project.bundle)
+     manifest["base"] = new_base
+@@ -352,4 +376,6 @@ def test_a_bundle_that_the_lint_refuses_gives_no_read_back(tmp_path: Path) -> No
+     write_manifest(project.bundle, manifest)
+     assert refused(project, tmp_path / "read-back.md") == ["LINT exit=1"]
++    project.manifest_path.unlink()
++    assert refused(project, tmp_path / "read-back.md") == ["LINT exit=3"]
+ 
+ 
+diff --git a/doc/handoffs/2026/workflow-governance/bundle/85-1/tests/test_spec_bundle_readback_record.py b/.worktrees/85-rr-out/RR85-1_new/tests/test_spec_bundle_readback_record.py
+index 9cd52c16..f104496f 100644
+--- a/doc/handoffs/2026/workflow-governance/bundle/85-1/tests/test_spec_bundle_readback_record.py
++++ b/.worktrees/85-rr-out/RR85-1_new/tests/test_spec_bundle_readback_record.py
+@@ -100,4 +100,13 @@ def test_the_runner_reads_the_written_record_as_the_confirmation_of_the_bundle(t
+         "EFFORT NOT_CHECKED",
+     ]
++    confirmed = project.digest()
++    manifest = read_manifest(project.bundle)
++    manifest["not_built"] = ["這次不做第四件事，也不做第五件事。", "這次不發布新版本。"]
++    write_manifest(project.bundle, manifest)
++    changed = tmp_path / "out-changed"
++    again = runner("check", "--bundle", str(project.bundle), "--worktree", str(project.repo), "--out", str(changed))
++    assert again.code == 1, again.explain()
++    lines = (changed / "CHECK.txt").read_bytes().decode("utf-8").split("\n")
++    assert lines[3] == f"CONFIRMATION MISMATCH {confirmed} manifest={project.digest()}"
+ 
+ 
+@@ -254,6 +263,9 @@ def test_a_bundle_whose_read_back_is_refused_gets_no_record(tmp_path: Path) -> N
+     read_back.write_bytes(b"a read-back made by hand\n")
+     answer = write_answer(tmp_path / "answer.txt", "1A")
+-    result = readback(*record_args(project, read_back, answer))
+-    assert refused(result.lines, result.code) == [f"OWNERSHIP_UNSAID {LEAF}: the state is INTEGRATED"]
++    result = readback(*record_args(project, read_back, answer, date="2026-13-01"))
++    assert refused(result.lines, result.code) == [
++        f"OWNERSHIP_UNSAID {LEAF}: the state is INTEGRATED",
++        "DATE_INVALID 2026-13-01",
++    ]
+     assert not project.record_path.exists()
+ 
+@@ -268,11 +280,45 @@ def test_an_english_bundle_gets_its_record_from_the_read_back_in_english_words(t
+ def test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_refused(tmp_path: Path) -> None:
+     project = make_project(tmp_path)
+-    chinese = project.manifest_path.read_bytes()
+-    manifest = read_manifest(project.bundle)
+-    manifest["sentence_language"] = "en"
+-    write_manifest(project.bundle, manifest)
++    made = show_ok(project, tmp_path / "made.md").decode("utf-8")
++    # The read-back of this very manifest with only the fixed words in English (reference section 3):
++    # the digest, the base, the tag and every entry are those of the manifest.
++    english = [
++        ("# 票 85 第 2 版的讀回\n", "# Read-back of ticket 85, revision 2\n"),
++        (f"- 票: {LEAF}，第 2 版\n", f"- ticket: {LEAF}, revision 2\n"),
++        (
++            "- 是新票還是舊票: 新票（基準提交裡票的狀態列寫 PLANNED，沒有重開註記）\n",
++            "- ownership: a new ticket (the 狀態 row at the base: PLANNED, no reopening)\n",
++        ),
++        ("- 規格包清單的指紋（sha256）: ", "- manifest sha256: "),
++        ("- 基準提交: ", "- base: "),
++        (
++            "- 席位: 角色 implementation-standard，模型 model-a，強度 high\n",
++            "- seat: profile implementation-standard, model model-a, effort high\n",
++        ),
++        (
++            "- 強度檢查: 沒有：沒有程式檢查席位實際用的強度\n",
++            "- effort check: none: no program checks the effort the seat runs on\n",
++        ),
++        ("- 句子的語言: ", "- sentence language: "),
++        (
++            "- 列數: 你的原話 2 列（W），會做的事 3 列（S），不做的事 2 列（N），各照規格包清單裡的順序\n",
++            "- rows: 2 of the owner's words (W), 3 of what will be built (S), 2 of what will not be built (N), "
++            "each list in the order of the manifest\n",
++        ),
++        (
++            "| # | 你的原話 | 會做的事 | 不做的事 |\n",
++            "| # | The owner's words | What will be built | What will not be built |\n",
++        ),
++        (
++            "每一列只放一項：列的位置不表示哪一句對應你的哪一句原話。\n",
++            "Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words.\n",
++        ),
++        ("## 每一列的出處\n", "## Where each row comes from\n"),
++    ]
++    for chinese, words in english:
++        assert made.count(chinese) == 1, chinese
++        made = made.replace(chinese, words)
+     read_back = tmp_path / "read-back.md"
+-    show_ok(project, read_back)
+-    project.manifest_path.write_bytes(chinese)
++    read_back.write_bytes(made.encode("utf-8"))
+     answer = write_answer(tmp_path / "answer.txt", "1A")
+     result = readback(*record_args(project, read_back, answer))
+diff --git a/doc/handoffs/2026/workflow-governance/bundle/85-1/data/spec-bundle-readback.md b/.worktrees/85-rr-out/RR85-1_new/data/spec-bundle-readback.md
+index f661a07c..8287edb2 100644
+--- a/doc/handoffs/2026/workflow-governance/bundle/85-1/data/spec-bundle-readback.md
++++ b/.worktrees/85-rr-out/RR85-1_new/data/spec-bundle-readback.md
+@@ -22,5 +22,5 @@ The fixed words of the read-back follow the manifest's `sentence_language` (sect
+ ## 2. The line on ownership
+ 
+-Whether the revision reopens a ticket is not in the bundle: the ticket leaf's 狀態 row says it (spec-bundle.md, section 2). The script reads the leaf `ticket.leaf` at the commit `base` of `--repo`, never in the work tree, so the line is fixed by the manifest. A base that names no commit of the repository is a tool fault. The leaf gives the line `OWNERSHIP_UNREADABLE <leaf>: <detail>` when it is absent at the base, not a file there (its mode is not `100644` or `100755`), not UTF-8, or has no state row.
++Whether the revision reopens a ticket is not in the bundle: the ticket leaf's 狀態 row says it (spec-bundle.md, section 2). The script reads the leaf `ticket.leaf` at the commit `base` of `--repo`, never in the work tree, so the line is fixed by the manifest. A base that names no commit of the repository is a tool fault. The leaf gives the line `OWNERSHIP_UNREADABLE <leaf>: <detail>`, where `<detail>` is `absent at the base` when the base has no entry at that path, `not a file at the base` when its entry's mode is not `100644` or `100755` (a link is not read as its target), `not UTF-8 at the base` when its bytes are not UTF-8, and `no state row at the base` when it has no state row.
+ 
+ The state row is the first table row whose first cell is exactly `狀態`, read as dispatch lint rule R7 reads it; its cell is the rest of the row, stripped. The state is the first word of the cell when the cell starts with that word in backticks and the word is one of the eight states of the ticket template. The reopening note is the text `reopened from` followed by `` `INTEGRATED` at `<integration commit>`; reason: <reason> ``, where the commit is 40 lower-case hex digits and the reason is the rest of the cell, stripped and not blank (ticket-ownership.md, section 5).
+@@ -69,5 +69,5 @@ It is written in this order. A name in quotation marks is a row of the table "Th
+ | rows value | `<a> of the owner's words (W), <b> of what will be built (S), <c> of what will not be built (N), each list in the order of the manifest` | `你的原話 <a> 列（W），會做的事 <b> 列（S），不做的事 <c> 列（N），各照規格包清單裡的順序` |
+ | column headers | `#`, `The owner's words`, `What will be built`, `What will not be built` | `#`, `你的原話`, `會做的事`, `不做的事` |
+-| closing sentence | `Each row holds one entry: no sentence answers the words on another row.` | `每一列只放一項：沒有哪一句是在回答別一列的原話。` |
++| closing sentence | `Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words.` | `每一列只放一項：列的位置不表示哪一句對應你的哪一句原話。` |
+ | heading of the sources | `## Where each row comes from` | `## 每一列的出處` |
+ 
+@@ -83,5 +83,5 @@ The three lines on ownership of section 2 are fixed words too. The Traditional C
+ The script translates nothing that the owner, a ticket or a drafting seat wrote: it makes no model call, and the owner confirms the words as they stand in the files. So a read-back in Traditional Chinese can still show a row's first cell or a reason in English, as the requirement file and the leaf write them.
+ 
+-**How a text is written.** Every value written into the title, into the eight lines (the line on ownership included) and into a cell of the table is written as follows, and as nothing else: each line break (LF) as `<br>`, and each of the characters `` | ` * _ < > [ ] \ ~ & `` with one backslash before it. These are the characters that rule V13 keeps out of a sentence, so a sentence and an entry of `not_built` are shown exactly as they are written, and a quotation shows its words in a table cell without a character being read as markup or as the end of a cell. The lines of the fenced block are written as they are. A quotation or a row that holds another character that cannot be seen, of the Unicode general categories `Cc`, `Cf`, `Co`, `Cs`, `Cn`, `Zl` or `Zp` (a quotation's LF excepted), gives the line `UNSHOWABLE owner_words[<i>].quote: U+<hex>` or `UNSHOWABLE owner_words[<i>].row: U+<hex>`, counted from 0, for its first such character, and so does the reason of a reopening note, as `UNSHOWABLE state: U+<hex>`. Such a text cannot be shown as it is written, and the owner would confirm a text that the owner cannot see; the drafting seat or the control plane corrects the quotation against its source.
++**How a text is written.** Every value written into the title, into the eight lines (the line on ownership included) and into a cell of the table is written as follows, and as nothing else: each line break (LF) as `<br>`, and each of the characters `` | ` * _ < > [ ] \ ~ & `` of the value with one backslash before it; the `<br>` that stands for a line break is written as it is, without a backslash. These are the characters that rule V13 keeps out of a sentence, so a sentence and an entry of `not_built` are shown exactly as they are written, and a quotation shows its words in a table cell without a character being read as markup or as the end of a cell. The lines of the fenced block are written as they are. A quotation or a row that holds another character that cannot be seen, of the Unicode general categories `Cc`, `Cf`, `Co`, `Cs`, `Cn`, `Zl` or `Zp` (a quotation's LF excepted), gives the line `UNSHOWABLE owner_words[<i>].quote: U+<hex>` or `UNSHOWABLE owner_words[<i>].row: U+<hex>`, counted from 0, for its first such character, and so does the reason of a reopening note, as `UNSHOWABLE state: U+<hex>`. Such a text cannot be shown as it is written, and the owner would confirm a text that the owner cannot see. A quotation is never changed inside to pass: the drafting seat or the control plane quotes a verbatim part of the owner's words that holds no such character, corrects a row's first cell in the requirement file, which the control plane wrote, or corrects the reason in the leaf.
+ 
+ When any of these lines is given, `show` prints them, then `READBACK REFUSED (<n>)`, where `<n>` is the number of those lines, writes nothing and exits 1. The order: `LINT`, `SCHEMA` or `LANGUAGE_UNSUPPORTED` alone, because nothing more is read; otherwise first the one line of the leaf, if any (`OWNERSHIP_UNREADABLE`, `OWNERSHIP_UNSAID` or `UNSHOWABLE state`), then the `UNSHOWABLE` lines of `owner_words` in the order of the list, a quotation before its row.
+@@ -105,5 +105,5 @@ The language of the read-back changes none of this. Every line on standard outpu
+ The record is written beside the bundle directory, where `check` looks for it: the bundle directory, with links resolved, and its name followed by .confirmation.json in its parent directory. When anything is there already, the line is `RECORD_EXISTS <path>`: a record is never replaced, because it holds an answer that was given. A changed bundle is a new directory and gets its own record.
+ 
+-The checks are made in this order, and every line found is printed: the lines of sections 1 to 3 (the read-back cannot be made), then `READBACK_MISSING` or `READBACK_DIFFERS` (only when the read-back can be made), `ANSWER_INVALID`, `DATE_INVALID`, `SOURCE_INVALID` or `SOURCE_MISSING`, `ROW_INVALID`, or `ROW_NOT_FOUND` when the source was read, and `RECORD_EXISTS`. Then `RECORD REFUSED (<n>)`, where `<n>` is the number of those lines, and exit 1; nothing is written.
++The checks are made in this order, and every line found is printed: the lines of sections 1 to 3 (the read-back cannot be made), then `READBACK_MISSING` or `READBACK_DIFFERS` (only when the read-back can be made), `ANSWER_INVALID`, `DATE_INVALID`, `SOURCE_INVALID` or `SOURCE_MISSING`, `ROW_INVALID`, or `ROW_NOT_FOUND` when the source was read, and `RECORD_EXISTS`. Every check after the read-back is made whether or not the read-back can be made: a line of sections 1 to 3 leaves out only `READBACK_MISSING` and `READBACK_DIFFERS`. Then `RECORD REFUSED (<n>)`, where `<n>` is the number of those lines, and exit 1; nothing is written.
+ 
+ When there is none, the record is one JSON object with the keys `schema_version` (`1`), `manifest_sha256` (the digest of section 1) and `owner_answer`, an object with the keys `date`, `source`, `row` and `quote`, in this order, written as the bytes of
+@@ -120,5 +120,5 @@ The record is a file of the repository, and `check` does not stop a record that
+ - that a read-back of exactly that manifest, with the line on ownership of the leaf at its base, is the file given as the read-back;
+ - that the quotation is the bytes of the answer file;
+-- that the source is a file of the repository and holds the row;
++- that the source is a regular file in the work tree, by rule V1, with a table row whose first cell is the row; not that the file or the row is committed;
+ - that no record is replaced.
+ 
+```
+
+#### Manifest (S85R2-01, -03 to -06, -11, -14, -15)
+
+In `manifest.json`, make three kinds of change, and change nothing else (`mutations` stay as they are; M27 is red on the rewritten case).
+
+1. Set `"ticket": {"leaf": "modules/tickets/workflow-governance/85-read-back-generator.md", "revision": 3}`.
+2. Set these digests:
+
+```json
+"tests": [
+  {"file": "tests/spec_bundle_readback_support.py", "sha256": "9420fea4c7e4f53889b6f4944b0b954e63a7bd80d91ede5e0d459cb7355ecd21", "install_to": "tests/spec_bundle_readback_support.py"},
+  {"file": "tests/test_spec_bundle_readback_show.py", "sha256": "4ce31148dae035bc63ea5a018dd81d013f744e79de3bebb9e2f078976888c9b8", "install_to": "tests/test_spec_bundle_readback_show.py"},
+  {"file": "tests/test_spec_bundle_readback_record.py", "sha256": "4390586cbd3825fff7f9e5702d3c03cb6ece2e9ce187095288640f106548a69e", "install_to": "tests/test_spec_bundle_readback_record.py"}
+],
+"data": [
+  {"file": "data/spec-bundle-readback.md", "sha256": "97cffe364995f67db452c7e7728ea1f93771b22e378949f12e23bd28368d8afa", "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md"}
+]
+```
+
+3. Replace the `text` of the twelve sentences in the table below (S2 to S64), each at its place. Append the two new entries S66 and S67 after S65, in that order, as `{"case": "tests/test_spec_bundle_readback_show.py::<case>", "text": "<new>"}`.
+
+Write the file with `json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"`, as today. With these changes and `base` and `branch` filled, the base's lint passes, and `red` gives `RED VALID` with 67 cases.
+
+#### S85R2-12: leaf, decision 4
+
+```text
+the 83-4 quotations hold none (probe: the prototype made the read-back of `83-4`)
+```
+
+```text
+the quotations and rows of bundle `83-4` hold none (checked by script in the rule-only review RR85-1, and pinned by `test_the_read_back_of_bundle_83_4_lists_every_entry_of_its_manifest_in_order`)
+```
+
+#### S85R2-13: leaf, decision 3
+
+Ruling: reading `schema_version` is within section 6 ("for a bundle of schema 3"). Reading `ticket` and `base` is not within section 2's words. However, the same section 2 sends the reader to the leaf's 狀態 row, and only these two keys lead there. Ticket 85 keeps the reading and does not change spec-bundle.md. A later revision of ticket 83's reference should write it in.
+
+```text
+That is wider than the words of section 2, "reads these keys and nothing else of the bundle", because item B needs the leaf and the format puts its path in `ticket`; a point for the rule-only review.
+```
+
+```text
+That is wider than the words of section 2, "reads these keys and nothing else of the bundle", because item B needs the leaf and the format puts its path in `ticket`. The same section says that the leaf's 狀態 row, not the bundle, tells whether a revision reopens a ticket, and only `ticket` and `base` lead to that row, so the two sentences cannot both be kept word for word. The rule-only review RR85-1 ruled that this ticket keeps the reading and does not change spec-bundle.md ("Not in this ticket", first entry); the control plane adds a carried row to the requirement for the next revision of spec-bundle.md, to name `schema_version`, `ticket` and `base` among the keys that a read-back program reads.
+```
+
+#### S85R2-16: leaf, decision 15
+
+```text
+one boundary (one script), a finite matrix (65 cases) and deterministic verification.
+```
+
+```text
+one boundary (one script), a finite matrix (67 cases), deterministic verification, and no unresolved design decision but the one that decision 17 (4) marks as the brief's (a bundle in a third language), which the control plane puts to the owner with the read-back; the decision is `READY_LOW_MODEL` once the owner has answered it.
+```
+
+#### S85R2-14: the leaf's restated counts, lists and revision
+
+Each old text occurs once in the leaf.
+
+| Place | Old | New |
+| --- | --- | --- |
+| 規格撰寫 AI row | `revised to revision02 by the ticket-drafting seat D85-2 after order item 0y` | `revised to revision02 by the ticket-drafting seat D85-2 after order item 0y, and to revision03 by the control plane with the exact fixes of the rule-only review RR85-1` |
+| Agent Context binding row | `ticket revision02 /` | `ticket revision03 /` |
+| Closure revision row | `revision02, the closure revision of a new ticket that is dispatched first; revision01 was never dispatched` | `revision03, the closure revision of a new ticket that is dispatched first; revisions 01 and 02 were never dispatched` |
+| decision 1 | `the leaf's revision, revision02 since order item 0y` | `the leaf's revision, revision03 since the rule-only review RR85-1` |
+| decision 10 | `They collect at the base (65 cases)` | `They collect at the base (67 cases)` |
+| decision 12 | `one sentence for each of the 65 cases` | `one sentence for each of the 67 cases` |
+| decision 12 | `because its case now pins the Traditional Chinese fixed words.` | `` because its case now pins the Traditional Chinese fixed words. Revision03 rewrites twelve sentences and appends two, for the cases `[not-a-file]` and `[zh-hant]`, as the rule-only review RR85-1 gave them. `` |
+| decision 13 | `is the eleven quotations, the 65 sentences and the ten entries` | `is the eleven quotations, the 67 sentences and the ten entries` |
+| decision 17 | `` `test_a_bundle_in_another_language_gets_no_read_back` (`ja`, `zh-Hant-TW`, `en-GB`) `` | `` `test_a_bundle_in_another_language_gets_no_read_back` (`ja`, `zh-Hant-TW`, `en-GB`, `zh-hant`) `` |
+| TDD 2 | `` `test_a_bundle_in_another_language_gets_no_read_back` three forms `` | `` `test_a_bundle_in_another_language_gets_no_read_back` four forms `` |
+| TDD 3 | `(absent, not UTF-8, no state row)` | `(absent, not UTF-8, no state row, not a file)` |
+| defect table, row 1 | ``(`[zh-Hant-TW]`, `[en-GB]`)`` | ``(`[zh-Hant-TW]`, `[en-GB]`) or another case of a supported one (`[zh-hant]`)`` |
+| 完成定義, RED | `` **RED**: `RED VALID`, 65 cases, every one failed. `` | `` **RED**: `RED VALID`, 67 cases, every one failed. The rule-only review RR85-1 ran the base runner's `red` on revision03's test files and sentences at `6da4c972`: `67 failed`, `RED VALID`. `` |
+| 完成定義, RB | `holds the eleven quotations, the 65 sentences and the ten entries of the frozen manifest` | `holds the eleven quotations, the 67 sentences and the ten entries of the frozen manifest` |
+
+The drafting seats' own counts ("`65 failed`" in decision 9 and in the seat's red of 完成定義, "`55 passed`" and "`65 passed`" in decision 10) are history, and they stay.
+
+### Sentences and fixed strings replaced
+
+| Place | Old | New | Reason |
+| --- | --- | --- | --- |
+| closing sentence, `zh-Hant` | 每一列只放一項：沒有哪一句是在回答別一列的原話。 | 每一列只放一項：列的位置不表示哪一句對應你的哪一句原話。 | claims a meaning (S85R2-08) |
+| closing sentence, `en` | Each row holds one entry: no sentence answers the words on another row. | Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words. | the same |
+| S2 `test_the_same_manifest_gives_the_same_bytes_on_a_console_that_is_not_utf8` | 同一份規格包清單，不論用一般方式還是在不是 UTF-8 的主控台上執行，產生的讀回文件每個位元組都相同，換行沒有 Windows 式的歸位字元，螢幕上印的那一行也相同，而且只用 ASCII 字元。 | 同一份規格包清單，不論在哪種文字編碼的命令視窗上執行，產生的讀回文件每個位元組都相同，沒有 Windows 式換行留下的多餘字元，視窗上印出的那一行也相同，而且只用英文字母、數字和一般符號。 | English terms and jargon (S85R2-11) |
+| S3 `test_a_quotation_is_shown_as_written_with_its_line_breaks_and_markup_characters` | 你的原話有換行、豎線、星號或方括號這類排版符號時，讀回表格的格子照原樣顯示：換行還是換行，符號不會被當成表格線或格式。 | 你的原話有換行、豎線、星號或方括號這類排版符號時，讀回把換行寫成換行標記、在每個符號前加一個反斜線，所以在會排版的檢視器裡照原樣顯示，符號不會被當成表格線或格式。 | bytes carry marks; true only when rendered (S85R2-11) |
+| S4 `test_a_quotation_with_a_character_that_cannot_be_seen_is_refused[tab]` | 你的原話裡有看不見的定位字元時，不產生讀回，並指出是哪一段原話的哪一個字元，因為你會確認到一段看不見的字。 | 你的原話和它那一列的標題裡有按 Tab 鍵打出的那種看不見的空白、票的重開理由裡也有看不見的字元時，不產生讀回，並依序指出理由、原話和列標題裡的那一個字元。 | test now pins row and reason (S85R2-04); Tab in place of 定位字元 |
+| S5 `test_a_quotation_with_a_character_that_cannot_be_seen_is_refused[carriage-return]` | 你的原話裡有看不見的歸位字元時，不產生讀回，並指出是哪一段原話的哪一個字元。 | 你的原話和它那一列的標題裡有 Windows 式換行留下的看不見字元、票的重開理由裡也有看不見的字元時，不產生讀回，並依序指出理由、原話和列標題裡的那一個字元。 | the same; 歸位字元 is jargon |
+| S6 `test_a_quotation_with_a_character_that_cannot_be_seen_is_refused[zero-width-space]` | 你的原話裡有零寬度空白這種看不見的字元時，不產生讀回，並指出是哪一段原話的哪一個字元。 | 你的原話和它那一列的標題裡有零寬度空白這種看不見的字元、票的重開理由裡也有時，不產生讀回，並依序指出理由、原話和列標題裡的那一個字元。 | test now pins row and reason (S85R2-04) |
+| S17 `test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back[not-utf8]` | 票在基準提交裡不是 UTF-8 文字時，不產生讀回，並說明基準裡的這張票讀不出來。 | 票在基準提交裡的文字編碼讀不出來時，不產生讀回，並說明基準裡的這張票讀不出來。 | English term (S85R2-11) |
+| S21 `test_a_bundle_that_the_lint_refuses_gives_no_read_back` | 規格包清單的基準還沒填上、檢查工具不通過時，不產生讀回，只說明檢查工具沒有通過。 | 規格包清單的基準還沒填上，或資料夾裡沒有清單，使檢查工具不通過時，不產生讀回，只說明檢查工具沒有通過。 | test now pins exit 3 of the lint (S85R2-05) |
+| S32 `test_the_runner_reads_the_written_record_as_the_confirmation_of_the_bundle` | 寫好的確認紀錄放在規格包旁邊，席位第一步的檢查認得它，判定這份規格包已經確認過。 | 寫好的確認紀錄放在規格包旁邊，席位第一步的檢查認得它，判定這份規格包已經確認過；之後清單再改一個字，同一個檢查就判定紀錄對不上。 | test now pins the refusal of a changed manifest (S85R2-15) |
+| S38 `test_an_answer_file_that_would_change_the_quotation_is_refused[byte-order-mark]` | 存放回覆的檔案開頭有位元組順序記號時，不寫確認紀錄並說明原因，因為引文會多出一個看不見的字。 | 存放回覆的檔案開頭有一個看不見的編碼記號時，不寫確認紀錄並說明原因，因為引文會多出一個看不見的字。 | jargon (S85R2-11) |
+| S42 `test_an_answer_file_that_would_change_the_quotation_is_refused[not-utf8]` | 存放回覆的檔案不是 UTF-8 文字時，不寫確認紀錄，並說明原因。 | 存放回覆的檔案的文字編碼讀不出來時，不寫確認紀錄，並說明原因。 | English term (S85R2-11) |
+| S54 `test_a_bundle_whose_read_back_is_refused_gets_no_record` | 這份規格包因為票的狀態說不清楚而做不出讀回時，也不寫確認紀錄，並說明原因。 | 這份規格包因為票的狀態說不清楚而做不出讀回時，也不寫確認紀錄，並說明原因，回覆日期這類其他的問題也一起列出。 | test now pins the later checks (S85R2-02) |
+| S64 `test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_refused` | 句子是繁體中文的規格包，給你看的讀回卻是英文固定文字時，不寫確認紀錄，並說明這份讀回不是現在這份清單的讀回。 | 句子是繁體中文的規格包，給你看的讀回只把固定文字換成英文、其他每個字都一樣時，不寫確認紀錄，並說明這份讀回不是現在這份清單的讀回。 | test rewritten (S85R2-01) |
+| S66 `test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back[not-a-file]` | (new) | 票在基準提交裡不是一般檔案、而是指向別處的連結時，不產生讀回，並說明基準裡的這張票不是檔案。 | new case (S85R2-03) |
+| S67 `test_a_bundle_in_another_language_gets_no_read_back[zh-hant]` | (new) | 句子語言標成繁體中文、但大小寫寫得不一樣時，也不產生讀回，並說明不支援這個標記。 | new case (S85R2-06) |
+
+### Questions only the owner can answer
+
+1. **A bundle whose sentences are in a language other than Traditional Chinese or English.** Your option "3B" said "先支援繁體中文與英文", and did not say what such a bundle gets. The control plane's brief chose A. A: no read-back; the script says the language is not supported (drafted; it costs nothing today, because every bundle here is in Traditional Chinese). B: a read-back whose fixed words are English, with one line saying that the language is not supported (you could still confirm it, in mixed languages).
+2. **How much of your question a row of your words shows.** Today a row shows only your answer ("1B", "AAA", "A"). The row of the requirement file that holds the question appears only in the list of sources at the end, as its title. A: as drafted. B: each row of your words also shows that title beside the answer (longer rows, but you see what each answer replied to). No rule or earlier answer decides this.
+3. **Whether the read-back itself tells you what a reply means.** By your "2A" of 2026-12-11, any reply to a read-back counts as your confirmation, and it is quoted word for word. Today the generated file does not say so; the control plane says it in the chat. A: as drafted. B: the file ends with one more line, "你對這份讀回的任何回覆，都會一字不改地記成你的確認。" B changes bytes that the tests pin, so it needs one more short revision before the dispatch.
+
+### Residue
+
+- The refused character classes use the Unicode database of the Python that runs the script, and so does V13 of the lint. A quotation with a character newer than Python 3.11's database (for example an emoji added in Unicode 15) is refused on 3.11 and would be shown on a later Python. The runner and CI use 3.11. S85R2-10 gives the way through.
+- A first cell of a requirement row that holds `|`, even as `\|`, cannot be matched by `--row`, because R7's reading splits at the first `|`. No row of REQ-044 holds one.
+- The following are untested and minor: `show` replacing an existing `--out`; `--out` that is a directory; `SOURCE_INVALID ...: not UTF-8`; a `--read-back` that is a directory; an answer in another Unicode normal form.
+- The runbook's registry names `xhigh` for `implementation-standard`, while the manifest's `high` comes from the usage expectation. This is the carried row "The registry's `xhigh` against the observed `high`", not this ticket's matter.
+- Captures and scripts of this review: `.worktrees/85-rr-out/RR85-1_*` (`RR85-1_red/` and `RR85-1_red2/RED.txt`, `RR85-1_a45.txt`, `RR85-1_a7.txt`, `RR85-1_new/` with the revised files, `RR85-1_diffs.patch`). The scratch directory is emptied.
+
+## Revision03: the exact fixes applied (control plane, 2026-12-18)
+
+The section above is the review seat's, copied in unchanged from `.worktrees/85-rr-out/SECTION.md` (not tracked). It holds two literal U+200B characters: one in a removed line of the diff, and one in the sentence that names the escape, where the six characters of the escape were meant. Before the seat was started the control plane looked up the provider's current models (order item 0x, 2026-12-18): no newer model in the seat's tier, no change proposed.
+
+Verdict `CHANGES_REQUESTED`, sixteen findings, each with its exact fix. The control plane applied all sixteen word for word as revision03 and declined none:
+
+- **The two acceptance files and the reference** (S85R2-01 to S85R2-10 and S85R2-15): the reviewer's revised files, whose sha256 values are the ones its section gives for the manifest. The control plane compared the changed lines of the section's diff with the difference between the files of revision02 and the revised files: they are the same lines. The diff of the section has less context than `git apply` needs for the reference, so the files were copied and not patched. `tests/spec_bundle_readback_support.py` is unchanged.
+- **The manifest** (S85R2-01, -03 to -06, -11, -14, -15): built by the control plane from revision02's manifest by the three kinds of change the section names: `ticket.revision` 3, the four digests, twelve sentences replaced and two appended (67 sentences for 67 cases; 28 mutations, unchanged). It equals the reviewer's own file but for `ticket.revision`, which that file still held as 2 while the section says 3; the section is the fix text. Its sha256 with `<AT_DISPATCH>` still in is in the commit of this revision.
+- **The leaf** (S85R2-12, -13, -14 and -16): seventeen replacements, each old text found exactly once.
+- **S85R2-13**: the carried row is added to `REQ-20261120-044` ("Carried from wave 3", source "ticket 85 rule-only review `RR85-1` (S85R2-13, residue)"), with the residue notes of the review.
+
+No further review round under the strict tier (L-19).
+
+### Questions with the owner before the read-back
+
+The review leaves three questions that only the owner can answer (its section, "Questions only the owner can answer"): what a bundle in a third language gets; how much of the question a row of the owner's words shows; whether the read-back itself says that any reply counts as the confirmation. The second and third change bytes that the acceptance tests pin if the owner chooses their option B, and the manifest's digest with them, so the control plane puts all three to the owner before it fills `base` and `branch` and makes the read-back, and not with the read-back as the leaf's decision 15 words it. An option B is drafted by a new drafting run, since the review gave the Traditional Chinese line of the third question only.
+
+### Token use before the dispatch, so far
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision01 (`D85-1`) | 90 | 27586655 | 175745 | no expectation is recorded for a drafting seat |
+| Drafting, revision02 (`D85-2`) | 53 | 8914760 | 84826 | no expectation is recorded for a drafting seat |
+| Rule-only review of revision02 (`RR85-1`) | 71 | 13814928 | 99096 | within both limits of `ticket-review` (110000 output, 23000000 processed) |
+
+For T18: this is the first rule-only review of wave 4 within its expectation. Its brief told the seat to do the mechanical checks by script first and to write each finding once; the ticket is also smaller than ticket 83's revisions (three test files against twelve).

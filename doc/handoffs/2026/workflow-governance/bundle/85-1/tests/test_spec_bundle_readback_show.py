@@ -29,6 +29,7 @@ from spec_bundle_readback_support import (
     SOURCE,
     Project,
     commit_all,
+    git,
     header_value,
     items,
     leaf_text,
@@ -86,7 +87,7 @@ def test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns(tmp_path:
         "| N1 |  |  | 這次不做第四件事。 |\n"
         "| N2 |  |  | 這次不發布新版本。 |\n"
         "\n"
-        "每一列只放一項：沒有哪一句是在回答別一列的原話。\n"
+        "每一列只放一項：列的位置不表示哪一句對應你的哪一句原話。\n"
         "\n"
         "## 每一列的出處\n"
         "\n"
@@ -130,7 +131,7 @@ def test_an_english_bundle_gets_its_read_back_in_english_words(tmp_path: Path) -
         "| N1 |  |  | The fourth thing is not done. |\n"
         "| N2 |  |  | No new version is published. |\n"
         "\n"
-        "Each row holds one entry: no sentence answers the words on another row.\n"
+        "Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words.\n"
         "\n"
         "## Where each row comes from\n"
         "\n"
@@ -181,7 +182,12 @@ def test_the_line_on_ownership_and_the_effort_check_of_an_english_bundle_are_in_
 
 @pytest.mark.parametrize(
     "language",
-    [pytest.param("ja", id="ja"), pytest.param("zh-Hant-TW", id="zh-Hant-TW"), pytest.param("en-GB", id="en-GB")],
+    [
+        pytest.param("ja", id="ja"),
+        pytest.param("zh-Hant-TW", id="zh-Hant-TW"),
+        pytest.param("en-GB", id="en-GB"),
+        pytest.param("zh-hant", id="zh-hant"),
+    ],
 )
 def test_a_bundle_in_another_language_gets_no_read_back(tmp_path: Path, language: str) -> None:
     project = make_project(tmp_path, language=language)
@@ -220,15 +226,21 @@ def test_a_quotation_is_shown_as_written_with_its_line_breaks_and_markup_charact
     [
         pytest.param("\t", "U+0009", id="tab"),
         pytest.param("\r", "U+000D", id="carriage-return"),
-        pytest.param("​", "U+200B", id="zero-width-space"),
+        pytest.param("\u200b", "U+200B", id="zero-width-space"),
     ],
 )
 def test_a_quotation_with_a_character_that_cannot_be_seen_is_refused(
     tmp_path: Path, character: str, code_point: str
 ) -> None:
     quote = f"1A{character}2A"
-    project = make_project(tmp_path, words=[owner_word("2026-12-16", "Owner decisions 2026-12-16", quote)])
-    assert refused(project, tmp_path / "read-back.md") == [f"UNSHOWABLE owner_words[0].quote: {code_point}"]
+    row = f"Owner decisions{character}2026-12-16"
+    cell = f"`PLANNED`; reopened from `INTEGRATED` at `{INTEGRATION}`; reason: the sample\u200bchanges"
+    project = make_project(tmp_path, state_cell=cell, words=[owner_word("2026-12-16", row, quote)])
+    assert refused(project, tmp_path / "read-back.md") == [
+        "UNSHOWABLE state: U+200B",
+        f"UNSHOWABLE owner_words[0].quote: {code_point}",
+        f"UNSHOWABLE owner_words[0].row: {code_point}",
+    ]
 
 
 def test_a_sentence_is_set_as_it_is_written(tmp_path: Path) -> None:
@@ -306,20 +318,32 @@ def test_a_state_row_that_says_neither_new_nor_reopened_refuses_the_read_back(
     assert refused(project, tmp_path / "read-back.md") == [f"OWNERSHIP_UNSAID {LEAF}: {detail}"]
 
 
-@pytest.mark.parametrize("case", ["absent", "not-utf8", "no-state-row"])
+@pytest.mark.parametrize("case", ["absent", "not-utf8", "no-state-row", "not-a-file"])
 def test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back(tmp_path: Path, case: str) -> None:
     project = make_project(tmp_path)
     leaf = project.repo / LEAF
-    if case == "absent":
+    if case == "not-a-file":
+        # A link (mode 120000) whose target text holds a state row: read as a blob it would pass.
+        target = tmp_path / "link-target.txt"
+        target.write_bytes(leaf_text(PLANNED).encode("utf-8"))
+        blob = git(project.repo, "hash-object", "-w", str(target))
+        git(project.repo, "rm", "-q", "--cached", LEAF)
         leaf.unlink()
-        detail = "absent at the base"
-    elif case == "not-utf8":
-        leaf.write_bytes(b"| \xe7\x8b | `PLANNED` |\n\xff\n")
-        detail = "not UTF-8 at the base"
+        git(project.repo, "update-index", "--add", "--cacheinfo", f"120000,{blob},{LEAF}")
+        git(project.repo, "commit", "-q", "-m", "the leaf becomes a link")
+        new_base = git(project.repo, "rev-parse", "HEAD")
+        detail = "not a file at the base"
     else:
-        leaf.write_bytes(leaf_text(PLANNED).replace("狀態", "State").encode("utf-8"))
-        detail = "no state row at the base"
-    new_base = commit_all(project.repo, "change the leaf")
+        if case == "absent":
+            leaf.unlink()
+            detail = "absent at the base"
+        elif case == "not-utf8":
+            leaf.write_bytes(b"| \xe7\x8b | `PLANNED` |\n\xff\n")
+            detail = "not UTF-8 at the base"
+        else:
+            leaf.write_bytes(leaf_text(PLANNED).replace("狀態", "State").encode("utf-8"))
+            detail = "no state row at the base"
+        new_base = commit_all(project.repo, "change the leaf")
     manifest = read_manifest(project.bundle)
     manifest["base"] = new_base
     write_manifest(project.bundle, manifest)
@@ -351,6 +375,8 @@ def test_a_bundle_that_the_lint_refuses_gives_no_read_back(tmp_path: Path) -> No
     manifest["base"] = "<AT_DISPATCH>"
     write_manifest(project.bundle, manifest)
     assert refused(project, tmp_path / "read-back.md") == ["LINT exit=1"]
+    project.manifest_path.unlink()
+    assert refused(project, tmp_path / "read-back.md") == ["LINT exit=3"]
 
 
 def test_a_bundle_of_schema_two_gives_no_read_back(tmp_path: Path) -> None:

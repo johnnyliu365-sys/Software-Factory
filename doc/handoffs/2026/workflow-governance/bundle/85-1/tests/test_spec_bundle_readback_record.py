@@ -99,6 +99,15 @@ def test_the_runner_reads_the_written_record_as_the_confirmation_of_the_bundle(t
         f"CONFIRMATION OK {project.digest()}",
         "EFFORT NOT_CHECKED",
     ]
+    confirmed = project.digest()
+    manifest = read_manifest(project.bundle)
+    manifest["not_built"] = ["這次不做第四件事，也不做第五件事。", "這次不發布新版本。"]
+    write_manifest(project.bundle, manifest)
+    changed = tmp_path / "out-changed"
+    again = runner("check", "--bundle", str(project.bundle), "--worktree", str(project.repo), "--out", str(changed))
+    assert again.code == 1, again.explain()
+    lines = (changed / "CHECK.txt").read_bytes().decode("utf-8").split("\n")
+    assert lines[3] == f"CONFIRMATION MISMATCH {confirmed} manifest={project.digest()}"
 
 
 def test_an_answer_with_line_breaks_and_shell_characters_is_recorded_byte_for_byte(tmp_path: Path) -> None:
@@ -253,8 +262,11 @@ def test_a_bundle_whose_read_back_is_refused_gets_no_record(tmp_path: Path) -> N
     read_back = tmp_path / "read-back.md"
     read_back.write_bytes(b"a read-back made by hand\n")
     answer = write_answer(tmp_path / "answer.txt", "1A")
-    result = readback(*record_args(project, read_back, answer))
-    assert refused(result.lines, result.code) == [f"OWNERSHIP_UNSAID {LEAF}: the state is INTEGRATED"]
+    result = readback(*record_args(project, read_back, answer, date="2026-13-01"))
+    assert refused(result.lines, result.code) == [
+        f"OWNERSHIP_UNSAID {LEAF}: the state is INTEGRATED",
+        "DATE_INVALID 2026-13-01",
+    ]
     assert not project.record_path.exists()
 
 
@@ -267,13 +279,47 @@ def test_an_english_bundle_gets_its_record_from_the_read_back_in_english_words(t
 
 def test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_refused(tmp_path: Path) -> None:
     project = make_project(tmp_path)
-    chinese = project.manifest_path.read_bytes()
-    manifest = read_manifest(project.bundle)
-    manifest["sentence_language"] = "en"
-    write_manifest(project.bundle, manifest)
+    made = show_ok(project, tmp_path / "made.md").decode("utf-8")
+    # The read-back of this very manifest with only the fixed words in English (reference section 3):
+    # the digest, the base, the tag and every entry are those of the manifest.
+    english = [
+        ("# 票 85 第 2 版的讀回\n", "# Read-back of ticket 85, revision 2\n"),
+        (f"- 票: {LEAF}，第 2 版\n", f"- ticket: {LEAF}, revision 2\n"),
+        (
+            "- 是新票還是舊票: 新票（基準提交裡票的狀態列寫 PLANNED，沒有重開註記）\n",
+            "- ownership: a new ticket (the 狀態 row at the base: PLANNED, no reopening)\n",
+        ),
+        ("- 規格包清單的指紋（sha256）: ", "- manifest sha256: "),
+        ("- 基準提交: ", "- base: "),
+        (
+            "- 席位: 角色 implementation-standard，模型 model-a，強度 high\n",
+            "- seat: profile implementation-standard, model model-a, effort high\n",
+        ),
+        (
+            "- 強度檢查: 沒有：沒有程式檢查席位實際用的強度\n",
+            "- effort check: none: no program checks the effort the seat runs on\n",
+        ),
+        ("- 句子的語言: ", "- sentence language: "),
+        (
+            "- 列數: 你的原話 2 列（W），會做的事 3 列（S），不做的事 2 列（N），各照規格包清單裡的順序\n",
+            "- rows: 2 of the owner's words (W), 3 of what will be built (S), 2 of what will not be built (N), "
+            "each list in the order of the manifest\n",
+        ),
+        (
+            "| # | 你的原話 | 會做的事 | 不做的事 |\n",
+            "| # | The owner's words | What will be built | What will not be built |\n",
+        ),
+        (
+            "每一列只放一項：列的位置不表示哪一句對應你的哪一句原話。\n",
+            "Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words.\n",
+        ),
+        ("## 每一列的出處\n", "## Where each row comes from\n"),
+    ]
+    for chinese, words in english:
+        assert made.count(chinese) == 1, chinese
+        made = made.replace(chinese, words)
     read_back = tmp_path / "read-back.md"
-    show_ok(project, read_back)
-    project.manifest_path.write_bytes(chinese)
+    read_back.write_bytes(made.encode("utf-8"))
     answer = write_answer(tmp_path / "answer.txt", "1A")
     result = readback(*record_args(project, read_back, answer))
     assert refused(result.lines, result.code) == [

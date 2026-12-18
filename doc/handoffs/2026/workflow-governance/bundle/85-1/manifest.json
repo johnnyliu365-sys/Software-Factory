@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
-    "revision": 2
+    "revision": 3
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -88,19 +88,19 @@
     },
     {
       "file": "tests/test_spec_bundle_readback_show.py",
-      "sha256": "8492b78dcf374753307a31f6f629284818a85f0a93c526fa5a6bc84dffc3316c",
+      "sha256": "4ce31148dae035bc63ea5a018dd81d013f744e79de3bebb9e2f078976888c9b8",
       "install_to": "tests/test_spec_bundle_readback_show.py"
     },
     {
       "file": "tests/test_spec_bundle_readback_record.py",
-      "sha256": "be9189438e33319efa8a26e002dad5ff7d0e8f653b3e739d5b12e2e22d422736",
+      "sha256": "4390586cbd3825fff7f9e5702d3c03cb6ece2e9ce187095288640f106548a69e",
       "install_to": "tests/test_spec_bundle_readback_record.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle-readback.md",
-      "sha256": "d6929d70249e8da9ca96243f4c880f3f0cd7384f86a62630fa7c007ce628a6c6",
+      "sha256": "97cffe364995f67db452c7e7728ea1f93771b22e378949f12e23bd28368d8afa",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md"
     }
   ],
@@ -508,23 +508,23 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_the_same_manifest_gives_the_same_bytes_on_a_console_that_is_not_utf8",
-      "text": "同一份規格包清單，不論用一般方式還是在不是 UTF-8 的主控台上執行，產生的讀回文件每個位元組都相同，換行沒有 Windows 式的歸位字元，螢幕上印的那一行也相同，而且只用 ASCII 字元。"
+      "text": "同一份規格包清單，不論在哪種文字編碼的命令視窗上執行，產生的讀回文件每個位元組都相同，沒有 Windows 式換行留下的多餘字元，視窗上印出的那一行也相同，而且只用英文字母、數字和一般符號。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_quotation_is_shown_as_written_with_its_line_breaks_and_markup_characters",
-      "text": "你的原話有換行、豎線、星號或方括號這類排版符號時，讀回表格的格子照原樣顯示：換行還是換行，符號不會被當成表格線或格式。"
+      "text": "你的原話有換行、豎線、星號或方括號這類排版符號時，讀回把換行寫成換行標記、在每個符號前加一個反斜線，所以在會排版的檢視器裡照原樣顯示，符號不會被當成表格線或格式。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_quotation_with_a_character_that_cannot_be_seen_is_refused[tab]",
-      "text": "你的原話裡有看不見的定位字元時，不產生讀回，並指出是哪一段原話的哪一個字元，因為你會確認到一段看不見的字。"
+      "text": "你的原話和它那一列的標題裡有按 Tab 鍵打出的那種看不見的空白、票的重開理由裡也有看不見的字元時，不產生讀回，並依序指出理由、原話和列標題裡的那一個字元。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_quotation_with_a_character_that_cannot_be_seen_is_refused[carriage-return]",
-      "text": "你的原話裡有看不見的歸位字元時，不產生讀回，並指出是哪一段原話的哪一個字元。"
+      "text": "你的原話和它那一列的標題裡有 Windows 式換行留下的看不見字元、票的重開理由裡也有看不見的字元時，不產生讀回，並依序指出理由、原話和列標題裡的那一個字元。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_quotation_with_a_character_that_cannot_be_seen_is_refused[zero-width-space]",
-      "text": "你的原話裡有零寬度空白這種看不見的字元時，不產生讀回，並指出是哪一段原話的哪一個字元。"
+      "text": "你的原話和它那一列的標題裡有零寬度空白這種看不見的字元、票的重開理由裡也有時，不產生讀回，並依序指出理由、原話和列標題裡的那一個字元。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_sentence_is_set_as_it_is_written",
@@ -568,7 +568,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back[not-utf8]",
-      "text": "票在基準提交裡不是 UTF-8 文字時，不產生讀回，並說明基準裡的這張票讀不出來。"
+      "text": "票在基準提交裡的文字編碼讀不出來時，不產生讀回，並說明基準裡的這張票讀不出來。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back[no-state-row]",
@@ -584,7 +584,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_bundle_that_the_lint_refuses_gives_no_read_back",
-      "text": "規格包清單的基準還沒填上、檢查工具不通過時，不產生讀回，只說明檢查工具沒有通過。"
+      "text": "規格包清單的基準還沒填上，或資料夾裡沒有清單，使檢查工具不通過時，不產生讀回，只說明檢查工具沒有通過。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_bundle_of_schema_two_gives_no_read_back",
@@ -628,7 +628,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_the_runner_reads_the_written_record_as_the_confirmation_of_the_bundle",
-      "text": "寫好的確認紀錄放在規格包旁邊，席位第一步的檢查認得它，判定這份規格包已經確認過。"
+      "text": "寫好的確認紀錄放在規格包旁邊，席位第一步的檢查認得它，判定這份規格包已經確認過；之後清單再改一個字，同一個檢查就判定紀錄對不上。"
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_an_answer_with_line_breaks_and_shell_characters_is_recorded_byte_for_byte",
@@ -652,7 +652,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_an_answer_file_that_would_change_the_quotation_is_refused[byte-order-mark]",
-      "text": "存放回覆的檔案開頭有位元組順序記號時，不寫確認紀錄並說明原因，因為引文會多出一個看不見的字。"
+      "text": "存放回覆的檔案開頭有一個看不見的編碼記號時，不寫確認紀錄並說明原因，因為引文會多出一個看不見的字。"
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_an_answer_file_that_would_change_the_quotation_is_refused[carriage-return]",
@@ -668,7 +668,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_an_answer_file_that_would_change_the_quotation_is_refused[not-utf8]",
-      "text": "存放回覆的檔案不是 UTF-8 文字時，不寫確認紀錄，並說明原因。"
+      "text": "存放回覆的檔案的文字編碼讀不出來時，不寫確認紀錄，並說明原因。"
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_a_date_that_is_not_a_day_of_the_form_yyyy_mm_dd_is_refused[no-such-day]",
@@ -716,7 +716,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_a_bundle_whose_read_back_is_refused_gets_no_record",
-      "text": "這份規格包因為票的狀態說不清楚而做不出讀回時，也不寫確認紀錄，並說明原因。"
+      "text": "這份規格包因為票的狀態說不清楚而做不出讀回時，也不寫確認紀錄，並說明原因，回覆日期這類其他的問題也一起列出。"
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_a_record_command_without_its_answer_is_a_usage_error",
@@ -756,11 +756,19 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_refused",
-      "text": "句子是繁體中文的規格包，給你看的讀回卻是英文固定文字時，不寫確認紀錄，並說明這份讀回不是現在這份清單的讀回。"
+      "text": "句子是繁體中文的規格包，給你看的讀回只把固定文字換成英文、其他每個字都一樣時，不寫確認紀錄，並說明這份讀回不是現在這份清單的讀回。"
     },
     {
       "case": "tests/test_spec_bundle_readback_record.py::test_a_bundle_in_another_language_gets_no_record",
       "text": "規格包的句子語言標成日文時，也不寫確認紀錄，並說明不支援這個語言。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_show.py::test_a_leaf_that_cannot_be_read_at_the_base_refuses_the_read_back[not-a-file]",
+      "text": "票在基準提交裡不是一般檔案、而是指向別處的連結時，不產生讀回，並說明基準裡的這張票不是檔案。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_show.py::test_a_bundle_in_another_language_gets_no_read_back[zh-hant]",
+      "text": "句子語言標成繁體中文、但大小寫寫得不一樣時，也不產生讀回，並說明不支援這個標記。"
     }
   ],
   "not_built": [
