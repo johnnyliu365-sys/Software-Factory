@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
     "revision": 4
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "984196da1dc4fa103ae5a5f288176443a52c6814",
+  "branch": "cp/wave3-85-readback",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
