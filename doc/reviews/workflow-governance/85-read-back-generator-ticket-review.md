@@ -39,6 +39,12 @@ In a scratch clone of `cp/wave3` with the leaf, the bundle and the rebuilt map c
 
 (1) Which ticket carries the change-record field of T22 (6)(a): order item 0c says it is built with T21 rule (0), and no later order item names its ticket. The seat found that it cannot stand in ticket 85 without a change of a published reference, a change of ticket 84's script and the settled-decision list that order item 0c gives to T16 (3); it is not drafted. (2) How a long read-back is given to the owner. (3) Whether the fixed words of the read-back are English, as drafted, or Traditional Chinese. None is decided by the control plane or by a seat. The control plane puts them to the owner before the rule-only review, because the third changes bytes that the acceptance tests pin, as it did for ticket 84's revision01 (`doc/reviews/workflow-governance/84-change-goes-to-the-owning-ticket-ticket-review.md`, second paragraph).
 
+### The owner's answers (2026-12-18)
+
+The owner answered the three questions in one line, "1A2A3B", and added a second line, "派工後上去git更新issues進度" (`REQ-20261120-044`, order item 0y, with the questions as asked and the control plane's reading). (1) The change-record field of T22 (6)(a) goes with the reopened ticket 84, and its part on settled decisions with the settled-decision list; ticket 85 does not carry it. (2) A long read-back is given as the whole generated file with a hand-written summary by groups, marked as not reviewed; the format gains no key. (3) The fixed words of the read-back follow `sentence_language`, Traditional Chinese and English first.
+
+Answer (3) changes the draft, so a new drafting run revises the leaf and bundle `85-1` before the rule-only review. Answers (1) and (2) change no behaviour of the generator; the revision cites them where revision01 says the points are open with the owner. The issues are updated after the dispatch.
+
 ### Token use before the dispatch, so far
 
 | Seat | Calls | Processed | Output | Against the expectation |
