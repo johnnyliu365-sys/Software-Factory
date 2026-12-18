@@ -3,7 +3,8 @@ answer (reference spec-bundle-readback.md, sections 5 and 6).
 
 The record names the sha256 of the manifest's bytes, quotes the answer byte for byte from a file, and is written
 only when a read-back of the same manifest was made, the source holds the row, and no record is there yet. The
-script judges no answer. The read-back script and the runner are called as command lines.
+read-back it makes again follows the same rule of language as `show`. The script judges no answer. The read-back
+script and the runner are called as command lines.
 """
 
 from __future__ import annotations
@@ -254,6 +255,40 @@ def test_a_bundle_whose_read_back_is_refused_gets_no_record(tmp_path: Path) -> N
     answer = write_answer(tmp_path / "answer.txt", "1A")
     result = readback(*record_args(project, read_back, answer))
     assert refused(result.lines, result.code) == [f"OWNERSHIP_UNSAID {LEAF}: the state is INTEGRATED"]
+    assert not project.record_path.exists()
+
+
+def test_an_english_bundle_gets_its_record_from_the_read_back_in_english_words(tmp_path: Path) -> None:
+    project = make_project(tmp_path, language="en")
+    record = recorded(project)
+    assert record["manifest_sha256"] == project.digest()
+    assert (tmp_path / "read-back.md").read_bytes().startswith(b"# Read-back of ticket 85, revision 2\n")
+
+
+def test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_refused(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    chinese = project.manifest_path.read_bytes()
+    manifest = read_manifest(project.bundle)
+    manifest["sentence_language"] = "en"
+    write_manifest(project.bundle, manifest)
+    read_back = tmp_path / "read-back.md"
+    show_ok(project, read_back)
+    project.manifest_path.write_bytes(chinese)
+    answer = write_answer(tmp_path / "answer.txt", "1A")
+    result = readback(*record_args(project, read_back, answer))
+    assert refused(result.lines, result.code) == [
+        f"READBACK_DIFFERS {read_back}: not the read-back of this manifest"
+    ]
+    assert not project.record_path.exists()
+
+
+def test_a_bundle_in_another_language_gets_no_record(tmp_path: Path) -> None:
+    project = make_project(tmp_path, language="ja")
+    read_back = tmp_path / "read-back.md"
+    read_back.write_bytes(b"a read-back made by hand\n")
+    answer = write_answer(tmp_path / "answer.txt", "1A")
+    result = readback(*record_args(project, read_back, answer))
+    assert refused(result.lines, result.code) == ["LANGUAGE_UNSUPPORTED ja"]
     assert not project.record_path.exists()
 
 

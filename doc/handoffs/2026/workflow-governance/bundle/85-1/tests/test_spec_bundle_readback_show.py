@@ -4,7 +4,8 @@ sections 1 to 4).
 The read-back sets the owner's words, the sentences and the list of what is not built in three columns, one entry
 per row, in the order of the manifest; it states the ticket, whether it reopens a ticket, the manifest's digest,
 the base, the seat and its effort check and the language; and it is the same bytes for the same manifest.
-The script is called as a command line.
+Its fixed words follow the manifest's sentence_language: Traditional Chinese for zh-Hant, English for en, and no
+read-back for any other tag. The script is called as a command line.
 """
 
 from __future__ import annotations
@@ -43,7 +44,10 @@ from spec_bundle_readback_support import (
     write_manifest,
 )
 
-NEW_TICKET = "a new ticket (the 狀態 row at the base: PLANNED, no reopening)"
+NEW_TICKET = "新票（基準提交裡票的狀態列寫 PLANNED，沒有重開註記）"
+NEW_TICKET_EN = "a new ticket (the 狀態 row at the base: PLANNED, no reopening)"
+OWNERSHIP = "是新票還是舊票"
+EFFORT_CHECK = "強度檢查"
 
 
 def refused(project: Project, out: Path) -> list[str]:
@@ -61,19 +65,18 @@ def test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns(tmp_path:
     result = readback(*project.show_args(out))
     assert result.code == 0, result.explain()
     expected = (
-        "# Read-back of ticket 85, revision 2\n"
+        "# 票 85 第 2 版的讀回\n"
         "\n"
-        f"- ticket: {LEAF}, revision 2\n"
-        f"- ownership: {NEW_TICKET}\n"
-        f"- manifest sha256: {project.digest()}\n"
-        f"- base: {project.base}\n"
-        "- seat: profile implementation-standard, model model-a, effort high\n"
-        "- effort check: none: no program checks the effort the seat runs on\n"
-        "- sentence language: zh-Hant\n"
-        "- rows: 2 of the owner's words (W), 3 of what will be built (S), 2 of what will not be built (N), "
-        "each list in the order of the manifest\n"
+        f"- 票: {LEAF}，第 2 版\n"
+        f"- {OWNERSHIP}: {NEW_TICKET}\n"
+        f"- 規格包清單的指紋（sha256）: {project.digest()}\n"
+        f"- 基準提交: {project.base}\n"
+        "- 席位: 角色 implementation-standard，模型 model-a，強度 high\n"
+        f"- {EFFORT_CHECK}: 沒有：沒有程式檢查席位實際用的強度\n"
+        "- 句子的語言: zh-Hant\n"
+        "- 列數: 你的原話 2 列（W），會做的事 3 列（S），不做的事 2 列（N），各照規格包清單裡的順序\n"
         "\n"
-        "| # | The owner's words | What will be built | What will not be built |\n"
+        "| # | 你的原話 | 會做的事 | 不做的事 |\n"
         "| --- | --- | --- | --- |\n"
         "| W1 | AAA |  |  |\n"
         "| W2 | 1A |  |  |\n"
@@ -82,6 +85,50 @@ def test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns(tmp_path:
         "| S3 |  | 第三個測試通過時，你會看到第三件事做好了。 |  |\n"
         "| N1 |  |  | 這次不做第四件事。 |\n"
         "| N2 |  |  | 這次不發布新版本。 |\n"
+        "\n"
+        "每一列只放一項：沒有哪一句是在回答別一列的原話。\n"
+        "\n"
+        "## 每一列的出處\n"
+        "\n"
+        "```text\n"
+        f'W1 2026-12-11 {SOURCE} Owner decisions 2026-12-11 ("AAA")\n'
+        f'W2 2026-12-16 {SOURCE} Owner decisions 2026-12-16 (the read-back of the sample, "1A")\n'
+        f"S1 {CASE_TWO}\n"
+        f"S2 {CASE_ONE}\n"
+        f"S3 {CASE_THREE}\n"
+        "```\n"
+    ).encode("utf-8")
+    assert out.read_bytes() == expected
+    assert result.lines == [f"READBACK WRITTEN sha256={sha256_bytes(expected)}"]
+
+
+def test_an_english_bundle_gets_its_read_back_in_english_words(tmp_path: Path) -> None:
+    project = make_project(tmp_path, language="en")
+    out = tmp_path / "read-back.md"
+    result = readback(*project.show_args(out))
+    assert result.code == 0, result.explain()
+    expected = (
+        "# Read-back of ticket 85, revision 2\n"
+        "\n"
+        f"- ticket: {LEAF}, revision 2\n"
+        f"- ownership: {NEW_TICKET_EN}\n"
+        f"- manifest sha256: {project.digest()}\n"
+        f"- base: {project.base}\n"
+        "- seat: profile implementation-standard, model model-a, effort high\n"
+        "- effort check: none: no program checks the effort the seat runs on\n"
+        "- sentence language: en\n"
+        "- rows: 2 of the owner's words (W), 3 of what will be built (S), 2 of what will not be built (N), "
+        "each list in the order of the manifest\n"
+        "\n"
+        "| # | The owner's words | What will be built | What will not be built |\n"
+        "| --- | --- | --- | --- |\n"
+        "| W1 | AAA |  |  |\n"
+        "| W2 | 1A |  |  |\n"
+        "| S1 |  | When the second test passes, you see that the second thing is done. |  |\n"
+        "| S2 |  | When the first test passes, you see that the first thing is done. |  |\n"
+        "| S3 |  | When the third test passes, you see that the third thing is done. |  |\n"
+        "| N1 |  |  | The fourth thing is not done. |\n"
+        "| N2 |  |  | No new version is published. |\n"
         "\n"
         "Each row holds one entry: no sentence answers the words on another row.\n"
         "\n"
@@ -97,6 +144,48 @@ def test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns(tmp_path:
     ).encode("utf-8")
     assert out.read_bytes() == expected
     assert result.lines == [f"READBACK WRITTEN sha256={sha256_bytes(expected)}"]
+
+
+@pytest.mark.parametrize(
+    ("cell", "ownership"),
+    [
+        pytest.param(
+            REOPENED,
+            f"reopens ticket 85, INTEGRATED at {INTEGRATION}; reason: {REASON}",
+            id="reopened",
+        ),
+        pytest.param(
+            f"`CONVERGENCE_REPLANNED`; reopened from `INTEGRATED` at `{INTEGRATION}`; reason: {REASON}",
+            f"reopens ticket 85, INTEGRATED at {INTEGRATION}; reason: {REASON}",
+            id="replanned-after-its-reopening",
+        ),
+        pytest.param(
+            "`CONVERGENCE_REPLANNED`（closure revision02 after the initial review）",
+            "replans ticket 85, which is not INTEGRATED (the 狀態 row at the base: CONVERGENCE\\_REPLANNED, no reopening)",
+            id="replanned-never-integrated",
+        ),
+    ],
+)
+def test_the_line_on_ownership_and_the_effort_check_of_an_english_bundle_are_in_english(
+    tmp_path: Path, cell: str, ownership: str
+) -> None:
+    project = make_project(tmp_path, state_cell=cell, effort_variable=EFFORT_VARIABLE, language="en")
+    out = tmp_path / "read-back.md"
+    result = readback(*project.show_args(out))
+    assert result.code == 0, result.explain()
+    assert header_value(out.read_bytes(), "ownership") == ownership
+    assert header_value(out.read_bytes(), "effort check") == (
+        "the seat's first step stops unless the variable T85\\_SEAT\\_EFFORT is high"
+    )
+
+
+@pytest.mark.parametrize(
+    "language",
+    [pytest.param("ja", id="ja"), pytest.param("zh-Hant-TW", id="zh-Hant-TW"), pytest.param("en-GB", id="en-GB")],
+)
+def test_a_bundle_in_another_language_gets_no_read_back(tmp_path: Path, language: str) -> None:
+    project = make_project(tmp_path, language=language)
+    assert refused(project, tmp_path / "read-back.md") == [f"LANGUAGE_UNSUPPORTED {language}"]
 
 
 def test_the_same_manifest_gives_the_same_bytes_on_a_console_that_is_not_utf8(tmp_path: Path) -> None:
@@ -161,7 +250,9 @@ def test_a_reopened_ticket_is_named_with_its_integration_commit_and_reason(tmp_p
     out = tmp_path / "read-back.md"
     result = readback(*project.show_args(out))
     assert result.code == 0, result.explain()
-    assert header_value(out.read_bytes(), "ownership") == f"reopens ticket 85, INTEGRATED at {INTEGRATION}; reason: {REASON}"
+    assert header_value(out.read_bytes(), OWNERSHIP) == (
+        f"重開票 85：它已在提交 {INTEGRATION} 整合（INTEGRATED）；重開的理由：{REASON}"
+    )
 
 
 def test_a_ticket_replanned_after_its_reopening_still_says_that_it_reopens(tmp_path: Path) -> None:
@@ -170,7 +261,9 @@ def test_a_ticket_replanned_after_its_reopening_still_says_that_it_reopens(tmp_p
     out = tmp_path / "read-back.md"
     result = readback(*project.show_args(out))
     assert result.code == 0, result.explain()
-    assert header_value(out.read_bytes(), "ownership") == f"reopens ticket 85, INTEGRATED at {INTEGRATION}; reason: {REASON}"
+    assert header_value(out.read_bytes(), OWNERSHIP) == (
+        f"重開票 85：它已在提交 {INTEGRATION} 整合（INTEGRATED）；重開的理由：{REASON}"
+    )
 
 
 def test_a_replanned_ticket_that_was_never_integrated_says_so(tmp_path: Path) -> None:
@@ -178,8 +271,8 @@ def test_a_replanned_ticket_that_was_never_integrated_says_so(tmp_path: Path) ->
     out = tmp_path / "read-back.md"
     result = readback(*project.show_args(out))
     assert result.code == 0, result.explain()
-    assert header_value(out.read_bytes(), "ownership") == (
-        "replans ticket 85, which is not INTEGRATED (the 狀態 row at the base: CONVERGENCE\\_REPLANNED, no reopening)"
+    assert header_value(out.read_bytes(), OWNERSHIP) == (
+        "重新規劃票 85：這張票還沒整合過（基準提交裡票的狀態列寫 CONVERGENCE\\_REPLANNED，沒有重開註記）"
     )
 
 
@@ -241,7 +334,7 @@ def test_the_state_row_is_read_at_the_base_and_not_in_the_work_tree(tmp_path: Pa
     out = tmp_path / "read-back.md"
     result = readback(*project.show_args(out))
     assert result.code == 0, result.explain()
-    assert header_value(out.read_bytes(), "ownership") == NEW_TICKET
+    assert header_value(out.read_bytes(), OWNERSHIP) == NEW_TICKET
 
 
 def test_the_effort_check_names_the_variable_of_the_seat_entry(tmp_path: Path) -> None:
@@ -249,9 +342,7 @@ def test_the_effort_check_names_the_variable_of_the_seat_entry(tmp_path: Path) -
     out = tmp_path / "read-back.md"
     result = readback(*project.show_args(out))
     assert result.code == 0, result.explain()
-    assert header_value(out.read_bytes(), "effort check") == (
-        "the seat's first step stops unless the variable T85\\_SEAT\\_EFFORT is high"
-    )
+    assert header_value(out.read_bytes(), EFFORT_CHECK) == "席位的第一步會看環境變數 T85\\_SEAT\\_EFFORT，不是 high 就停下"
 
 
 def test_a_bundle_that_the_lint_refuses_gives_no_read_back(tmp_path: Path) -> None:
@@ -327,7 +418,7 @@ def test_the_read_back_of_bundle_83_4_lists_every_entry_of_its_manifest_in_order
     lines = made.decode("utf-8").split("\n")
     for index, case in enumerate(cases, 1):
         assert f"S{index} {case}" in lines
-    assert header_value(made, "manifest sha256") == sha256_bytes((BUNDLE_83_4 / "manifest.json").read_bytes())
-    assert header_value(made, "ownership").startswith(
-        "reopens ticket 83, INTEGRATED at 9a8674e04cd79a06814ccbdca293c68027c3745a; reason: "
+    assert header_value(made, "規格包清單的指紋（sha256）") == sha256_bytes((BUNDLE_83_4 / "manifest.json").read_bytes())
+    assert header_value(made, OWNERSHIP).startswith(
+        "重開票 83：它已在提交 9a8674e04cd79a06814ccbdca293c68027c3745a 整合（INTEGRATED）；重開的理由："
     )

@@ -52,3 +52,45 @@ Answer (3) changes the draft, so a new drafting run revises the leaf and bundle 
 | Drafting, revision01 (`D85-1`) | 90 | 27586655 | 175745 | no expectation is recorded for a drafting seat |
 
 For T18: the two drafting seats before this one each processed about 40 million tokens; this brief asked the seat to plan its reading first.
+
+## Revision02: the draft revised for the owner's answers (2026-12-18)
+
+A second drafting run (`D85-2`, profile `ticket-review`, effort `high`, a new seat) revised the leaf and bundle `85-1` from a brief of the control plane (`.worktrees/85-draft2-out/D85-2_BRIEF.md`, not tracked). The control plane copied the six revised files in unchanged. The manifest's sha256 is now `b7f0ebb86cfe967cc07c79eb8a26ea44d5f0b9d9e915f7883e275f428ed424ac`, with `base` and `branch` still `<AT_DISPATCH>`; its `ticket.revision` is 2. The leaf's 狀態 stays `PLANNED`. No rule-only review read revision01; it reads revision02.
+
+Before the seat was started the control plane looked up the provider's current models (order item 0x; the same page, read on 2026-12-18): no newer model in the seat's tier, no change proposed. The context that seat `D85-1` carried at its last calls was above the mark of REQ-044 T19 lever (1) for a delta round, so the revision went to a new seat.
+
+### What changed
+
+- **The fixed words follow `sentence_language`** (answer "3B"). The reference holds them in two columns, `en` and `zh-Hant`: the title, the eight labels, the fixed parts of four values, the three lines on ownership, the four column headers, the closing sentence and the heading of the block of sources. Every copied value, the row ids, the layout and the lines of the block of sources stay as they are, and so do the state words and the reason of a reopening note, which the leaf wrote. The script translates nothing. Every line on standard output and standard error, the command and option names and the record's keys stay English and ASCII. `record` makes the read-back again by the same rule.
+- **The change-record field** (answer "1A") and **the long read-back** (answer "2A"): the leaf's two entries under "Not in this ticket" and the third and eighth entries of `not_built` now say what was decided, citing order item 0y. The script is not changed for either.
+- `owner_words` gains the quotation "1A2A3B" with its row; the control plane checked that each of the eleven rows occurs once as a first cell of the requirement file and holds its quotation.
+- Counts: cases and sentences 55 to 65, mutations 21 to 28 (M22 to M28), `not_built` 9 to 10. The ids of revision01 are kept. The text of the first sentence changed, because its case now pins the Traditional Chinese words.
+
+### What the brief said that is not in the owner's words
+
+- **A bundle in a third language gets no read-back.** The option the owner chose says "先支援繁體中文與英文" and does not say what a bundle in another language gets. The brief asked for a refusal that says so (`LANGUAGE_UNSUPPORTED <tag>`, exit 1) and no silent fall-back to English, and marked this as its own addition. The seat found no rule against it. The control plane shows it to the owner with the read-back; the seat's other option is a read-back in English words with a line that says so.
+- Which text counts as fixed words beyond what the question to the owner named (the labels and the closing sentence are in the control plane's reading of order item 0y; the heading of the sources and the fixed parts of values are the seat's choice); that standard output stays English and ASCII; that the owner's second line of 2026-12-18 is not part of what is built.
+
+### What the drafting seat chose where no rule decides
+
+- A tag is compared byte for byte: `zh-Hant-TW`, `en-GB` and `zh-hant` are other tags and are refused. The lint checks only a tag's form, and no list says which tags mean the same.
+- The Traditional Chinese wording, with the words the bundle's sentences already use; the label of the line on ownership is "是新票還是舊票", so that it also fits a replanned ticket. The mark after a label is the ASCII `: ` in both languages.
+- The language check comes after the schema check and before the leaf is read, and its line is printed alone.
+- A new not-built entry says that nothing a person wrote is translated.
+
+### The drafting seat's runs, as it reports them
+
+In a scratch clone of `cp/wave3` at `d52599c08dcc6a7088bedb43aa057ab5a2b86287` with the six files committed, and `base` and `branch` filled in a copy of the manifest: the lint without `--ticket` passes; with `--ticket` it prints one `STATE_DIGEST` line, because the 狀態 row gets its digest only at the dispatch, and passes with a probe copy of the leaf that carries the digest. The base runner's `red` collects 65 cases, all 65 fail with `AssertionError: the script does not exist`, and it prints `RED VALID`. With a throwaway prototype the two acceptance files gave `65 passed`. `mypy --strict --python-version 3.11` is clean on the three test files. `lookup` prints `LOOKUP PASS 3` (tickets 18, 65 and 66), and the gate from `d52599c0` prints `OWNERSHIP PASS`. These are the seat's statements; the rule-only review repeats what it needs.
+
+### What the control plane checked of the revision
+
+The six files hold no CR byte and end in a line break; the seat's scratch directory is empty and the checkout was clean at `d52599c0` when the seat returned. The control plane read the difference of the reference and the manifest's new entries. It did not run the acceptance tests or the red rule.
+
+### Token use before the dispatch, so far
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision01 (`D85-1`) | 90 | 27586655 | 175745 | no expectation is recorded for a drafting seat |
+| Drafting, revision02 (`D85-2`) | 53 | 8914760 | 84826 | no expectation is recorded for a drafting seat |
+
+For T18: the revision by a new seat with a narrow brief and the files copied to its output directory took about a third of the first drafting run.

@@ -192,6 +192,19 @@ def default_not_built() -> list[str]:
     return ["這次不做第四件事。", "這次不發布新版本。"]
 
 
+def english_sentences() -> list[dict[str, object]]:
+    """The sentences of a bundle whose sentence_language is en, in the same order as the default ones."""
+    return [
+        {"case": CASE_TWO, "text": "When the second test passes, you see that the second thing is done."},
+        {"case": CASE_ONE, "text": "When the first test passes, you see that the first thing is done."},
+        {"case": CASE_THREE, "text": "When the third test passes, you see that the third thing is done."},
+    ]
+
+
+def english_not_built() -> list[str]:
+    return ["The fourth thing is not done.", "No new version is published."]
+
+
 @dataclass(frozen=True)
 class Project:
     tmp: Path
@@ -233,6 +246,7 @@ def manifest_for(
     not_built: list[str] | None = None,
     effort_variable: str | None = None,
     revision: int = 2,
+    language: str = "zh-Hant",
 ) -> dict[str, object]:
     """A schema 3 manifest that the lint passes: one acceptance test file, no data, no edit and no cell."""
     return {
@@ -255,7 +269,7 @@ def manifest_for(
         "mutations": [],
         "sentences": list(sentences if sentences is not None else default_sentences()),
         "not_built": list(not_built if not_built is not None else default_not_built()),
-        "sentence_language": "zh-Hant",
+        "sentence_language": language,
     }
 
 
@@ -267,8 +281,12 @@ def make_project(
     sentences: list[dict[str, object]] | None = None,
     not_built: list[str] | None = None,
     effort_variable: str | None = None,
+    language: str = "zh-Hant",
 ) -> Project:
-    """A repository at its base commit (the leaf and the requirement file), and a schema 3 bundle beside it."""
+    """A repository at its base commit (the leaf and the requirement file), and a schema 3 bundle beside it.
+
+    With `language` "en" and no sentences or entries given, the bundle's texts are the English ones.
+    """
     repo = tmp_path / "repo"
     repo.mkdir()
     git(repo, "init", "-q")
@@ -281,9 +299,19 @@ def make_project(
     bundle = tmp_path / "bundle"
     (bundle / "tests").mkdir(parents=True)
     (bundle / TEST_FILE).write_bytes(FEATURE_TEST)
+    if language == "en":
+        sentences = sentences if sentences is not None else english_sentences()
+        not_built = not_built if not_built is not None else english_not_built()
     write_manifest(
         bundle,
-        manifest_for(base, words=words, sentences=sentences, not_built=not_built, effort_variable=effort_variable),
+        manifest_for(
+            base,
+            words=words,
+            sentences=sentences,
+            not_built=not_built,
+            effort_variable=effort_variable,
+            language=language,
+        ),
     )
     return Project(tmp_path, repo, bundle, base)
 
