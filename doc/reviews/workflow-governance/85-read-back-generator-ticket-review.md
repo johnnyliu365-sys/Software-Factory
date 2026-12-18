@@ -535,3 +535,38 @@ For T18: this is the first rule-only review of wave 4 within its expectation. It
 The control plane put the three questions to the owner in Chinese, each with its options, a recommendation and the effects; the wording is in `REQ-20261120-044`, the row of 2026-12-18 on this review. The owner answered "1A2A3B" (order item 0z): a bundle in a third language gets no read-back, as drafted, and this is now the owner's decision and no longer the brief's; a row of the owner's words shows the quotation alone, as drafted; the read-back ends with one more line that says any reply is recorded word for word as the confirmation.
 
 The third answer changes the bytes of every read-back, so a new drafting run revises the reference, the two acceptance files, the sentences and the manifest to revision04. The review worded the line in Traditional Chinese only; the drafting seat words the English one. No further review round under the strict tier (L-19): the code review judges revision04's change.
+
+## Revision04: the draft revised for the owner's answers to the review (2026-12-18)
+
+A third drafting run (`D85-3`, profile `ticket-review`, effort `high`, a new seat) revised the leaf and bundle `85-1` from a brief of the control plane (`.worktrees/85-draft3-out/D85-3_BRIEF.md`, not tracked). The control plane copied the five changed files in unchanged; the test helper did not change. The manifest's sha256 with `<AT_DISPATCH>` still in is `1478d211feecd7dd191cc4438e6e8ea8c09ac9979b0302dc6f3c71d0a2b17561`; its `ticket.revision` is 4. The leaf's 狀態 stays `PLANNED`. Before the seat was started the control plane looked up the provider's current models (order item 0x, 2026-12-18): no newer model in the seat's tier, no change proposed.
+
+### What changed
+
+- **The line on replies** (answer "3B"). A read-back ends, after the block of sources and an empty line, with one more line. For a Traditional Chinese bundle it is the owner's chosen words, unchanged: "你對這份讀回的任何回覆，都會一字不改地記成你的確認。" The reference holds it as a row of the fixed words and says how it stands with the answer files that `record` refuses: a refused file is not a recorded answer, and none of the owner's words is changed. Both golden cases pin it; a new case of `record` refuses a read-back that lacks only this line.
+- **A bundle in a third language** (answer "1A") and **what a row of the owner's words shows** (answer "2A"): no behaviour changes; the leaf says what was decided and cites order item 0z.
+- `owner_words` gains the quotation "1A2A3B" of the row of order item 0z; the control plane checked that each of the twelve rows occurs once as a first cell of the requirement file and holds its quotation, and that the manifest's four digests are those of the files.
+- Counts: cases and sentences 67 to 68; mutations 28 to 31 (M29 to M31); `not_built` stays 10. The first and the fifty-sixth sentence are reworded, because their cases now pin the new line; every id is kept.
+
+### What the drafting seat chose where no rule decides
+
+- **The English line**: "Any reply you give to this read-back will be recorded word for word as your confirmation." The question to the owner worded the Traditional Chinese line only. The seat wrote "you", as the Chinese line says 你, where the other English fixed words say "the owner". No bundle of this repository is in English; the code review judges the wording.
+- An empty line before the line, so that a viewer shows it as a paragraph of its own; the row name "line on replies"; a new case of `record` in place of relying on the existing ones; the entry on what a row shows under "Not in this ticket".
+
+### Points the drafting seat leaves
+
+Decision 17 (2) of the leaf still says that the rule-only review judges the Traditional Chinese wording. It did, for revision02; the English line of revision04 is judged by the code review. The control plane leaves the sentence as it is and names the point in the dispatch.
+
+### The drafting seat's runs, as it reports them
+
+In a scratch clone of `cp/wave3` at `a76c9a4e3d84da8d86a725f60e2153ca00079a87` with the files committed, and `base` and `branch` filled in a copy of the manifest: the lint passes without `--ticket`; the base runner's `red` collects 68 cases, all 68 fail with `AssertionError: the script does not exist`, and it prints `RED VALID`; with a throwaway prototype both acceptance files gave `68 passed`, and the new case failed under the change of M31; `mypy --strict --python-version 3.11` is clean on the three test files; `lookup` prints `LOOKUP PASS 3`. These are the seat's statements. No rule-only review follows (L-19); the control plane runs the lint and RED0 on the frozen bundle before the dispatch, and the code review judges the change.
+
+### Token use before the dispatch, so far
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision01 (`D85-1`) | 90 | 27586655 | 175745 | no expectation is recorded for a drafting seat |
+| Drafting, revision02 (`D85-2`) | 53 | 8914760 | 84826 | no expectation is recorded for a drafting seat |
+| Rule-only review of revision02 (`RR85-1`) | 71 | 13814928 | 99096 | within both limits of `ticket-review` (110000 output, 23000000 processed) |
+| Drafting, revision04 (`D85-3`) | 41 | 5641826 | 52087 | no expectation is recorded for a drafting seat |
+
+For T18: 55958169 processed and 411754 output tokens before the dispatch, over four seats. Two of the three owner questions that changed pinned bytes were found after a draft was written (the language of the fixed words, the line on replies); each cost one more drafting run.

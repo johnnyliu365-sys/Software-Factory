@@ -314,6 +314,10 @@ def test_a_read_back_in_english_words_for_a_bundle_in_traditional_chinese_is_ref
             "Each row holds one entry: the place of a row does not pair a sentence with any of the owner's words.\n",
         ),
         ("## 每一列的出處\n", "## Where each row comes from\n"),
+        (
+            "你對這份讀回的任何回覆，都會一字不改地記成你的確認。\n",
+            "Any reply you give to this read-back will be recorded word for word as your confirmation.\n",
+        ),
     ]
     for chinese, words in english:
         assert made.count(chinese) == 1, chinese
@@ -347,4 +351,20 @@ def test_a_record_command_without_its_answer_is_a_usage_error(tmp_path: Path) ->
     result = readback(*args[:at], *args[at + 2 :])
     assert result.code == 3, result.explain()
     assert result.raw == b""
+    assert not project.record_path.exists()
+
+
+def test_a_read_back_without_its_line_on_replies_is_refused(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    made = show_ok(project, tmp_path / "made.md")
+    # The read-back of this very manifest without its last line and the empty line before it (reference section 3).
+    line = "\n你對這份讀回的任何回覆，都會一字不改地記成你的確認。\n".encode("utf-8")
+    assert made.endswith(b"```\n" + line)
+    read_back = tmp_path / "read-back.md"
+    read_back.write_bytes(made[: -len(line)])
+    answer = write_answer(tmp_path / "answer.txt", "1A")
+    result = readback(*record_args(project, read_back, answer))
+    assert refused(result.lines, result.code) == [
+        f"READBACK_DIFFERS {read_back}: not the read-back of this manifest"
+    ]
     assert not project.record_path.exists()

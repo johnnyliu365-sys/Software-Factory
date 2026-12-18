@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
-    "revision": 3
+    "revision": 4
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -78,6 +78,12 @@
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
       "row": "Owner decisions 2026-12-18 (ticket 85 before its rule-only review, \"1A2A3B\"; the issues are updated after the dispatch)",
       "quote": "1A2A3B"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-18 (the three questions of ticket 85's rule-only review, \"1A2A3B\")",
+      "quote": "1A2A3B"
     }
   ],
   "tests": [
@@ -88,19 +94,19 @@
     },
     {
       "file": "tests/test_spec_bundle_readback_show.py",
-      "sha256": "4ce31148dae035bc63ea5a018dd81d013f744e79de3bebb9e2f078976888c9b8",
+      "sha256": "52b80e3e05490c6d76599797afe930e8a00496991977b3267804f2d1b69989d2",
       "install_to": "tests/test_spec_bundle_readback_show.py"
     },
     {
       "file": "tests/test_spec_bundle_readback_record.py",
-      "sha256": "4390586cbd3825fff7f9e5702d3c03cb6ece2e9ce187095288640f106548a69e",
+      "sha256": "f037b853623a4b4150b0848eee03cadaf71ae57a67e8935124bc0afb2fe3b23c",
       "install_to": "tests/test_spec_bundle_readback_record.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle-readback.md",
-      "sha256": "97cffe364995f67db452c7e7728ea1f93771b22e378949f12e23bd28368d8afa",
+      "sha256": "1bb6c4ed0f34ffd15493579970d25dfd4972a75a23833df5c11e7c5df60739e2",
       "install_to": "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md"
     }
   ],
@@ -499,12 +505,30 @@
       "test_file": "tests/test_spec_bundle_readback_record.py",
       "test": "test_a_bundle_in_another_language_gets_no_record",
       "change": "record makes the read-back of a bundle in another language in English words in place of refusing it."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_spec_bundle_readback_show.py",
+      "test": "test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns",
+      "change": "show leaves out the line on replies at the end of the read-back."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_spec_bundle_readback_show.py",
+      "test": "test_an_english_bundle_gets_its_read_back_in_english_words",
+      "change": "show leaves out the line on replies when sentence_language is en."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_spec_bundle_readback_record.py",
+      "test": "test_a_read_back_without_its_line_on_replies_is_refused",
+      "change": "record makes the read-back again without the line on replies."
     }
   ],
   "sentences": [
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns",
-      "text": "句子是繁體中文的規格包，讀回文件的標題、標籤、欄名和結尾那句也是繁體中文；你的原話、會做的事和不做的事排成三欄，每一列只放一項，各照規格包清單裡的順序；開頭列出票號、版次、這是新票、清單指紋、基準、席位、強度檢查和句子的語言，最後附上每一列的出處。"
+      "text": "句子是繁體中文的規格包，讀回文件的標題、標籤、欄名和表格下面那句也是繁體中文；你的原話、會做的事和不做的事排成三欄，每一列只放一項，各照規格包清單裡的順序；開頭列出票號、版次、這是新票、清單指紋、基準、席位、強度檢查和句子的語言，後面附上每一列的出處，最後一行寫著「你對這份讀回的任何回覆，都會一字不改地記成你的確認。」"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_the_same_manifest_gives_the_same_bytes_on_a_console_that_is_not_utf8",
@@ -724,7 +748,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_an_english_bundle_gets_its_read_back_in_english_words",
-      "text": "句子是英文的規格包，讀回文件的標題、標籤、欄名、這是新票那一行、結尾那句和出處的標題都用英文，整份文件每個位元組都和預定的一樣。"
+      "text": "句子是英文的規格包，讀回文件的標題、標籤、欄名、這是新票那一行、表格下面那句、出處的標題和說明回覆會怎麼記錄的最後一行都用英文，整份文件每個位元組都和預定的一樣。"
     },
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_the_line_on_ownership_and_the_effort_check_of_an_english_bundle_are_in_english[reopened]",
@@ -769,6 +793,10 @@
     {
       "case": "tests/test_spec_bundle_readback_show.py::test_a_bundle_in_another_language_gets_no_read_back[zh-hant]",
       "text": "句子語言標成繁體中文、但大小寫寫得不一樣時，也不產生讀回，並說明不支援這個標記。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_record.py::test_a_read_back_without_its_line_on_replies_is_refused",
+      "text": "給你看的讀回少了最後說明回覆會怎麼記錄的那一行、其他每個字都一樣時，不寫確認紀錄，並說明這份讀回不是現在這份清單的讀回。"
     }
   ],
   "not_built": [

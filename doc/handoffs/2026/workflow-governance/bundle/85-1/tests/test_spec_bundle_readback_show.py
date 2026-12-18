@@ -98,6 +98,8 @@ def test_the_read_back_sets_each_entry_in_its_own_row_of_three_columns(tmp_path:
         f"S2 {CASE_ONE}\n"
         f"S3 {CASE_THREE}\n"
         "```\n"
+        "\n"
+        "你對這份讀回的任何回覆，都會一字不改地記成你的確認。\n"
     ).encode("utf-8")
     assert out.read_bytes() == expected
     assert result.lines == [f"READBACK WRITTEN sha256={sha256_bytes(expected)}"]
@@ -142,6 +144,8 @@ def test_an_english_bundle_gets_its_read_back_in_english_words(tmp_path: Path) -
         f"S2 {CASE_ONE}\n"
         f"S3 {CASE_THREE}\n"
         "```\n"
+        "\n"
+        "Any reply you give to this read-back will be recorded word for word as your confirmation.\n"
     ).encode("utf-8")
     assert out.read_bytes() == expected
     assert result.lines == [f"READBACK WRITTEN sha256={sha256_bytes(expected)}"]
