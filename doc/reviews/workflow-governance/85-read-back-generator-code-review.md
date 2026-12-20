@@ -148,3 +148,178 @@ The verdict is recorded as returned. No finding is a `TICKET_DEFECT`: the refere
 **Correction handoff.** The implementing seat of the correction is a new `implementation-standard` seat, run id `JAS85-2`, in the same worktree `.worktrees/85-generator` on the same branch, starting from the candidate `ec4b41a18d06f1b3d2a96a2c42c0d7b66d0dfe13`. A new seat and not the first one resumed: the first seat's context at its last call stood above the mark of REQ-044 T19 lever (1) for a round that runs the groups, the 31 mutations and CI again. The dispatch `doc/handoffs/2026/workflow-governance/dispatch/JAS-85-1.yaml`, bundle `85-1` and its confirmation record still bind it, with one sentence of the dispatch's `contracts` read for this round as follows: after the correction commit every step is run again except `check`, `install` and `red`, which are of the base, and F0, whose capture is of the base and stands. The first round's out directory is kept as returned in `.worktrees/85-generator-out-round1/`. The seat changes the script and its own unit-test file and nothing else; a mutation patch is written again only where it no longer applies or is no longer the change its sentence names. The brief is `.worktrees/85-generator-out/JAS85-2_BRIEF.md`, not tracked.
 
 **The next review** is the correction review of closure revision04, by a new `ticket-review` seat: the one correction review that `CodeReview.md` §5 allows for this closure revision.
+
+## The correction, as returned (control plane, 2026-12-20)
+
+The correction seat (`seat:implementation-standard/JAS85-2`, a new agent, model `claude-sonnet-5-5`, effort `high`) returned `COMPLETED` with one additive commit, `9e7e8b45cbf768defcad8df7cdd78bd56393c54f`, on `cp/wave3-85-readback`, pushed as a fast-forward. It did not run `check`, `install`, `red` or the base full suite again, as the handoff said; those captures are the first round's.
+
+Before the correction review was requested the control plane checked, by its own commands:
+
+| Check | Result |
+| --- | --- |
+| The commit | one commit on `ec4b41a1`, which is its only parent; author and committer `Johnny Liu <johnny.liu365@gmail.com>`; last line `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`; the remote branch at the same commit |
+| `git diff --stat ec4b41a1 9e7e8b45` | the script (182 insertions and 67 deletions with the unit file) and `tests/test_spec_bundle_readback_unit.py` only; the control plane read the whole diff |
+| The read-back of bundle `85-1` | `R1.txt` prints sha256 `45f0bb0263cb3cbf85cf34c39b0bc1ff361ff042acb965a729d8ac9f52c19105`; `R2.txt` without its last line `exit=0` has that sha256, which is the read-back the owner confirmed |
+| The 31 patches | 24 are byte-equal to the first round's files; seven were written again (M06, M07, M11, M13, M24, M27, M28) and the control plane read each whole: each is the change its sentence names, in the new names. All 31 apply to the candidate in a disposable clone and leave a script that parses |
+| The 31 captures | each names the sha256 of its patch file as it stands, ends in `MUTATION RED`, has the manifest's case among its `FAILED` lines, and holds no syntax, import or collection error |
+| F1 | `1 failed, 3650 passed, 8 skipped`; the failure is F0's single one, a known failure of this host |
+| C1: CI run 50611080665 on the candidate | both jobs `success` |
+| P9 on the receipt as returned | `receipt defects: 0` |
+| E1 after the two `USAGE` cells were appended | `cells=47 defects=0` |
+| `usage_report.py` | `seat:implementation-standard/JAS85-1` and `seat:implementation-standard/JAS85-2` both `WITHIN` |
+| The provider's models (order item 0x) | looked up on 2026-12-20 before the review seat was started: no newer model in the seat's tier, no change proposed |
+
+The review request labelled the review before it was sent: correction review of closure revision04, the second and last review of this closure revision. It was a new agent with the `ticket-review` profile (run id `R85-2`), in a new worktree `.worktrees/85-review2` at the candidate. The section below is that seat's `SECTION.md` (`.worktrees/85-review2-out/`, not tracked), copied unchanged except for one added row in its token table.
+
+## Code review of closure revision04 (correction review), independent `ticket-review` seat
+
+- **Run id:** `R85-2`. **Profile:** `ticket-review`. **Effort:** high. Model `claude-opus-5-5`.
+- **Ticket:** `modules/tickets/workflow-governance/85-read-back-generator.md`, revision04, a new ticket; process tier strict. Label: correction review of closure revision04 (CodeReview §5, round 2, the last one this closure revision allows).
+- **Candidate:** `9e7e8b45cbf768defcad8df7cdd78bd56393c54f` on `origin/cp/wave3-85-readback`, one additive commit on the first candidate.
+- **First candidate:** `ec4b41a18d06f1b3d2a96a2c42c0d7b66d0dfe13` (initial review R85-1: `CHANGES_REQUESTED`).
+- **Base:** `984196da1dc4fa103ae5a5f288176443a52c6814`.
+- **Worktree:** `.worktrees/85-review2`, detached at the candidate; clean before and after my runs.
+- **Captures:** `.worktrees/85-review2-out/R85-2_*`. Each check is a script beside its capture: `R85-2_a1.py`, `R85-2_a2.py`, `R85-2_rb.py`, `R85-2_a6.py`, `R85-2_a11.py`, `R85-2_attack.py` with its driver `R85-2_drive.py`. Shell runs are recorded in the captures they wrote (`R85-2_A2b.txt`, `R85-2_A4.txt`, `R85-2_A5.txt`, `R85-2_A7.txt`, `R85-2_A8.txt`, `R85-2_A13.txt`, `R85-2_MH_M13.txt`, `R85-2_MH_M28.txt`).
+
+### Verdict
+
+`APPROVED`. The four implementation defects of the initial review are closed. I checked each one by running the candidate, not by reading alone. Every Part A check passes. The candidate's read-back of bundle `85-1` and its record are byte-equal to the ones the owner confirmed. The delta changes no refusal line, no exit and no byte of a read-back or a record on the paths I compared with the first candidate. Two new findings are `OUT_OF_SCOPE_HARDENING`, low, and do not block (§4 item 5, §5 rule B):
+- S85-07: a fault reason with a line separator other than LF is split on standard error.
+- S85-08: the reference does not yet say that the leaf is split on LF only.
+
+### The four findings of the initial review
+
+| id | closed | by what I ran |
+| --- | --- | --- |
+| S85-01 | closed | Run in `R85-2_attack.py` -> `R85-2_ATTACK.txt`. A reason `a<sep>b` with U+2028, U+2029, U+0085, U+000B, U+000C, U+001C, U+001D or U+001E gives `UNSHOWABLE state: U+<hex>`, `READBACK REFUSED (1)`, exit 1, empty stderr and no file. The first candidate wrote a read-back with the reason `a` in each case. CRLF leaves (`PLANNED`, reopened, `CONVERGENCE_REPLANNED`) give the same read-back as the first candidate. The table and the ownership line equal those of the LF leaf. A separator in a later row, in a paragraph after the state row, in a paragraph before it or in a row before it (U+2028, U+000B, U+001C; `PLANNED` and reopened) gives the same ownership line as the leaf without it. Unit cases: `R85-2_A4.txt`. |
+| S85-02 | closed | Run in `R85-2_attack.py`: 7 cases on 4 consoles (`-I -X utf8`, cp950, `PYTHONIOENCODING=ascii`, `PYTHONIOENCODING=utf-8`). The cases are an unknown command `票`, an extra argument `票`, a missing option, a real fault (a read-only `--out` named `票.md` and one named `a<U+2028>b.md`), a patched `Fault` with a non-ASCII message, and a patched `RuntimeError` with a non-ASCII message. In all 28 runs, stderr is ASCII, stdout is empty and the exits are 3, 3, 3, 2, 2, 2, 2. Both usage lines stand whole in every usage error. The first candidate wrote cp950 or UTF-8 bytes in 17 of the 28. |
+| S85-03 | closed | Run in `R85-2_attack.py`. A base that is an annotated tag's id gives `tool fault: the base <id> is a tag, not a commit`. A tree's id, a blob's id and a 40-hex id that is not in the repository also give a tool fault. Each is exit 2, with empty stdout and no file. The first candidate wrote a read-back for the tag. A commit base gives the same read-back bytes as the first candidate. |
+| S85-04 | closed | Read and run. `Ownership.kind` is `Kind` and `Ownership.state` is `TicketState` (both `Enum`). `STATES` and the string kinds are gone. `parse_command` returns the frozen dataclass `ShowArgs` or `RecordArgs`. The flag-keyed `dict` lives only in `collect_options` and the two locals of `parse_command`. `command_show` and `command_record` take their own type. T1 and T2 (`mypy --strict`) are clean. The script and the unit file have no `Any`, `cast` or `type: ignore`. I found no other P0 gap in the lines the delta touched. |
+
+### What I checked and found correct
+
+- **1, delta and commit** (`R85-2_a1.py` -> `R85-2_A1.txt`).
+  - `ec4b41a1..9e7e8b45`: two `M` lines, the script and `tests/test_spec_bundle_readback_unit.py`. `984196da..9e7e8b45`: the six `A` lines of the first round.
+  - Author and committer `Johnny Liu`, with the dispatch's address. One parent, the first candidate. One commit since the first candidate, which is its ancestor (`merge-base --is-ancestor` exit 0), so there was no reset, amend or force.
+  - The last line is `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`, the dispatch's model.
+  - No changed file has a CR byte.
+  - The three test files and the reference equal the bundle (`git show origin/cp/wave3:`), the manifest's sha256, the candidate blob and the worktree file. The manifest re-hashes to `758c6fb6…a8f4d` and the record to `d9ed539b…a48d`.
+- **2, cells rerun** (`R85-2_a2.py` -> `R85-2_A2.txt`, `R85-2_{P1,U1,T1,T2,D1,L1,R1,R2,V1}.txt`). All exit 0, run one at a time.
+  - P1 `340 passed, 597 subtests passed`. U1 `16 passed`. T1 and T2 `Success: no issues found`. D1 the six lines. L1 `LINT PASS`. R1 `READBACK WRITTEN sha256=45f0bb02…9c105`.
+  - F0 and F1, read from their captures: one failure each, the same case (`test_acr2_linux_requires_an_actual_linux_kernel_and_backend`). `1 failed, 3566 passed, 8 skipped` and `1 failed, 3650 passed, 8 skipped`.
+  - `--collect-only` (`R85-2_A2b.txt`): 3575 at the base and 3659 at the candidate. The 84 new cases are 39 in the show file, 29 in the record file and 16 in the unit file. 3650 = 3566 + 68 + 16.
+- **3, RB** (`R85-2_rb.py` -> `R85-2_RB.txt`).
+  - My R1 output equals `READBACK-85-1.md` (sha256 `45f0bb02…`). My R2 is those bytes followed by `exit=0`, as is the seat's R2.
+  - The clone of `5bbb7ada` merged with the candidate had a copy of `85-1` with no record beside it. There, `show` wrote the same bytes, and `record` with that read-back gave `RECORD WRITTEN sha256=758c6fb6…`. Its inputs were an answer file of the committed quotation (`解決後有進度才更新`) and the committed date, source and row. The file equals `85-1.confirmation.json` byte for byte (`d9ed539b…`).
+- **4, new unit cases on the first candidate** (`R85-2_A4.txt`: a clone at `ec4b41a1` with the candidate's unit file). Result: `11 failed, 5 passed`. The five old cases pass. Each new case fails for its finding:
+  - The eight separator cases fail on `assert 0 == 1`: `READBACK WRITTEN`, a read-back written where a refusal is required.
+  - The two ASCII cases fail on `stderr.isascii()`: stderr holds `'票'` as UTF-8.
+  - The tag case fails on `assert 0 == 2`: `READBACK WRITTEN` for the tag's id.
+  - At the candidate all 16 pass (U1).
+- **5, CI** (`R85-2_A5.txt`, `R85-2_ci.json`). Run 50611080665: head `9e7e8b45…`, conclusion `success`, and both jobs `success`. Each log prints `OWNERSHIP PASS` once. Neither log has a line of `UNREGISTERED_FAILURE`, `REGISTERED_NOW_PASSING` or `REGISTERED_NOT_FAILING`.
+  - The Linux log runs pytest with `-q` and names no passing file. It reports `4 failed, 3592 passed, 65 skipped`, against `4 failed, 3581 passed, 65 skipped` in the first candidate's run 50601272763: 11 more passed, with the same failures and skips. So the 11 new unit cases ran and passed on Linux.
+  - This agrees with `C1.txt`.
+- **6, P9, E1, USAGE** (`R85-2_a6.py` -> `R85-2_A6.txt`).
+  - P9 on `RETURN.as-returned.md`: `receipt defects: 0`, exit 0. On `RETURN.md` it gives 14 defects, all in the two `USAGE` cells, which is decided.
+  - E1 with `--candidate 9e7e8b45…` gives `cells=47 defects=0`, exit 0, on both copies.
+  - Each of the 47 raw blocks equals its capture file byte for byte. The captures carry the escapes of spec-bundle.md 5.1.
+  - `RETURN.md` is the as-returned bytes followed by exactly two `USAGE` sections, one per seat. `RETURN.as-returned.md` equals `RETURN.as-returned-JAS85-2.md`. The two receipts and the statement have no CR byte.
+  - `usage_report.py` printed `WITHIN` for both seats (table below).
+- **7, mergeability** (`R85-2_A7.txt`, a clone at the brief's origin tip `5bbb7ada`).
+  - `merge --no-ff --no-commit` of the candidate: no conflict, six added paths.
+  - `ticket_ownership.py map --repo . --check` printed `MAP OK 280`, exit 0.
+  - I committed the merge as `27120357…`. `gate --base 5bbb7ada… --candidate 27120357…` printed one line, `OWNERSHIP PASS`, exit 0. The lint with `--ticket` printed `LINT PASS`.
+  - V1 at the candidate printed `verified e08e82d3373547a5448040638fb22b1810dc9cf3` (`R85-2_V1.txt`).
+  - `origin/cp/wave3` has moved to `e3fc4475` since the brief. That commit changes only the control-plane work log, and `git merge-tree` of it with the candidate is clean.
+- **8, residue** (`R85-2_A8.txt`). `.worktrees/85-generator-scratch/` is empty. No name under `C:/Temp/claude` carries `JAS85-2` or `JAS85` (names only, depth 6). The worktree `85-generator` is at the candidate and `status --porcelain --ignored` is empty. `cp/wave3-85-readback` points at the candidate locally (`for-each-ref`, branch and remote-tracking ref) and on the remote (`ls-remote`).
+- **9, the four findings**: the table above.
+  - S85-01, a separator at the very end of the reason: `reason: ab<U+2028>` (also U+000B and U+0085, and with a space after) is written with the reason `ab`, exit 0, the same bytes as the first candidate. `str.strip` removes the separator. The reference says the reason is the rest of the cell "stripped", and Python's strip counts these characters as white space, so the reference allows it.
+  - A separator at the start of the reason (`reason: <U+2028>ab`) is stripped the same way and gives `ab`. The first candidate refused it as `the reopening note is not of its form`, because its row ended at the separator and the reason was blank. This follows from the same rule, and the statement does not name it.
+  - S85-03, a base given as a ref name or a short id: the manifest's lint requires 40 hex, so with the lint satisfied the base is a full id. I put a lint that exits 0 beside copies of both scripts. The candidate, like the first candidate, then accepts `work`, `HEAD` and a 10-digit short id that resolve to a commit, and writes the given text as the base. The reference only makes a base that "names no commit" a fault, so this matches it, and the lint holds the form. A tag name `marker` now gives a fault (the first candidate accepted it). `HEAD^{tree}` gives a fault, and so does `-p`: `git cat-file -t -p` exits 129, a fault, not a red or a pass.
+- **10, no regression** (`R85-2_ATTACK.txt`, candidate against first candidate, stderr compared with CRLF taken as LF).
+  - `parse_command`: 51 command lines, all with the same exit, stdout and stderr. They cover no, unknown and wrongly cased commands; each missing, repeated and valueless option of both commands; a value that is an option name; an unknown option, an option of the other command and an extra argument; and the directory checks (`--bundle`, `--repo`, `--out`, the parent of `--out`). I also ran mixed command lines to check the order of the usage errors.
+  - `emit_error` with an empty message gives the same bytes.
+  - `leaf_at_base`: absent, a directory, a link (mode `120000`, made with `update-index`), not UTF-8 and no state row each give the same line and exit. So do the `OWNERSHIP_UNSAID` cells.
+  - Main path: six variants (zh-Hant and en; new, reopened, replanned, effort variable) give the same read-back bytes and the same record bytes. Three refusal sets give the same lines in the same order.
+  - The differences are on standard error only: CRLF is now LF, a trailing empty line of a message is dropped, and a message is split at a line separator other than LF (S85-07).
+  - In the leaf, a lone-CR leaf and a separator before a state row read differently (S85-08).
+- **11, the patches and MH** (`R85-2_a11.py` -> `R85-2_A11.txt`).
+  - The 24 kept patches hash equal to their round-1 files.
+  - All 31 touch only the script, apply to the candidate with `git -c core.autocrlf=false apply`, leave a script that parses, and have no CR. Each capture's first line holds its patch's sha256. The named case is among its `FAILED` lines, and no capture holds a syntax, import or collection error.
+  - I read M06, M07, M11, M13, M24, M27 and M28 whole beside their round-1 forms. M06, M07 and M11 make the same change in the new names (`TicketState`, `Kind`, `state.value`). M24, M27 and M28 have the same added and removed lines as round 1, with only the context and hunk offsets moved.
+  - M13 now wraps `git cat-file -t` and returns `absent at the base` when git fails. That is still the change "A base that names no commit gives a red line and exit 1 in place of a tool fault". The named case fails for that reason: `OWNERSHIP_UNREADABLE tickets/85-sample.md: absent at the base`, `assert 1 == 2`. M13 no longer reddens a tree or a blob base, which still fault through the check outside the `try`. The named case is a base not in the repository, so this is enough.
+  - M27's named case fails with `RECORD WRITTEN`, `assert 0 == 1`. M28's fails with `READBACK_DIFFERS` in place of `LANGUAGE_UNSUPPORTED ja`.
+  - **MH** (`R85-2_MH_M13.txt`, `R85-2_MH_M28.txt`). I applied each patch by hand in a clone of the candidate and ran the whole file without `-x`. M13 gave `1 failed, 38 passed`, the failure `test_a_base_that_is_not_in_the_repository_is_a_tool_fault`. M28 gave `1 failed, 28 passed`, the failure `test_a_bundle_in_another_language_gets_no_record`. The clone was clean after each.
+- **12, the new unit cases** (unit file read whole).
+  - The 11 cases run the script as a command line through the helper and import no private name. The acceptance files are the bundle's bytes (check 1), so nothing is weakened.
+  - Each new behaviour has a case that turns red when it is undone (check 4): S85-01 has the eight separators, S85-02 the two ASCII cases, and S85-03 the tag case. Tree, blob and a missing base were faults already, so the tag is the one new behaviour of S85-03.
+  - S85-04 has no case. The statement says it changes no behaviour, and check 10 found none. This is acceptable: P0 is a source rule that review and `mypy --strict` hold.
+- **13, statement and receipt** (`R85-2_A13.txt`). One `return: COMPLETED` line.
+  - The step list matches the captures. `CHECK`, `INSTALL`, `RED` and `F0` are byte-equal to round 1, as the handoff allowed. P1, U1, T1, T2, V1, D1, L1, R1, F1, VERIFY and C1 are new, and R1 prints the same sha256 as round 1.
+  - Each of the 31 mutation lines equals the manifest's id, case and change. The seven marked "written again" are exactly the seven that differ from round 1.
+  - The counts 39 + 29 = 68 and 16, which correct the earlier "73", match `--collect-only`. The F0 and F1 sets match the captures.
+  - The "not foreseen" items check out: M13; a trailing separator stripped; C1; and an empty `--ignored` status of the `85-generator` worktree.
+
+### New findings
+
+| id | severity | class | location | finding | smallest fix | rule B |
+| --- | --- | --- | --- | --- | --- | --- |
+| S85-07 | low | `OUT_OF_SCOPE_HARDENING` | `spec_bundle_readback.py` `emit_error` (`text.splitlines()`) | `emit_error` splits the text with `str.splitlines`, so a fault reason or a traceback that holds U+2028, U+2029, U+0085, U+000B, U+000C, U+001C to U+001E or a lone CR is written as two or more lines. The character itself is lost, because it becomes the line break. Example: a read-only `--out` named `a<U+2028>b.md` gives `...\a` and `b.md: [Errno 13] ...` on all four consoles. On cp950 and ascii the first candidate wrote one line with `\u2028`. Standard error stays ASCII and English, and the exits are unchanged. Reference section 4 states the one-line rule for standard output; for standard error it asks only for ASCII and English, so the closure is not violated. | Split on LF only in `emit_error` (`text.split(LF)`, dropping one trailing empty piece), so that `printable()` escapes every other character. Add one unit case: a fault reason with U+2028 stays one line. | Does not block. Carry it in the row of S85-05. |
+| S85-08 | low | `OUT_OF_SCOPE_HARDENING` | reference `spec-bundle-readback.md` section 2 ("read as dispatch lint rule R7 reads it"); `state_cell` | The leaf is now split on LF only, as the initial review asked and the disposition decided. R7 (`dispatch_lint.py` `state_cell`) still uses `str.splitlines`, so two leaves now read differently from R7 and from the first candidate. A leaf whose lines end in a lone CR gives `OWNERSHIP_UNREADABLE …: no state row at the base`, exit 1; the first candidate wrote a read-back. A line that holds `note`, U+2028 and then a 狀態 row with `INTEGRATED`, before the table, is not taken as the state row, and the later `PLANNED` row gives "a new ticket"; the first candidate said `the state is INTEGRATED`. The first is a red, not a pass. The second is how a Markdown reader sees the table. Every leaf of the repository is LF only. | One sentence in the later revision of the reference: a line of the leaf ends at LF, and a CR before the LF is dropped. | Does not block. Carry it in the row of S85-05. |
+
+### Seat token use
+
+| Seat | Model | Effort | input | cache write | cache read | output | processed | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `seat:implementation-standard/JAS85-1` | `claude-sonnet-5-5` | high | 204 | 911295 | 18892548 | 78224 | 19804047 | `WITHIN` |
+| `seat:implementation-standard/JAS85-2` | `claude-sonnet-5-5` | high | 206 | 201260 | 15100555 | 49016 | 15302021 | `WITHIN` |
+| `seat:ticket-review/R85-2` (added by the control plane after the review returned) | `claude-opus-5-5` | high | 178 | 273081 | 15659049 | 82762 | 16015070 | `WITHIN` |
+
+### Notes (not findings)
+
+- **Standard error line ends.** Standard error is now LF on Windows; the first candidate's text stream wrote CRLF. This follows from writing ASCII bytes, as the initial review's smallest fix asked, and it matches the rule of section 4 for standard output. The reference fixes no line end for standard error.
+- **A trailing empty line.** A `Fault` message that ends in LF no longer gives a trailing empty line on standard error. No real fault message ends in LF: git's reason is stripped.
+- **Base text passed to git.** `leaf_at_base` passes the base to `git cat-file -t` and `git ls-tree` without `--end-of-options`. Only the lint's 40-hex rule keeps a base that starts with `-` out, and with a stub lint `-p` gave a fault. This is decided by the lint, not a finding.
+- **The S85-02 unit cases.** They pin the runner's console (`-I -X utf8`) only. The cp950 and ascii cases above show the same ASCII bytes; under `-I`, `PYTHONIOENCODING` is ignored, so those cases were run without `-I`.
+- **Stub-lint copies.** In the stub-lint cases the first candidate's read-back for `work`, `HEAD` and a short id is byte-equal to the candidate's.
+
+### Residue
+
+- I removed my clones and copies under `.worktrees/85-review2-scratch/`: `base-R85-2`, `cand1-R85-2`, `cand2-R85-2`, `merge-R85-2`, `rb-R85-2`, `atk-R85-2`, `tmp-R85-2`, the two CI logs, the manifest copy and the copy of the first review record. The directory is empty.
+- My `-I` runs of the driver and P1 made one ignored folder in my worktree, `unreleased/skills/johnny-project-takeover/scripts/__pycache__/` (`spec_bundle_readback` and `spec_bundle_runner` `.pyc`). I removed it, and `git status --short --ignored` is now empty.
+- Nothing was committed, pushed or fetched in the checkout or a worktree. The merge commit `27120357…` existed only in the removed clone. No process of mine is left.
+
+```review-verdict
+candidate: 9e7e8b45cbf768defcad8df7cdd78bd56393c54f
+verdict: APPROVED
+round: correction
+closure_revision: revision04
+reviewer: ticket-review seat R85-2 (claude-opus-5-5)
+reviewed_at: 2026-12-20
+```
+
+```rework-record
+candidate: 9e7e8b45cbf768defcad8df7cdd78bd56393c54f
+round: 2
+kind: CORRECTION
+verdict: APPROVED
+causes:
+```
+
+### Disposition after the correction review (control plane, 2026-12-20)
+
+The verdict is recorded as returned: `APPROVED`. No `convergence-disposition` block applies, because the verdict carries no `CONVERGENCE_REVIEW_REQUIRED` (`CodeReview.md` §5).
+
+| Item | Class | Disposition |
+| --- | --- | --- |
+| S85-01, S85-02, S85-03, S85-04 | `IMPLEMENTATION_DEFECT` | Closed by `9e7e8b45` (correction review, closure table) |
+| S85-05, S85-06 | `OUT_OF_SCOPE_HARDENING` (initial review) | Not blocking. Carried: `REQ-20261120-044`, "Carried from wave 3", row "ticket 85 code review (S85-05 to S85-08, notes)" |
+| S85-07: a fault reason or a traceback that holds a line separator other than LF is split on standard error | `OUT_OF_SCOPE_HARDENING` | Not blocking (`CodeReview.md` §4 item 5, §5 rule B). Standard error stays ASCII and the exits are unchanged. Carried in the same row |
+| S85-08: the reference still says the leaf is read as dispatch lint rule R7 reads it, and the leaf is now split on LF only | `OUT_OF_SCOPE_HARDENING` | Not blocking. One sentence in the next revision of the reference. Carried in the same row |
+| A separator at the start of the reason is now stripped; the first candidate refused it | Note of the reviewer | The reference says the reason is stripped, so it allows this. Carried in the same row, to be said in the reference |
+| Notes of both reviews: `--row` accepts a delimiter row or a header cell; a manifest swapped after the lint; a read-only `--out` on a POSIX host; no acceptance case makes a link; standard error ends its lines in LF on Windows; the base is passed to git without `--end-of-options` and only the lint's 40-hex rule keeps a leading `-` out | Notes | Carried in the same row |
+| The release of the script and its reference | Control plane (the leaf's decision 2) | The release row of ticket 85 is appended to `REQ-20261120-044` ("Carried from wave 3"). Ticket 86 is the ticket of that release |
+| Seat token use | Control plane | All four seats after the dispatch are `WITHIN`: implementation 19804047 processed and 78224 output; initial review 12108842 and 71768; correction 15302021 and 49016; correction review 16015070 and 82762; 63229980 processed in all, with 281770 output tokens. Each seat ran with the model and effort its profile names. These go to the T18 measurements: one correction round, cause `IMPLEMENTATION_DETAIL` |
+| Residue | Control plane | After each seat returned: the scratch directories of `JAS85-2` and `R85-2` are empty, nothing under the lock root carries either run id, the two review worktrees and the seat's worktree are clean, ignored files included |
+
+Ticket 85 is `REVIEW_APPROVED` at `9e7e8b45cbf768defcad8df7cdd78bd56393c54f`.
