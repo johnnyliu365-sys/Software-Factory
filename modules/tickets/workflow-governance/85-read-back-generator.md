@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cells T1 and T2 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input; the script writes a text file and a JSON file and renders nothing |
-| 狀態 | `REVIEW_APPROVED`; dispatch=sha256:758c6fb6a2cff10b57a282dde20cd64566b0eacd51bd91d361faf50d170a8f4d (`doc/handoffs/2026/workflow-governance/bundle/85-1/manifest.json`)（the token pins the bundle's manifest; revision04 dispatched by `doc/handoffs/2026/workflow-governance/dispatch/JAS-85-1.yaml` after the owner's answer to the read-back, "解決後有進度才更新", 2026-12-20） |
+| 狀態 | `INTEGRATED`; dispatch=sha256:758c6fb6a2cff10b57a282dde20cd64566b0eacd51bd91d361faf50d170a8f4d (`doc/handoffs/2026/workflow-governance/bundle/85-1/manifest.json`)（the token pins the bundle's manifest; revision04 dispatched by `doc/handoffs/2026/workflow-governance/dispatch/JAS-85-1.yaml` after the owner's answer to the read-back, "解決後有進度才更新", 2026-12-20） |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, a new agent, in the worktree of the Agent Context binding |
 | 審閱者 | `ticket-review` seat |
@@ -240,6 +240,6 @@ A	unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py
 
 ## 完成回寫
 
-- 實際檔案：`<paths>`
-- commit：`<SHA>`
+- 實際檔案：`unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py`、`unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md`、`tests/spec_bundle_readback_support.py`、`tests/test_spec_bundle_readback_show.py`、`tests/test_spec_bundle_readback_record.py`、`tests/test_spec_bundle_readback_unit.py`（from the base `984196da1dc4fa103ae5a5f288176443a52c6814`）
+- commit：`9e7e8b45cbf768defcad8df7cdd78bd56393c54f`, integrated at `a1ea35d91a492a15b0a84ddbc949b192bfca9bb1`
 - WorkProgress：不適用
