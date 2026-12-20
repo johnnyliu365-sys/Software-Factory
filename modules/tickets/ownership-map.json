@@ -6,6 +6,9 @@
     "ownership-lookup-gate": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
     ],
+    "plugin-release-0-6-0": [
+      "modules/tickets/workflow-governance/86-wave4-release.md"
+    ],
     "reopening-an-integrated-ticket": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
     ],
@@ -2868,6 +2871,58 @@
         "tests/test_spec_bundle_readback_unit.py",
         "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md",
         "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "plugin-release-0-6-0"
+      ],
+      "leaf": "modules/tickets/workflow-governance/86-wave4-release.md",
+      "ownership": "DECLARED",
+      "paths": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".githooks/pre-push",
+        ".github/workflows/ci.yml",
+        "CodeReview.md",
+        "README.md",
+        "ci/README.md",
+        "ci/registered-failures.json",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/codereview.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/84/specification-ticketing.old",
+        "modules/tickets/TEMPLATE.md",
+        "skills/johnny-project-takeover/references/spec-bundle-readback.md",
+        "skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md",
+        "skills/johnny-project-takeover/references/spec-bundle.md",
+        "skills/johnny-project-takeover/references/specification-ticketing.md",
+        "skills/johnny-project-takeover/references/ticket-ownership.md",
+        "skills/johnny-project-takeover/scripts/README.md",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "skills/johnny-project-takeover/scripts/spec_bundle_readback.py",
+        "skills/johnny-project-takeover/scripts/spec_bundle_runner.py",
+        "skills/johnny-project-takeover/scripts/ticket_ownership.py",
+        "tests/spec_bundle_readback_support.py",
+        "tests/spec_bundle_support.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_wave4_release.py",
+        "tests/ticket_ownership_support.py",
+        "tests/wave4_release_sample/bundle/case.py",
+        "tests/wave4_release_sample/bundle/manifest.json",
+        "tests/wave4_release_sample/leaf.md",
+        "tests/wave4_release_sample/requirement.md",
+        "unreleased/README.md",
+        "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md",
+        "unreleased/skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md",
+        "unreleased/skills/johnny-project-takeover/references/spec-bundle.md",
+        "unreleased/skills/johnny-project-takeover/references/ticket-ownership.md",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py",
+        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py",
+        "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py"
       ]
     },
     {
