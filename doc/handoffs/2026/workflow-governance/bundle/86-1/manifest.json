@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/86-wave4-release.md",
-    "revision": 2
+    "revision": 3
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -225,7 +225,7 @@
       "old": "edits/readme-section.old",
       "new": "edits/readme-section.new",
       "old_sha256": "fafe80e4c36d45d080dc092d31480df7a90ffdfa7c0fc764f90337858161ce68",
-      "new_sha256": "8e43f812f3d7461aef2658d687982a86e33ed81a8d41663188a1304cb126c017"
+      "new_sha256": "7df1923c53ba1b39ba6d7d51d0fc6e0828be70e8877bd92106cff64a708d458a"
     },
     {
       "target": "README.md",
@@ -331,6 +331,7 @@
         "tests/test_ticket_ownership_unit.py",
         "tests/test_spec_bundle_readback_show.py",
         "tests/test_spec_bundle_readback_record.py",
+        "tests/test_spec_bundle_readback_unit.py",
         "-q",
         "-rfEs",
         "-p",
@@ -740,7 +741,7 @@
     },
     {
       "case": "tests/test_wave4_release.py::test_the_package_of_the_pin_holds_the_moved_files_and_names_no_unreleased_path",
-      "text": "從市集釘住的發佈提交取出的插件裡，有搬出來的四份說明和四支程式，版本是 0.6.0，沒有 unreleased 資料夾，也沒有任何檔案提到它。"
+      "text": "從市集釘住的發佈提交取出的插件裡，有搬出來的四份說明和四支程式，版本是 0.6.0，沒有 unreleased 資料夾，也沒有任何檔案寫著指向它的路徑。"
     },
     {
       "case": "tests/test_wave4_release.py::test_the_bundle_chain_runs_from_the_package_of_the_pin",
@@ -767,11 +768,11 @@
     "這次不改任何搬家的程式或說明的行為和內容：搬家只改它們的位置，以及指向它們的路徑。",
     "這次不做席位成本規則那張票，也不做重開的票 84：沒有確認紀錄的派工，在推送和遠端自動檢查時還不會被擋下。",
     "這次不做整合後發現的缺陷的回報迴路（第 24 條），也不做第 23 條第一段、第 9 條的安裝程式和兩份目錄清單。",
-    "這次不推送任何東西：發佈提交、標籤、市集分支和開發版本庫裡的發佈參照，都等整合後由你確認再推送；票裡寫好每一條指令和推送前要看到的結果。",
-    "這次不重做票 77 的整套安裝驗收：推送前只在這台電腦用主機的命令列程式從本機市集裝一次到獨立的設定資料夾，在裝好的位置跑整條流程；從 0.5.0 升級、另一個主機的安裝和從公開版本庫安裝，都等推送後的試裝。",
+    "這次只推送實作用的分支給遠端自動檢查：發佈提交、標籤、市集分支和開發版本庫裡的發佈參照，都等整合後由你確認再推送；票裡寫好每一條指令和推送前要看到的結果。",
+    "這次不重做票 77 的整套安裝驗收：推送前只在這台電腦從本機市集裝一次到獨立的設定資料夾，在裝好的位置跑整條流程；從公開版本庫安裝和另一個主機的安裝等推送後的試裝，從 0.5.0 升級和開新工作階段載入插件，這次都沒有驗證。",
     "這次不改已發佈的 0.5.0：它的發佈提交不動，版本號 0.5.0 也不會再發佈第二次。",
     "這次不幫專案附推送掛鉤、CI 步驟和票範本的歸屬區塊：README 的新一節把它們列成要自己做的步驟；更新紀錄也不加新的一節。",
-    "這次不發佈票的邊界區塊（johnny-boundary）的完整寫法：歸屬檢查會讀它，但它的寫法還只在開發版本庫的票範本裡。",
+    "這次不發佈票的邊界區塊（johnny-boundary）的寫法：歸屬檢查要每張票有這個區塊，但寫法只在開發版本庫的票範本裡，所以專案還不能只靠發佈的插件開始用歸屬檢查。",
     "這次只在入口索引加兩列，不改流程的路由表：照啟動順序做事的代理，不會在哪一關被指定去讀這四份說明，只有查規則時會從索引找到它們。"
   ],
   "sentence_language": "zh-Hant"

@@ -64,9 +64,378 @@ The content of the README section follows the sample release note that the contr
 
 No published file states the grammar of the `johnny-boundary` block: it stands only in the development `modules/tickets/TEMPLATE.md`, and the lookup and the gate in a project need the block. The seat recorded it as a not-built entry and in decision 13, as part of the template block that answer 8A leaves for later. Publishing the grammar in this ticket would change the README section and add a published file, which are bytes the tests pin.
 
+## Rule-only review of revision02 (2026-12-21)
+
+A new agent with the `ticket-review` profile (run `RR86-1`, effort `high`) reviewed revision02 and bundle `86-1` at commit `8c28141b8dc3525547dc763b3ce6abe5e32480b3`, from a brief of the control plane (`.worktrees/86-rr-out/RR86-1_BRIEF.md`, not tracked). Before the seat was started the control plane looked up the provider's current models (order item 0x, 2026-12-21): no newer model in the seat's tier, no change proposed. The section below is the seat's `SECTION.md` (`.worktrees/86-rr-out/`, not tracked), copied unchanged. Its captures and scripts stay beside it and are not tracked.
+
+## Revision02 (commit `8c28141b`), independent `ticket-review` seat
+
+Run id `RR86-1`, profile `ticket-review`, effort `high`.
+
+**verdict: CHANGES_REQUESTED**
+
+The release itself is right: the moves, the edits, the version, the proof from the pinned commit and the gate across the move all hold when I run them. What fails is mostly the control plane's SOP after integration. As written it would stop the release halfway through (S86R2-01), it can report a proof that was never run (S86R2-02), and it has three more command defects. Five smaller fixes go to the bundle's texts and one to its P2 cell.
+
+### What I found correct
+
+- **Owner words.** Each of the five `owner_words` entries names a row that is the first cell of exactly one table row, and its quote occurs in that row (rows 219 to 222 of the requirement file). Every owner quotation of the leaf is in the requirement file. Each "answer NX" of the leaf matches the option text in the row of order item 0ae, and the roadmap line equals the draft of question 4 word for word. (Script `RR86-1_a1_owner_words.py`.)
+- **Template.** The header rows appear in the template's order, with no field invented. The state row is `PLANNED` with no token.
+- **Boundary.** `read_boundary` gives `DECLARED`. `evaluate_change` from the base admits all 44 changes of the applied diff, the 8 renames each counted as a delete and a create. It refuses these, each with `PATH_FORBIDDEN`: `Workflow.md`, the leaves of tickets 83 to 85, a frozen bundle, bundle `86-1`, `ownership-map.json`, `library/`, `ci/acceptance/`, the changelog, and the test files of tickets 83 to 85. It refuses `test_wave4_release.py` modified and a new sample file, as outside the boundary. Lookup gives 50 candidates, `LOOKUP PASS 50`. `map --check` gives `MAP OK 280`. The moved gate gives `OWNERSHIP PASS` from the base to the candidate.
+- **Bundle form.** With `base` and `branch` filled, the base lint gives `LINT PASS`. With a probe leaf that carries the `dispatch=sha256:` token it also gives `LINT PASS`. All schema-3 keys are present with the right types. The 9 sentences match the 9 cases, with none twice. All 18 texts meet V13. The 16 mutations each name a case that exists, and the 5 test digests are correct.
+- **The 29 edits.** Each old text occurs exactly once at the base, with the earlier edits of the same target applied. Each new text differs from its old text. No edit file holds a CR, and every target still ends in a line break. The codereview and specification-ticketing edits give the same result as the kept edits of ticket 84. Rule-bearing files:
+  - `AGENTS.md`: two index rows that point to references and add no rule.
+  - `CodeReview.md` §4 item 5 and the records paragraph of `specification-ticketing.md`: these change what the rule says, by the kept edit of ticket 84 that the carried row gives to the release.
+  - `TEMPLATE.md`: the paths change, and the "Until then" clause of the Reopening paragraph is removed, which that clause itself says happens at this release.
+- **D1.** In the applied clone, D1 prints exactly the leaf's 36 lines. The 8 moves are `R100`, and the hook stays `100755`. `git ls-files unreleased` is empty. `git grep unreleased` outside the history paths hits only these, all history that stays: `ownership-map.json`, the index row of ticket 86, the test names in the new registered rows, and the test file itself.
+- **RED0.** The base runner's `red` prints `9 tests collected`, `9 failed`, `RED VALID`. Each case fails because the release is not there. `mypy --strict` reports no issues in the 10 files of T1. The test file has no `Any`, no `cast`, no `type: ignore`, no sleep and no time limit.
+- **The applied clone.**
+  - Generator: `publication commit 7468f9028960de2d05747f618a87a8deabe63b7c`. A second run (G1) gives the same commit and `repinned 7468f902… -> 7468f902…`.
+  - V1 prints `verified 7468f902…`, and V0 prints `e08e82d3…`.
+  - Acceptance tests: `9 passed`. P1: `528 passed, 1 skipped`.
+  - P2: the cell as written gives `575 passed, 1 skipped`, and the file it omits gives `16 passed` (S86R2-05).
+  - K1 to K6 each print `LINT PASS`, and the payload scan passes.
+- **CI before the anchor.** I made a `--single-branch` clone over `file://` that has no object of the pin, and ran the pin-reading test files there (P1, plus the lifecycle, antigravity, cache-closure and publication-closure tests). Exactly the seven registered tests fail. Nothing is missing and no registered test passes.
+- **The gate across the move.** A push to a bare repository prints `OWNERSHIP PASS` and `PUSH PASS 1`. A commit that holds the moves without the hook edit is refused: Python cannot open the old path, and the push fails closed. The CI command line run from the root prints `OWNERSHIP PASS`.
+- **Mutations.** I applied M01, M02, M05, M06, M08, M09, M11, M13, M14, M15 and M16 by hand. Each named case fails with the defect its change makes. No correct release could avoid any of the 16 reds, because each pins a value of the leaf: a path, a version, the pin, a section or a row.
+- **Installed copy.** With `WAVE4_RELEASE_INSTALLED` naming an extracted copy that has an `.in_use/` folder: `9 passed`. With an extra top-level file `.in_usex`: `3 failed`. The marker is matched as a whole first segment, and the scripts run with `-I -B`, so anything under `.in_use/` cannot reach the chain. No `__pycache__` was written into the copy.
+- **SOP step 2, run up to the isolated `--version` in my scratch directory.** The archive, `MARKETPLACE WRITTEN` and `2.1.332 (Claude Code)` all came out. Nothing was written to the new configuration or home directory, and the owner's record was unchanged. The `iso` allow-list equals ticket 77's (`ci/acceptance/README.md`, "Isolation").
+- **The release pushes through the hook (dry run).** The anchor push gives `SKIP …: no ticket tree`, and the tag push gives `SKIP …: not a branch`.
+- **Scope and authority.**
+  - The scripts README sections cover every item of the carried row of ticket 83 and state nothing the references do not.
+  - The `ticket_ownership.py` section is the seat's own addition. I keep it, because every other script has a section and it adds nothing beyond `ticket-ownership.md`.
+  - The tokens `/` and `//` are required by the failing payload scan.
+  - The rows go in `AGENTS.md` only, which answer 9B decides. Not-built entry 9 tells the owner what that leaves out.
+  - Decomposition gives `READY_LOW_MODEL` (one closure). The runbook's selection rule 2 gives `implementation-standard` with `ticket-review`.
+
+### Findings
+
+| id | severity | drift | location | finding |
+| --- | --- | --- | --- | --- |
+| S86R2-01 | high | (b) | leaf, SOP step 4 | The marketplace push is refused by this checkout's own pre-push hook (`core.hooksPath=.githooks`): `MAP_STALE`, `PUSH FAIL (1)`. This is the documented behaviour of `ticket-ownership.md` 6.5 item 4. Because the tag is pushed first, the release stops half published. |
+| S86R2-02 | high | (b) | leaf, SOP step 2 | `$py` is never set. No failure stops the block. An empty `inst` makes the test extract the pin and print `9 passed`, a proof that never used the install (measured). `inst` is never printed. Nothing checks that the CLI reads only `$R/config` before it writes. |
+| S86R2-03 | medium | (b) | leaf, SOP step 4 | `printf` holds a literal tab and line break. A tab turned into spaces gives `fatal: input format error` (measured), and the line at column 0 breaks the list's fenced block. |
+| S86R2-04 | medium | (b) | leaf, SOP step 6 | The pushes of the development `main` and tag `v0.6.0` have no dry run, which answer 6A and the carried row ask for. |
+| S86R2-05 | medium | (b) | manifest, cell P2 | `tests/test_spec_bundle_readback_unit.py` is missing. The leaf says 21 files and `591 passed`, but the cell has 20 files (575 + 16 measured). |
+| S86R2-06 | medium | (a) | leaf, decisions 11 and 12 | "V1 at the base prints `verified e08e82d3…`" is wrong. With `--ref refs/heads/publication-0.6.0` at the base, V1 exits 1 with `PublicationReachabilityError`. |
+| S86R2-07 | medium | (b) | `edits/readme-section.new`; decision 13; not-built entry 8 | A project that follows step 2 fails `lookup` (`BOUNDARY_UNREADABLE`), and the section does not say this plainly. The read-back hides from the owner that the ownership check cannot be started from the published files alone. |
+| S86R2-08 | low | (a) | not-built entry 4 | "這次不推送任何東西" is wrong: the seat pushes its branch for C1. |
+| S86R2-09 | low | (a) | not-built entry 5; leaf "Not in this ticket"; SOP step 2 | Step 9 installs into a new configuration directory, so no step proves the upgrade from 0.5.0. A session that loads the plugin is left out. |
+| S86R2-10 | low | (a) | sentence of the package case | The sentence says no file mentions the folder, wider than the test, which checks the path `unreleased/`. |
+| S86R2-11 | low | (c) | leaf, decision 13 | The section's content is justified by a sample known only from an untracked brief. |
+| S86R2-12 | low | (b) | leaf, 正式環境移植 SOP | The template's item 回滾／forward-fix is missing. |
+
+#### S86R2-01
+
+The hook skips the tag and the anchor ref. It judges an update of the existing `marketplace` branch and refuses it, because that branch holds no ticket tree. The same refusal happens at the base.
+
+The marketplace bullet of step 4, old:
+
+```text
+     git push --dry-run https://github.com/johnnyliu365-sys/software-factory-plugin.git "$m:refs/heads/marketplace"
+```
+
+New:
+
+```text
+     git push --dry-run --no-verify https://github.com/johnnyliu365-sys/software-factory-plugin.git "$m:refs/heads/marketplace"
+```
+
+Old:
+
+```text
+     where `<P8>` is the first eight digits of `<P>`; the dry run must show `bc8a2d2d..<m>` for `marketplace` and no `forced update`, and the push is the same line without `--dry-run`,
+```
+
+New:
+
+```text
+     where `<P8>` is the first eight digits of `<P>`; the dry run must show `bc8a2d2d..<m>` for `marketplace` and no `forced update`, and the push is the same line without `--dry-run`. Without `--no-verify` the pre-push hook of this checkout judges the push as the update of a branch the remote holds (`skills/johnny-project-takeover/references/ticket-ownership.md` section 6.5, item 4) and refuses it with `MAP_STALE`, because the `marketplace` branch holds no ticket tree; the tag and the anchor ref pass the hook (`SKIP … not a branch`, `SKIP … no ticket tree`). The owner's confirmation of this push covers `--no-verify` (question 1 of the rule-only review),
+```
+
+In the first sentence of step 4, after "(answer 6A).", insert:
+
+```text
+All three dry runs are shown before the first push.
+```
+
+#### S86R2-02
+
+Old, from "From the root of the clone where step 1 rebuilt `<P>`," to the end of the fenced block:
+
+```text
+From the root of the clone where step 1 rebuilt `<P>`, with `py` the control plane's Python 3.11 that holds the packages of `requirements-dev.txt`, and `R` a new directory `C:/Temp/claude/cp86-install-<run id>` that does not exist yet:
+```
+
+New:
+
+```text
+From the root of the clone where step 1 rebuilt `<P>`, as one Bash script (one call of a non-interactive Git Bash), so that `set -e` stops it at the first command that fails and the trap compares the owner's record on every exit; `R` is a new directory that does not exist yet:
+```
+
+The new fenced block, whole. The Python here-document between `<<'EOF'` and `EOF` is unchanged.
+
+```bash
+set -eu -o pipefail
+py=<the Python 3.11 that holds the packages of requirements-dev.txt>
+R=C:/Temp/claude/cp86-install-<run id>
+test ! -e "$R"
+mkdir -p "$R/marketplace/plugins/software-factory" "$R/config" "$R/home"
+: > "$R/home/empty.gitconfig"
+own="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/installed_plugins.json"
+sha256sum "$own" > "$R/owner-before.txt"
+trap 'if sha256sum "$own" | diff - "$R/owner-before.txt"; then echo OWNER UNCHANGED; else echo OWNER CHANGED; fi' EXIT
+git -c core.autocrlf=false archive --format=tar <P> | tar -x -C "$R/marketplace/plugins/software-factory"
+"$py" -I -X utf8 - "$R/marketplace" <<'EOF'
+<the nine lines of revision02, unchanged>
+EOF
+iso() { env -i PATH="$PATH" SYSTEMROOT="$SYSTEMROOT" WINDIR="$WINDIR" COMSPEC="$COMSPEC" PATHEXT="$PATHEXT" TEMP="$TEMP" TMP="$TMP" LOCALAPPDATA="$LOCALAPPDATA" APPDATA="$APPDATA" PROGRAMDATA="${PROGRAMDATA:-$ProgramData}" HOME="$R/home" USERPROFILE="$R/home" GIT_CONFIG_GLOBAL="$R/home/empty.gitconfig" GIT_TERMINAL_PROMPT=0 DISABLE_AUTOUPDATER=1 CLAUDE_CONFIG_DIR="$R/config" "$@"; }
+(cd "$R" && iso claude --version)
+(cd "$R" && iso claude plugin marketplace list --json)
+(cd "$R" && iso claude plugin marketplace add "$R/marketplace")
+(cd "$R" && iso claude plugin install software-factory@software-factory --scope user)
+(cd "$R" && iso claude plugin list --json)
+inst=$("$py" -I -X utf8 -c 'import json, pathlib, sys; r = json.loads(pathlib.Path(sys.argv[1], "plugins", "installed_plugins.json").read_text(encoding="utf-8"))["plugins"]["software-factory@software-factory"]; p = pathlib.Path(r[0]["installPath"]).resolve(); assert len(r) == 1 and r[0]["version"] == "0.6.0" and pathlib.Path(sys.argv[1]).resolve() in p.parents, r; print(p.as_posix())' "$R/config")
+test -d "$inst"
+echo "INSTALLED $inst"
+WAVE4_RELEASE_INSTALLED="$inst" "$py" -m pytest tests/test_wave4_release.py -q -rA -p no:cacheprovider
+```
+
+Old, the first sentence after the block:
+
+```text
+   Each must show: `MARKETPLACE WRITTEN` with the marketplace path; the `--version` line; `marketplace add` and `install` exit 0; the list shows `software-factory@software-factory` with version `0.6.0`, installed and enabled; `inst` is a directory under `$R/config`; pytest ends `9 passed` with every case `PASSED`; and `OWNER UNCHANGED`.
+```
+
+New:
+
+```text
+   Each must show: `MARKETPLACE WRITTEN` with the marketplace path; the `--version` line; `marketplace list` lists no marketplace, so the host CLI reads only `$R/config` before it writes anything; `marketplace add` and `install` exit 0; the list shows `software-factory@software-factory` with version `0.6.0`, installed and enabled; `INSTALLED` with a directory under `$R/config`; pytest ends `9 passed` with every case `PASSED`; and the script's last line `OWNER UNCHANGED`. An unset or empty `WAVE4_RELEASE_INSTALLED` makes the package cases extract the pin instead, so the pytest line runs only after `INSTALLED`.
+```
+
+I ran this form up to `--version` in my scratch directory, then a record line on a configuration directory with no record. The script stopped at that line (exit 1) and the trap printed `OWNER UNCHANGED`.
+
+#### S86R2-03
+
+In step 4, old: the two `sub=`/`top=` assignments of revision02, each written over two lines with a tab and a line break inside the quotes.
+
+New, each on one line:
+
+```text
+     sub=$(printf '100644 blob %s\tmarketplace.json\n' "$blob" | git mktree)
+     top=$(printf '040000 tree %s\t.claude-plugin\n' "$sub" | git mktree)
+```
+
+I measured that both forms give the same tree.
+
+#### S86R2-04
+
+Old:
+
+```text
+6. Fast-forward the development `main` to `<I>` and tag `v0.6.0` there, each after the owner confirms.
+```
+
+New:
+
+```text
+6. Fast-forward the development `main` to `<I>` and tag `v0.6.0` there, each after the owner confirms and each shown first with its dry run, as step 4 says: `git push --dry-run origin <I>:refs/heads/main` must show `<old>..<I>` for `main` and no `forced update`, and the push is the same line without `--dry-run`; then `git tag v0.6.0 <I>`, and `git push --dry-run origin refs/tags/v0.6.0` must show one new tag, and the push is the same line without `--dry-run`. Neither deletes or force-moves a ref.
+```
+
+#### S86R2-05
+
+In the manifest's cell P2, insert after `"tests/test_spec_bundle_readback_record.py",`:
+
+```json
+        "tests/test_spec_bundle_readback_unit.py",
+```
+
+#### S86R2-06
+
+In decision 11, old:
+
+```text
+V1 is `--verify-only --ref refs/heads/publication-0.6.0`: at the base it printed `verified e08e82d3373547a5448040638fb22b1810dc9cf3`; at the candidate
+```
+
+New:
+
+```text
+V1 is `--verify-only --ref refs/heads/publication-0.6.0`: at the base, where that ref does not exist, it refuses (`the pinned sha is not reachable from its pushable anchor`), and the same command with `--ref refs/heads/publication-0.5.0` prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3`; at the candidate
+```
+
+In decision 12, old:
+
+```text
+V1 at the base prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3`.
+```
+
+New:
+
+```text
+At the dispatch base, the generator with `--verify-only --ref refs/heads/publication-0.5.0` prints `verified e08e82d3373547a5448040638fb22b1810dc9cf3`.
+```
+
+#### S86R2-07
+
+My ruling on the second seat's finding:
+
+- A project cannot complete step 2 with the published files alone. `lookup` needs a `johnny-boundary` block in every ticket (`ticket-ownership.md` 6.3), and no published file states its grammar: the four keys appear only in `spec-bundle.md` 5.8 and the gate's grammar is not stated anywhere published.
+- Answer 8A asks the release note to list the steps by hand. The boundary block is such a step, so the section must say it plainly. Answer 8A also leaves shipping the block to a later decision, so this ticket does not publish the grammar.
+
+The new `edits/readme-section.new` is in `RR86-1_new/`. It changes step 2, and in step 3 it replaces "owner" with "你", as the README addresses its reader elsewhere. Step 2, old:
+
+```text
+寫法見 ticket-ownership.md 第 2、3 節；歸屬檢查也讀每張票的 johnny-boundary 區塊。
+```
+
+New:
+
+```text
+寫法見 ticket-ownership.md 第 2、3 節。歸屬檢查也讀每張票的 johnny-boundary 區塊，票裡沒有這個區塊，lookup 就不會通過；這一版的插件還沒有寫出這個區塊的寫法，附的票範本裡也沒有它。
+```
+
+Step 3, old `做讀回給 owner 確認`, new `做讀回給你確認`.
+
+In decision 13, old:
+
+```text
+The section says the gate reads the block and does not teach its grammar, and `not_built` says so;
+```
+
+New:
+
+```text
+The section says that each ticket needs the block, that `lookup` does not pass without it and that this version does not state its grammar, and `not_built` says that a project cannot yet start the ownership check from the published files alone;
+```
+
+The new text of not-built entry 8 is in the sentence table below.
+
+Checks of the fix: the base lint gives `LINT PASS` on the revised bundle. With the README changed, G1 gives the same commit twice (`c25dfa86…`), and V1 verifies it. The acceptance, payload-boundary, publication and read-only-lookup tests gave `186 passed`.
+
+#### S86R2-08, S86R2-09, S86R2-10
+
+The sentence texts are in the table below.
+
+For S86R2-09, the "Not in this ticket" bullet, old:
+
+```text
+Before the pushes, the upgrade from 0.5.0, the install of the other host CLI and the install from the public repositories stay unproved (decision 6).
+```
+
+New:
+
+```text
+Before the pushes, the upgrade from 0.5.0, the install of the other host CLI, the install from the public repositories and a session that loads the plugin stay unproved (decision 6); the upgrade from 0.5.0 and a session that loads the plugin are proved by no step of this release.
+```
+
+For S86R2-09, SOP step 2, old:
+
+```text
+the upgrade from 0.5.0, the other host CLI and the install from the public repositories stay for step 9 and use (decision 6).
+```
+
+New:
+
+```text
+the install from the public repositories and the other host CLI stay for step 9; the upgrade from 0.5.0 and a session that loads the plugin stay for use (decision 6).
+```
+
+In decision 10, add at its end:
+
+```text
+Revision03 applies the rule-only review's fixes to the fourth, fifth and eighth entries of `not_built` and to the sentence of `test_the_package_of_the_pin_holds_the_moved_files_and_names_no_unreleased_path`.
+```
+
+#### S86R2-11
+
+In decision 13, old:
+
+```text
+It holds what the sample shown to the owner promises and no more:
+```
+
+New:
+
+```text
+It holds what answers 3C and 8A ask and no more:
+```
+
+Old:
+
+```text
+The sample shown to the owner is quoted by the brief of D86-2 and not in the requirement row, which says only that a sample was shown.
+```
+
+New:
+
+```text
+The sample release note shown to the owner with the questions is not in the repository (the requirement row says only that a sample was shown), so nothing here rests on it: the section is held to answers 3C and 8A and to the package.
+```
+
+#### S86R2-12
+
+Insert before `## 完成回寫`:
+
+```text
+Rollback／forward-fix: nothing pushed is rolled back. A tag is never moved or deleted (`doc/runbooks/release.md`); a defect found after step 4 is fixed by a new version in a release ticket of its own. If step 9 or 10 fails, the control plane holds any announcement and reports to the owner, as ticket 71's step 8 did; what is done to the `marketplace` branch then is the owner's decision.
+```
+
+### Revised bundle files
+
+The files under `.worktrees/86-rr-out/RR86-1_new/` equal this section's fixes applied to bundle `86-1`, with `base` and `branch` still `<AT_DISPATCH>`:
+
+- `doc/handoffs/2026/workflow-governance/bundle/86-1/edits/readme-section.new`: sha256 `7df1923c53ba1b39ba6d7d51d0fc6e0828be70e8877bd92106cff64a708d458a`. The manifest's `new_sha256` for this edit is the same value.
+- `doc/handoffs/2026/workflow-governance/bundle/86-1/manifest.json`: sha256 `7d7b55c1edffdce8c96917a5c3e443b2171219131bd2bddbc6f906f877e61425`. It changes P2, that `new_sha256`, one sentence and not-built entries 4, 5 and 8. The `tests` digests are unchanged, and so are `mutations`. No test file changes.
+
+### Sentences replaced
+
+| place | old | new | reason |
+| --- | --- | --- | --- |
+| sentence, `test_the_package_of_the_pin_holds_the_moved_files_and_names_no_unreleased_path` | 從市集釘住的發佈提交取出的插件裡，有搬出來的四份說明和四支程式，版本是 0.6.0，沒有 unreleased 資料夾，也沒有任何檔案提到它。 | 從市集釘住的發佈提交取出的插件裡，有搬出來的四份說明和四支程式，版本是 0.6.0，沒有 unreleased 資料夾，也沒有任何檔案寫著指向它的路徑。 | the test checks the path, not any mention |
+| not_built 4 | 這次不推送任何東西：發佈提交、標籤、市集分支和開發版本庫裡的發佈參照，都等整合後由你確認再推送；票裡寫好每一條指令和推送前要看到的結果。 | 這次只推送實作用的分支給遠端自動檢查：發佈提交、標籤、市集分支和開發版本庫裡的發佈參照，都等整合後由你確認再推送；票裡寫好每一條指令和推送前要看到的結果。 | the seat pushes its branch for C1 |
+| not_built 5 | 這次不重做票 77 的整套安裝驗收：推送前只在這台電腦用主機的命令列程式從本機市集裝一次到獨立的設定資料夾，在裝好的位置跑整條流程；從 0.5.0 升級、另一個主機的安裝和從公開版本庫安裝，都等推送後的試裝。 | 這次不重做票 77 的整套安裝驗收：推送前只在這台電腦從本機市集裝一次到獨立的設定資料夾，在裝好的位置跑整條流程；從公開版本庫安裝和另一個主機的安裝等推送後的試裝，從 0.5.0 升級和開新工作階段載入插件，這次都沒有驗證。 | step 9 proves no upgrade; the session was hidden |
+| not_built 8 | 這次不發佈票的邊界區塊（johnny-boundary）的完整寫法：歸屬檢查會讀它，但它的寫法還只在開發版本庫的票範本裡。 | 這次不發佈票的邊界區塊（johnny-boundary）的寫法：歸屬檢查要每張票有這個區塊，但寫法只在開發版本庫的票範本裡，所以專案還不能只靠發佈的插件開始用歸屬檢查。 | it hid what the owner cares about |
+| README section 9, step 2 and step 3 | see S86R2-07 | see S86R2-07 | the step by hand cannot be done with the published files |
+
+All four new texts meet V13: at most 112 characters, and none of the forbidden characters.
+
+### Questions only the owner can answer
+
+1. **The marketplace push and our own push check.** The check that runs before every push in this checkout was built for development branches. It refuses the one push that updates the public marketplace branch, because that branch holds no tickets.
+   - A: push that one command with the check switched off for it, shown to you first with its dry run (the fix of S86R2-01).
+   - B: hold the release until the check is changed, in the reopened ticket 84, to let such a branch through.
+
+### Residue
+
+- The test and SOP step 2 rest on two facts I could not check, because I may not read the owner's installed copy:
+  - that a host install leaves only `.in_use/` beside the pinned files;
+  - that `claude plugin marketplace list --json` lists nothing for an empty configuration (ticket 77's lifecycle uses that command).
+
+  If either is wrong, step 2 stops before any push. That is fail-closed, but it means a revision of the test.
+- The P0 row of the index, "P0 權限與所有權（治理文件歸屬…）", wins every tie (the lookup paragraph). A question worded as "ticket ownership" could be read as matching it. The row is not this ticket's. I leave the wording of the new row as drafted.
+- T1 does not type-check `tests/test_entry_read_only_lookup.py`, whose three edits are string constants. P1 runs that file.
+- The Linux job I judged only by reading:
+  - All paths go through `as_posix` and `Path`, and the archive is read with `tarfile`.
+  - Text is read with `read_text`, and fixtures turn CR LF into LF.
+  - The sample's git identity, global config and date are fixed in the test.
+  - `WAVE4_RELEASE_INSTALLED` unset or empty extracts the pin.
+- My scratch directory is empty. No process carries my run id. The checkout is clean.
+
+## Revision03: the exact fixes applied (2026-12-21)
+
+The control plane applied the twelve fixes word for word with a script that takes each old and new text from the section above and stops when an old text does not occur exactly once in the leaf. Nothing else was changed except the revision marks (the 規格撰寫 AI row, the Agent Context binding row, the Closure revision row, and one sentence after the paragraph on revision02 that lists what revision03 changes), which are the control plane's.
+
+- **The leaf:** S86R2-01 (SOP step 4: `--no-verify` on the one push to the `marketplace` branch and on its dry run, why, and all three dry runs before the first push), S86R2-02 (SOP step 2 as one script that stops at the first failure, with the comparison of the owner's record on every exit, a check that the host CLI lists no marketplace before it writes, and the installed place printed), S86R2-03 (the two `printf` lines), S86R2-04 (dry runs for the development `main` and the tag `v0.6.0`), S86R2-06 (what V1 prints at the base), S86R2-07 (decision 13), S86R2-09 (what stays unproved), S86R2-10 and S86R2-08 (decision 10 names the changed sentence and entries), S86R2-11 (decision 13 no longer rests on a sample that is not in the repository), S86R2-12 (the rollback item of the SOP).
+- **The bundle:** the reviewer's two revised files were copied in: `edits/readme-section.new` (sha256 `7df1923c53ba1b39ba6d7d51d0fc6e0828be70e8877bd92106cff64a708d458a`) and `manifest.json`. Before copying, the control plane compared each with revision02's file: the edit file differs in its steps 2 and 3 as S86R2-07 gives them; the manifest differs in the one added line of cell P2 (S86R2-05), the `new_sha256` of that edit, one sentence (S86R2-10) and the fourth, fifth and eighth entries of `not_built` (S86R2-08, S86R2-09, S86R2-07), and in nothing else. The reviewer's manifest (sha256 `7d7b55c1edffdce8c96917a5c3e443b2171219131bd2bddbc6f906f877e61425`) still said `ticket.revision` 2; the control plane set it to 3, so the committed manifest's sha256 with `<AT_DISPATCH>` is `5097d4dfb683ecdd3c235d07792d92587893bd65750328c1e5b514a75d1350d6`. No test file and no mutation changed.
+- **The reviewer's question for the owner** goes to the owner with the read-back: the one push that updates the public `marketplace` branch is refused by this checkout's own push check, because that branch holds no tickets. A: that one push is run with the check switched off, shown first with its dry run (the text of S86R2-01, which revision03 holds). B: the release is held until the reopened ticket 84 changes the check. Order item 0af put the reopened ticket 84 after the field numbers, so B holds the release until then; the control plane recommends A and says so. If the owner answers B, SOP step 4 is changed before the integration, and no push is shown.
+- **The second drafting seat's five choices and its finding:** the reviewer ruled that each choice is settled by the owner's words, by ticket 71's precedent, or changes nothing a user gets, and that "裝一次" is one install with one host CLI. The finding on the `johnny-boundary` grammar became S86R2-07: the README section now says plainly that `lookup` does not pass without the block and that this version does not state its grammar, and the eighth entry of `not_built` tells the owner that a project cannot yet start the ownership check from the published files alone. The control plane shows both to the owner with the read-back.
+- **Residue notes of the review, recorded and not changed:** two facts the test and SOP step 2 rest on could not be checked without an install (that a host install leaves only its marker folder beside the pinned files, and that the marketplace list of an empty configuration is empty); if either is wrong, step 2 stops before any push, and the test is then revised. The P0 row of the process index wins every tie, so a question worded as "ticket ownership" could be read as matching it; the row is not this ticket's. T1 does not type-check `tests/test_entry_read_only_lookup.py`, whose three edits are string constants; P1 runs it.
+- **Seat token use:** the review seat is over both expectations of its profile (120685 output against 110000; 23205223 processed against 23000000). It ran with the model and effort its profile names.
+
 ### Token use before the dispatch, so far
 
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | Drafting, revision01 (`D86-1`) | 121 | 33679335 | 165681 | no expectation is recorded for a drafting seat |
 | Drafting, revision02 (`D86-2`) | 115 | 30243371 | 149109 | no expectation is recorded for a drafting seat |
+| Rule-only review of revision02 (`RR86-1`) | 112 | 23205223 | 120685 | `OVER_OUTPUT` (110000), `OVER_PROCESSED` (23000000) |
