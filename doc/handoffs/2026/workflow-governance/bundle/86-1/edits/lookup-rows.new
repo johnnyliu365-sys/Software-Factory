@@ -1,0 +1,8 @@
+    "| 規格包（spec bundle）、它的 lint 與 runner、讀回與確認紀錄、實作席位的指示 | [Tickets](Workflow.md#tickets) | "
+    "[spec-bundle](skills/johnny-project-takeover/references/spec-bundle.md) + "
+    "[spec-bundle-seat-instruction](skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md) + "
+    "[spec-bundle-readback](skills/johnny-project-takeover/references/spec-bundle-readback.md) |",
+    "| 票的歸屬（ownership 區塊、lookup、map、重開已整合的票、推送前與 CI 的歸屬檢查） | [Tickets](Workflow.md#tickets) | "
+    "[ticket-ownership](skills/johnny-project-takeover/references/ticket-ownership.md) |",
+    "| SPEC、ticket、DI、type preflight、dispatch | [Tickets](Workflow.md#tickets) | "
+    "[specification-ticketing](skills/johnny-project-takeover/references/specification-ticketing.md) |",

@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/86-wave4-release.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -36,12 +36,18 @@
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
       "row": "Owner remark and decision 2026-12-20 (the pace; layers verified from the bottom up, \"A\")",
       "quote": "A"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-21 (ticket 86's nine questions, \"票86按建議\"; the measuring tools, \"同意量測工具\"; the ticket of T24, \"T24-1A\", \"2A\", \"3A\")",
+      "quote": "票86按建議"
     }
   ],
   "tests": [
     {
       "file": "tests/test_wave4_release.py",
-      "sha256": "091b7863d47398e0da124ec2050db1c65f8edf226995af642ea4e90e4e3ba3e9",
+      "sha256": "72202dd988a6c1f5217c3bf7c59d3ae592c30963cf875497e129da01e528a5d3",
       "install_to": "tests/test_wave4_release.py"
     },
     {
@@ -166,6 +172,13 @@
       "new_sha256": "fec2e2b99bf55b22f2c2db47759af1baa492f138e9b176740f9f94a8e65a2943"
     },
     {
+      "target": "tests/test_plugin_payload_boundary.py",
+      "old": "edits/payload-sections.old",
+      "new": "edits/payload-sections.new",
+      "old_sha256": "23a3b3266b477e260681aee81390ba47da5d79ab24d858ed32abaf360a6e5fbf",
+      "new_sha256": "3d1c59dda21d7aa96c78a48f594c383b18c781af99eaaf95d654b41aea7f0561"
+    },
+    {
       "target": ".claude-plugin/plugin.json",
       "old": "edits/plugin-version.old",
       "new": "edits/plugin-version.new",
@@ -208,6 +221,48 @@
       "new_sha256": "b9d8b500b9dd9f78afe3edc5079a2105132e7e5a8e9cede2327e1bc36a5f7e28"
     },
     {
+      "target": "README.md",
+      "old": "edits/readme-section.old",
+      "new": "edits/readme-section.new",
+      "old_sha256": "fafe80e4c36d45d080dc092d31480df7a90ffdfa7c0fc764f90337858161ce68",
+      "new_sha256": "8e43f812f3d7461aef2658d687982a86e33ed81a8d41663188a1304cb126c017"
+    },
+    {
+      "target": "README.md",
+      "old": "edits/readme-authors.old",
+      "new": "edits/readme-authors.new",
+      "old_sha256": "53a8b99c3e73be07bd7f0ddd0a680800efec4cdba83dfa4b9b5d31df927c62f4",
+      "new_sha256": "df9b2a28975b9af739d4ba64516cd664e28f6e4970aec34b9883492806920cb7"
+    },
+    {
+      "target": "AGENTS.md",
+      "old": "edits/agents-index.old",
+      "new": "edits/agents-index.new",
+      "old_sha256": "b565ba0c43ec462a09946c049c25f96d1ae26129c456a19c754e80833206d3fa",
+      "new_sha256": "9559c4180f5ac7aacdab2fa780df80030a9bb9ab5c4b755bc9b7030f98df5a5d"
+    },
+    {
+      "target": "tests/test_entry_read_only_lookup.py",
+      "old": "edits/lookup-comment.old",
+      "new": "edits/lookup-comment.new",
+      "old_sha256": "1550500cf55730f1b81fb08e0052ab1f0e89b16ced91405e96f4ecf97e3212cf",
+      "new_sha256": "91eef1a0a3586a52538e6155d7f17a837edba971f2e1765d753c5db63ef40368"
+    },
+    {
+      "target": "tests/test_entry_read_only_lookup.py",
+      "old": "edits/lookup-rows.old",
+      "new": "edits/lookup-rows.new",
+      "old_sha256": "d254f2a563d56a34acd264e78a4dc0ca63831b3b9b31072e6fa6637869579324",
+      "new_sha256": "925058cec0cd362a5f7835a6243060f1a2ad145e5d6d9e1a58af5afaf86d81b3"
+    },
+    {
+      "target": "tests/test_entry_read_only_lookup.py",
+      "old": "edits/lookup-message.old",
+      "new": "edits/lookup-message.new",
+      "old_sha256": "5df145c262a6cd5a586689d91b16cd1ede26111b82fa26f3f4c65d8f3eda1ec9",
+      "new_sha256": "809f0498be1d105050799e72d10e10db33736d9b63f17dcc013289617029f9f6"
+    },
+    {
       "target": "ci/registered-failures.json",
       "old": "edits/registered-linux.old",
       "new": "edits/registered-linux.new",
@@ -236,6 +291,8 @@
         "tests/test_tracked_path_length.py",
         "tests/test_gate_contract.py",
         "tests/test_ci_registered_failures.py",
+        "tests/test_entry_read_only_lookup.py",
+        "tests/test_plugin_session_hook.py",
         "-q",
         "-rfEs",
         "-p",
@@ -642,6 +699,30 @@
       "test_file": "tests/test_wave4_release.py",
       "test": "test_the_ownership_lookup_runs_from_the_package_of_the_pin",
       "change": "The marketplace pin names the published 0.5.0 commit again, whose package has no ownership gate."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_wave4_release.py",
+      "test": "test_the_readme_says_what_0_6_0_adds_and_what_a_project_adds_by_hand",
+      "change": "The section of README.md on what 0.6.0 adds and how a project starts to use it is removed, and the sections after it take their old numbers again."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_wave4_release.py",
+      "test": "test_the_readme_says_what_0_6_0_adds_and_what_a_project_adds_by_hand",
+      "change": "The step of that README section on the push hook is removed."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_wave4_release.py",
+      "test": "test_the_entry_index_sends_a_lookup_to_the_four_new_references",
+      "change": "The row of the process index of AGENTS.md that points to ticket-ownership.md is removed."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_wave4_release.py",
+      "test": "test_the_entry_index_sends_a_lookup_to_the_four_new_references",
+      "change": "The two new rows of the process index of AGENTS.md stand below the row of SPEC, tickets and dispatch instead of above it."
     }
   ],
   "sentences": [
@@ -668,6 +749,18 @@
     {
       "case": "tests/test_wave4_release.py::test_the_ownership_lookup_runs_from_the_package_of_the_pin",
       "text": "在從發佈提交取出的插件裡，票的歸屬查詢能對一張範例票執行，結果是通過。"
+    },
+    {
+      "case": "tests/test_wave4_release.py::test_an_installed_copy_is_used_only_when_it_equals_the_pin",
+      "text": "指定一份已安裝的插件時，測試會讀這個指定，並逐一比對那裡的檔案；多一個檔案或有一個檔案不同，就拒絕在那裡跑。"
+    },
+    {
+      "case": "tests/test_wave4_release.py::test_the_readme_says_what_0_6_0_adds_and_what_a_project_adds_by_hand",
+      "text": "README 多了一節，說 0.6.0 新增的三樣東西和專案怎麼開始用；它提到的說明和程式都在發佈的插件裡，它說要自己加的票範本區塊、推送掛鉤和 CI 步驟，發佈的插件裡確實沒有。"
+    },
+    {
+      "case": "tests/test_wave4_release.py::test_the_entry_index_sends_a_lookup_to_the_four_new_references",
+      "text": "入口索引多了兩列，專案裡的代理查規則時，從索引就能找到規格包、讀回和票的歸屬這四份說明；每個連結都指到發佈的插件裡存在的檔案和段落。"
     }
   ],
   "not_built": [
@@ -675,9 +768,11 @@
     "這次不做席位成本規則那張票，也不做重開的票 84：沒有確認紀錄的派工，在推送和遠端自動檢查時還不會被擋下。",
     "這次不做整合後發現的缺陷的回報迴路（第 24 條），也不做第 23 條第一段、第 9 條的安裝程式和兩份目錄清單。",
     "這次不推送任何東西：發佈提交、標籤、市集分支和開發版本庫裡的發佈參照，都等整合後由你確認再推送；票裡寫好每一條指令和推送前要看到的結果。",
-    "這次不用主機程式的安裝指令、也不在雲端重跑票 77 的安裝流程；證明是把釘住的發佈提交取出到新的資料夾，在本機從那裡跑通。",
+    "這次不重做票 77 的整套安裝驗收：推送前只在這台電腦用主機的命令列程式從本機市集裝一次到獨立的設定資料夾，在裝好的位置跑整條流程；從 0.5.0 升級、另一個主機的安裝和從公開版本庫安裝，都等推送後的試裝。",
     "這次不改已發佈的 0.5.0：它的發佈提交不動，版本號 0.5.0 也不會再發佈第二次。",
-    "這次不寫給使用者看的新版本說明：README 只改版本號那一行和路線那一行，更新紀錄不加新的一節。"
+    "這次不幫專案附推送掛鉤、CI 步驟和票範本的歸屬區塊：README 的新一節把它們列成要自己做的步驟；更新紀錄也不加新的一節。",
+    "這次不發佈票的邊界區塊（johnny-boundary）的完整寫法：歸屬檢查會讀它，但它的寫法還只在開發版本庫的票範本裡。",
+    "這次只在入口索引加兩列，不改流程的路由表：照啟動順序做事的代理，不會在哪一關被指定去讀這四份說明，只有查規則時會從索引找到它們。"
   ],
   "sentence_language": "zh-Hant"
 }

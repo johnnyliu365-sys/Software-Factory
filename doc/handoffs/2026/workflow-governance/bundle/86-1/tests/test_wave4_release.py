@@ -4,6 +4,15 @@ The scripts of the bundle chain and the ownership gate are run only as command l
 the package of the commit that the marketplace pin names, extracted into a new directory as
 a host installs it; nothing here imports them. The sample bundle and its project are the
 files under tests/wave4_release_sample/, installed with this file.
+
+When the environment variable WAVE4_RELEASE_INSTALLED names a directory, the package cases
+run from that directory instead, the place where a host installed the plugin, once it holds
+every file of the pinned commit byte for byte and no other file but the host's own markers.
+The control plane sets it for the install before the pushes and the smoke install after them.
+
+The cases on the README section and the index rows read the work tree, and judge what the
+package holds by the payload declaration of plugin.json, from which the generator builds the
+pinned commit byte for byte (cells G1 and V1); so they need no pinned commit to be readable.
 """
 
 from __future__ import annotations
@@ -12,12 +21,16 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tarfile
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Final
+
+import pytest
 
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
 SAMPLE: Final[Path] = REPO_ROOT / "tests" / "wave4_release_sample"
@@ -39,6 +52,43 @@ MOVED: Final[tuple[str, ...]] = (
     RUNNER,
     GATE,
 )
+REFERENCES: Final[tuple[str, ...]] = MOVED[:4]
+INSTALLED_VARIABLE: Final[str] = "WAVE4_RELEASE_INSTALLED"
+# The first path segment of what a host writes into an installed copy while a session uses it.
+HOST_MARKERS: Final[tuple[str, ...]] = (".in_use",)
+
+README_SECTION: Final[str] = "## 9. 0.6.0 新增什麼、怎麼開始用"
+README_NEXT: Final[str] = "## 10. 路線"
+README_HOST_SECTIONS: Final[tuple[str, ...]] = ("## 3. 安裝：Claude Code", "## 4. 安裝：Codex")
+# What the README section names that a program can find: the README's own sections, the
+# sections of the ownership reference, the blocks, the hook and the CI step it asks for.
+README_PHRASES: Final[tuple[str, ...]] = (
+    "第 3 節",
+    "第 4 節",
+    "ticket-ownership.md 第 2、3 節",
+    "第 6 節",
+    "ticket-ownership.md 第 7 節",
+    "johnny-ownership 與 johnny-ownership-lookup",
+    "johnny-boundary",
+    "pre-push",
+    "git config core.hooksPath",
+    "gate",
+)
+OWNERSHIP_SECTIONS: Final[tuple[str, ...]] = ("## 2. ", "## 3. ", "## 6. ", "## 7. ")
+COPIED_SCRIPTS: Final[tuple[str, ...]] = (GATE, RUNNER)
+PACKAGE_TEMPLATE: Final[str] = "template/modules/tickets/TEMPLATE.md"
+NOT_SHIPPED: Final[tuple[str, ...]] = (".githooks/pre-push", ".github/workflows/ci.yml")
+
+INDEX_HEADING: Final[str] = "## 流程索引"
+INDEX_ROWS: Final[tuple[str, ...]] = (
+    "| 規格包（spec bundle）、它的 lint 與 runner、讀回與確認紀錄、實作席位的指示 | [Tickets](Workflow.md#tickets) | "
+    "[spec-bundle](skills/johnny-project-takeover/references/spec-bundle.md) + "
+    "[spec-bundle-seat-instruction](skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md) + "
+    "[spec-bundle-readback](skills/johnny-project-takeover/references/spec-bundle-readback.md) |",
+    "| 票的歸屬（ownership 區塊、lookup、map、重開已整合的票、推送前與 CI 的歸屬檢查） | [Tickets](Workflow.md#tickets) | "
+    "[ticket-ownership](skills/johnny-project-takeover/references/ticket-ownership.md) |",
+)
+INDEX_ROW_BELOW: Final[str] = "| SPEC、ticket、DI、type preflight、dispatch |"
 
 SAMPLE_BASE: Final[str] = "7a61983192501c6466847ba9d324864c6ee56ac8"
 SAMPLE_BRANCH: Final[str] = "sample"
@@ -78,7 +128,8 @@ def git(cwd: Path, *args: str) -> str:
 
 
 def script(package: Path, path: str, *args: str) -> list[str]:
-    return [sys.executable, "-I", "-X", "utf8", str(package / path), *args]
+    # -B: the gate imports the runner beside it, and an installed copy gets no __pycache__.
+    return [sys.executable, "-I", "-B", "-X", "utf8", str(package / path), *args]
 
 
 def read_json(path: Path) -> dict[str, object]:
@@ -103,8 +154,8 @@ def marketplace_pin() -> str:
     return sha
 
 
-def installed_package(root: Path) -> Path:
-    """The tree of the pinned publication commit, written into a new directory."""
+def pinned_files() -> dict[str, bytes]:
+    """Every file of the pinned publication commit, by its path in the package."""
     pin = marketplace_pin()
     completed = subprocess.run(
         ["git", "-c", "core.autocrlf=false", "archive", "--format=tar", pin],
@@ -116,8 +167,7 @@ def installed_package(root: Path) -> Path:
         f"the pinned publication commit {pin} cannot be read here: "
         + completed.stderr.decode("utf-8", "replace")
     )
-    package = root / "installed"
-    package.mkdir()
+    files: dict[str, bytes] = {}
     with tarfile.open(fileobj=io.BytesIO(completed.stdout), mode="r:") as archive:
         for member in archive.getmembers():
             if not member.isfile():
@@ -126,9 +176,46 @@ def installed_package(root: Path) -> Path:
             assert not relative.is_absolute() and ".." not in relative.parts, member.name
             content = archive.extractfile(member)
             assert content is not None, member.name
-            target = package.joinpath(*relative.parts)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(content.read())
+            files[relative.as_posix()] = content.read()
+    return files
+
+
+def files_under(root: Path) -> Iterator[tuple[str, Path]]:
+    for path in sorted(root.rglob("*")):
+        if path.is_file():
+            yield path.relative_to(root).as_posix(), path
+
+
+def installed_copy(package: Path, files: dict[str, bytes]) -> Path:
+    """`package` when it holds exactly `files`, byte for byte, apart from the host's own markers."""
+    found = {
+        relative: path
+        for relative, path in files_under(package)
+        if PurePosixPath(relative).parts[0] not in HOST_MARKERS
+    }
+    missing = sorted(set(files) - set(found))
+    extra = sorted(set(found) - set(files))
+    changed = sorted(path for path in set(files) & set(found) if found[path].read_bytes() != files[path])
+    assert (missing, extra, changed) == ([], [], []), (
+        f"the installed copy {package} is not the pinned commit: missing {missing}, extra {extra}, changed {changed}"
+    )
+    return package
+
+
+def installed_package(root: Path) -> Path:
+    """The package of the pinned commit: the installed copy that the variable names, when it is
+    that commit byte for byte, else the commit's tree written into a new directory."""
+    named = os.environ.get(INSTALLED_VARIABLE, "")
+    if named:
+        assert Path(named).is_dir(), f"{INSTALLED_VARIABLE} names no directory: {named}"
+        return installed_copy(Path(named), pinned_files())
+    files = pinned_files()
+    package = root / "installed"
+    package.mkdir(parents=True)
+    for relative, content in files.items():
+        target = package.joinpath(*PurePosixPath(relative).parts)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
     return package
 
 
@@ -313,3 +400,117 @@ def test_the_ownership_lookup_runs_from_the_package_of_the_pin(tmp_path: Path) -
     looked_up = run(script(package, GATE, "lookup", "--repo", str(project), "--leaf", SAMPLE_LEAF), project)
     assert looked_up.code == 0, "lookup\n" + looked_up.describe()
     assert looked_up.stdout == "LOOKUP PASS 0\n", looked_up.describe()
+
+
+def test_an_installed_copy_is_used_only_when_it_equals_the_pin(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {path: (REPO_ROOT / path).read_bytes() for path in MOVED}
+    copy = tmp_path / "copy"
+    for path, content in files.items():
+        (copy / path).parent.mkdir(parents=True, exist_ok=True)
+        (copy / path).write_bytes(content)
+    (copy / HOST_MARKERS[0]).mkdir()
+    (copy / HOST_MARKERS[0] / "1").write_bytes(b"in use\n")
+    assert installed_copy(copy, files) == copy, "a copy that is the pinned files is not used"
+    (copy / "extra.md").write_bytes(b"extra\n")
+    with pytest.raises(AssertionError) as extra:
+        installed_copy(copy, files)
+    assert "extra ['extra.md']" in str(extra.value), str(extra.value)
+    (copy / "extra.md").unlink()
+    (copy / GATE).write_bytes(files[GATE] + b"# changed\n")
+    with pytest.raises(AssertionError) as changed:
+        installed_copy(copy, files)
+    assert f"changed ['{GATE}']" in str(changed.value), str(changed.value)
+    monkeypatch.setenv(INSTALLED_VARIABLE, str(tmp_path / "absent"))
+    with pytest.raises(AssertionError) as absent:
+        installed_package(tmp_path)
+    assert f"{INSTALLED_VARIABLE} names no directory" in str(absent.value), str(absent.value)
+
+
+def payload_holds(path: str) -> bool:
+    """Whether the payload declaration of plugin.json publishes `path`: a declared file, or a path
+    below a declared tree, without an excluded segment or suffix."""
+    payload = read_json(REPO_ROOT / ".claude-plugin" / "plugin.json").get("payload")
+    assert isinstance(payload, dict), "plugin.json has no payload declaration"
+    def strings(key: str) -> list[str]:
+        value: object = payload.get(key)
+        assert isinstance(value, list) and all(isinstance(item, str) for item in value), key
+        return [str(item) for item in value]
+    parts = PurePosixPath(path).parts
+    if any(part in strings("excludedSegments") for part in parts) or path.endswith(tuple(strings("excludedSuffixes"))):
+        return False
+    return path in strings("files") or any(parts[: len(PurePosixPath(tree).parts)] == PurePosixPath(tree).parts for tree in strings("trees"))
+
+
+def readme_section(root: Path) -> str:
+    readme = (root / "README.md").read_bytes().decode("utf-8").replace("\r\n", "\n")
+    lines = readme.split("\n")
+    assert lines.count(README_SECTION) == 1, f"README.md holds {lines.count(README_SECTION)} lines {README_SECTION}"
+    assert lines.count(README_NEXT) == 1, f"README.md holds {lines.count(README_NEXT)} lines {README_NEXT}"
+    start = lines.index(README_SECTION)
+    end = lines.index(README_NEXT)
+    assert start < end, f"the section does not stand before {README_NEXT}"
+    for heading in README_HOST_SECTIONS:
+        assert heading in lines, f"README.md has no {heading}"
+    return "\n".join(lines[start:end])
+
+
+def test_the_readme_says_what_0_6_0_adds_and_what_a_project_adds_by_hand() -> None:
+    assert payload_holds("README.md"), "README.md is not published"
+    section = readme_section(REPO_ROOT)
+    for path in (*REFERENCES, *COPIED_SCRIPTS):
+        assert path.rsplit("/", 1)[-1] in section, f"the README section does not name {path}"
+        assert (REPO_ROOT / path).is_file() and payload_holds(path), f"{path} is not a published file"
+    for path in REFERENCES:
+        assert path in section, f"the README section does not name {path} by its path"
+    for phrase in README_PHRASES:
+        assert phrase in section, f"the README section does not say {phrase!r}"
+    reference = (REPO_ROOT / REFERENCES[3]).read_text(encoding="utf-8").splitlines()
+    for heading in OWNERSHIP_SECTIONS:
+        assert any(line.startswith(heading) for line in reference), f"{REFERENCES[3]} has no section {heading!r}"
+    shipped = [path for path in NOT_SHIPPED if payload_holds(path)]
+    assert shipped == [], f"the package ships {shipped}, which the README section says it does not"
+    assert payload_holds(PACKAGE_TEMPLATE), f"{PACKAGE_TEMPLATE} is not published"
+    template = (REPO_ROOT / PACKAGE_TEMPLATE).read_text(encoding="utf-8")
+    for block in ("```johnny-ownership\n", "```johnny-ownership-lookup\n", "```johnny-boundary\n"):
+        assert block not in template, f"the published ticket template holds {block.strip()}, which the README section says it does not"
+
+
+def index_defects(root: Path) -> list[str]:
+    lines = (root / "AGENTS.md").read_bytes().decode("utf-8").replace("\r\n", "\n").split("\n")
+    defects: list[str] = []
+    if lines.count(INDEX_HEADING) != 1:
+        return [f"AGENTS.md holds {lines.count(INDEX_HEADING)} lines {INDEX_HEADING}"]
+    heading = lines.index(INDEX_HEADING)
+    for row in INDEX_ROWS:
+        if lines.count(row) != 1:
+            defects.append(f"AGENTS.md holds the row {row[:24]!r} {lines.count(row)} times")
+    if defects:
+        return defects
+    first = lines.index(INDEX_ROWS[0])
+    if not heading < first or lines[first : first + 2] != list(INDEX_ROWS):
+        defects.append(f"the two rows do not stand together, in order, in the table under {INDEX_HEADING}")
+    elif not lines[first + 2].startswith(INDEX_ROW_BELOW):
+        defects.append(f"the row directly below the two rows is not the one that begins {INDEX_ROW_BELOW!r}")
+    if any(line == "" for line in lines[heading + 2 : first]):
+        defects.append(f"the two rows are not in the table under {INDEX_HEADING}")
+    reached: set[str] = set()
+    for row in INDEX_ROWS:
+        for target in re.findall(r"\]\(([^)]*)\)", row):
+            path, _, anchor = target.partition("#")
+            if not ((root / path).is_file() and payload_holds(path)):
+                defects.append(f"the link ({target}) names no published file")
+                continue
+            if anchor:
+                count = (root / path).read_text(encoding="utf-8").split("\n").count(f'<a id="{anchor}"></a>')
+                if count != 1:
+                    defects.append(f"the link ({target}) resolves to {count} anchor lines")
+            reached.add(path)
+    if not set(REFERENCES) <= reached:
+        defects.append(f"the rows do not reach {sorted(set(REFERENCES) - reached)}")
+    return defects
+
+
+def test_the_entry_index_sends_a_lookup_to_the_four_new_references() -> None:
+    assert payload_holds("AGENTS.md"), "AGENTS.md is not published"
+    defects = index_defects(REPO_ROOT)
+    assert defects == [], defects

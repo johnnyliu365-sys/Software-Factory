@@ -1,0 +1,2 @@
+    if numbers != list(range(1, 12)):
+        raise AssertionError(f"the README sections are {numbers}, not 1 to 11 in order")
