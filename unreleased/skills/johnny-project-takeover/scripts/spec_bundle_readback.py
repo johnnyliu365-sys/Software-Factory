@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import io
 import json
 import os
 import re
@@ -27,6 +26,7 @@ import sys
 import traceback
 import unicodedata
 from dataclasses import dataclass, field
+from enum import Enum
 from pathlib import Path
 from typing import Final, Sequence
 
@@ -50,20 +50,9 @@ ALL_OPTIONS: Final[frozenset[str]] = frozenset(SHOW_OPTIONS) | frozenset(RECORD_
 MANIFEST_NAME: Final[str] = "manifest.json"
 LINT_NAME: Final[str] = "spec_bundle_lint.py"
 BOM: Final[bytes] = b"\xef\xbb\xbf"
+LF: Final[str] = "\n"
 SCHEMA: Final[int] = 3
 STATE_CELL: Final[str] = "狀態"
-STATES: Final[frozenset[str]] = frozenset(
-    {
-        "PLANNED",
-        "IN_PROGRESS",
-        "BLOCKED",
-        "DONE",
-        "SUPERSEDED",
-        "REVIEW_APPROVED",
-        "INTEGRATED",
-        "CONVERGENCE_REPLANNED",
-    }
-)
 STATE_WORD: Final[re.Pattern[str]] = re.compile(r"`([A-Z_]+)`")
 NOTE_MARK: Final[str] = "reopened from"
 NOTE: Final[re.Pattern[str]] = re.compile(
@@ -80,6 +69,27 @@ UNSEEN_CATEGORIES: Final[frozenset[str]] = frozenset({"Cc", "Cf", "Co", "Cs", "C
 MARKUP: Final[frozenset[str]] = frozenset("|`*_<>[]\\~&")
 RECORD_SUFFIX: Final[str] = ".confirmation.json"
 FILE_MODES: Final[frozenset[str]] = frozenset({"100644", "100755"})
+
+
+class TicketState(Enum):
+    """The eight states of the ticket template; the value is the word the leaf writes."""
+
+    PLANNED = "PLANNED"
+    IN_PROGRESS = "IN_PROGRESS"
+    BLOCKED = "BLOCKED"
+    DONE = "DONE"
+    SUPERSEDED = "SUPERSEDED"
+    REVIEW_APPROVED = "REVIEW_APPROVED"
+    INTEGRATED = "INTEGRATED"
+    CONVERGENCE_REPLANNED = "CONVERGENCE_REPLANNED"
+
+
+class Kind(Enum):
+    """What the state row at the base says about the revision (reference section 2)."""
+
+    REOPENED = "reopened"
+    NEW = "new"
+    REPLANNED = "replanned"
 
 
 class UsageError(Exception):
@@ -275,7 +285,10 @@ def table_first_cells(text: str) -> list[str]:
 
 def state_cell(leaf_text: str) -> str | None:
     """The cell of the first table row whose first cell is exactly `狀態`, stripped (dispatch lint rule R7)."""
-    for line in leaf_text.splitlines():
+    # Split on LF only: a character that str.splitlines() takes for a line end (U+2028 and the like) stays in the row,
+    # so that a reopening reason is copied whole or refused by first_unseen, never cut off. A CR before the LF is
+    # removed by the strip.
+    for line in leaf_text.split(LF):
         row = line.strip()
         if not row.startswith("|"):
             continue
@@ -439,9 +452,9 @@ def parse_manifest(raw: bytes, data: dict[str, object]) -> Manifest:
 
 @dataclass(frozen=True)
 class Ownership:
-    kind: str  # "reopened", "new" or "replanned"
+    kind: Kind
     ticket_id: str
-    state: str
+    state: TicketState
     commit: str
     reason: str
 
@@ -455,7 +468,9 @@ def ticket_id_of(leaf: str) -> str:
 
 def leaf_at_base(repo: str, base: str, leaf: str) -> tuple[str | None, str | None]:
     """(text, None) when the leaf is a regular file at `base`, else (None, detail)."""
-    git(repo, "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}")
+    object_type = git(repo, "cat-file", "-t", base).decode("ascii", errors="replace").strip()
+    if object_type != "commit":
+        raise Fault(f"the base {base} is a {object_type}, not a commit")
     listing = git(repo, "ls-tree", "-z", "--full-tree", base, "--", leaf)
     entry: tuple[str, str, str] | None = None
     for item in listing.split(b"\0"):
@@ -489,9 +504,14 @@ def read_ownership(repo: str, manifest: Manifest) -> Ownership | str:
     if cell is None:
         return f"OWNERSHIP_UNREADABLE {leaf}: no state row at the base"
     matched = STATE_WORD.match(cell)
-    if matched is None or matched.group(1) not in STATES:
+    state: TicketState | None = None
+    if matched is not None:
+        try:
+            state = TicketState(matched.group(1))
+        except ValueError:
+            state = None
+    if state is None:
         return f"OWNERSHIP_UNSAID {leaf}: the state cell names no state"
-    state = matched.group(1)
     ticket_id = ticket_id_of(leaf)
     commit = ""
     reason = ""
@@ -505,23 +525,23 @@ def read_ownership(repo: str, manifest: Manifest) -> Ownership | str:
         commit = note.group(1)
         reason = (note.group(2) or "").strip()
         reopened = True
-    if state not in ("PLANNED", "CONVERGENCE_REPLANNED"):
-        return f"OWNERSHIP_UNSAID {leaf}: the state is {state}"
+    if state not in (TicketState.PLANNED, TicketState.CONVERGENCE_REPLANNED):
+        return f"OWNERSHIP_UNSAID {leaf}: the state is {state.value}"
     if reopened:
-        return Ownership("reopened", ticket_id, state, commit, reason)
-    if state == "PLANNED":
-        return Ownership("new", ticket_id, state, "", "")
-    return Ownership("replanned", ticket_id, state, "", "")
+        return Ownership(Kind.REOPENED, ticket_id, state, commit, reason)
+    if state is TicketState.PLANNED:
+        return Ownership(Kind.NEW, ticket_id, state, "", "")
+    return Ownership(Kind.REPLANNED, ticket_id, state, "", "")
 
 
 def ownership_line(words: Words, ownership: Ownership) -> str:
-    if ownership.kind == "reopened":
+    if ownership.kind is Kind.REOPENED:
         return words.reopened.format(
             id=escaped(ownership.ticket_id), commit=escaped(ownership.commit), reason=escaped(ownership.reason)
         )
-    if ownership.kind == "new":
+    if ownership.kind is Kind.NEW:
         return words.new_ticket
-    return words.replanned.format(id=escaped(ownership.ticket_id), state=escaped(ownership.state))
+    return words.replanned.format(id=escaped(ownership.ticket_id), state=escaped(ownership.state.value))
 
 
 # ----------------------------------------------------------------------------- the read-back
@@ -615,7 +635,7 @@ def make_readback(bundle: str, repo: str) -> Made:
     ownership = read_ownership(repo, manifest)
     if isinstance(ownership, str):
         refusals.append(ownership)
-    elif ownership.kind == "reopened":
+    elif ownership.kind is Kind.REOPENED:
         unseen = first_unseen(ownership.reason, allow_line_break=False)
         if unseen is not None:
             refusals.append(f"UNSHOWABLE state: {unseen}")
@@ -634,16 +654,30 @@ def make_readback(bundle: str, repo: str) -> Made:
 # ----------------------------------------------------------------------------- command line
 
 
-def parse_command(argv: Sequence[str]) -> tuple[str, dict[str, str]]:
-    if not argv:
-        raise UsageError("no command")
-    command = argv[0]
-    if command == "show":
-        allowed = SHOW_OPTIONS
-    elif command == "record":
-        allowed = RECORD_OPTIONS
-    else:
-        raise UsageError(f"unknown command {command!r}")
+@dataclass(frozen=True)
+class ShowArgs:
+    """The options of `show`, checked."""
+
+    bundle: str
+    repo: str
+    out: str
+
+
+@dataclass(frozen=True)
+class RecordArgs:
+    """The options of `record`, checked."""
+
+    bundle: str
+    repo: str
+    read_back: str
+    answer: str
+    date: str
+    source: str
+    row: str
+
+
+def collect_options(argv: Sequence[str], allowed: tuple[str, ...]) -> dict[str, str]:
+    """The value of each option of `argv` (after the command): every option of `allowed`, once, with its value."""
     values: dict[str, str] = {}
     position = 1
     while position < len(argv):
@@ -659,18 +693,44 @@ def parse_command(argv: Sequence[str]) -> tuple[str, dict[str, str]]:
     for option in allowed:
         if option not in values:
             raise UsageError(f"{option} is missing")
-    if not os.path.isdir(values["--bundle"]):
+    return values
+
+
+def check_directories(bundle: str, repo: str) -> None:
+    if not os.path.isdir(bundle):
         raise UsageError("--bundle is not a directory")
-    if not os.path.isdir(values["--repo"]):
+    if not os.path.isdir(repo):
         raise UsageError("--repo is not a directory")
+
+
+def parse_command(argv: Sequence[str]) -> ShowArgs | RecordArgs:
+    if not argv:
+        raise UsageError("no command")
+    command = argv[0]
     if command == "show":
-        out = values["--out"]
-        if os.path.isdir(out):
+        shown = collect_options(argv, SHOW_OPTIONS)
+        show = ShowArgs(bundle=shown["--bundle"], repo=shown["--repo"], out=shown["--out"])
+        check_directories(show.bundle, show.repo)
+        if os.path.isdir(show.out):
             raise UsageError("--out is a directory")
-        parent = os.path.dirname(out) or "."
+        parent = os.path.dirname(show.out) or "."
         if not os.path.isdir(parent):
             raise UsageError("the parent of --out is not a directory")
-    return command, values
+        return show
+    if command == "record":
+        recorded = collect_options(argv, RECORD_OPTIONS)
+        record = RecordArgs(
+            bundle=recorded["--bundle"],
+            repo=recorded["--repo"],
+            read_back=recorded["--read-back"],
+            answer=recorded["--answer"],
+            date=recorded["--date"],
+            source=recorded["--source"],
+            row=recorded["--row"],
+        )
+        check_directories(record.bundle, record.repo)
+        return record
+    raise UsageError(f"unknown command {command!r}")
 
 
 def remove_quietly(path: str) -> None:
@@ -680,12 +740,12 @@ def remove_quietly(path: str) -> None:
         pass
 
 
-def command_show(values: dict[str, str]) -> int:
-    made = make_readback(values["--bundle"], values["--repo"])
+def command_show(args: ShowArgs) -> int:
+    made = make_readback(args.bundle, args.repo)
     if made.readback is None:
         emit([*made.refusals, f"READBACK REFUSED ({len(made.refusals)})"])
         return 1
-    out = values["--out"]
+    out = args.out
     try:
         with open(out, "wb") as handle:
             handle.write(made.readback)
@@ -722,10 +782,10 @@ def record_path_of(bundle: str) -> Path:
     return real.parent / (real.name + RECORD_SUFFIX)
 
 
-def command_record(values: dict[str, str]) -> int:
-    bundle, repo = values["--bundle"], values["--repo"]
-    read_back_arg, answer_arg = values["--read-back"], values["--answer"]
-    date, source, row = values["--date"], values["--source"], values["--row"]
+def command_record(args: RecordArgs) -> int:
+    bundle, repo = args.bundle, args.repo
+    read_back_arg, answer_arg = args.read_back, args.answer
+    date, source, row = args.date, args.source, args.row
     made = make_readback(bundle, repo)
     lines: list[str] = list(made.refusals)
     if made.readback is not None:
@@ -794,30 +854,30 @@ def command_record(values: dict[str, str]) -> int:
     return 0
 
 
-def configure_streams() -> None:
-    """Never let an unencodable character raise on standard error."""
-    stream = sys.stderr
-    if isinstance(stream, io.TextIOWrapper):
-        try:
-            stream.reconfigure(errors="backslashreplace")
-        except (OSError, ValueError):
-            pass
+def emit_error(text: str) -> None:
+    """Write `text` to standard error as ASCII bytes with LF, one line to a line, whatever the console's encoding."""
+    lines = text.splitlines() or [""]
+    data = "".join(printable(line) + LF for line in lines).encode("ascii")
+    try:
+        sys.stderr.buffer.write(data)
+        sys.stderr.buffer.flush()
+    except (OSError, ValueError):
+        pass
 
 
 def main(argv: Sequence[str]) -> int:
-    configure_streams()
     try:
-        command, values = parse_command(argv)
-        return command_show(values) if command == "show" else command_record(values)
+        args = parse_command(argv)
+        return command_show(args) if isinstance(args, ShowArgs) else command_record(args)
     except UsageError as error:
-        print(USAGE, file=sys.stderr)
-        print(f"spec_bundle_readback.py: error: {error}", file=sys.stderr)
+        emit_error(USAGE)
+        emit_error(f"spec_bundle_readback.py: error: {error}")
         return 3
     except Fault as error:
-        print(f"spec_bundle_readback.py: tool fault: {error}", file=sys.stderr)
+        emit_error(f"spec_bundle_readback.py: tool fault: {error}")
         return 2
     except Exception:  # an unexpected error is a tool fault, never a pass or a red
-        traceback.print_exc()
+        emit_error(traceback.format_exc())
         return 2
 
 

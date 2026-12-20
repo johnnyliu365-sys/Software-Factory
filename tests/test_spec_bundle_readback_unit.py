@@ -7,14 +7,19 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from spec_bundle_readback_support import (
+    INTEGRATION,
     SOURCE,
+    git,
     make_project,
     owner_word,
+    read_manifest,
     readback,
     record_args,
     show_ok,
     write_answer,
+    write_manifest,
 )
 
 
@@ -64,3 +69,53 @@ def test_a_blank_row_is_refused_without_a_second_line_for_the_source(tmp_path: P
     assert result.code == 1, result.explain()
     assert result.lines == ["ROW_INVALID: blank", "RECORD REFUSED (1)"]
     assert not project.record_path.exists()
+
+
+@pytest.mark.parametrize(
+    "code_point",
+    [0x2028, 0x2029, 0x85, 0x0B, 0x0C, 0x1C, 0x1D, 0x1E],
+    ids=["u2028", "u2029", "u0085", "u000b", "u000c", "u001c", "u001d", "u001e"],
+)
+def test_a_reopening_reason_with_a_line_separator_other_than_lf_is_refused_not_cut_off(
+    tmp_path: Path, code_point: int
+) -> None:
+    separator = chr(code_point)
+    cell = f"`PLANNED`; reopened from `INTEGRATED` at `{INTEGRATION}`; reason: a{separator}b |"
+    project = make_project(tmp_path, state_cell=cell)
+    result = readback(*project.show_args(tmp_path / "read-back.md"))
+    assert result.code == 1, result.explain()
+    assert result.lines == [f"UNSHOWABLE state: U+{code_point:04X}", "READBACK REFUSED (1)"]
+    assert not (tmp_path / "read-back.md").exists()
+
+
+def test_every_line_on_standard_error_is_ascii_for_a_command_that_is_not(tmp_path: Path) -> None:
+    result = readback("票")
+    assert result.code == 3, result.explain()
+    assert result.raw == b""
+    assert result.stderr.isascii(), result.stderr
+    assert "unknown command" in result.stderr
+
+
+def test_every_line_on_standard_error_is_ascii_for_an_argument_that_is_not(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    result = readback(*project.show_args(tmp_path / "read-back.md"), "票")
+    assert result.code == 3, result.explain()
+    assert result.raw == b""
+    assert result.stderr.isascii(), result.stderr
+    assert "extra argument" in result.stderr
+
+
+def test_a_base_that_is_an_annotated_tags_id_is_a_tool_fault(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    git(project.repo, "tag", "-a", "-m", "a tag", "marker", project.base)
+    tag_id = git(project.repo, "rev-parse", "marker")
+    assert tag_id != project.base
+    manifest = read_manifest(project.bundle)
+    manifest["base"] = tag_id
+    write_manifest(project.bundle, manifest)
+    out = tmp_path / "read-back.md"
+    result = readback(*project.show_args(out))
+    assert result.code == 2, result.explain()
+    assert result.raw == b""
+    assert "not a commit" in result.stderr
+    assert not out.exists()
