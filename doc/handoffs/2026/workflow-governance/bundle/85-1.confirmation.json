@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "758c6fb6a2cff10b57a282dde20cd64566b0eacd51bd91d361faf50d170a8f4d",
+  "owner_answer": {
+    "date": "2026-12-20",
+    "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+    "row": "Owner answer 2026-12-20 (the read-back of ticket 85 revision04, \"解決後有進度才更新\")",
+    "quote": "解決後有進度才更新"
+  }
+}
