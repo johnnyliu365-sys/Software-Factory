@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/86-wave4-release.md",
     "revision": 3
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "c9605a36ad70bf0a5c01df7125e79d126f771f8a",
+  "branch": "cp/wave3-86-release",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
