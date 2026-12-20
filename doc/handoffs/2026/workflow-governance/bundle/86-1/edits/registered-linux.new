@@ -1,0 +1,39 @@
+      "follow_up": "environment"
+    },
+    {
+      "test": "tests/test_plugin_payload_boundary.py::CommittedPinTests::test_the_pinned_sha_exists",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    },
+    {
+      "test": "tests/test_plugin_publication.py::CandidateMetadataTests::test_l5_stale_candidate_pin_is_named_before_generation",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    },
+    {
+      "test": "tests/test_plugin_publication.py::PublicationReachabilityTests::test_deleting_the_actual_publication_anchor_makes_the_marketplace_pin_unreachable",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    },
+    {
+      "test": "tests/test_plugin_publication.py::PublicationReachabilityTests::test_the_marketplace_pin_is_bound_to_the_actual_publication_anchor",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    },
+    {
+      "test": "tests/test_wave4_release.py::test_the_package_of_the_pin_holds_the_moved_files_and_names_no_unreleased_path",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    },
+    {
+      "test": "tests/test_wave4_release.py::test_the_bundle_chain_runs_from_the_package_of_the_pin",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    },
+    {
+      "test": "tests/test_wave4_release.py::test_the_ownership_lookup_runs_from_the_package_of_the_pin",
+      "reason": "the marketplace pin is the parentless generated publication commit of version 0.6.0 of the publication repository software-factory-plugin; this repository holds no object with that id on any branch until the anchor ref refs/heads/publication-0.6.0 is pushed, and the same test passes on a host that has the local anchor ref. Pushing the anchor is a release step after the owner confirms, and the fourteen rows of these seven tests are removed in an additive commit after it",
+      "follow_up": "modules/tickets/workflow-governance/86-wave4-release.md"
+    }
+  ],
+  "windows": [

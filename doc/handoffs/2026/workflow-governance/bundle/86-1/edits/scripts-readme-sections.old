@@ -1,0 +1,1 @@
+one line, and an unexpected error is a fault (exit 2), never a pass.
