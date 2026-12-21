@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "ffe85e4a705c4e293e22183ccd0a851fab2035130ce86f0001a09b26bba355b3",
+  "owner_answer": {
+    "date": "2026-12-21",
+    "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+    "row": "Owner answer 2026-12-21 (the read-back of ticket 86 revision03, \"A，派\")",
+    "quote": "A，派\n先不用\n那麼其實本地模型比較適合單獨拿來做某些特定服務的串接"
+  }
+}
