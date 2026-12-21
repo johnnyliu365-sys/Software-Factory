@@ -3,6 +3,12 @@
     "confirmation-record-of-a-read-back": [
       "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
     ],
+    "defect-count-per-gate": [
+      "modules/tickets/workflow-governance/87-defect-after-integration.md"
+    ],
+    "defect-record-after-integration": [
+      "modules/tickets/workflow-governance/87-defect-after-integration.md"
+    ],
     "ownership-lookup-gate": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
     ],
@@ -2925,6 +2931,26 @@
         "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py",
         "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py",
         "unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "defect-count-per-gate",
+        "defect-record-after-integration"
+      ],
+      "leaf": "modules/tickets/workflow-governance/87-defect-after-integration.md",
+      "ownership": "DECLARED",
+      "paths": [
+        "doc/handoffs/2026/workflow-governance/release-edits/87/agents-sources.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/agents-sources.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/codereview.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/codereview.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/defect-record.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/defect_record.py",
+        "tests/defect_record_support.py",
+        "tests/test_defect_record_check.py",
+        "tests/test_defect_record_count.py"
       ]
     },
     {

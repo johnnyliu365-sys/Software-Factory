@@ -1,0 +1,470 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/87-defect-after-integration.md",
+    "revision": 1
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-20",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner question and decisions 2026-12-20 (what stable output still lacks, \"1A\", \"2A\", \"3A\")",
+      "quote": "要做到穩定產出還缺什麼"
+    },
+    {
+      "date": "2026-12-20",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner question and decisions 2026-12-20 (what stable output still lacks, \"1A\", \"2A\", \"3A\")",
+      "quote": "1A"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-21 (ticket 86's nine questions, \"票86按建議\"; the measuring tools, \"同意量測工具\"; the ticket of T24, \"T24-1A\", \"2A\", \"3A\")",
+      "quote": "T24-1A"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-21 (ticket 86's nine questions, \"票86按建議\"; the measuring tools, \"同意量測工具\"; the ticket of T24, \"T24-1A\", \"2A\", \"3A\")",
+      "quote": "2A"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-21 (ticket 86's nine questions, \"票86按建議\"; the measuring tools, \"同意量測工具\"; the ticket of T24, \"T24-1A\", \"2A\", \"3A\")",
+      "quote": "3A"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner question and decision 2026-12-21 (whether the work has drifted from the main line; what comes after the release, \"A\")",
+      "quote": "A"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/defect_record_support.py",
+      "sha256": "bef8427236303ac3e3133c3f42dc627fb4bc49df57067ce74f5e127dc76c2f7d",
+      "install_to": "tests/defect_record_support.py"
+    },
+    {
+      "file": "tests/test_defect_record_check.py",
+      "sha256": "1f5b225750cf43f8e1e83ffff7c34e4c19190db43df3386ad56d7e7e50e0e59c",
+      "install_to": "tests/test_defect_record_check.py"
+    },
+    {
+      "file": "tests/test_defect_record_count.py",
+      "sha256": "56f4a3ec5adaf0a8c463800cfff5d696b3eac16967695fafcc9b126f7e778762",
+      "install_to": "tests/test_defect_record_count.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/defect-record.md",
+      "sha256": "c859b3c5399d99c7fd5eaf2115b579e681bdf4eb384541084e6c8465dad0cd02",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/defect-record.md"
+    },
+    {
+      "file": "data/codereview.old",
+      "sha256": "64c159e55ecf79841aef4c86cd9bc4bf8ce24cb9f9ad0f6acc9d40ecffc2fffb",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/codereview.old"
+    },
+    {
+      "file": "data/codereview.new",
+      "sha256": "4eaa15ff058617d4a9e11f25a3429b0e0540016b437cecf0345a8be1f2d07957",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/codereview.new"
+    },
+    {
+      "file": "data/agents-sources.old",
+      "sha256": "2d3e0bd1d2c911059d909a8c84440d4b8a06335d55f8b1a31a876a038bff00ef",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/agents-sources.old"
+    },
+    {
+      "file": "data/agents-sources.new",
+      "sha256": "6ebe5034740888780c65eb150f25b4d7705dd8e1f1fc790bb7c30bb25aacdcd3",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/agents-sources.new"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_defect_record_check.py",
+        "tests/test_defect_record_count.py",
+        "tests/test_wave4_release.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/defect_record.py",
+        "tests/defect_record_support.py",
+        "tests/test_defect_record_check.py",
+        "tests/test_defect_record_count.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/87-1",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/87-defect-after-integration.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "R1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "doc/handoffs/2026/workflow-governance/release-edits/87/defect_record.py",
+        "count",
+        "--records",
+        "{tmp}",
+        "--repo",
+        "."
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "R1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_every_value_of_each_closed_set_is_accepted",
+      "change": "The gate NO_GATE is removed from the closed set of gates."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_value_outside_its_closed_set_is_refused",
+      "change": "The value REVIEW_NOTE is added to the closed set of found."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_missing_or_an_unknown_key_is_refused",
+      "change": "A key that the table does not define gives no KEY_UNKNOWN line."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_file_that_is_not_one_json_object_is_refused",
+      "change": "A key given twice is read as its last value instead of making the file invalid."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_the_file_name_must_be_the_id",
+      "change": "The file name is no longer compared with the id."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_day_that_is_not_a_day_of_the_calendar_is_refused",
+      "change": "A seen_on after the day of the id is accepted."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_ticket_that_is_not_a_ticket_leaf_is_refused",
+      "change": "A ticket leaf whose last segment is README.md is accepted."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_text_that_is_blank_or_not_one_line_is_refused",
+      "change": "A text that holds a character of the category Cc, a line break among them, is accepted."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_two_records_with_one_id_are_refused",
+      "change": "Two records with one id give no ID_REPEATED line."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_record_that_cannot_be_read_is_a_fault",
+      "change": "A record that cannot be read is reported as a red line instead of a fault."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_records_are_counted_per_gate_per_kind_and_per_integrated_ticket",
+      "change": "A REPEAT line is printed only for a gate and kind that three or more records share."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_only_leaves_whose_state_is_integrated_are_counted",
+      "change": "A leaf counts as integrated when its state cell holds INTEGRATED anywhere, not only at its start."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_no_record_gives_zero_counts",
+      "change": "With no integrated ticket the ratio is printed as 0.000 instead of none."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_a_malformed_record_is_listed_and_not_counted",
+      "change": "A record with a red is counted as well as listed."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_only_files_whose_name_ends_in_json_are_read",
+      "change": "Every file below the directory is read as a record, whatever its name."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_a_repository_that_git_cannot_read_is_a_fault",
+      "change": "A git query that fails is read as a repository without integrated tickets."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_defect_record_check.py",
+      "test": "test_a_usage_error_exits_3_and_prints_nothing",
+      "change": "An argument of check that starts with - is read as a record path."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_only_leaves_whose_state_is_integrated_are_counted",
+      "change": "The integrated tickets are read from every .md file below modules/tickets in the work tree instead of from the index."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_defect_record_count.py",
+      "test": "test_only_leaves_whose_state_is_integrated_are_counted",
+      "change": "A file directly in modules/tickets, such as the template, is read as a ticket leaf."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_defect_record_check.py::test_a_record_of_the_fixed_form_passes",
+      "text": "一筆欄位齊全、格式正確的缺陷紀錄，檢查程式判定通過，並印出通過了幾筆。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_every_value_of_each_closed_set_is_accepted",
+      "text": "哪一關該擋下的六個值、缺陷種類的十三個值、怎麼發現的三個值都被接受；不知道哪張票帶進來、已填修正的票、五百字的描述也都通過。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_value_outside_its_closed_set_is_refused",
+      "text": "關卡、種類或發現方式寫了清單以外的值，或格式版本不是 1，檢查程式就拒絕那一筆並指出欄位；發現方式只有使用中、部署後、做後面的票三種，沒有審查時發現。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_missing_or_an_unknown_key_is_refused",
+      "text": "紀錄少了一個欄位，或多了一個沒有定義的欄位（例如金額），檢查程式各印一行指出來，並拒絕這筆紀錄。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_file_that_is_not_one_json_object_is_refused",
+      "text": "檔案不是 UTF-8、開頭有位元組順序記號、不是 JSON、同一個欄位寫了兩次、含有 NaN，或不是一個物件，檢查程式都拒絕。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_the_file_name_must_be_the_id",
+      "text": "檔名不是紀錄編號加上 .json 時，檢查程式拒絕，並寫出檔名應該是什麼。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_day_that_is_not_a_day_of_the_calendar_is_refused",
+      "text": "編號裡的日期不是日曆上的一天、序號是 000，或看到的日期不是日曆上的一天、寫法不對、晚於寫紀錄的那天，檢查程式都拒絕；看到和記錄是同一天則通過。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_ticket_that_is_not_a_ticket_leaf_is_refused",
+      "text": "帶進缺陷的票或修正的票，若不是 modules/tickets 底下某個功能資料夾裡的 .md 票檔，例如是 README、用反斜線、含 ..、少一層資料夾、開頭是斜線或磁碟代號、空字串或數字，檢查程式拒絕。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_text_that_is_blank_or_not_one_line_is_refused",
+      "text": "看到什麼、在哪裡、為什麼沒擋到這幾段文字，是空的、只有空格、有換行、前面有空白、含看不見的字元、超過五百字或不是文字時，檢查程式拒絕。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_two_records_with_one_id_are_refused",
+      "text": "兩個檔案用了同一個編號時，檢查程式拒絕後面那一個，並寫出前面那一個在哪裡。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_every_red_of_a_record_is_listed_in_order",
+      "text": "一筆紀錄有好幾個問題時，檢查程式依固定的順序全部列出，最後一行寫出一共幾個問題。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_record_that_cannot_be_read_is_a_fault",
+      "text": "讀不到的紀錄檔算是工具故障，不算格式問題，也不算通過；同一次檢查裡另有格式問題時，仍以格式問題拒絕。"
+    },
+    {
+      "case": "tests/test_defect_record_check.py::test_a_usage_error_exits_3_and_prints_nothing",
+      "text": "指令或參數寫錯時，程式的結束碼是 3，一般輸出什麼都不印，只在錯誤輸出印出用法。"
+    },
+    {
+      "case": "tests/test_defect_record_count.py::test_records_are_counted_per_gate_per_kind_and_per_integrated_ticket",
+      "text": "統計按哪一關該擋下和缺陷種類各印一行數字，同一關漏掉同一種缺陷兩次以上另列一行，最後一行是總筆數、已整合的票數和每張已整合的票平均幾筆。"
+    },
+    {
+      "case": "tests/test_defect_record_count.py::test_no_record_gives_zero_counts",
+      "text": "一筆紀錄都沒有時，每個數字都是 0；沒有已整合的票時，平均那一欄寫 none。"
+    },
+    {
+      "case": "tests/test_defect_record_count.py::test_only_leaves_whose_state_is_integrated_are_counted",
+      "text": "只有狀態列寫 INTEGRATED 的票檔算已整合；重開的票、其他狀態、README、範本、不在版本庫索引裡的草稿和票資料夾以外的檔案都不算。"
+    },
+    {
+      "case": "tests/test_defect_record_count.py::test_a_malformed_record_is_listed_and_not_counted",
+      "text": "格式有問題的紀錄不算進數字，它的問題列在統計之後，結束碼表示有問題。"
+    },
+    {
+      "case": "tests/test_defect_record_count.py::test_only_files_whose_name_ends_in_json_are_read",
+      "text": "紀錄資料夾裡檔名不是 .json 結尾的檔案不會被讀，也不影響統計。"
+    },
+    {
+      "case": "tests/test_defect_record_count.py::test_a_repository_that_git_cannot_read_is_a_fault",
+      "text": "給的專案資料夾不是 git 版本庫時，統計程式算是工具故障，不印出任何數字。"
+    }
+  ],
+  "not_built": [
+    "這次不改規格包的格式和它的檢查工具：修正票在規格包裡指名缺陷紀錄、沒有對應的先失敗測試就被拒絕，這兩件屬於票 83，要重開票 83 來做，票裡寫好了做法。",
+    "這次不發佈：程式和說明先放在開發版本庫的 release-edits 87 資料夾，等 0.6.0 之後的下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
+    "這次不改 CodeReview 和入口檔 AGENTS 的規則文字：要加的兩句先寫好放著，下一版發佈時才套用；在那之前，修正票的審查要求由控制面照說明第 5 節寫進去。",
+    "這次沒有程式檢查審查要求和審查紀錄裡有沒有核對關卡的那一行；關卡填得對不對，由修正票的獨立審查判斷。",
+    "一筆缺陷是不是真的錯誤行為、是不是整合後才看到，程式不判斷；由寫紀錄的控制面判斷，修正票的審查核對。",
+    "紀錄裡不能寫金額、秘密、個人資料或其他專案的名字，程式不檢查，由寫紀錄的人和審查把關。",
+    "這次不做第 23 條的普通底線和它的工具，也不做席位成本規則那張票和重開的票 84。",
+    "這個版本庫目前沒有任何缺陷紀錄，這次也不補記過去的缺陷；整合以前照舊由控制面手動記。"
+  ],
+  "sentence_language": "zh-Hant"
+}

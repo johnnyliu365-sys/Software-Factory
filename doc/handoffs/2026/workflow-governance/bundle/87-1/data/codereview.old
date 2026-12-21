@@ -1,0 +1,1 @@
+  - `skills/johnny-project-takeover/scripts/rework_report.py` (see its README section) sums the rounds and the causes per ticket. `skills/johnny-project-takeover/scripts/integrate.py` still reads only the `review-verdict` and `convergence-disposition` blocks and ignores every other fence.
