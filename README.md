@@ -70,7 +70,7 @@ codex plugin marketplace add johnnyliu365-sys/software-factory-plugin --ref mark
 codex plugin add software-factory@software-factory --json
 ```
 
-4. 用下面的指令檢查版本。清單裡 software-factory@software-factory 這一筆的 version 應為 0.5.0，installed 與 enabled 都應為 true。
+4. 用下面的指令檢查版本。清單裡 software-factory@software-factory 這一筆的 version 應為 0.6.0，installed 與 enabled 都應為 true。
 
 ```bash
 codex plugin list --marketplace software-factory --json
@@ -168,11 +168,32 @@ uninstall 移除什麼、留下什麼：
 
 每次開新的 session，插件會用一個 SessionStart hook 告訴 agent 規則檔在哪裡、查本插件規則的唯讀查詢要先查流程索引，以及舊版 johnny-ai-skill 還裝著時要先停下來；在 Claude Code 終端機裡輸入 /hooks 可以看到它。
 
-## 9. 路線
+## 9. 0.6.0 新增什麼、怎麼開始用
 
-0.5.0（這一版），然後是 wave 4，然後是 beta（除了部署以外的每一項 1.0 能力，跑在測試者自己的電腦上），然後是給企業的 1.0（自行架設，用 Docker Compose），之後再做 SaaS。
+0.6.0 新增三樣東西，說明與程式都在插件的 skills/johnny-project-takeover 底下：
 
-## 10. 作者與授權
+- 規格包，附它的檢查（lint）與執行器（runner）：一張票的機器部分，也就是驗收測試、固定文字和要跑的檢查，放在一個資料夾裡，由執行器照順序跑。寫法見 skills/johnny-project-takeover/references/spec-bundle.md；實作者照 skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md 做。
+- 讀回產生器，附確認紀錄：把規格包裡要給你看的句子做成一份讀回；你確認後寫下確認紀錄，執行器開工前先核對它。寫法見 skills/johnny-project-takeover/references/spec-bundle-readback.md。
+- 推送前與 CI 裡的票的歸屬檢查：每張票宣告自己擁有哪些功能；一張新的或改過的票，沒有逐一列出和它重疊的舊票與理由，檢查就不讓它過。寫法見 skills/johnny-project-takeover/references/ticket-ownership.md。
+
+專案要開始用，依序做：
+
+1. 更新到 0.6.0：照第 3 節或第 4 節換到新版。
+2. 新票照新範本附歸屬宣告：這一版附的票範本還沒有歸屬區塊，請在專案自己的票範本加上 johnny-ownership 與 johnny-ownership-lookup 兩個區塊，寫法見 ticket-ownership.md 第 2、3 節。歸屬檢查也讀每張票的 johnny-boundary 區塊，票裡沒有這個區塊，lookup 就不會通過；這一版的插件還沒有寫出這個區塊的寫法，附的票範本裡也沒有它。每寫好或改好一張票，先跑 ticket_ownership.py 的 lookup 到通過，再跑 map 更新歸屬表，和票一起提交（同一份的第 6 節）。
+3. 派工改用規格包：每張票做一個規格包，用讀回產生器做讀回給你確認並寫下確認紀錄，再交給實作者。
+
+這一版沒有附給專案用的推送掛鉤與 CI 步驟。要在推送前和 CI 裡跑歸屬檢查，請專案自己加，做法見 ticket-ownership.md 第 7 節：
+
+- 推送前：在專案加一個 pre-push 掛鉤，執行 ticket_ownership.py 的 pre-push，並在專案裡執行一次 git config core.hooksPath，指向放這個掛鉤的資料夾。
+- CI：在專案的 CI 加一個步驟，在測試之前執行 ticket_ownership.py 的 gate。
+
+掛鉤和 CI 步驟執行的是專案版本庫裡的 ticket_ownership.py，它會讀同一個資料夾裡的 spec_bundle_runner.py，所以這兩個檔案都要放進專案的版本庫，成為專案自己的檔案。
+
+## 10. 路線
+
+0.5.0，然後是 0.6.0（這一版：規格包的工具與票的歸屬檢查），然後是 wave 4 的其餘部分，然後是 beta（除了部署以外的每一項 1.0 能力，跑在測試者自己的電腦上），然後是給企業的 1.0（自行架設，用 Docker Compose），之後再做 SaaS。
+
+## 11. 作者與授權
 
 - 作者：Johnny Liu（GitHub [@johnnyliu365-sys](https://github.com/johnnyliu365-sys)）
 - 版本庫：<https://github.com/johnnyliu365-sys/software-factory-plugin>

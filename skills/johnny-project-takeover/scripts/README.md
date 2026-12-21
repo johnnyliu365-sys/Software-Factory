@@ -1,11 +1,11 @@
 # Gate scripts
 
-Twelve stand-alone Python 3.11 scripts (`dispatch_lint.py`, `receipt_fence_check.py`, `index_pins.py`, `evidence_gate.py`, `requirement_snapshot.py`, `contract_gate.py`, `coverage_map.py`, `preflight.py`, `repair_guard.py`, `integrate.py`, `usage_report.py` and `rework_report.py`) that decide a workflow transition, keep a versioned record or move a reviewed candidate onto the integration branch mechanically.
+Sixteen stand-alone Python 3.11 scripts (`dispatch_lint.py`, `receipt_fence_check.py`, `index_pins.py`, `evidence_gate.py`, `requirement_snapshot.py`, `contract_gate.py`, `coverage_map.py`, `preflight.py`, `repair_guard.py`, `integrate.py`, `usage_report.py`, `rework_report.py`, `spec_bundle_lint.py`, `spec_bundle_runner.py`, `spec_bundle_readback.py` and `ticket_ownership.py`) that decide a workflow transition, keep a versioned record or move a reviewed candidate onto the integration branch mechanically, check and run a ticket's spec bundle and its read-back, or keep the map of which ticket owns a feature.
 They use only the standard library and carry no knowledge of any target project.
 
 Exit codes are the same everywhere: `0` pass, `1` contract red, `2` tool fault, `3`
 usage error. `dispatch_lint.py` reads one dispatch file, and with `--ticket` one ticket file, and has no tool fault (`0`, `1`, `3`). `preflight.py` has no red (`0`, `2`, `3`). `integrate.py` reads `0` as landed, recorded or nothing to do and `1` as an entry bounced or a precondition red. In
-`receipt_fence_check.py`, `index_pins.py`, `evidence_gate.py`, `requirement_snapshot.py`, `contract_gate.py`, `coverage_map.py`, `repair_guard.py`, `integrate.py`, `usage_report.py` and `rework_report.py` an unexpected error is also a tool fault
+`receipt_fence_check.py`, `index_pins.py`, `evidence_gate.py`, `requirement_snapshot.py`, `contract_gate.py`, `coverage_map.py`, `repair_guard.py`, `integrate.py`, `usage_report.py`, `rework_report.py`, `spec_bundle_lint.py`, `spec_bundle_runner.py`, `spec_bundle_readback.py` and `ticket_ownership.py` an unexpected error is also a tool fault
 (`2`), never `1`. Each script prints a one-line `usage:` on stderr for exit `3`. A red is
 never reported as a tool fault and a tool fault is never reported as a red; the wave-2 gates
 report every red they can find even when a fault was met on the way (see each section). The console
@@ -934,3 +934,60 @@ error as one line. Exit 2: no red, but a record is unreadable or not UTF-8. Red 
 sets it for every gate: a fault in one record never hides the reds of the others, and a fault never
 exits 1 on its own. Exit 3: no record, an option, or a blank path. Every printed subject is escaped to
 one line, and an unexpected error is a fault (exit 2), never a pass.
+
+## spec_bundle_lint.py
+
+    python spec_bundle_lint.py <bundle-directory> [--ticket <ticket-leaf>]
+
+Checks a spec bundle against its format: the manifest, each file it lists with its sha256, and the value rules. The format is `skills/johnny-project-takeover/references/spec-bundle.md`, sections 1 to 4. The lint reads a bundle of schema 1, 2 or 3, so a frozen bundle is never rewritten. Schema 2 adds the keys `pass_at_base` and `mutations` and the placeholder `{tmp}`. Schema 3 adds the inputs of the read-back: the keys `sentences`, `not_built` and `sentence_language`, and the seat entry's `effort_variable`.
+
+It prints one line per defect, `<CODE> <where>: <detail>`, then `LINT PASS` (exit 0) or `LINT FAIL (<n>)` (exit 1). With `--ticket` it also requires the leaf's state row to carry the sha256 of the manifest (`STATE_DIGEST`). Exit 3: no bundle directory, a directory without a readable manifest, an extra argument, an unknown option, `--ticket` without a value or given twice, or a leaf that is not UTF-8. Exit 2: an unexpected error, never reported as a red.
+
+## spec_bundle_runner.py
+
+    python spec_bundle_runner.py check    --bundle DIR --worktree DIR --out DIR
+    python spec_bundle_runner.py install  --bundle DIR --worktree DIR --out DIR
+    python spec_bundle_runner.py red      --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID
+                                          [--pytest-timeout SECONDS]
+    python spec_bundle_runner.py run      --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID --group NAME
+                                          [--lock-root DIR] [--lock-wait SECONDS] [--lock-renew SECONDS]
+    python spec_bundle_runner.py verify   --bundle DIR --worktree DIR --out DIR --candidate SHA
+    python spec_bundle_runner.py mutate   --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID --candidate SHA
+                                          [--pytest-timeout SECONDS]
+    python spec_bundle_runner.py receipt  --bundle DIR --worktree DIR --out DIR --candidate SHA --tool PATH [--tool PATH ...]
+                                          [--extra-cell ID ...] [--statement FILE]
+    python spec_bundle_runner.py boundary --ticket FILE CHANGE [CHANGE ...]
+
+Runs a ticket's spec bundle in the seat's worktree. The contract is section 5 of `skills/johnny-project-takeover/references/spec-bundle.md`, and the fields of a seat's dispatch are in `skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md`. Every command but `boundary` first runs the lint beside the runner and stops when it does not pass. Each step prints one line, `<ID> exit=<n> capture=<path>`, and writes its capture in the directory `--out`.
+
+- `check` judges the worktree's commit, its branch, a clean status and the owner's confirmation record. The record is the file beside the bundle directory whose name is the directory's name followed by .confirmation.json; it names the sha256 of the manifest and quotes the owner's answer (reference section 6). In schema 3 a fifth line reads the effort the seat runs on from the variable that the seat entry's `effort_variable` names: `EFFORT OK`, `EFFORT MISMATCH` or `EFFORT UNREADABLE`, or `EFFORT NOT_CHECKED` when the manifest names no variable. Every other line must be `OK` or `CLEAN`, or `check` exits 1.
+- `install` asks the same lines, then writes the tests and data files of the bundle and applies its exact edits. It writes nothing when one edit fails.
+- `red` proves at the base that the acceptance tests fail. In schema 2 and 3 the cases of `pass_at_base` must pass and every other case must fail. In schema 3 each failing case needs a sentence, and each sentence needs a case. Among the defect lines are `RED TIMEOUT`, `RED DESELECTED`, `RED SENTENCE_MISSING` and `RED SENTENCE_UNMATCHED`; the last line is `RED VALID` or `RED INVALID (<n>)`.
+- `run` runs the cells of one group. A cell with `host_lock` runs only under the host full-suite lock in `--lock-root`, and a lock that a cell holds is renewed every `--lock-renew` seconds (default 60).
+- `verify` judges a candidate: each changed path against the leaf's boundary, and each installed file and edit byte for byte.
+- `mutate` (schema 2 and 3) applies the patch of each mutation to a clone of the candidate and requires its named case red. It refuses a patch that changes a test file or a file that pytest reads before a test.
+- `receipt` builds the receipt from the captures, in the grammar of `evidence_gate.py`.
+- `boundary` judges changes against a leaf's `johnny-boundary` block by the rules of the boundary gate.
+
+The pytest commands of `red` and `mutate` run with the options `-I -X utf8`, without any variable whose name starts with `PYTEST_`, and with a time limit of `--pytest-timeout` seconds (default 1800), so the seat's environment does not change which cases run. Exit 0: pass. Exit 1: a red. Exit 2: git fails, a clone cannot be made or removed, a lock wait runs out, or an unexpected error. Exit 3: a usage error.
+
+## spec_bundle_readback.py
+
+    python spec_bundle_readback.py show   --bundle DIR --repo DIR --out FILE
+    python spec_bundle_readback.py record --bundle DIR --repo DIR --read-back FILE --answer FILE --date DATE --source PATH --row TEXT
+
+Makes the plain-language read-back of a bundle of schema 3 for the owner before a dispatch, and writes the confirmation record after the owner's answer. The contract is `skills/johnny-project-takeover/references/spec-bundle-readback.md`. Both commands first run the lint beside the script. The script makes no model call, so the same bundle always gives the same bytes, and it judges no answer.
+
+- `show` writes the read-back to `--out`: the owner's words, one sentence per case and what is not built, each entry on its own row, with the line that says whether the revision is a new ticket or reopens one, read from the leaf's state row at the manifest's base. Its own words are Traditional Chinese or English, as `sentence_language` says; any other language gets no read-back (`LANGUAGE_UNSUPPORTED`). It prints `READBACK WRITTEN sha256=<digest of the file>`.
+- `record` makes the read-back again, requires the file `--read-back` to hold the same bytes, and writes the confirmation record beside the bundle directory with the answer quoted byte for byte from the file `--answer`. It never replaces a record. It prints `RECORD WRITTEN sha256=<digest of the manifest>`.
+
+A refusal lists every reason it found and ends with `READBACK REFUSED (<n>)` or `RECORD REFUSED (<n>)`, exit 1. Exit 2: git fails, the lint exits other than 0, 1 or 3, or a file cannot be written. Exit 3: a usage error, with nothing on standard output.
+
+## ticket_ownership.py
+
+    python ticket_ownership.py map      --repo DIR (--write | --check)
+    python ticket_ownership.py lookup   --repo DIR --leaf PATH
+    python ticket_ownership.py gate     --repo DIR --base REV --candidate REV
+    python ticket_ownership.py pre-push --repo DIR
+
+Builds the map from each feature to the ticket that owns it out of the ticket leaves, and refuses a new or revised leaf that does not name, with a reason, every ticket it overlaps. The contract is `skills/johnny-project-takeover/references/ticket-ownership.md`. The script reads a `johnny-boundary` block with the reading of `spec_bundle_runner.py` in its own folder, so the two scripts stay in one folder. `map` writes or checks the map file modules/tickets/ownership-map.json, `lookup` prints the candidates of one leaf, `gate` judges the change between two commits, and `pre-push` judges the refs of a push from the lines git gives a pre-push hook. Exit 0: pass. Exit 1: a red. Exit 2: a tool fault, never reported as a red. Exit 3: a usage error, with nothing on standard output.

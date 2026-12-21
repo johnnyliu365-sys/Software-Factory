@@ -87,6 +87,8 @@ checker；ticket schema、preflight 與 TDD 由 Router 指向：
 | 新專案、需求、Bug、架構或變更 | [Discovery](Workflow.md#discovery) | [discovery-change](skills/johnny-project-takeover/references/discovery-change.md) |
 | Browser/WebView/DOM/JavaScript 不可信資料 | [XSS gate](Workflow.md#xss-review) | [xss-review](skills/johnny-project-takeover/references/xss-review.md) |
 | Secret、正式 Log、Provider、Webhook、外部 effect | [Security](Workflow.md#security) | [security-boundary](skills/johnny-project-takeover/references/security-boundary.md) |
+| 規格包（spec bundle）、它的 lint 與 runner、讀回與確認紀錄、實作席位的指示 | [Tickets](Workflow.md#tickets) | [spec-bundle](skills/johnny-project-takeover/references/spec-bundle.md) + [spec-bundle-seat-instruction](skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md) + [spec-bundle-readback](skills/johnny-project-takeover/references/spec-bundle-readback.md) |
+| 票的歸屬（ownership 區塊、lookup、map、重開已整合的票、推送前與 CI 的歸屬檢查） | [Tickets](Workflow.md#tickets) | [ticket-ownership](skills/johnny-project-takeover/references/ticket-ownership.md) |
 | SPEC、ticket、DI、type preflight、dispatch | [Tickets](Workflow.md#tickets) | [specification-ticketing](skills/johnny-project-takeover/references/specification-ticketing.md) |
 | 低階模型 ticket 拆分或 admission | [Tickets](Workflow.md#tickets) | [ticket-decomposition](skills/johnny-project-takeover/references/ticket-decomposition.md) |
 | 正式 UI、Figma／截圖／brief／既有 design system | [Tickets](Workflow.md#tickets) | [ui-design-handoff](skills/johnny-project-takeover/references/ui-design-handoff.md) |
