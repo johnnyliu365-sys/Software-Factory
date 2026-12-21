@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/86-wave4-release.md",
-    "revision": 4
+    "revision": 5
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -281,7 +281,14 @@
       "old": "edits/governance-ci-run.old",
       "new": "edits/governance-ci-run.new",
       "old_sha256": "16eaa11a94f575b3913c95953940a17012cda065f3c6bcb8207e0ceb5fb9962c",
-      "new_sha256": "9730080df7ff9944cb643b89a7b6001fd9ded2e786137c65393b38ea2827ff8d"
+      "new_sha256": "ed300892399227654802f73eea9daef0c648707000e2b8686412616f45afc701"
+    },
+    {
+      "target": "tests/test_governance_consistency.py",
+      "old": "edits/governance-ci-run-pin.old",
+      "new": "edits/governance-ci-run-pin.new",
+      "old_sha256": "46fd2ef13cc5c7ff95276bb4d7fe97c1aa0ef66e07ddf7b9a748920ab29d96bd",
+      "new_sha256": "ee85b7ba53c94f90b5301b0fe5cf840ce69644544c560ad8ffa18903c18695b2"
     }
   ],
   "cells": [
@@ -781,7 +788,8 @@
     "這次不改已發佈的 0.5.0：它的發佈提交不動，版本號 0.5.0 也不會再發佈第二次。",
     "這次不幫專案附推送掛鉤、CI 步驟和票範本的歸屬區塊：README 的新一節把它們列成要自己做的步驟；更新紀錄也不加新的一節。",
     "這次不發佈票的邊界區塊（johnny-boundary）的寫法：歸屬檢查要每張票有這個區塊，但寫法只在開發版本庫的票範本裡，所以專案還不能只靠發佈的插件開始用歸屬檢查。",
-    "這次只在入口索引加兩列，不改流程的路由表：照啟動順序做事的代理，不會在哪一關被指定去讀這四份說明，只有查規則時會從索引找到它們。"
+    "這次只在入口索引加兩列，不改流程的路由表：照啟動順序做事的代理，不會在哪一關被指定去讀這四份說明，只有查規則時會從索引找到它們。",
+    "這次不改搬家後被誤擋的那份歸屬說明：一項治理檢查把它的「CI run of that push」誤當成有人執行整合；這次只讓那項檢查不再把「CI run of」算進去，其他說出由誰執行整合的寫法照樣擋下。"
   ],
   "sentence_language": "zh-Hant"
 }

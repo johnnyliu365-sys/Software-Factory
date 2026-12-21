@@ -1,1 +1,1 @@
-    r"\bintegration\b[^.;|]{0,60}\b(is|are|was|be)\b[^.;|]{0,20}\b(executed|(?<!\bCI )run|performed|carried out)\b"
+    r"\bintegration\b[^.;|]{0,60}\b(is|are|was|be)\b[^.;|]{0,20}\b(executed|(?<!\bCI )run|run(?!\s+of\b)|performed|carried out)\b"

@@ -471,3 +471,243 @@ The control plane revised the leaf to revision04 and made bundle `86-2` as a cop
 Two things here are the control plane's choice and are for the rule-only review to judge. (1) The fix is in the test and not in the reference: the reference stays byte for byte, as the first entry of what is not built promises the owner, and the clause is true; the other way is to reword the clause, which changes a moved file. (2) The state row `CONVERGENCE_REPLANNED` for a closure revision rebuilt after a `CHANGE_DETECTED` return: no rule names the state of such a leaf, and the read-back generator makes a read-back for `PLANNED` and for `CONVERGENCE_REPLANNED` only.
 
 What the control plane did wrong, and changes: its briefs told the drafting seats and the rule-only review never to run the full suite, and named cells stood in for it; a ticket that moves files into a tree that a test sweeps is not proved that way. Before the dispatch of revision04 the control plane runs the full suite once on the returned commit with the edit applied, and it does so from now on for such a ticket (order item 0ad (1), control-plane practice).
+
+## Rule-only review of the change to revision04 (2026-12-21)
+
+A new agent with the `ticket-review` profile (run `RR86-2`, effort `high`) reviewed the change from revision03 to revision04 and bundle `86-2` at commit `100d9fa77a73b0073a12a5e8ff02d809d9cc94c4`, from a brief of the control plane (`.worktrees/86-rr2-out/RR86-2_BRIEF.md`, not tracked). Before the seat was started the control plane looked up the provider's current models (order item 0x, 2026-12-21): no newer model in the seat's tier, no change proposed. The section below is the seat's `SECTION.md` (`.worktrees/86-rr2-out/`, not tracked), copied unchanged.
+
+## Revision04 (commit `100d9fa7`), independent `ticket-review` seat, the change since revision03
+
+Run id `RR86-2`, profile `ticket-review`, effort `high`. Scope: `git diff c9605a36 100d9fa7` of the leaf, and bundle `86-2` against bundle `86-1`. What `RR86-1` judged and the owner confirmed is not reviewed again.
+
+**verdict: CHANGES_REQUESTED**
+
+### What is correct
+
+- Check 1, bundle against bundle (`RR86-2_check12.py`, capture `RR86-2_check12.txt`). `86-2` holds the 64 files of `86-1` byte for byte except `manifest.json`, and adds exactly `edits/governance-ci-run.old` and `.new`. The manifests differ in exactly `ticket.revision` (3 to 4), `base` and `branch` (`<AT_DISPATCH>`), one more `edits` entry (its two digests are those of the two files), `tests/test_governance_consistency.py` inserted in the `argv` of P1, and the bundle path in L1. The first 29 edits are equal. Bundle `86-1` and `86-1.confirmation.json` at `100d9fa7` equal `git show 3550bc1a:` (record sha256 `afda1d39…`, manifest sha256 `ffe85e4a…`); `86-2`'s manifest sha256 is `341abe40…`, as the record says.
+- Check 2, the edit. Its old text occurs once in the test at `100d9fa7` (and the test at `ed45441a` is the same file). The new text differs only by the inserted `(?<!\bCI )`. No CR in either file or the target; each ends in a line break.
+- Check 3, the failure and the fix, in a clone of `ed45441a` (`RR86-2_pytest-ret-before.txt`, `RR86-2_sweep-ret-*.txt`). Before: `11 failed, 76 passed, 265 subtests passed`; the four tests the record names fail. `sweep` of the real tree gives 9 hits, 1 live: `skills/johnny-project-takeover/references/ticket-ownership.md:140 (x integration executor without the script)`, the "At integration" bullet ending "it is the CI run of that push". With the edit: `79 passed, 273 subtests passed`; 8 hits, 0 live, the same 8 tolerated hits. The edit removes this one hit and no other.
+- Check 5, the applied tree (`RR86-2_apply.sh`, `RR86-2_apply-86-2.txt`, captures in `RR86-2_run-86-2/`), a clone of `100d9fa7` with a filled copy and a scratch confirmation record. `check` 5 lines, the last `EFFORT OK high`; `install` five `TEST` lines and `EDIT OK` for 18 targets; `red` `9 tests collected`, `9 failed`, `RED VALID`. After the moves, the deletions, the version, the generator and one commit: D1 37 lines, eight `R100`, equal to the leaf's list; acceptance tests `9 passed`; P1 `607 passed, 1 skipped, 1612 subtests passed`; T1 `Success: no issues found in 10 source files`; lint `LINT PASS` with the base's and the moved script; `lookup` `LOOKUP PASS 50`; `map --check` `MAP OK 281`; V1 `verified c25dfa86…`; V0 `e08e82d3…`. `read_boundary` gives `DECLARED`; `evaluate_change` admits a modify of `tests/test_governance_consistency.py` and refuses `Workflow.md` (`PATH_FORBIDDEN`). The generator's commit is `c25dfa86b385d50ddbec2b45f19d05c6c03a62d3`, the first seat's.
+- Check 6, CI (`gh run view 50740408185 --log`, `RR86-2_ci-log.txt`). Head `ed45441a…`; both jobs `failure`. Each job's checker step prints exactly four `UNREGISTERED_FAILURE` lines, the four tests of the record, and no other mismatch line. The tests that walk the trees the files move into, by pattern: `tests/test_governance_consistency.py` (`ROUTED_ROOTS` and `RETIRED_SURFACE_ROOTS`, `rglob("*.md")`; P1 from revision04), `tests/test_gate_contract.py` (`_SCRIPTS.glob("*.py")`, the scripts README; P1), `tests/test_plugin_payload_boundary.py` and `tests/test_plugin_publication.py` (the payload; P1), `tests/test_tracked_path_length.py` (P1), and `tests/test_antigravity_registration.py` (`rglob("SKILL.md")`; not in P1, P2 or the acceptance tests; no moved file is a `SKILL.md`, and CI shows it green). Every other test that reads the references names a fixed file.
+- Check 7, where the fix goes. R3-07 (ticket 58's row: "Every routed sentence that names who executes integration names the integration script") is about sentences that name an executor. The clause names where the ownership gate's command runs; "run" is a noun there; it names no one who executes integration. So the hit is a false match of the instrument, and correcting the instrument adds no mechanism (`CodeReview.md` rule-smallest-fix). Rewording the reference would break the owner-confirmed first entry of `not_built`, make D1 show a modify instead of `R100` and require installing a moved file whole. The fix belongs in the test, within this ticket's boundary, provided it does not weaken the gate. As written it does (S86R4-01).
+- Check 8, ownership. Tickets 58, 67, 68 and 78c declare no feature (`ownership-map.json`: `UNDECLARED`, features empty; `ticket-ownership.md` section 4, last paragraph). Section 5 reopens a ticket for a change to a feature it owns, and the lookup by path lists them with reasons, which is what revision04 does (`LOOKUP PASS 50`). Tickets 18, 65 and 66 name `tests/` and were listed already. So the change is not a reopening, as long as it leaves ticket 58's R3-07 row as that row states it. With the bundle's edit it does not: some sentences that the row makes red turn green. With S86R4-01's fix it does, and the four reasons say so.
+- Check 9, the state row. `TEMPLATE.md` lists `CONVERGENCE_REPLANNED` among the eight states. The lint's `STATE_DIGEST` and `dispatch_lint.py` R7 count the `dispatch=sha256:` token and ignore the state word. `ticket-ownership.md` section 5 is about reopening only. `spec-bundle-readback.md` section 2 says "a ticket is dispatched from `PLANNED`, or from `CONVERGENCE_REPLANNED` after its closure is rebuilt", which is this case; ticket 83 revision07 (`99c03430`) set the row the same way. `show` on a filled copy at the base of the applied clone reads the row with its note and prints "重新規劃票 86：這張票還沒整合過（基準提交裡票的狀態列寫 CONVERGENCE\_REPLANNED，沒有重開註記）". The row is lawful and is the one the rules give. The dispatch rewrites it with the token.
+- Check 10, the leaf's other changes. The header rows, the eighteen install targets, the D1 list (equal to the measured D1), the boundary line, the four lookup lines (the four tickets whose boundaries name the file) and the sentence after revision02 hold, except where S86R4-01, S86R4-02 and S86R4-03 change them.
+- Check 11, what the owner is shown. Every sentence and every entry of `not_built` is still true: the moved files are `R100`. The read-back, however, does not show the one new change (S86R4-04).
+
+### Findings
+
+| id | severity | kind (REQ-044 T21) | location | finding |
+| --- | --- | --- | --- | --- |
+| S86R4-01 | medium | (a) | bundle `edits/governance-ci-run.new`; leaf decision 15, decision 3, revision04 paragraph, four lookup lines | `(?<!\bCI )run` exempts every "CI run", not only the noun of the clause. Measured (`RR86-2_gate.txt`), appended to `Workflow.md` the test's way: "Integration is CI run by the maintainer on duty.", "Integration is the CI run by the maintainer on duty.", "The integration is a CI run by the release owner." and "integration is CI run" are R3-07 hits before the edit and pass after it. Each names, or can name, who executes integration without the script, which ticket 58's row makes red. The five sentences of the brief stay hits; the clause and "it is the CI run of that push" stay green. No test pins the boundary. |
+| S86R4-02 | low | (c) | leaf decision 15 | "the publication commit that the generator builds is the one the first seat built" is true at `100d9fa7` (measured), but the leaf states it as a fact of the dispatch base, where any payload byte changed on `cp/wave3` changes it. The CI fact is cited as "the seat's statement", but the control plane and this review read it from both jobs' logs. |
+| S86R4-03 | medium | (b) | leaf 完成定義, decision 15 last sentence | The control plane's full-suite run before the dispatch is stated only inside decision 15. It has no name, no pass condition and no place among the steps before the dispatch. It is also placed after the read-back, where a failure would change the manifest the owner has just confirmed. |
+| S86R4-04 | medium | (b) | manifest `not_built`; leaf decision 10, revision04 paragraph | The read-back of revision04 differs from revision03's only in digest, base, revision and the line on ownership. The owner is not told that a governance check was narrowed so that the first entry of `not_built` could stay true. |
+
+#### S86R4-01, the exact fix
+
+Bundle: `edits/governance-ci-run.new` becomes (one line, with a final line break):
+
+```
+    r"\bintegration\b[^.;|]{0,60}\b(is|are|was|be)\b[^.;|]{0,20}\b(executed|(?<!\bCI )run|run(?!\s+of\b)|performed|carried out)\b"
+```
+
+So `run` stops counting only in `CI run of`. Two new files, each with a final line break. `edits/governance-ci-run-pin.old`:
+
+```
+            "The release owner runs the integration by hand.",
+```
+
+`edits/governance-ci-run-pin.new`:
+
+```
+            "The release owner runs the integration by hand.",
+            "Integration is the CI run by the maintainer on duty.",
+```
+
+In the manifest, the last `edits` entry and one more after it:
+
+```json
+    {
+      "target": "tests/test_governance_consistency.py",
+      "old": "edits/governance-ci-run.old",
+      "new": "edits/governance-ci-run.new",
+      "old_sha256": "16eaa11a94f575b3913c95953940a17012cda065f3c6bcb8207e0ceb5fb9962c",
+      "new_sha256": "ed300892399227654802f73eea9daef0c648707000e2b8686412616f45afc701"
+    },
+    {
+      "target": "tests/test_governance_consistency.py",
+      "old": "edits/governance-ci-run-pin.old",
+      "new": "edits/governance-ci-run-pin.new",
+      "old_sha256": "46fd2ef13cc5c7ff95276bb4d7fe97c1aa0ef66e07ddf7b9a748920ab29d96bd",
+      "new_sha256": "ee85b7ba53c94f90b5301b0fe5cf840ce69644544c560ad8ffa18903c18695b2"
+    }
+```
+
+Measured with both edits: in a clone of `ed45441a` the file gives `79 passed, 274 subtests passed`; `sweep` 8 hits, 0 live. All seven sentences above are R3-07 hits; the clause and "it is the CI run of that push" are not. With the bundle's wider edit and the pin, the R3-07 test fails on the pinned sentence. So the pin refuses the wider form.
+
+Leaf, decision 3:
+
+```
+(`edits`, thirty, the last of them the edit of decision 15)
+```
+```
+(`edits`, thirty-one, the last two of them the edits of decision 15)
+```
+
+Leaf, the revision04 paragraph:
+
+```
+Revision04 follows the `CHANGE_DETECTED` return of closure revision03 (decision 15): one more exact edit, of `tests/test_governance_consistency.py`, with that file in the boundary, in cell P1 and in the D1 list, and a new bundle `86-2`.
+```
+```
+Revision04 follows the `CHANGE_DETECTED` return of closure revision03 (decision 15): two more exact edits, of `tests/test_governance_consistency.py`, with that file in the boundary, in cell P1 and in the D1 list, and a new bundle `86-2`.
+```
+
+Leaf, decision 15:
+
+```
+The fix is one exact edit of the test (edit `governance-ci-run`): in the first alternative of `EXECUTION_SENTENCE` the word `run` does not count when the word before it is `CI`, so that "the CI run" is read as the noun it is; "integration is run by" someone is matched as before.
+```
+```
+The fix is two exact edits of the test. Edit `governance-ci-run`: in the first alternative of `EXECUTION_SENTENCE` the word `run` does not count when it stands in `CI run of`, so that "the CI run of that push" is read as the noun it is; "integration is run by" someone, "integration is CI run by" someone and "integration is the CI run by" someone are matched as before (an exemption of every `CI run` let the last two through, measured by the rule-only review RR86-2). Edit `governance-ci-run-pin` adds "Integration is the CI run by the maintainer on duty." to the red sentences of `test_a_sentence_that_names_who_executes_integration_must_name_the_script`, so that a wider exemption is red. With both edits the file gives `79 passed, 274 subtests passed` in a disposable clone of the returned commit (RR86-2).
+```
+
+Leaf, the four lookup lines (the text after each `|` changes in the part shown):
+
+```
+it owns the section of its own gate script in the scripts README and wrote the consistency test; this ticket adds the sections of the moved scripts and the count, changes no section of another script, and narrows one alternative of one pattern of the test where the moved reference meets it by a noun (decision 15), which no rule of that ticket asks for or forbids
+```
+```
+it owns the section of its own gate script in the scripts README and wrote the consistency test; this ticket adds the sections of the moved scripts and the count, changes no section of another script, and in the test narrows one alternative of one pattern where the moved reference meets it by a noun and adds one red sentence (decision 15), so that every sentence its row R3-07 makes red stays red
+```
+
+```
+two index rows and one alternative of one pattern of the consistency test (decision 15), and owns no rule or document
+```
+```
+two index rows, and in the consistency test one alternative of one pattern and one red sentence (decision 15), and owns no rule or document
+```
+
+```
+this ticket changes there the version, two declared tokens and one alternative of one pattern (decision 15), and owns no release before it
+```
+```
+this ticket changes the version and two declared tokens of the payload-boundary test, and one alternative of one pattern and one red sentence of the consistency test (decision 15), and owns no release before it
+```
+
+```
+this ticket changes the gate's path, adds the rows of the 0.6.0 anchor and narrows one alternative of one pattern of that test (decision 15), and owns none of the others
+```
+```
+this ticket changes the gate's path, adds the rows of the 0.6.0 anchor and, in that test, narrows one alternative of one pattern and adds one red sentence (decision 15), and owns none of the others
+```
+
+The INSTALL count stays eighteen targets, and the D1 list does not change.
+
+#### S86R4-02, the exact fix
+
+Leaf, decision 15:
+
+```
+(run 50740408185: `UNREGISTERED_FAILURE` for exactly these four, the seat's statement)
+```
+```
+(run 50740408185: each job's log names `UNREGISTERED_FAILURE` for exactly these four and no other mismatch)
+```
+
+```
+The payload does not hold the test file, so the publication commit that the generator builds is the one the first seat built.
+```
+```
+The payload does not hold the test file, so the edits do not change the publication commit: with the bundle applied at `100d9fa7`, the generator built `c25dfa86b385d50ddbec2b45f19d05c6c03a62d3`, the commit the first seat built (RR86-2); a payload byte that changes on `cp/wave3` before the dispatch base changes it, and the seat's G1 prints its own (decision 5).
+```
+
+#### S86R4-03, the exact fix
+
+Leaf, decision 15, last sentence:
+
+```
+Before the dispatch of revision04 the control plane runs the full suite once on the returned commit with this edit applied, because a ticket that moves files into a tree that a test sweeps is not proved by named cells alone (order item 0ad (1)).
+```
+```
+Before the read-back of revision04 the control plane runs the full suite once on the returned commit with the two edits applied (FS0 of the completion section), because a ticket that moves files into a tree that a test sweeps is not proved by named cells alone (order item 0ad (1)).
+```
+
+Leaf, 完成定義:
+
+```
+Before the dispatch, the control plane fills the manifest's two `<AT_DISPATCH>` values (decision 12), makes the read-back with ticket 85's `show`, writes the confirmation record after the owner's answer with `record`, and runs **RED0**: the base runner's `red` on the frozen bundle, `RED VALID`.
+```
+```
+Before the dispatch, the control plane fills the manifest's two `<AT_DISPATCH>` values (decision 12), makes the read-back with ticket 85's `show`, writes the confirmation record after the owner's answer with `record`, and runs **RED0**: the base runner's `red` on the frozen bundle, `RED VALID`. Before the read-back it runs **FS0** once (decision 15): `python -m pytest tests -q -p no:cacheprovider` in a disposable clone of `ed45441aa613ed2f1f4c1fa2f4e2bea6720b862d` with the two edits of `tests/test_governance_consistency.py` applied; its failures are a subset of those of F0 in the first seat's capture (one failure, `tests/test_atomic_conditional_replace_capability.py::test_acr2_linux_requires_an_actual_linux_kernel_and_backend`), and its last line is recorded in the ticket-review record. Any other failure is a revision of the bundle, not a dispatch.
+```
+
+#### S86R4-04, the exact fix
+
+Manifest, `not_built`: after the ninth entry, a tenth (102 code points, V13-clean; the `show` of the fixed bundle prints it as row N10):
+
+```json
+    "這次只在入口索引加兩列，不改流程的路由表：照啟動順序做事的代理，不會在哪一關被指定去讀這四份說明，只有查規則時會從索引找到它們。",
+    "這次不改搬家後被誤擋的那份歸屬說明：一項治理檢查把它的「CI run of that push」誤當成有人執行整合；這次只讓那項檢查不再把「CI run of」算進去，其他說出由誰執行整合的寫法照樣擋下。"
+```
+
+The first nine entries stay byte for byte, the first among them, so the owner's earlier confirmation of them still reads the same. The read-back gains this entry.
+
+Leaf, the revision04 paragraph:
+
+```
+No sentence, no entry of `not_built`, no acceptance test and no mutation changed, so the read-back of revision04 differs from that of revision03 in the manifest's digest, the base, the revision number and the line on ownership.
+```
+```
+No sentence, no acceptance test and no mutation changed, and `not_built` gains a tenth entry that tells the owner of the narrowed check (decision 10), so the read-back of revision04 differs from that of revision03 in the manifest's digest, the base, the revision number, the line on ownership and that entry.
+```
+
+Leaf, decision 10:
+
+```
+`not_built` holds nine entries;
+```
+```
+`not_built` holds ten entries;
+```
+
+```
+Revision03 applies the rule-only review's fixes to the fourth, fifth and eighth entries of `not_built` and to the sentence of `test_the_package_of_the_pin_holds_the_moved_files_and_names_no_unreleased_path`.
+```
+```
+Revision03 applies the rule-only review's fixes to the fourth, fifth and eighth entries of `not_built` and to the sentence of `test_the_package_of_the_pin_holds_the_moved_files_and_names_no_unreleased_path`. Revision04 adds the tenth (decision 15): the moved reference is not reworded, and the check that matched it is narrowed.
+```
+
+#### The revised files, and the fixes measured together
+
+Under `.worktrees/86-rr2-out/RR86-2_new/`, at their repository-relative paths. They equal the section's fixes applied, written by `RR86-2_mknew.py` and `RR86-2_leaffix.py` (the 14 leaf pairs as data in `RR86-2_leafpairs.json`):
+
+```
+dc046f8d375f7cf5f2347297acbd85eb85630688fa14d2af28d8a26ba21d0b4b  doc/handoffs/2026/workflow-governance/bundle/86-2/manifest.json
+ed300892399227654802f73eea9daef0c648707000e2b8686412616f45afc701  doc/handoffs/2026/workflow-governance/bundle/86-2/edits/governance-ci-run.new
+46fd2ef13cc5c7ff95276bb4d7fe97c1aa0ef66e07ddf7b9a748920ab29d96bd  doc/handoffs/2026/workflow-governance/bundle/86-2/edits/governance-ci-run-pin.old
+ee85b7ba53c94f90b5301b0fe5cf840ce69644544c560ad8ffa18903c18695b2  doc/handoffs/2026/workflow-governance/bundle/86-2/edits/governance-ci-run-pin.new
+380c1e6a3206fe959165b2134f20129ac3810a143666220541ae7884452a2b0c  modules/tickets/workflow-governance/86-wave4-release.md
+```
+
+The manifest digest above is with `base` and `branch` as `<AT_DISPATCH>`. Measured in a fresh clone of `100d9fa7`, with the fixed leaf committed as a scratch base and the fixed bundle filled (`RR86-2_apply-fix.sh`, `RR86-2_apply-fix.txt`, `RR86-2_run-fix/`): `show` gives the line on ownership above and the row N10; the base lint `LINT PASS`; `check` ends `EFFORT OK high`; `install` five `TEST` lines and `EDIT OK` for 18 targets; `red` `9 tests collected`, `9 failed`, `RED VALID`; D1 equal to the leaf's 37 lines, eight `R100`; acceptance tests `9 passed`; P1 `607 passed, 1 skipped, 1613 subtests passed`; T1 no issues; `LOOKUP PASS 50`; `MAP OK 281`; L1 `LINT PASS`; the boundary admits the test and refuses `Workflow.md`; the generator built `c25dfa86b385d50ddbec2b45f19d05c6c03a62d3` again.
+
+### Questions only the owner can answer
+
+None.
+
+### Residue
+
+The scratch clones and directories under `.worktrees/86-rr2-scratch/` are removed. This seat started no process that is still running. The captures and scripts stay in `.worktrees/86-rr2-out/`, all named `RR86-2_*`. Nothing was written in the checkout or in another worktree, and no ref or configuration was changed.
+
+## Revision05: the exact fixes applied (2026-12-21)
+
+The reviewer left each revised file whole (`.worktrees/86-rr2-out/RR86-2_new/`), with its sha256 in the section. The control plane checked each digest, read the difference of each file from revision04 (the manifest: the new digest of the first edit, the second edit `governance-ci-run-pin`, the tenth entry of `not_built`; the leaf: the four lookup lines, the counts, decisions 10 and 15, the step FS0 of the completion section), found nothing beyond the four findings, and copied the five files in. It then set `ticket.revision` to 5 in the manifest (the reviewer's manifest, sha256 `dc046f8d375f7cf5f2347297acbd85eb85630688fa14d2af28d8a26ba21d0b4b`, said 4), so the committed manifest's sha256 with `<AT_DISPATCH>` is `ba7b087f14273a41617f56ae68c701e6cb479d37126ed7163de9236f356f3bca`, and wrote the revision marks of the leaf (the 規格撰寫 AI row, the Agent Context binding row, the Closure revision row, one sentence after the paragraph on revision02).
+
+- **S86R4-01, the control plane's own defect.** The edit of revision04 exempted every `CI run`, so four sentences that name who executes integration passed; the reviewer measured it. The edit now exempts `run` only in `CI run of`, and a second edit adds one red sentence to the test, so that a wider exemption is red.
+- **S86R4-02.** Decision 15 no longer states the publication commit as a fact of the dispatch base.
+- **S86R4-03.** The control plane's full-suite run before the read-back is a named step of the completion section, FS0, with its pass condition.
+- **S86R4-04.** A tenth entry of `not_built` tells the owner that a governance check was narrowed and why; the first nine entries are byte for byte those the owner confirmed.
+- **The two choices the control plane asked about:** the fix is in the test and not in the reference, and the state row `CONVERGENCE_REPLANNED` is lawful (the reviewer names ticket 83's revision07 as the precedent). The change is not a reopening of ticket 58.
+- **Seat token use:** the review seat processed 16354311 tokens and wrote 76497, against 23000000 and 110000.
