@@ -1,0 +1,1 @@
+          python -I -X utf8 unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py gate --repo . --base "$base" --candidate HEAD

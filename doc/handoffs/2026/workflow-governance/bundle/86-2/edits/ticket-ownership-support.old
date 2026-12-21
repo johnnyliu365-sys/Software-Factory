@@ -1,0 +1,4 @@
+# The one place that names where the script lives; the next release moves it.
+TOOL: Final[Path] = (
+    REPO_ROOT / "unreleased" / "skills" / "johnny-project-takeover" / "scripts" / "ticket_ownership.py"
+)

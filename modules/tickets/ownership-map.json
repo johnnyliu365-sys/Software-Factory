@@ -2914,6 +2914,7 @@
         "tests/spec_bundle_readback_support.py",
         "tests/spec_bundle_support.py",
         "tests/test_entry_read_only_lookup.py",
+        "tests/test_governance_consistency.py",
         "tests/test_plugin_payload_boundary.py",
         "tests/test_plugin_publication.py",
         "tests/test_wave4_release.py",

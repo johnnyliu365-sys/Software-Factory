@@ -1,0 +1,2 @@
+# The one place that names where the scripts live; the next release moves them.
+SCRIPTS: Final[Path] = REPO_ROOT / "unreleased" / "skills" / "johnny-project-takeover" / "scripts"
