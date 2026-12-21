@@ -6,7 +6,7 @@ identity for tests that commit, token permission `contents: read`, no secret. Th
 a full commit sha with the version in a comment.
 
 A job first runs the ownership gate of ticket 84,
-`python -I -X utf8 unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py gate --repo . --base <base> --candidate HEAD`,
+`python -I -X utf8 skills/johnny-project-takeover/scripts/ticket_ownership.py gate --repo . --base <base> --candidate HEAD`,
 where `<base>` is the pull request's base, else the commit the push moved the branch from, else, for a new branch,
 the first parent of `HEAD`. When the gate exits other than 0, the job fails and the later steps do not run. After a push that rewrote the branch, the commit it moved from may be held by no branch or tag; the clone then lacks it, the gate faults (exit 2) and the job fails, and the next push to that branch is judged from the rewritten commit.
 The job then runs `python -m pytest tests -q -p no:cacheprovider -rf --junitxml=<file> --continue-on-collection-errors` and then

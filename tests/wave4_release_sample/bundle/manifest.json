@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/sample/1-sample.md",
+    "revision": 1
+  },
+  "base": "7a61983192501c6466847ba9d324864c6ee56ac8",
+  "branch": "sample",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "sample-model",
+    "effort": "high",
+    "effort_variable": null
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-20",
+      "source": "doc/requirements/REQ-sample.md",
+      "row": "Owner decision 2026-12-20 (the sample greeting)",
+      "quote": "做一個打招呼的小程式"
+    }
+  ],
+  "tests": [
+    {
+      "file": "case.py",
+      "sha256": "c3f866523f060b996584dd681f732e78776fcd5e6c00682fd0939b03a73ccb2b",
+      "install_to": "tests/test_sample.py"
+    }
+  ],
+  "data": [],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_sample.py",
+        "-q"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [],
+  "sentences": [
+    {
+      "case": "tests/test_sample.py::test_the_greeting_names_the_reader",
+      "text": "打招呼的小程式會叫出讀者的名字。"
+    }
+  ],
+  "not_built": [
+    "這次不做其他語言的招呼。"
+  ],
+  "sentence_language": "zh-Hant"
+}

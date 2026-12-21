@@ -101,6 +101,12 @@ INDEX_BASE_ROWS: tuple[str, ...] = (
     "[xss-review](skills/johnny-project-takeover/references/xss-review.md) |",
     "| Secret、正式 Log、Provider、Webhook、外部 effect | [Security](Workflow.md#security) | "
     "[security-boundary](skills/johnny-project-takeover/references/security-boundary.md) |",
+    "| 規格包（spec bundle）、它的 lint 與 runner、讀回與確認紀錄、實作席位的指示 | [Tickets](Workflow.md#tickets) | "
+    "[spec-bundle](skills/johnny-project-takeover/references/spec-bundle.md) + "
+    "[spec-bundle-seat-instruction](skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md) + "
+    "[spec-bundle-readback](skills/johnny-project-takeover/references/spec-bundle-readback.md) |",
+    "| 票的歸屬（ownership 區塊、lookup、map、重開已整合的票、推送前與 CI 的歸屬檢查） | [Tickets](Workflow.md#tickets) | "
+    "[ticket-ownership](skills/johnny-project-takeover/references/ticket-ownership.md) |",
     "| SPEC、ticket、DI、type preflight、dispatch | [Tickets](Workflow.md#tickets) | "
     "[specification-ticketing](skills/johnny-project-takeover/references/specification-ticketing.md) |",
     "| 低階模型 ticket 拆分或 admission | [Tickets](Workflow.md#tickets) | "
@@ -117,7 +123,8 @@ INDEX_BASE_ROWS: tuple[str, ...] = (
     "[language-policy](skills/johnny-project-takeover/references/language-policy.md) |",
 )
 # Ticket 81 item 7: the whole table, header to last row, pinned line for line (the five rows, then the eighteen
-# rows that are lines 77 to 94 of `AGENTS.md` at the baseline commit 31f15b7c).
+# rows that are lines 77 to 94 of `AGENTS.md` at the baseline commit 31f15b7c). Ticket 86 adds two of the base rows,
+# for the spec bundle and for ticket ownership, directly above the row that begins "| SPEC、ticket".
 INDEX_TABLE: tuple[str, ...] = (INDEX_HEADER, INDEX_SEPARATOR, *INDEX_ROWS, *INDEX_BASE_ROWS)
 # The reference files the five rows name; `copy_texts` copies them so the unmodified copy stays green.
 ROW_REFERENCES: tuple[str, ...] = (
@@ -356,7 +363,7 @@ def check_index_table(lines: list[str], header_at: int, defects: list[str]) -> N
     if table != list(INDEX_TABLE):
         defects.append(
             f"{AGENTS}: the 流程索引 table must equal INDEX_TABLE: the header, the separator, the five rows, "
-            "then the eighteen base rows, in that order"
+            "then the twenty base rows, in that order"
         )
     rows_per_anchor: dict[str, int] = {}
     for row in table[2:]:

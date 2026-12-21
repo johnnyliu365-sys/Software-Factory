@@ -92,6 +92,8 @@ _REFERENCES_OUTSIDE_PAYLOAD: Final[dict[str, str]] = {
 # mistyped real reference cannot hide among them.
 _UNRESOLVED_REFERENCE_TOKENS: Final[dict[str, str]] = {
     ".claude/worktrees/": "TARGET_OWNED",
+    "/": "PROSE",
+    "//": "PROSE",
     "SKILL.md": "PROSE",
     "WorkProgressReport.md": "PROSE",
     "__init__.py": "PROSE",
@@ -643,7 +645,7 @@ class CommittedPinTests(unittest.TestCase):
         self.assertEqual(plugin["version"], market["plugins"][0]["version"])
 
 
-_RELEASE_VERSION: Final[str] = "0.5.0"
+_RELEASE_VERSION: Final[str] = "0.6.0"
 _PLUGIN_ID: Final[str] = "software-factory"
 _AUTHOR_NAME: Final[str] = "Johnny Liu"
 _PUBLICATION_REPOSITORY: Final[str] = (
@@ -757,8 +759,8 @@ def _section_three_commands(readme: str) -> tuple[str, ...]:
 
 def _assert_readme_is_software_factory(readme: str) -> None:
     numbers = [int(number) for number in _SECTION_HEADING.findall(readme)]
-    if numbers != list(range(1, 11)):
-        raise AssertionError(f"the README sections are {numbers}, not 1 to 10 in order")
+    if numbers != list(range(1, 12)):
+        raise AssertionError(f"the README sections are {numbers}, not 1 to 11 in order")
     if _section_three_commands(readme) != _CLAUDE_COMMANDS:
         raise AssertionError("section 3 does not hold exactly the five Claude Code commands")
     if "codex plugin add software-factory@software-factory --json" not in readme:

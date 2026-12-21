@@ -13,10 +13,8 @@ from pathlib import Path
 from typing import Final, TextIO
 
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
-# The one place that names where the script lives; the next release moves it.
-TOOL: Final[Path] = (
-    REPO_ROOT / "unreleased" / "skills" / "johnny-project-takeover" / "scripts" / "ticket_ownership.py"
-)
+# The one place that names where the script lives.
+TOOL: Final[Path] = REPO_ROOT / "skills" / "johnny-project-takeover" / "scripts" / "ticket_ownership.py"
 MAP_PATH: Final[str] = "modules/tickets/ownership-map.json"
 CONTENT_MODES: Final[tuple[str, ...]] = ("100644", "100755")
 

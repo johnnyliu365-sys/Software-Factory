@@ -225,7 +225,7 @@ PATTERNS: tuple[Pattern, ...] = (
 
 # R3-07: a sentence that names who executes integration. It must name the integration script.
 EXECUTION_SENTENCE = re.compile(
-    r"\bintegration\b[^.;|]{0,60}\b(is|are|was|be)\b[^.;|]{0,20}\b(executed|run|performed|carried out)\b"
+    r"\bintegration\b[^.;|]{0,60}\b(is|are|was|be)\b[^.;|]{0,20}\b(executed|(?<!\bCI )run|run(?!\s+of\b)|performed|carried out)\b"
     r"|\b(executes?|runs?|performs?)\s+(the\s+)?integration\b(?!\s+(clone|gate|receipt|branch|queue|script))"
     r"|\bintegration\b[^.;|]{0,40}\bexecuted by\b"
     r"|整合[^。；|]{0,20}由[^。；|]{0,30}(執行|進行)"
@@ -1195,6 +1195,7 @@ class InjectionTests(TemporaryDocuments):
             "Integration is executed by the maintainer on duty.",
             "整合由值班者執行。",
             "The release owner runs the integration by hand.",
+            "Integration is the CI run by the maintainer on duty.",
         ):
             with self.subTest(sentence=sentence):
                 self.setUp()

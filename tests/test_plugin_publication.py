@@ -103,7 +103,7 @@ _CODEX_NATIVE_REFERENCE: Final[Path] = (
     / "references"
     / "codex-native-same-lifetime-delegation.md"
 )
-_RELEASE_VERSION: Final[str] = "0.5.0"
+_RELEASE_VERSION: Final[str] = "0.6.0"
 _PUBLICATION_URL: Final[str] = (
     "https://github.com/johnnyliu365-sys/software-factory-plugin.git"
 )
@@ -937,7 +937,7 @@ class SynchronousDispatchGuidanceTests(unittest.TestCase):
 
     def test_t6_manifest_and_materialised_payload_carry_the_guidance(self) -> None:
         plugin = json.loads(_PLUGIN_MANIFEST.read_text(encoding="utf-8"))
-        self.assertEqual(plugin["version"], "0.5.0")
+        self.assertEqual(plugin["version"], "0.6.0")
         payload = load_payload_declaration(_PLUGIN_MANIFEST)
         declared = set(declared_payload_paths(_REPO_ROOT, payload))
         expected = {
