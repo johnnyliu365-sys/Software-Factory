@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/87-defect-after-integration.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -48,6 +48,12 @@
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
       "row": "Owner question and decision 2026-12-21 (whether the work has drifted from the main line; what comes after the release, \"A\")",
       "quote": "A"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-22 (after the initial code review of ticket 86: the route of the two ticket defects, the push of the development `main`, ticket 87; \"派，票87選A\", \"問題1.2照建議\")",
+      "quote": "票87選A"
     }
   ],
   "tests": [
@@ -58,7 +64,7 @@
     },
     {
       "file": "tests/test_defect_record_check.py",
-      "sha256": "1f5b225750cf43f8e1e83ffff7c34e4c19190db43df3386ad56d7e7e50e0e59c",
+      "sha256": "4622826b8e039a17c30103ac7998186c9217b99a77695edc60a514dfb4082ec5",
       "install_to": "tests/test_defect_record_check.py"
     },
     {
@@ -70,7 +76,7 @@
   "data": [
     {
       "file": "data/defect-record.md",
-      "sha256": "c859b3c5399d99c7fd5eaf2115b579e681bdf4eb384541084e6c8465dad0cd02",
+      "sha256": "b6ee57c510ea3f08d23bd38f562b13f7aae65abb4df6b017bda6030ced7bf071",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/defect-record.md"
     },
     {
@@ -393,23 +399,23 @@
     },
     {
       "case": "tests/test_defect_record_check.py::test_a_missing_or_an_unknown_key_is_refused",
-      "text": "紀錄少了一個欄位，或多了一個沒有定義的欄位（例如金額），檢查程式各印一行指出來，並拒絕這筆紀錄。"
+      "text": "紀錄少了一個規定的欄位，或多了一個規定以外的欄位，檢查程式各印一行指出來，並拒絕這筆紀錄。"
     },
     {
       "case": "tests/test_defect_record_check.py::test_a_file_that_is_not_one_json_object_is_refused",
-      "text": "檔案不是 UTF-8、開頭有位元組順序記號、不是 JSON、同一個欄位寫了兩次、含有 NaN，或不是一個物件，檢查程式都拒絕。"
+      "text": "檔案的文字編碼不對、開頭多了看不見的記號、格式寫壞、同一個欄位寫了兩次、含有無效的數值，或內容不是單獨一筆紀錄時，檢查程式都拒絕。"
     },
     {
       "case": "tests/test_defect_record_check.py::test_the_file_name_must_be_the_id",
-      "text": "檔名不是紀錄編號加上 .json 時，檢查程式拒絕，並寫出檔名應該是什麼。"
+      "text": "檔名和紀錄編號不一致時，檢查程式拒絕，並寫出檔名應該是什麼。"
     },
     {
       "case": "tests/test_defect_record_check.py::test_a_day_that_is_not_a_day_of_the_calendar_is_refused",
-      "text": "編號裡的日期不是日曆上的一天、序號是 000，或看到的日期不是日曆上的一天、寫法不對、晚於寫紀錄的那天，檢查程式都拒絕；看到和記錄是同一天則通過。"
+      "text": "編號裡的日期不是日曆上的一天、序號是 000 或編號寫法不對，或看到的日期不是日曆上的一天、寫法不對、晚於寫紀錄的那天，檢查程式都拒絕；看到和記錄是同一天則通過。"
     },
     {
       "case": "tests/test_defect_record_check.py::test_a_ticket_that_is_not_a_ticket_leaf_is_refused",
-      "text": "帶進缺陷的票或修正的票，若不是 modules/tickets 底下某個功能資料夾裡的 .md 票檔，例如是 README、用反斜線、含 ..、少一層資料夾、開頭是斜線或磁碟代號、空字串或數字，檢查程式拒絕。"
+      "text": "帶進缺陷的票或修正的票，若寫的不是某個功能資料夾裡一張票的檔案位置，例如寫成說明檔、位置寫法不對、少了功能資料夾、不在票的資料夾裡、空白或寫成數字，檢查程式拒絕；程式不去找那張票在不在。"
     },
     {
       "case": "tests/test_defect_record_check.py::test_a_text_that_is_blank_or_not_one_line_is_refused",
@@ -429,7 +435,7 @@
     },
     {
       "case": "tests/test_defect_record_check.py::test_a_usage_error_exits_3_and_prints_nothing",
-      "text": "指令或參數寫錯時，程式的結束碼是 3，一般輸出什麼都不印，只在錯誤輸出印出用法。"
+      "text": "指令或參數寫錯時，例如紀錄資料夾不存在，程式不印出任何結果，只提示正確的用法。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_records_are_counted_per_gate_per_kind_and_per_integrated_ticket",
@@ -437,19 +443,19 @@
     },
     {
       "case": "tests/test_defect_record_count.py::test_no_record_gives_zero_counts",
-      "text": "一筆紀錄都沒有時，每個數字都是 0；沒有已整合的票時，平均那一欄寫 none。"
+      "text": "一筆紀錄都沒有時，各關卡、各種類和總筆數都是 0，已整合的票數照實列出；沒有已整合的票時，平均那一欄寫 none，表示無法平均。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_only_leaves_whose_state_is_integrated_are_counted",
-      "text": "只有狀態列寫 INTEGRATED 的票檔算已整合；重開的票、其他狀態、README、範本、不在版本庫索引裡的草稿和票資料夾以外的檔案都不算。"
+      "text": "只有狀態寫著已整合的票才算已整合；重開的票、其他狀態的票、說明檔、範本、還沒加入版本庫的草稿，以及票資料夾以外的檔案都不算。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_a_malformed_record_is_listed_and_not_counted",
-      "text": "格式有問題的紀錄不算進數字，它的問題列在統計之後，結束碼表示有問題。"
+      "text": "格式有問題的紀錄不算進數字，它的問題列在統計數字之後，程式也回報這次沒有通過。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_only_files_whose_name_ends_in_json_are_read",
-      "text": "紀錄資料夾裡檔名不是 .json 結尾的檔案不會被讀，也不影響統計。"
+      "text": "紀錄資料夾裡只讀副檔名是 json 的紀錄檔；說明檔、筆記這類其他檔案和資料夾不會被讀，也不影響統計。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_a_repository_that_git_cannot_read_is_a_fault",
@@ -457,9 +463,9 @@
     }
   ],
   "not_built": [
-    "這次不改規格包的格式和它的檢查工具：修正票在規格包裡指名缺陷紀錄、沒有對應的先失敗測試就被拒絕，這兩件屬於票 83，要重開票 83 來做，票裡寫好了做法。",
-    "這次不發佈：程式和說明先放在開發版本庫的 release-edits 87 資料夾，等 0.6.0 之後的下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
-    "這次不改 CodeReview 和入口檔 AGENTS 的規則文字：要加的兩句先寫好放著，下一版發佈時才套用；在那之前，修正票的審查要求由控制面照說明第 5 節寫進去。",
+    "修正票指名一筆缺陷紀錄卻沒有一個先失敗的測試時，這次還不會被自動拒絕：這件事之後重開票 83 來做，在那之前由控制面逐張用人工檢查。",
+    "這次不發佈：程式和說明先放在開發版本庫裡一個等待發佈的資料夾，等 0.6.0 之後的下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
+    "這次不改審查規則和專案入口檔的文字：要加的兩段先寫好放著，下一版發佈時才套用；在那之前，控制面照這次寫好的說明，把要核對的缺陷紀錄寫進修正票的審查要求。",
     "這次沒有程式檢查審查要求和審查紀錄裡有沒有核對關卡的那一行；關卡填得對不對，由修正票的獨立審查判斷。",
     "一筆缺陷是不是真的錯誤行為、是不是整合後才看到，程式不判斷；由寫紀錄的控制面判斷，修正票的審查核對。",
     "紀錄裡不能寫金額、秘密、個人資料或其他專案的名字，程式不檢查，由寫紀錄的人和審查把關。",

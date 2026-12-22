@@ -46,6 +46,8 @@ def test_a_value_outside_its_closed_set_is_refused(tmp_path: Path) -> None:
         write_record(tmp_path, record(2, kind="missing_values")).name,
         write_record(tmp_path, record(3, found="REVIEW_NOTE")).name,
         write_record(tmp_path, record(4, schema=2)).name,
+        write_record(tmp_path, record(5, found="CODE_REVIEW")).name,
+        write_record(tmp_path, record(6, schema=True)).name,
     ]
     result = run(["check", *names], tmp_path)
     assert result.code == 1, result.stdout
@@ -54,7 +56,9 @@ def test_a_value_outside_its_closed_set_is_refused(tmp_path: Path) -> None:
         f"VALUE_INVALID {names[1]}: kind",
         f"VALUE_INVALID {names[2]}: found",
         f"VALUE_INVALID {names[3]}: schema",
-        "RECORDS FAIL (4)",
+        f"VALUE_INVALID {names[4]}: found",
+        f"VALUE_INVALID {names[5]}: schema",
+        "RECORDS FAIL (6)",
     ]
 
 
@@ -110,6 +114,8 @@ def test_a_day_that_is_not_a_day_of_the_calendar_is_refused(tmp_path: Path) -> N
         write_record(tmp_path, record(4, seen_on="2026-12-22")).name,
         write_record(tmp_path, record(5, seen_on="20261220")).name,
         write_record(tmp_path, record(6, seen_on="2026-12-21")).name,
+        write_record(tmp_path, record(7, id="DEF-20261221-0071")).name,
+        write_record(tmp_path, record(8, seen_on="２０２６-12-20")).name,
     ]
     result = run(["check", *names], tmp_path)
     assert result.code == 1, result.stdout
@@ -119,7 +125,9 @@ def test_a_day_that_is_not_a_day_of_the_calendar_is_refused(tmp_path: Path) -> N
         f"VALUE_INVALID {names[2]}: seen_on",
         f"VALUE_INVALID {names[3]}: seen_on",
         f"VALUE_INVALID {names[4]}: seen_on",
-        "RECORDS FAIL (5)",
+        f"VALUE_INVALID {names[6]}: id",
+        f"VALUE_INVALID {names[7]}: seen_on",
+        "RECORDS FAIL (7)",
     ]
 
 

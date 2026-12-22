@@ -25,9 +25,9 @@ The file is one JSON object, UTF-8 without a byte-order mark. A key given twice,
 
 | Key | Type | Value |
 | --- | --- | --- |
-| `schema` | integer | `1` |
-| `id` | string | `DEF-YYYYMMDD-NNN`: the day the record is written, a day of the calendar, then a number from `001` to `999`; the file's name is the id followed by .json |
-| `seen_on` | string | the day the behaviour was seen, `YYYY-MM-DD`, a day of the calendar and not after the day of the id |
+| `schema` | integer | `1`; `true` and `1.0` are not `1` |
+| `id` | string | `DEF-YYYYMMDD-NNN` in ASCII digits: the day the record is written, a day of the calendar, then a number from `001` to `999`; the file's name is the id followed by .json |
+| `seen_on` | string | the day the behaviour was seen, `YYYY-MM-DD` in ASCII digits, a day of the calendar and, when the id is valid, not after the day of the id |
 | `found` | string | `IN_USE`, `AFTER_DEPLOYMENT` or `LATER_TICKET` (section 1) |
 | `where` | string | a text: where it was seen, such as a commit, a deployment, a page or a ticket |
 | `what` | string | a text: the wrong behaviour that was seen |
@@ -57,7 +57,7 @@ Judges each RECORD, a path to one record file, in the order given. For each it p
     VALUE_INVALID <record>: <key>: <reason>
     NAME_MISMATCH <record>: the file name is not <id>.json
 
-`RECORD_INVALID` is a file that is not UTF-8, starts with a byte-order mark, is not JSON, repeats a key, holds a non-finite constant, or is not one object; it is then the only line of that record. `KEY_UNKNOWN` comes once per key that the table does not define, in the order of the file, and `KEY_MISSING` once per key of the table that is absent, in the order of the table. `VALUE_INVALID` comes once per key of the table that is present and breaks its rule, in the order of the table; `seen_on` after the day of the id is such a line. `NAME_MISMATCH` comes only when the id is valid. After every record, a record whose valid id is the id of an earlier record of the same run gives
+`RECORD_INVALID` is a file that is not UTF-8, starts with a byte-order mark, is not JSON, repeats a key, holds a non-finite constant, or is not one object; it is then the only line of that record. `KEY_UNKNOWN` comes once per key that the table does not define, in the order of the file, and `KEY_MISSING` once per key of the table that is absent, in the order of the table. `VALUE_INVALID` comes once per key of the table that is present and breaks its rule, in the order of the table; `seen_on` after the day of the id is such a line. `NAME_MISMATCH` comes only when the id is valid. When every record has been judged, after the lines above of all the records, each record whose valid id is the id of an earlier record of the same run gives one more line, in the order of the records:
 
     ID_REPEATED <record>: <id> is also the id of <earlier record>
 
@@ -93,7 +93,7 @@ Counts the records per gate and per kind, and the records per integrated ticket.
 
 `--records` is a directory. Every entry below it, at any depth, whose name ends in .json and that is a file is a record; no other file is read. The records are judged as `check` judges them, `ID_REPEATED` included, in code-point order of their paths below the directory, written with forward slashes; a record is named by that path.
 
-`--repo` is the work tree of a git repository. Its integrated tickets are the ticket leaves of `git ls-files -z -s -- modules/tickets` whose mode is `100644` or `100755` (the leaves of ticket-ownership.md section 1), read from the work tree as UTF-8 with each undecodable byte replaced, whose 狀態 row says `INTEGRATED`: the first table row whose first cell is exactly `狀態` has a second cell that starts with `` `INTEGRATED` ``.
+`--repo` is the work tree of a git repository. Its integrated tickets are the ticket leaves of `git ls-files -z -s -- modules/tickets` whose mode is `100644` or `100755` (the leaves of ticket-ownership.md section 1), read from the work tree as UTF-8 with each undecodable byte replaced, whose 狀態 row says `INTEGRATED`: the first table row whose first cell is exactly `狀態` has a second cell that, with the white space at both ends removed, starts with `` `INTEGRATED` ``.
 
 It prints, on standard output, in this order:
 
@@ -109,7 +109,7 @@ A directory without a record gives every count `0`, no `REPEAT` line, and exit 0
 
 ## 7. Faults and usage
 
-Exit 2, with the reason on standard error as one line `input fault: <reason>`: a record that cannot be read; a git query that fails, among them a `--repo` that is not in a git repository; a leaf that cannot be read; and any unexpected error. A fault is never a red and never a pass. `check` judges every other record and, when it found no red, ends with `RECORDS FAULT (<f>)`, where `<f>` is the number of faults; a red before or after a fault still exits 1. `count` with a git fault prints nothing on standard output; with a record that cannot be read it prints its lines and exits 2 when it found no red.
+Exit 2, with the reason on standard error as one line `input fault: <reason>`: a record that cannot be read; a git query that fails, among them a `--repo` that is not in a git repository; a leaf that cannot be read; and any unexpected error. A fault is never a red and never a pass. `check` judges every other record and, when it found no red, ends with `RECORDS FAULT (<f>)`, where `<f>` is the number of faults; a red before or after a fault still exits 1. `count` with a git fault or a leaf that cannot be read prints nothing on standard output; with a record that cannot be read it prints its lines and exits 2 when it found no red.
 
 Exit 3, with a line that starts with `usage:` on standard error and nothing on standard output: no command or an unknown command; `check` without a record, or with an argument that starts with `-` or is blank; `count` with an option that is missing, unknown, given twice or without its value, an extra argument, or a `--records` or `--repo` that is not a directory.
 
