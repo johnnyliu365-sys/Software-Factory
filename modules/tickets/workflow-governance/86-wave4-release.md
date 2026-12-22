@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cell T1 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input; files move, two manifests change, and two documents gain a section and two index rows |
-| 狀態 | `IN_PROGRESS`; dispatch=sha256:a4f013a12d6cd35ab128207c794559b2de7277bd46f69fe0a4cf0ffbef17a0ba (`doc/handoffs/2026/workflow-governance/bundle/86-2/manifest.json`)（the token pins the bundle's manifest; revision05 dispatched by `doc/handoffs/2026/workflow-governance/dispatch/JAS-86-2.yaml` after the owner's answer to the read-back, "派", 2026-12-22; closure revision03 was dispatched with bundle `86-1` and returned `CHANGE_DETECTED` before any review） |
+| 狀態 | `INTEGRATED`; dispatch=sha256:a4f013a12d6cd35ab128207c794559b2de7277bd46f69fe0a4cf0ffbef17a0ba (`doc/handoffs/2026/workflow-governance/bundle/86-2/manifest.json`)（the token pins the bundle's manifest; revision05 dispatched by `doc/handoffs/2026/workflow-governance/dispatch/JAS-86-2.yaml` after the owner's answer to the read-back, "派", 2026-12-22; closure revision03 was dispatched with bundle `86-1` and returned `CHANGE_DETECTED` before any review） |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, a new agent, in the worktree of the Agent Context binding |
 | 審閱者 | `ticket-review` seat |
@@ -416,6 +416,6 @@ Rollback／forward-fix: nothing pushed is rolled back. A tag is never moved or d
 
 ## 完成回寫
 
-- 實際檔案：`<paths>`
-- commit：`<SHA>`
+- 實際檔案：the 37 paths of the D1 list of this leaf's 完成定義與證據（from the base `5308af344368c8ca2591af842973dbf8a5cd7517`）
+- commit：`586b90b10637d8c3bfb29e4ac5d219519660f91c`, integrated at `62dc887c22e6e362a9e2ba3a451df54ea67efce7`
 - WorkProgress：不適用
