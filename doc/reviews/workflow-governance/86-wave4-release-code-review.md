@@ -181,3 +181,185 @@ Nothing else changed: bundle `86-2` (manifest sha256 `a4f013a12d6cd35ab128207c79
 **A measurement for the change of step 2** (control plane, 2026-12-22, in its scratch directory, removed afterwards): two clones of the local ref `refs/heads/publication-0.6.0` (`c25dfa86b385d50ddbec2b45f19d05c6c03a62d3`), both with an empty home and an empty `GIT_CONFIG_GLOBAL`. Without `GIT_CONFIG_NOSYSTEM`, 158 of 158 files hold CR, and `git config --show-origin` names the system file as the source of `core.autocrlf=true`. With `GIT_CONFIG_NOSYSTEM=1`, no file holds CR and `core.autocrlf` is not set. The measurement is of git alone; whether the host CLI passes the variable on to the git it starts is shown by step 2 itself, whose byte-for-byte check stops the release before any push if the copy differs.
 
 **The next review and its label** (`CodeReview.md` §5): the correction review of closure revision05, by a new independent `ticket-review` seat, run id `R86-2`. It judges whether S86-01 and S86-02 are closed by the corrected text, whether the correction broke anything else of the procedure, and that the candidate is the one the initial review saw. It is the one correction review that closure revision05 has.
+
+## Code review of closure revision05 (correction review), independent `ticket-review` seat
+
+- **Run id:** `R86-2`. **Profile:** `ticket-review`. **Effort:** high.
+- **Ticket:** `modules/tickets/workflow-governance/86-wave4-release.md`, revision05; process tier strict. Label: correction review of closure revision05 (`CodeReview.md` §5, rule-review-label), the one correction review of that revision.
+- **Candidate:** `586b90b10637d8c3bfb29e4ac5d219519660f91c` on `origin/cp/wave3-86-release2`.
+- **Base:** `5308af344368c8ca2591af842973dbf8a5cd7517`.
+- **Corrected leaf:** commit `deac49681a917ba4900fd7e6f14fbe4448abd8bc` on `cp/wave3`.
+- **Scope:** whether the corrected steps close S86-01 and S86-02, and whether the correction broke or left untrue anything else of the SOP or the leaf. What the initial review found correct stands.
+- **Captures:** `.worktrees/86-review2-out/R86-2_*`, each script beside its capture (`R86-2_C1.sh`, `R86-2_C23.sh`, `R86-2_C3b.sh`, `R86-2_C4.sh`; the hook's and the gate's output of step 6 in `R86-2_C3-6a.txt` and `R86-2_C3-6g.txt`; the leaf read at `deac4968` in `R86-2_leaf.md`).
+
+### Verdict
+
+`CHANGES_REQUESTED`. The candidate is unchanged, and nothing but the leaf's text changed. S86-01 is closed: I ran the corrected step 6 against a bare repository, and it shows what it says. S86-02 is closed for what it asked: `iso()` now reads no git configuration, a clone under it has no CR byte, and steps 9 and 10 run the install through it. One new defect is in the corrected step 9. It sends the Codex commands through `iso()`, but `iso()` gives Codex no configuration directory of its own (`CODEX_HOME`), so the step's claim that the install "reads nothing of the owner's configuration" is not assured for Codex. Step 10 also does not say which of the two installs it checks (S86C-01). One sentence of decision 6 still describes step 2's environment without `GIT_CONFIG_NOSYSTEM=1` (S86C-02). Both are `TICKET_DEFECT` in the leaf's text. The fixes change no byte of the candidate, the bundle or any test.
+
+```review-verdict
+candidate: 586b90b10637d8c3bfb29e4ac5d219519660f91c
+verdict: CHANGES_REQUESTED
+round: correction
+closure_revision: revision05
+reviewer: ticket-review seat R86-2
+reviewed_at: 2026-12-22
+```
+
+```rework-record
+candidate: 586b90b10637d8c3bfb29e4ac5d219519660f91c
+round: 3
+kind: CORRECTION
+verdict: CHANGES_REQUESTED
+causes: CONTROL_PLANE_RULE
+```
+
+Finding classes (§4): S86C-01 `TICKET_DEFECT`; S86C-02 `TICKET_DEFECT`.
+
+### S86-01 and S86-02
+
+- **S86-01: `CLOSED`.** In a merge of the candidate into `deac4968` (`2c9677e3…`), with `core.hooksPath=.githooks` set in that clone only and `origin` set to my bare repository, whose `main` I first set to `4bd07864`:
+  - `git push --dry-run --no-verify origin <I>:refs/heads/main`: `4bd07864..2c9677e3 … -> main`, no `forced update`, exit 0. The push, the same line without `--dry-run`: the same line, exit 0, and the bare `main` moved to `<I>`.
+  - `git tag v0.6.0 <I>`, then `git push --dry-run origin refs/tags/v0.6.0`: `SKIP refs/tags/v0.6.0: not a branch`, `PUSH PASS 0`, `* [new tag] v0.6.0 -> v0.6.0`, exit 0. The push printed the same, exit 0.
+  - Before those, the same dry run without `--no-verify` was refused, exit 1, and the bare `main` did not move. It printed `REF refs/heads/main 4bd07864… 2c9677e3…`, then `OWNERSHIP_MISSING` and `LOOKUP_MISSING` for 78, 78b and 78c, and `CANDIDATE_EXTRA` lines for the leaves 84 and 86 only. It ended `OWNERSHIP FAIL (16)` and `PUSH FAIL (1)`. Every statement of the step about that refusal is true of this run, and the count equals the first review's.
+- **S86-02: `CLOSED`.**
+  - Step 2: the leaf's `iso()` line, copied byte for byte (`ISO LINE EQUAL`), runs under `set -eu -o pipefail`.
+  - Inside it, from a directory outside any repository, `git config --list --show-origin --show-scope` prints 0 lines.
+  - `iso git ls-remote https://github.com/johnnyliu365-sys/software-factory-plugin.git refs/heads/marketplace` prints `bc8a2d2d… refs/heads/marketplace`, exit 0.
+  - Two clones of `c25dfa86` (158 files, no blob with CR): through `iso()`, 0 of 158 files hold CR. With the same environment without `GIT_CONFIG_NOSYSTEM`, 158 of 158 hold CR, and the source is `system file:C:/Program Files/Git/etc/gitconfig true`.
+  - Steps 9 and 10 now run the Claude Code install through `iso()` and say what step 10 proves.
+  - The Codex half of step 9 is the new finding S86C-01, not a reopening of S86-02.
+
+### What I checked and found correct
+
+- **1, nothing but the leaf's text changed** (`R86-2_C1.sh` -> `R86-2_C1.txt`).
+  - `ls-remote` prints the candidate on `cp/wave3-86-release2`.
+  - The `diff --stat` of bundle `86-2`, its confirmation record and `JAS-86-2.yaml` from `0353a5a0` to `deac4968` is empty (0 bytes), and the manifest's sha256 is `a4f013a1…7a0ba`.
+  - Four files changed: the work log, the requirement file, the review record and the leaf.
+  - In the leaf, 6 lines changed (6 removed, 6 added): the account of revisions (line 210, two sentences added at its end), the `iso()` line (`GIT_CONFIG_NOSYSTEM=1` added), the paragraph below step 2's script (one sentence added), and steps 6, 9 and 10.
+  - Each is a change named in the record's section "The owner's answer and the correction of the release procedure", and every change that section names is in the diff. The leaf holds 0 CR bytes.
+- **2, the merged tree** (`R86-2_C23.sh` -> `R86-2_C23.txt`).
+  - A disposable clone at `deac4968` merged the candidate with `--no-ff --no-commit`: `Automatic merge went well`, exit 0, no unmerged path.
+  - `map --repo . --check`: `MAP OK 281`, exit 0.
+  - Merge commit `2c9677e3c910a5c5b8a84ddf0230c3209b09d5c3` (parents `deac4968`, `586b90b1`).
+  - `gate --repo . --base deac4968 --candidate 2c9677e3`: `OWNERSHIP PASS`, exit 0.
+  - `spec_bundle_lint.py … bundle/86-2 --ticket …86-wave4-release.md`: `LINT PASS`, exit 0. The tree stayed clean.
+- **3, step 6 run** (same capture, and `R86-2_C3b.sh` -> `R86-2_C3b.txt`).
+  - S86-01 above. Also `gate --base 4bd07864 --candidate <I>` prints the same 16 red lines and `OWNERSHIP FAIL (16)`, exit 1. So the hook judges the range from the remote `main`.
+  - `.github/workflows/ci.yml`: `on: push: branches: ["**"]`. The step "Ownership gate of ticket 84" runs `gate --base "$PUSH_BEFORE" --candidate HEAD` as its last command, before "Install development requirements" and "Run the whole test suite". So the CI run of the push to `main` (before `4bd07864`) fails at that step for the same leaves, before the tests: the step's sentence is true.
+  - Every branch push runs CI, so `<I>` gets its run when it is pushed to `cp/wave3`. With the bare `cp/wave3` at `deac4968`, the push of `<I>` there through the hook printed `OWNERSHIP PASS`, `PUSH PASS 1`, exit 0: that sentence is true too. A tag push starts no run, because the trigger has only a `branches` filter.
+  - Nothing else that step 6 or a later step needs is refused by the hook:
+    - the anchor push of step 4 prints `SKIP refs/heads/publication-0.6.0: no ticket tree`;
+    - the additive commit of step 8 (14 rows removed, the rows whose `follow_up` is this leaf), pushed onto `<I>` on `cp/wave3`, prints `OWNERSHIP PASS`, `PUSH PASS 1`;
+    - steps 7, 9 and 10 push nothing.
+- **4, step 2** (`R86-2_C4.sh` -> `R86-2_C4.txt`).
+  - S86-02 above. Inside `iso()`, the environment holds only the listed variables, plus `MSYSTEM`, which the shell's runtime adds. None is a `GIT_*` variable other than the three that `iso()` sets.
+  - Other sources of configuration on this host:
+    - `C:/ProgramData/Git/config` is absent, and the publication commit has no `.gitattributes`.
+    - The global and XDG files are replaced by the empty `GIT_CONFIG_GLOBAL`, and `core.attributesFile` would default under `$R/home`, which is empty.
+    - The system attributes file `C:/Program Files/Git/etc/gitattributes` is still read, because only `GIT_ATTR_NOSYSTEM` turns it off. It holds only `diff=astextplain` lines for document types, with no `text` or `eol`, and `git check-attr -a` in the clone made under `iso()` prints nothing.
+    - So nothing else converts line ends inside `iso()`.
+  - Not proved, because I ran no host CLI command:
+    - whether the host CLI copies a local marketplace source with git at all;
+    - whether it passes its environment on to the git it starts;
+    - whether it changes line ends itself.
+  - Step 2 as written stops the release before any push if the installed copy differs: the byte-for-byte check fails the three package cases, pytest exits non-zero, `set -e` stops the script, and the text says the release stops before step 3.
+- **5, steps 9 and 10 by reading.**
+  - For Claude Code, the operator can follow step 9: a new `R`, with `config`, `home` and `home/empty.gitconfig` made as step 2 makes them, `iso()` defined again, and the commands of README section 3 run through it.
+  - Step 10 says truthfully what it proves: an install whose git converts no line ends. It also says what it does not prove: an install made with this host's own git settings, which the byte check refuses.
+  - For Codex, step 9 cannot be followed as its sentence claims (S86C-01).
+  - The other sentences hold: line 181 (a smoke install by the public path, and the chain from that install); line 198 and line 238 of decision 6 (the public path and the other host CLI stay unproved before the pushes); the record line; the rollback paragraph.
+  - The manifest's `not_built` entry 4 (from the public repositories and the other host after the pushes, upgrade and session unproved) is still true. No entry of `not_built` and no sentence of the manifest is made untrue.
+  - Decision 6's list of step 2's environment is now one variable short (S86C-02).
+- **6, the SOP as its operator** (steps 1 to 10, the record line, the rollback paragraph).
+  - Every value a step needs exists or is made by an earlier step. `<I>` comes from step 1. `<P>` and `refs/heads/publication-0.6.0` are at `c25dfa86`, and the public `marketplace` branch is at `bc8a2d2d`. The remote `main` is `4bd07864`, as step 6 names it (`ls-remote`).
+  - No step contradicts another. Step 6's "as in step 4" covers the dry run first, and its `--no-verify` is said for that one push.
+  - No step publishes a version twice, moves `e08e82d3` or deletes or force-moves a ref. Step 5's conditional move of the publication `main` is stated as not a step of this release.
+  - The only pushes that skip the hook are step 4's `marketplace` push and step 6's `main` push.
+
+### Findings
+
+| id | severity | class | location | finding | exact fix |
+| --- | --- | --- | --- | --- | --- |
+| S86C-01 | medium | `TICKET_DEFECT` | leaf, 正式環境移植 SOP steps 9 and 10 | Step 9 runs "each host CLI command" of README sections 3 and 4 through step 2's `iso()`, "so that the install reads nothing of the owner's configuration". `iso()` sets `CLAUDE_CONFIG_DIR` and no `CODEX_HOME`. Ticket 77's isolation, which decision 6 cites, gives Codex its own directory through `CODEX_HOME` (`ci/acceptance/README.md`, "Isolation"; `lifecycle.py` `HOST_VARIABLE`). Nothing in the repository shows that Codex on this host falls back to `HOME` or `USERPROFILE`, so `codex plugin marketplace add` may write the owner's own Codex configuration. Step 10 names "the copy that step 9 installed" and its `installPath`, a field of Claude Code's record, while step 9 makes two installs. | See fix S86C-01 below. |
+| S86C-02 | low | `TICKET_DEFECT` | leaf, decision 6, "The installed copy" | The sentence lists the environment of SOP step 2 as ticket 77's isolation: the allow-list, `HOME`, `USERPROFILE`, `GIT_CONFIG_GLOBAL`, `GIT_TERMINAL_PROMPT=0`, `DISABLE_AUTOUPDATER=1` and `CLAUDE_CONFIG_DIR`. Step 2 now also sets `GIT_CONFIG_NOSYSTEM=1`, which ticket 77 did not set, so the sentence no longer describes the step. | See fix S86C-02 below. |
+
+**Fix S86C-01.** In step 9, old:
+
+```text
+9. One smoke install through the public path of README sections (3) and (4), into a new configuration directory: each host CLI command of this step runs through the `iso()` of step 2 with a new `R` (a directory that does not exist yet, with its `config` and `home` made as step 2 makes them), so that the install reads nothing of the owner's configuration and its git converts no line ends. If it fails: hold any announcement and report to the owner.
+```
+
+new:
+
+```text
+9. One smoke install through the public path of README sections (3) and (4), into a new configuration directory: each host CLI command of this step runs through the `iso()` of step 2 with a new `R` (a directory that does not exist yet, with its `config` and `home` made as step 2 makes them, and an empty `$R/codex`), each Codex command as `iso env CODEX_HOME="$R/codex" codex …` (for Codex the configuration directory is `CODEX_HOME`: `ci/acceptance/README.md`, "Isolation"), so that the install reads nothing of the owner's configuration and its git converts no line ends. If it fails: hold any announcement and report to the owner.
+```
+
+In step 10, old:
+
+```text
+10. From the copy that step 9 installed through `iso()`, run the acceptance test
+```
+
+new:
+
+```text
+10. From the copy that the Claude Code commands of step 9 installed through `iso()`, run the acceptance test
+```
+
+and, in the same step, old:
+
+```text
+and step 2 the proof from a local install.
+```
+
+new:
+
+```text
+and step 2 the proof from a local install. The Codex install of step 9 is checked only by its `plugin list` line of README section 4, not byte for byte.
+```
+
+**Fix S86C-02.** In decision 6, old:
+
+```text
+`GIT_TERMINAL_PROMPT=0`, `DISABLE_AUTOUPDATER=1`) and `CLAUDE_CONFIG_DIR` a new directory
+```
+
+new:
+
+```text
+`GIT_TERMINAL_PROMPT=0`, `DISABLE_AUTOUPDATER=1`), with `GIT_CONFIG_NOSYSTEM=1` added (SOP step 2 says why), and `CLAUDE_CONFIG_DIR` a new directory
+```
+
+Each old text occurs once in the leaf at `deac4968`.
+
+### Notes (not findings)
+
+- **My first `iso()` run read a repository's configuration.** My first run of check 4 called `iso git config --list` from inside my scratch. The scratch lies inside the checkout, and `iso()` drops `GIT_CEILING_DIRECTORIES`, so git found the checkout and listed its local configuration (read only). I removed that capture and ran the line again from `C:/`. In step 2, `R` lies outside any repository, so this does not apply there. The clones' measurement was not affected: the clone made without `GIT_CONFIG_NOSYSTEM` got CR in every file.
+- **A hook pass on an ordinary rejection.** On a push that git rejects as non-fast-forward, the hook printed `PUSH PASS 0` before git's rejection, because git gives the hook no ref. This came from my first step-1 probe, with the bare `cp/wave3` at the work-log commit `48293433`. It is git's order, not a defect.
+- **Explicit scope reads the system file.** Inside `iso()`, `git config --system --list` still prints the system file, because an explicit `--system` reads it. A plain read does not.
+- **Step 9 does not compare the owner's record.** Step 9 does not repeat step 2's before-and-after check of the owner's `installed_plugins.json`. The fix of S86C-01 keeps the install out of the owner's directories; a check is not required by the brief's question.
+- **S86-03 is carried.** S86-03 and the initial review's notes are carried by the control plane, not by this review.
+
+### Residue
+
+- Removed: `merge-R86-2`, `bare-R86-2.git`, `iso-R86-2`, `clnosys-R86-2`, `clsys-R86-2` and two temporary output files under `.worktrees/86-review2-scratch/`, which is now empty.
+- Left as it was:
+  - Nothing was committed, pushed, fetched or configured in the checkout or in a worktree. `.worktrees/86-review` is at the candidate and clean.
+  - Refs and configuration changed only inside my clones. Pushes went only to my bare repository.
+  - I ran no host CLI command and installed, updated or removed no plugin.
+- No process of mine is left.
+
+## After the correction review of closure revision05 (control plane, 2026-12-22)
+
+**The verdict stands as returned.** S86-01 and S86-02 are closed, and the reviewer ran the corrected step 6 against a repository of its own. No finding asks for a change of the candidate, the bundle or a test. Two new findings are `TICKET_DEFECT` in the leaf's text, each with its exact fix. S86C-01 is in the text the control plane wrote in its correction: it sent the commands of both host CLIs through `iso()` and gave the second one no configuration directory of its own. This is the control plane's slip; it had seen that `iso()` sets only the first host's directory and left the point to the review instead of checking ticket 77's isolation first. S86C-02 is a sentence of decision 6 that the correction left behind.
+
+**What the control plane checked of the section.** `ci/acceptance/README.md` line 79 and `HOST_VARIABLE` of `ci/acceptance/lifecycle.py` name `CODEX_HOME` as the second host's configuration directory. README section 4 of the candidate ends its install with a `plugin list` line. Each of the four old texts of the two fixes occurs exactly once in the leaf at `deac4968`. `rework_report.py` on this record: three rounds, `CONTROL_PLANE_RULE=2`, `DESIGN_UNFORESEEN=1`.
+
+**The route.** `CodeReview.md` §5 gives a closure revision one initial and one correction review, and both are used. §4 item 3 sends a `TICKET_DEFECT` to a new closure revision. The owner's exception of order item 0ai covers S86-01 and S86-02 only. So the control plane integrates nothing and applies nothing: it puts the choice to the owner (the requirement file records the question and the answer).
+
+**Token use of the correction review.**
+
+| Seat | Model | Effort | input | cache write | cache read | output | processed | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `seat:ticket-review/R86-2` | `claude-opus-5-5` | high | 66 | 170176 | 3731725 | 45100 | 3947067 | `WITHIN` (110000 output, 23000000 processed) |
