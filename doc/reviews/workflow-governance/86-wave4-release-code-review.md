@@ -363,3 +363,23 @@ Each old text occurs once in the leaf at `deac4968`.
 | Seat | Model | Effort | input | cache write | cache read | output | processed | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `seat:ticket-review/R86-2` | `claude-opus-5-5` | high | 66 | 170176 | 3731725 | 45100 | 3947067 | `WITHIN` (110000 output, 23000000 processed) |
+
+## Disposition by the owner's exception (control plane, 2026-12-22)
+
+**The owner's answer.** The control plane put the two new findings to the owner with three options; the owner answered "A" (`REQ-20261120-044` order item 0aj, which quotes the question, the options and the answer): the reviewer's replacement texts are applied word for word, no further review is run, and the candidate is integrated on this recorded disposition. It is the owner's exception for S86C-01 and S86C-02 only. The reviewer's `review-verdict` block above stays as returned. This section holds no `convergence-disposition` block: the conditions of `CodeReview.md` §5 rule B do not hold, and the control plane does not claim them.
+
+**What the control plane applied**, in the leaf only and in the commit that holds this section: the four replacements of "Fix S86C-01" and "Fix S86C-02", each old text found exactly once and replaced by the reviewer's new text byte for byte (step 9; two places of step 10; one sentence of decision 6). Nothing else of the leaf changed. After the change, in the checkout: the lint on bundle `86-2` with `--ticket` the leaf prints `LINT PASS`; `map --check` prints `MAP OK 281`; `lookup` on the leaf prints `LOOKUP PASS 50`.
+
+**A measurement for S86C-01** (control plane, 2026-12-22, in its scratch directory, removed afterwards): `iso env CODEX_HOME="<dir>/codex" codex --version`, with `iso()` as the leaf has it, exits 0, and the host CLI names the given directory as its home in its own output; the listing of the owner's own directory of that host CLI is the same before and after. Only the version command was run; no marketplace and no plugin was added.
+
+**Findings and where each goes.**
+
+| finding | class | disposition |
+| --- | --- | --- |
+| S86-01 | `TICKET_DEFECT` | closed by the corrected step 6 (correction review) |
+| S86-02 | `TICKET_DEFECT` | closed by the corrected steps 2, 9 and 10 (correction review) |
+| S86C-01 | `TICKET_DEFECT` | the reviewer's exact fix applied word for word; not reviewed again (the owner's exception, order item 0aj) |
+| S86C-02 | `TICKET_DEFECT` | the reviewer's exact fix applied word for word; not reviewed again (the owner's exception, order item 0aj) |
+| S86-03 | `OUT_OF_SCOPE_HARDENING` | carried to the requirement file at integration, for ticket 84 |
+
+**What admits the candidate.** Candidate `586b90b10637d8c3bfb29e4ac5d219519660f91c`, unchanged since the initial review, with no finding of either review on it. Integration is by hand, as for tickets 83 to 85; it is admitted by the owner's answers of order items 0ai and 0aj and by nothing else. The release procedure of the leaf starts after it, and every push of it stays the owner's own command after its dry run.
