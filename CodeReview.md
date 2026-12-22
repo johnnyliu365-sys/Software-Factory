@@ -86,8 +86,9 @@ defect。分類固定為：
    重建 Closure revision 後才能實作。
 4. `REQUIREMENT_CHANGED`：新增／改變 AC、架構、公開契約或安全邊界；回 Grill、
    SPEC 與 tickets。
-5. `OUT_OF_SCOPE_HARDENING`：不違反目前 Closure 的改善；另開後續 `PLANNED`
-   ticket，不阻擋本票。
+5. `OUT_OF_SCOPE_HARDENING`：不違反目前 Closure 的改善；移交擁有該功能的 ticket：該票已
+   `INTEGRATED` 時，依 `skills/johnny-project-takeover/references/ticket-ownership.md` 第 5 節重開為新的
+   closure revision；沒有 ticket 擁有該功能時，另開後續 `PLANNED` ticket。不阻擋本票。
 
 <a id="rule-smallest-fix"></a>
 

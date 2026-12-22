@@ -29,7 +29,7 @@ Two deliberate deviations from the target grammar in `template/modules/tickets/T
 - the digest is kept after `INTEGRATED` (owner decision 2026-11-19 "A"), where the target drops it;
 - the receipt path stays in the Agent Context binding row, not in the 狀態 row.
 
-**Reopening.** A change to a feature whose ticket is `INTEGRATED` reopens that ticket as a new closure revision; it does not open a new ticket. The rule, the 狀態 row of a reopened ticket and what happens to its digest token are in section 5 of `unreleased/skills/johnny-project-takeover/references/ticket-ownership.md` (at the next release, `skills/johnny-project-takeover/references/ticket-ownership.md`). The rule holds for this repository's tickets from ticket 84's integration. `CodeReview.md` §4 item 5 and the records paragraph of `skills/johnny-project-takeover/references/specification-ticketing.md` take it at the next release, by the exact edits in `doc/handoffs/2026/workflow-governance/release-edits/84/`. Until then, a follow-up ticket that either of them names, for a feature an `INTEGRATED` ticket owns, is that ticket's reopening.
+**Reopening.** A change to a feature whose ticket is `INTEGRATED` reopens that ticket as a new closure revision; it does not open a new ticket. The rule, the 狀態 row of a reopened ticket and what happens to its digest token are in section 5 of `skills/johnny-project-takeover/references/ticket-ownership.md`. The rule holds for this repository's tickets from ticket 84's integration. `CodeReview.md` §4 item 5 and the records paragraph of `skills/johnny-project-takeover/references/specification-ticketing.md` state it as well, since the release of version 0.6.0.
 
 ## 邊界宣告（機器可讀，整合前由閘門讀取）
 
@@ -67,7 +67,7 @@ forbid = <明確禁止的路徑；比上面三欄優先，且比對時不分大�
 
 ### 歸屬宣告與歸屬查核（機器可讀，推送與整合時由閘門讀取）
 
-`unreleased/skills/johnny-project-takeover/scripts/ticket_ownership.py` reads the two blocks below. Their grammar, the map built from them and the gate are in sections 2 to 4 and 6 of the reference named in the **Reopening** paragraph above. A new leaf carries both blocks, and so does a leaf whose `johnny-boundary` or `johnny-ownership` block changes. The paths a ticket owns are its `johnny-boundary` block; the blocks below do not repeat them. After writing or changing a block, run `ticket_ownership.py lookup --repo . --leaf <leaf>` until it passes, then `ticket_ownership.py map --repo . --write`, and commit the map with the leaf.
+`skills/johnny-project-takeover/scripts/ticket_ownership.py` reads the two blocks below. Their grammar, the map built from them and the gate are in sections 2 to 4 and 6 of the reference named in the **Reopening** paragraph above. A new leaf carries both blocks, and so does a leaf whose `johnny-boundary` or `johnny-ownership` block changes. The paths a ticket owns are its `johnny-boundary` block; the blocks below do not repeat them. After writing or changing a block, run `ticket_ownership.py lookup --repo . --leaf <leaf>` until it passes, then `ticket_ownership.py map --repo . --write`, and commit the map with the leaf.
 
 ```johnny-ownership
 # 每行一個這張票擁有的功能名稱。

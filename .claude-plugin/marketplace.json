@@ -8,11 +8,11 @@
   "plugins": [
     {
       "name": "software-factory",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "source": {
         "source": "url",
         "url": "https://github.com/johnnyliu365-sys/software-factory-plugin.git",
-        "sha": "e08e82d3373547a5448040638fb22b1810dc9cf3"
+        "sha": "c25dfa86b385d50ddbec2b45f19d05c6c03a62d3"
       },
       "description": "A governed project workflow whose gate scripts decide each step, with reusable-module selection.",
       "author": {

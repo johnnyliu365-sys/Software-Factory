@@ -16,8 +16,8 @@ from pathlib import Path
 from typing import Final
 
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
-# The one place that names where the scripts live; the next release moves them.
-SCRIPTS: Final[Path] = REPO_ROOT / "unreleased" / "skills" / "johnny-project-takeover" / "scripts"
+# The one place that names where the scripts live.
+SCRIPTS: Final[Path] = REPO_ROOT / "skills" / "johnny-project-takeover" / "scripts"
 LINT: Final[Path] = SCRIPTS / "spec_bundle_lint.py"
 RUNNER: Final[Path] = SCRIPTS / "spec_bundle_runner.py"
 EVIDENCE_GATE: Final[Path] = REPO_ROOT / "skills" / "johnny-project-takeover" / "scripts" / "evidence_gate.py"

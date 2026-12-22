@@ -1,6 +1,6 @@
 {
   "name": "software-factory",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A governed project workflow whose gate scripts decide each step, with reusable-module selection.",
   "author": {
     "name": "Johnny Liu",
