@@ -122,6 +122,7 @@ def test_the_clone_is_found_from_cd_from_dash_c_and_from_a_subfolder(tmp_path: P
         ("git -C .. commit -m x", sub, "Bash"),
         (f"Set-Location '{clone_text}'; git commit -m x", elsewhere, "PowerShell"),
         (f"sh -c \"cd '{clone_text}' && git push\"", elsewhere, "Bash"),
+        (f"cd \"$CLONE\"; git -C '{clone_text}' commit -m x", elsewhere, "Bash"),
     ):
         assert_hooks_off(judge(sandbox, command, cwd, tool), clone, OFF_UNSET)
     for command, cwd in (

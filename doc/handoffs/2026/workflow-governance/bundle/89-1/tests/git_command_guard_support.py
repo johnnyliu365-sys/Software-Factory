@@ -2,7 +2,8 @@
 
 The tests run the check program and the hook's command only as programs; nothing here imports them. No test
 starts a session of an agent host: each one gives the program a standard input of the shape the control plane
-measured (order item 0am) and reads its exit and its standard error.
+saw in the sessions of order item 0am (its keys are the control plane's record, not that row's) and reads its
+exit and its standard error.
 
 Each test builds a plugin folder of its own in a temporary folder, laid out as the release will lay it out: the
 check program beside ticket 88's project_hooks.py, index_pins.py and reference-transaction in
@@ -148,7 +149,8 @@ def run(argv: list[str], cwd: Path, env: dict[str, str], stdin: bytes = b"") -> 
 
 
 def hook_input(command: str, cwd: Path, tool: str = "Bash", *, subagent: bool = False) -> bytes:
-    """The standard input of the hook, with the keys the control plane saw on the first host (order item 0am)."""
+    """The standard input of the hook, with the keys the control plane saw on the first host in the sessions of
+    order item 0am (the control plane's record of them, not the row)."""
     document: dict[str, object] = {
         "cwd": str(cwd),
         "effort": "high",
@@ -284,8 +286,9 @@ def bash_program() -> Path:
 
 
 def run_hook(sandbox: Sandbox, command: str, cwd: Path, *, env: dict[str, str] | None = None) -> Result:
-    """The hook's command as the first host starts it on Windows: through bash, with the plugin's folder
-    written into the command and in CLAUDE_PLUGIN_ROOT (order item 0am)."""
+    """The hook's command as the first host started it on Windows in the sessions of order item 0am, by the
+    control plane's record of them: through bash, with CLAUDE_PLUGIN_ROOT in its environment. The test also
+    writes the plugin's folder into the command, as the second host did for its SessionStart hook."""
     root = sandbox.plugin.as_posix()
     text = hook_command(sandbox.plugin / "hooks" / "hooks.json").replace("${CLAUDE_PLUGIN_ROOT}", root)
     environment = dict(env or sandbox.env)

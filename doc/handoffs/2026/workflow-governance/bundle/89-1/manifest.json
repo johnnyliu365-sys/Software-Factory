@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/89-agent-git-command-guard.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -47,17 +47,17 @@
   "tests": [
     {
       "file": "tests/git_command_guard_support.py",
-      "sha256": "fe1c14b5a3b5de7378ab695672b284e8d8fdbccc0e750b41c065ac52a2a5407b",
+      "sha256": "161d0f2912deaf6ea9e55e2ae6329189f425e65c8dd470af3c6a896fdd4d8520",
       "install_to": "tests/git_command_guard_support.py"
     },
     {
       "file": "tests/test_git_command_guard_judging.py",
-      "sha256": "6637d1559122038813f53ab8d0a672845ab17132943acbd57d4ac9279cc95996",
+      "sha256": "262b75ad12de0273cc1ec7a4dd374cc9525b084ebcc51a19934732f56bb95e04",
       "install_to": "tests/test_git_command_guard_judging.py"
     },
     {
       "file": "tests/test_git_command_guard_clone.py",
-      "sha256": "9a580192faf9e49732af5beee15cbdf1019bf19999784ea5e2baf920607b103f",
+      "sha256": "3387eedb05b8b909da4ace530fdcc6e44dfa8abf3e08fd616063d1012dabb0c3",
       "install_to": "tests/test_git_command_guard_clone.py"
     },
     {
@@ -69,7 +69,7 @@
   "data": [
     {
       "file": "data/git-command-guard.md",
-      "sha256": "9440af7f09173934084fc7ca3256a9ab6db1ec6a072c4c824601f9c706297b37",
+      "sha256": "415643f5213cea87fd15d2f12c0264c98cff4e4d36fe9116a962047963d7399e",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/git-command-guard.md"
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "file": "data/readme-agent-hook.md",
-      "sha256": "226957b624564445fb344458a2c04e79b776d168f0e18530ef9161f3a9ed46df",
+      "sha256": "dc62ca9aacc0d5b8b3d965b7e7df8487938abaf3a9d6439c19cc7f6217561d7e",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/readme-agent-hook.md"
     }
   ],
@@ -473,7 +473,7 @@
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_a_message_a_pathspec_or_another_option_that_looks_like_the_flag_runs",
-      "text": "提交訊息、路徑或其他選項只是長得像跳過的旗標時不會被擋，例如訊息就是 n、放在兩個連字號之後，或推送的試跑選項。"
+      "text": "提交訊息、路徑、搜尋的字樣或其他選項只是長得像跳過的旗標時不會被擋，例如訊息就是 n 或就是這個旗標、放在兩個連字號之後、在紀錄裡搜尋這個旗標，或推送的試跑選項。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_a_hooks_path_on_the_command_line_is_refused",
@@ -485,23 +485,23 @@
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_a_write_of_the_hooks_path_by_git_config_is_refused",
-      "text": "用 git config 寫入、刪除或編輯掛勾位置時被擋下，代理會看到改用讀取的寫法。"
+      "text": "用 git config 寫入、刪除或編輯掛勾位置時被擋下，只寫設定名稱、沒加讀取選項的寫法也一樣，代理會看到改用讀取的寫法。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_a_read_of_the_hooks_path_runs",
-      "text": "只讀取掛勾位置或列出設定時不會被擋，改其他設定也不會。"
+      "text": "用明確的讀取選項讀掛勾位置，或列出設定時不會被擋，改其他設定也不會。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_git_is_found_in_every_shape_of_a_command_line",
-      "text": "git 出現在指令列的各種位置都認得出來：cd 之後、串接或管線裡、子殼層、帶路徑或大寫的名稱，以及包在 sh、bash、cmd、eval 或 powershell 的字串裡。"
+      "text": "git 出現在指令列的各種位置都認得出來：切換資料夾之後、串接或管線裡、括號包起來的子指令、帶路徑或大寫的名稱，以及包在另一個殼層要執行的字串裡，包到第八層也一樣。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_the_windows_shell_tool_is_read_with_its_own_syntax",
-      "text": "Windows 殼層工具的指令用它自己的語法讀：反引號跳脫、呼叫運算子、引號、區塊、編碼過的指令和停止剖析符號都認得出來。"
+      "text": "Windows 殼層工具的指令照它自己的寫法讀：它特有的跳脫、引號、區塊、呼叫寫法和編碼過的指令都認得出來，夾在裡面的跳過旗標一樣被擋。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_quoted_text_heredocs_and_comments_are_not_commands",
-      "text": "只是文字的內容不會被當成指令：引號裡的字、here-document 的內容、提交訊息裡的字和註解，都不會被擋。"
+      "text": "只是文字的內容不會被當成指令：引號裡的字、寫在指令裡的多行文字、提交訊息裡的字和註解，都不會被擋，即使裡面有括號。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_what_the_program_does_not_see_runs",
@@ -513,7 +513,7 @@
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_an_input_that_cannot_be_read_is_refused_as_a_fault",
-      "text": "掛勾的輸入讀不懂時，指令被擋下，代理看到檢查程式無法判斷、所以拒絕。"
+      "text": "掛勾的輸入讀不懂，或指令一層包一層超過檢查的上限時，指令被擋下，代理看到檢查程式無法判斷、所以拒絕。"
     },
     {
       "case": "tests/test_git_command_guard_judging.py::test_an_argument_is_a_usage_error_and_nothing_is_judged",
@@ -581,11 +581,11 @@
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_is_ascii_and_names_the_program_in_the_plugin_folder",
-      "text": "新掛勾的指令只有 ASCII 字元，並從插件的資料夾找到檢查程式。"
+      "text": "新掛勾的指令只用英文字母、數字和標點寫成，並從插件的資料夾找到檢查程式。"
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_an_ordinary_command_runs_without_starting_python",
-      "text": "不含 git 字樣的指令不必啟動 Python 就照常執行，所以電腦沒有 Python 時，一般指令不受影響。"
+      "text": "在路徑沒有 git 字樣的資料夾裡，不含 git 字樣的指令不必啟動 Python 就照常執行，所以電腦沒有 Python 時，那裡的一般指令不受影響。"
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_a_skipping_flag_through_the_program",
@@ -602,15 +602,16 @@
   ],
   "not_built": [
     "人在自己的終端機裡輸入的指令，這個掛勾不檢查；那由 git 自己的掛勾和專案的持續整合負責。",
-    "檢查程式認不出的指令照常執行：執行 git 的腳本或程式、git 的別名、執行時才組出來的指令或資料夾、名稱中間夾了引號或跳脫字元的 git，以及沒列出的殼層或語法。",
+    "檢查程式認不出的指令照常執行：執行 git 的腳本或程式、git 的別名（包括定義裡帶跳過旗標的別名）、執行時才組出來的指令或資料夾、名稱中間夾了引號或跳脫字元的 git，以及沒列出的殼層或語法。",
     "在沒有「失敗就擋下」選項的主機或版本上，掛勾逾時或殼層啟動失敗時，指令照常執行，代理也不會被告知。",
     "第二個主機沒有在這台電腦上驗證；它只在使用者信任過插件的掛勾之後才執行，掛勾每次變動後都要再信任一次。",
     "代理推送到受保護分支的拒絕這次不做：受保護分支的清單是票 88 重開時才會寫的檔案，到時候再重開這張票來讀它。",
     "這次不發佈：檢查程式、改過的掛勾檔、說明和說明書的段落先放在等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
     "用 --git-dir 或 --work-tree 指定的複本、無法確定是哪個資料夾的指令，以及 stash、reset 這類不在清單上的指令，不檢查複本的掛勾是否開啟。",
-    "用替換全域或系統設定檔的環境變數設定掛勾位置，這次不擋；那種設定蓋不過複本自己的掛勾位置。",
+    "用環境變數換掉全域或系統設定檔，或換掉使用者的主資料夾來設定掛勾位置，這次不擋；複本自己設了掛勾位置時蓋不過它，但掛勾放在 git 預設位置的專案會被這樣跳過。",
     "這個版本庫在發佈前不受這個掛勾影響；發佈後代理在這裡略過掛勾的指令會被擋，但這個版本庫沒有開專案掛勾，不會因複本沒設定而擋提交。",
-    "掛勾的指令是 POSIX 殼層的寫法；主機若用別的殼層啟動它，就算是指令失敗，結果和逾時相同。"
+    "掛勾的指令是 POSIX 殼層的寫法；主機若用別的殼層啟動它，指令一定失敗：有「失敗就擋下」選項的主機會擋下代理的每一條殼層指令，不只是 git，沒有這個選項的主機則全部照常執行。",
+    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，代理的 git 指令全被擋；資料夾路徑含 git 字樣時（例如 GitHub），其他指令也全被擋。代理自己解不開，要由使用者裝好 Python、更新或先移除插件。"
   ],
   "sentence_language": "zh-Hant"
 }

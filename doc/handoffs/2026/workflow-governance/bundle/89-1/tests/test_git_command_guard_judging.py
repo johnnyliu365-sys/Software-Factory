@@ -27,6 +27,15 @@ from git_command_guard_support import (
 )
 
 
+def nested_shell(depth: int) -> str:
+    """`git commit -n -m x` inside `depth` strings of `sh -c`, each written in double quotes."""
+    command = "git commit -n -m x"
+    for _ in range(depth):
+        escaped = command.replace("\\", "\\\\").replace("\"", "\\\"")
+        command = f'sh -c "{escaped}"'
+    return command
+
+
 def project(tmp_path: Path) -> tuple[Sandbox, Path]:
     sandbox = Sandbox(tmp_path / "sandbox")
     return sandbox, make_repository(sandbox, tmp_path / "plain")
@@ -89,12 +98,15 @@ def test_a_message_a_pathspec_or_another_option_that_looks_like_the_flag_runs(tm
         "git commit -m -n",
         "git commit -m '--no-verify is refused now'",
         "git commit -m x -- --no-verify",
+        "git commit -m --no-verify",
         "git push -n origin main",
         "git merge -n side",
         "git rebase -n main",
         "git pull --no-verify-signatures",
         "git log --grep=--no-verify",
+        "git log --grep --no-verify",
         "git grep -n no-verify",
+        "git grep -e --no-verify",
     ):
         allowed(judge(sandbox, command, folder))
 
@@ -185,6 +197,7 @@ def test_git_is_found_in_every_shape_of_a_command_line(tmp_path: Path) -> None:
         "cmd /c \"git commit -n -m x\"",
         "powershell -Command \"git commit -n -m x\"",
         "git commit \\\n  -n -m x",
+        nested_shell(8),
     ):
         assert_refused_with(judge(sandbox, command, folder), "NO_VERIFY", "-n")
 
@@ -213,6 +226,7 @@ def test_quoted_text_heredocs_and_comments_are_not_commands(tmp_path: Path) -> N
         "printf '%s\\n' 'git push --no-verify'",
         "git commit -F - <<'EOF'\ngit commit --no-verify\nEOF",
         "git commit -m \"$(cat <<'EOF'\nRefuse git commit --no-verify\nEOF\n)\"",
+        "echo $(cat <<'EOF'\na) git commit --no-verify\nEOF\n)",
         "cat > notes.txt <<EOF\ngit push --no-verify\nEOF\nls",
         "cat <<-EOF\n\tgit push --no-verify\n\tEOF",
         "ls # git commit --no-verify",
@@ -263,6 +277,11 @@ def test_an_input_that_cannot_be_read_is_refused_as_a_fault(tmp_path: Path) -> N
         lines = refused(result)
         assert len(lines) == 4 and lines[0] == "git command refused (1)", result.text()
         assert lines[1].startswith("CHECK_FAULT INPUT_UNREADABLE "), result.text()
+        assert lines[2] == FIX_FAULT, result.text()
+    for command in (nested_shell(9), "(" * 65 + "git status" + ")" * 65):
+        result = judge(sandbox, command, folder)
+        lines = refused(result)
+        assert len(lines) == 4 and lines[1].startswith("CHECK_FAULT INPUT_UNREADABLE "), result.text()
         assert lines[2] == FIX_FAULT, result.text()
 
 
