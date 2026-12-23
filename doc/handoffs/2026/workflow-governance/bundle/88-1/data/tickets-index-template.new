@@ -1,0 +1,5 @@
+| 工單 | 實作者 | 審閱者 | 責任邊界 | 交接狀態 | revision | digest | leaf |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `NN-<slug>` | `<AI／worktree>` | `<reviewer>` | `<scope>` | `<status>` | `same-commit` | `sha256:0000000000000000000000000000000000000000000000000000000000000000` | [NN-<slug>](NN-<slug>.md) |
+
+`revision`、`digest`、`leaf` 三欄是這一列的索引釘值：`revision` 寫 `same-commit`，`digest` 是票檔已暫存內容的 sha256。新增一列時 `digest` 先寫 `sha256:` 加 64 個 0，把票檔加入暫存，再執行 `.githooks/index_pins.py --write`，把票檔和索引放進同一個提交；啟用提交關卡後，兩者不一致的提交會被拒絕（`skills/johnny-project-takeover/references/project-hooks.md`）。

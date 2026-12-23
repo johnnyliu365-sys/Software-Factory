@@ -1,7 +1,13 @@
 {
   "features": {
+    "commit-check-of-a-target-project": [
+      "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md"
+    ],
     "confirmation-record-of-a-read-back": [
       "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
+    "content-pin-of-an-index-row": [
+      "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md"
     ],
     "defect-count-per-gate": [
       "modules/tickets/workflow-governance/87-defect-after-integration.md"
@@ -14,6 +20,9 @@
     ],
     "plugin-release-0-6-0": [
       "modules/tickets/workflow-governance/86-wave4-release.md"
+    ],
+    "project-hooks-command": [
+      "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md"
     ],
     "reopening-an-integrated-ticket": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
@@ -2952,6 +2961,32 @@
         "tests/defect_record_support.py",
         "tests/test_defect_record_check.py",
         "tests/test_defect_record_count.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "commit-check-of-a-target-project",
+        "content-pin-of-an-index-row",
+        "project-hooks-command"
+      ],
+      "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
+      "ownership": "DECLARED",
+      "paths": [
+        "doc/handoffs/2026/workflow-governance/release-edits/88/agents-ownership.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/agents-ownership.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/index_pins.py",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/project-hooks.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/project_hooks.py",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/reference-transaction",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/tickets-index-template.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/tickets-index-template.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/workflow-ownership.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/workflow-ownership.old",
+        "tests/project_hooks_support.py",
+        "tests/test_index_pins_content_kind.py",
+        "tests/test_project_hooks_commit.py",
+        "tests/test_project_hooks_install.py"
       ]
     },
     {

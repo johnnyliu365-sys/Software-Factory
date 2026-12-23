@@ -1,0 +1,3 @@
+- 插件治理文件與 skills 只存在插件版本庫／bundle／安裝快取，不複製到 target
+  project；例外是專案擁有者以 `project_hooks.py install` 寫進 `.githooks/` 的掛鉤與檢查腳本，
+  它們是 target project 自己的檔案；完整規則見 [治理文件歸屬](Workflow.md#governance-document-ownership)。

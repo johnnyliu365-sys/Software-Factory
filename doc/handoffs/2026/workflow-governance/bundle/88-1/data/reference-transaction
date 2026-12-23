@@ -1,0 +1,32 @@
+#!/bin/sh
+# Written by project_hooks.py install (reference project-hooks.md, section 4).
+# Before a branch of this clone moves to a commit, index_pins.py checks the content pins of that commit.
+# git gives this hook the state of a reference transaction as $1 and its updates on standard input.
+[ "$1" = prepared ] || exit 0
+judge=
+while read -r old new ref; do
+    case $ref in refs/heads/*) ;; *) continue ;; esac
+    case $new in ref:*) continue ;; *[!0]*) ;; *) continue ;; esac
+    [ "$new" = "$old" ] && continue
+    judge="$judge $new"
+done
+[ -n "$judge" ] || exit 0
+root=$(git rev-parse --show-toplevel) || exit 1
+script="$root/.githooks/index_pins.py"
+if [ ! -f "$script" ]; then
+    echo "commit refused: .githooks/index_pins.py is missing in this worktree" >&2
+    exit 1
+fi
+for python in "py -3" python3 python; do
+    if $python -I -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" </dev/null >/dev/null 2>&1; then
+        for commit in $judge; do
+            if ! out=$($python -I -X utf8 "$script" --check --root "$root" --tree "$commit" </dev/null 2>&1); then
+                printf '%s\n' "$out" >&2
+                exit 1
+            fi
+        done
+        exit 0
+    fi
+done
+echo "commit refused: no Python 3.11 or later (tried py -3, python3, python)" >&2
+exit 1

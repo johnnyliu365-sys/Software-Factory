@@ -1,0 +1,5 @@
+- 以上插件治理內容不得複製、搬移、vendor、symlink 或部署到 target project，
+  也不得修改 target project `.gitignore` 來管理它們。
+- 例外：專案擁有者執行 `project_hooks.py install` 時，它把 git 掛鉤和掛鉤執行的檢查腳本寫進
+  target project 的 `.githooks/`，成為 target project 自己版本控管的檔案；掛鉤只執行這些複本，
+  不依賴插件快取。寫法見 `skills/johnny-project-takeover/references/project-hooks.md`。
