@@ -1,0 +1,616 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/89-agent-git-command-guard.md",
+    "revision": 1
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "把掛勾補進工廠"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "不然任何代理都不會遵守規則"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "12345都做"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-23 (the four questions of the hook package, \"4項都A\")",
+      "quote": "4項都A"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-23 (where the commit check binds, \"A，已登入\"; the host hook measurement)",
+      "quote": "A，已登入"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/git_command_guard_support.py",
+      "sha256": "fe1c14b5a3b5de7378ab695672b284e8d8fdbccc0e750b41c065ac52a2a5407b",
+      "install_to": "tests/git_command_guard_support.py"
+    },
+    {
+      "file": "tests/test_git_command_guard_judging.py",
+      "sha256": "6637d1559122038813f53ab8d0a672845ab17132943acbd57d4ac9279cc95996",
+      "install_to": "tests/test_git_command_guard_judging.py"
+    },
+    {
+      "file": "tests/test_git_command_guard_clone.py",
+      "sha256": "9a580192faf9e49732af5beee15cbdf1019bf19999784ea5e2baf920607b103f",
+      "install_to": "tests/test_git_command_guard_clone.py"
+    },
+    {
+      "file": "tests/test_git_command_guard_hook_entry.py",
+      "sha256": "cfaee54a88bca2802cc7f5608ec9419ea2cf8647004f30b737ebaf5fe09488d3",
+      "install_to": "tests/test_git_command_guard_hook_entry.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/git-command-guard.md",
+      "sha256": "9440af7f09173934084fc7ca3256a9ab6db1ec6a072c4c824601f9c706297b37",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/git-command-guard.md"
+    },
+    {
+      "file": "data/hooks-json.old",
+      "sha256": "5ac9dbc78f1ca75ae207df0bdd63f0c51041a7f8482e9a77f5f2c5d8fae53e0f",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/hooks-json.old"
+    },
+    {
+      "file": "data/hooks-json.new",
+      "sha256": "82c5c442c269b811c1855c34f6ea4df96b2d51f7227c242e9395c482b403679b",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/hooks-json.new"
+    },
+    {
+      "file": "data/readme-agent-hook.md",
+      "sha256": "226957b624564445fb344458a2c04e79b776d168f0e18530ef9161f3a9ed46df",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/readme-agent-hook.md"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_git_command_guard_judging.py",
+        "tests/test_git_command_guard_clone.py",
+        "tests/test_git_command_guard_hook_entry.py",
+        "tests/test_plugin_session_hook.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_wave4_release.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/89/git_command_guard.py",
+        "tests/git_command_guard_support.py",
+        "tests/test_git_command_guard_judging.py",
+        "tests/test_git_command_guard_clone.py",
+        "tests/test_git_command_guard_hook_entry.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/89-1",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/89-agent-git-command-guard.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_commit_with_the_skipping_flag_is_refused_with_the_rule_and_the_fix",
+      "change": "The program exits 1 instead of 2 when it refuses a command."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_every_form_of_the_skipping_flag_is_refused",
+      "change": "Only the whole word --no-verify is taken as the skipping flag, not a shorter prefix of it."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_every_form_of_the_skipping_flag_is_refused",
+      "change": "The short flag -n of commit and am is taken only as a word of its own, not inside a group of short options."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_message_a_pathspec_or_another_option_that_looks_like_the_flag_runs",
+      "change": "A letter of commit that takes a value no longer ends the group of short options, so -mn is read as holding the flag."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_message_a_pathspec_or_another_option_that_looks_like_the_flag_runs",
+      "change": "The short flag -n is taken as the skipping flag for every subcommand, push among them."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_hooks_path_on_the_command_line_is_refused",
+      "change": "The name of a -c setting is compared with its case kept."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_hooks_path_on_the_command_line_is_refused",
+      "change": "The option --config-env is passed over without its setting being judged."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_hooks_path_on_the_command_line_is_refused",
+      "change": "A setting named include.path or an includeIf path is no longer counted as a hooks path."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_hooks_path_through_the_environment_is_refused",
+      "change": "Only an assignment before the command word is judged, so one after env or export is not."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_hooks_path_through_the_environment_is_refused",
+      "change": "The $env: assignment of the PowerShell reading is not judged."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_a_write_of_the_hooks_path_by_git_config_is_refused",
+      "change": "A git config whose only argument is the name of the setting is taken as a read."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_git_is_found_in_every_shape_of_a_command_line",
+      "change": "The text after sh -c or bash -c is not read as commands."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_git_is_found_in_every_shape_of_a_command_line",
+      "change": "A command substitution is skipped instead of being read as commands."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_git_is_found_in_every_shape_of_a_command_line",
+      "change": "Only the command word of a simple command is taken as git, not a later word."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_the_windows_shell_tool_is_read_with_its_own_syntax",
+      "change": "The tool PowerShell is read with the POSIX reading."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_the_windows_shell_tool_is_read_with_its_own_syntax",
+      "change": "The word after -EncodedCommand is not decoded."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_quoted_text_heredocs_and_comments_are_not_commands",
+      "change": "The lines of a here-document are read as commands."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_what_the_program_does_not_see_runs",
+      "change": "An assignment of GIT_CONFIG_GLOBAL is judged as those of GIT_CONFIG_PARAMETERS and GIT_CONFIG_COUNT are."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_every_finding_is_listed_in_order_with_one_fix_line_per_rule",
+      "change": "The fix line of the hooks path is written once for each of its three rules present."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_git_command_guard_judging.py",
+      "test": "test_an_input_that_cannot_be_read_is_refused_as_a_fault",
+      "change": "An input that cannot be read lets the command run with exit 0."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_a_project_that_never_turned_the_hooks_on_is_not_judged",
+      "change": "The mark is not looked for, so every clone is asked for its status."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_a_commit_in_a_fresh_clone_is_refused_with_the_command_the_owner_runs",
+      "change": "The status's fix line is left out of the refusal."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_the_same_commit_runs_after_the_owner_ran_the_command",
+      "change": "A clone of a project with the mark is refused whatever its status says."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_a_push_and_every_command_that_makes_a_commit_are_refused_in_that_clone",
+      "change": "Only commit and push are judged in a clone whose hooks are off."
+    },
+    {
+      "id": "M25",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_the_clone_is_found_from_cd_from_dash_c_and_from_a_subfolder",
+      "change": "A folder change before git does not change the folder that is judged."
+    },
+    {
+      "id": "M26",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_the_clone_is_found_from_cd_from_dash_c_and_from_a_subfolder",
+      "change": "A subshell does not give back the folder it started with when it ends."
+    },
+    {
+      "id": "M27",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_a_linked_worktree_whose_branch_lacks_the_hook_files_is_refused",
+      "change": "The mark is looked for in the worktree only, not in the main worktree of the clone."
+    },
+    {
+      "id": "M28",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_a_status_that_is_missing_or_fails_refuses_as_a_fault",
+      "change": "A status that exits other than 0 or 1 is read as hooks on."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_a_skipping_flag_and_a_clone_whose_hooks_are_off_are_named_in_one_refusal",
+      "change": "The clone is not judged when a rule of reference section 4 has already refused the command."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_git_command_guard_clone.py",
+      "test": "test_the_program_runs_nothing_of_the_project",
+      "change": "The program runs the project's .githooks/index_pins.py before it asks for the status."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_git_command_guard_hook_entry.py",
+      "test": "test_the_new_hook_file_keeps_the_session_hook_and_adds_one_hook_before_a_shell_command",
+      "change": "The field onFailure is removed from hooks-json.new."
+    },
+    {
+      "id": "M32",
+      "test_file": "tests/test_git_command_guard_hook_entry.py",
+      "test": "test_an_ordinary_command_runs_without_starting_python",
+      "change": "The first step of the command, which lets an input without the letters g, i and t run at once, is removed."
+    },
+    {
+      "id": "M33",
+      "test_file": "tests/test_git_command_guard_hook_entry.py",
+      "test": "test_the_command_refuses_a_skipping_flag_through_the_program",
+      "change": "The command exits 0 when the program exits 2."
+    },
+    {
+      "id": "M34",
+      "test_file": "tests/test_git_command_guard_hook_entry.py",
+      "test": "test_the_command_refuses_a_git_command_when_no_python_is_found",
+      "change": "The command exits 0 when it finds no Python."
+    },
+    {
+      "id": "M35",
+      "test_file": "tests/test_git_command_guard_hook_entry.py",
+      "test": "test_the_command_refuses_when_the_program_is_missing_or_fails",
+      "change": "The command exits 0 when the program exits 1."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_command_without_git_runs_and_nothing_is_said",
+      "text": "代理執行不含 git 的指令時，檢查程式不說話，指令照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_git_command_that_skips_nothing_runs_and_nothing_is_said",
+      "text": "代理的 git 指令沒有跳過掛勾時，例如一般的提交、推送，或只改使用者名稱的設定，指令照常執行，檢查程式不說話。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_commit_with_the_skipping_flag_is_refused_with_the_rule_and_the_fix",
+      "text": "代理提交時加上 --no-verify，指令被擋下；代理看到被擋的是哪個選項、該怎麼改，以及使用者堅持時要自己在終端機執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_subagent_is_judged_as_the_main_agent_is",
+      "text": "子代理執行同一條指令，也一樣被擋下，看到的內容和主代理相同。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_every_form_of_the_skipping_flag_is_refused",
+      "text": "跳過掛勾的旗標不論怎麼寫都會被擋：縮寫、和其他短選項寫在一起，或放在 merge、push、am、rebase、pull 或別名後面。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_message_a_pathspec_or_another_option_that_looks_like_the_flag_runs",
+      "text": "提交訊息、路徑或其他選項只是長得像跳過的旗標時不會被擋，例如訊息就是 n、放在兩個連字號之後，或推送的試跑選項。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_hooks_path_on_the_command_line_is_refused",
+      "text": "在指令列用設定選項改掉掛勾位置時被擋下；大小寫不同、從環境變數取值，或引入另一個設定檔，也一樣被擋。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_hooks_path_through_the_environment_is_refused",
+      "text": "用環境變數帶入 git 設定、可能蓋過複本自己的掛勾位置時被擋下，包括在 Windows 殼層工具裡設定環境變數。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_write_of_the_hooks_path_by_git_config_is_refused",
+      "text": "用 git config 寫入、刪除或編輯掛勾位置時被擋下，代理會看到改用讀取的寫法。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_a_read_of_the_hooks_path_runs",
+      "text": "只讀取掛勾位置或列出設定時不會被擋，改其他設定也不會。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_git_is_found_in_every_shape_of_a_command_line",
+      "text": "git 出現在指令列的各種位置都認得出來：cd 之後、串接或管線裡、子殼層、帶路徑或大寫的名稱，以及包在 sh、bash、cmd、eval 或 powershell 的字串裡。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_the_windows_shell_tool_is_read_with_its_own_syntax",
+      "text": "Windows 殼層工具的指令用它自己的語法讀：反引號跳脫、呼叫運算子、引號、區塊、編碼過的指令和停止剖析符號都認得出來。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_quoted_text_heredocs_and_comments_are_not_commands",
+      "text": "只是文字的內容不會被當成指令：引號裡的字、here-document 的內容、提交訊息裡的字和註解，都不會被擋。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_what_the_program_does_not_see_runs",
+      "text": "檢查程式看不到的寫法照常執行，例如 git 別名的短旗標、執行 git 的腳本、執行時才組出的指令；這些由 git 自己的掛勾和持續整合負責。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_every_finding_is_listed_in_order_with_one_fix_line_per_rule",
+      "text": "一條指令有好幾個問題時，一次全部列出，依出現的順序排列，同一條規則的修正說明只寫一次。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_an_input_that_cannot_be_read_is_refused_as_a_fault",
+      "text": "掛勾的輸入讀不懂時，指令被擋下，代理看到檢查程式無法判斷、所以拒絕。"
+    },
+    {
+      "case": "tests/test_git_command_guard_judging.py::test_an_argument_is_a_usage_error_and_nothing_is_judged",
+      "text": "檢查程式被多給了參數時，不判斷指令，以用法錯誤結束。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_project_that_never_turned_the_hooks_on_is_not_judged",
+      "text": "沒有開過掛勾的專案，不論本身還是它的複本，提交、推送和合併都照常執行，檢查程式不說話。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_commit_and_a_push_where_the_hooks_are_on_run",
+      "text": "在掛勾已開啟的複本裡，代理的提交和推送照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_commit_in_a_fresh_clone_is_refused_with_the_command_the_owner_runs",
+      "text": "在開過掛勾的專案剛複製下來的複本裡，代理的提交被擋下，並印出專案負責人要在這個複本執行一次的那一條指令。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_the_same_commit_runs_after_the_owner_ran_the_command",
+      "text": "專案負責人在那個複本執行那一條指令之後，同樣的提交就照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_push_and_every_command_that_makes_a_commit_are_refused_in_that_clone",
+      "text": "在那個複本裡，推送，以及合併、挑選、還原、套用修補、重定基底、拉取和修改上一個提交，也都被擋下。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_other_git_commands_in_that_clone_run",
+      "text": "在那個複本裡，查看狀態、紀錄、差異、加入暫存、抓取、列出分支和讀取設定，照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_the_clone_is_found_from_cd_from_dash_c_and_from_a_subfolder",
+      "text": "不論是先切換資料夾、用 -C 指定，或從子資料夾執行，都認得出是哪個複本；切到別的地方或只在子殼層裡切換，就不會誤擋。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_linked_worktree_whose_branch_lacks_the_hook_files_is_refused",
+      "text": "從還沒開掛勾之前的提交建立的連結工作樹裡，代理的提交被擋下，並印出要執行的安裝指令和那支程式的位置。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_linked_worktree_whose_branch_holds_the_hook_files_runs",
+      "text": "分支裡已有掛勾檔的連結工作樹，代理的提交照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_folder_that_is_not_a_git_repository_is_not_judged",
+      "text": "不是 git 版本庫的資料夾裡，代理的提交和推送不判斷，交給 git 自己回報錯誤。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_status_that_is_missing_or_fails_refuses_as_a_fault",
+      "text": "回報掛勾狀態的程式不見了或結果異常時，代理的提交被擋下，並說明檢查無法判斷。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_a_skipping_flag_and_a_clone_whose_hooks_are_off_are_named_in_one_refusal",
+      "text": "同一條指令既帶跳過的旗標、又在掛勾關閉的複本裡時，兩件事在同一次拒絕裡一起列出。"
+    },
+    {
+      "case": "tests/test_git_command_guard_clone.py::test_the_program_runs_nothing_of_the_project",
+      "text": "檢查時不會執行專案自己的任何檔案，包括專案裡的掛勾和檢查程式的複本。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_the_kept_old_text_is_the_published_hook_file",
+      "text": "保留的舊掛勾檔和目前發佈的掛勾檔一個位元組都不差，所以發佈時的修改只會套在這個版本上。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_the_new_hook_file_keeps_the_session_hook_and_adds_one_hook_before_a_shell_command",
+      "text": "新的掛勾檔保留原本開工時的掛勾不變，另加一個在殼層指令之前執行的掛勾，設好時限和失敗就擋下的選項。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_is_ascii_and_names_the_program_in_the_plugin_folder",
+      "text": "新掛勾的指令只有 ASCII 字元，並從插件的資料夾找到檢查程式。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_an_ordinary_command_runs_without_starting_python",
+      "text": "不含 git 字樣的指令不必啟動 Python 就照常執行，所以電腦沒有 Python 時，一般指令不受影響。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_a_skipping_flag_through_the_program",
+      "text": "經過掛勾的指令執行時，帶跳過旗標的提交和帶入設定的環境變數被擋下，一般的 git 指令照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_a_git_command_when_no_python_is_found",
+      "text": "找不到 Python 3.11 以上時，代理的 git 指令被擋下，並說明試過哪些名稱。"
+    },
+    {
+      "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_when_the_program_is_missing_or_fails",
+      "text": "檢查程式不見了或執行失敗時，代理的 git 指令被擋下，並說明是哪一個原因。"
+    }
+  ],
+  "not_built": [
+    "人在自己的終端機裡輸入的指令，這個掛勾不檢查；那由 git 自己的掛勾和專案的持續整合負責。",
+    "檢查程式認不出的指令照常執行：執行 git 的腳本或程式、git 的別名、執行時才組出來的指令或資料夾、名稱中間夾了引號或跳脫字元的 git，以及沒列出的殼層或語法。",
+    "在沒有「失敗就擋下」選項的主機或版本上，掛勾逾時或殼層啟動失敗時，指令照常執行，代理也不會被告知。",
+    "第二個主機沒有在這台電腦上驗證；它只在使用者信任過插件的掛勾之後才執行，掛勾每次變動後都要再信任一次。",
+    "代理推送到受保護分支的拒絕這次不做：受保護分支的清單是票 88 重開時才會寫的檔案，到時候再重開這張票來讀它。",
+    "這次不發佈：檢查程式、改過的掛勾檔、說明和說明書的段落先放在等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
+    "用 --git-dir 或 --work-tree 指定的複本、無法確定是哪個資料夾的指令，以及 stash、reset 這類不在清單上的指令，不檢查複本的掛勾是否開啟。",
+    "用替換全域或系統設定檔的環境變數設定掛勾位置，這次不擋；那種設定蓋不過複本自己的掛勾位置。",
+    "這個版本庫在發佈前不受這個掛勾影響；發佈後代理在這裡略過掛勾的指令會被擋，但這個版本庫沒有開專案掛勾，不會因複本沒設定而擋提交。",
+    "掛勾的指令是 POSIX 殼層的寫法；主機若用別的殼層啟動它，就算是指令失敗，結果和逾時相同。"
+  ],
+  "sentence_language": "zh-Hant"
+}

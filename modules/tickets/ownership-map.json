@@ -15,8 +15,14 @@
     "defect-record-after-integration": [
       "modules/tickets/workflow-governance/87-defect-after-integration.md"
     ],
+    "git-command-guard-of-an-agent": [
+      "modules/tickets/workflow-governance/89-agent-git-command-guard.md"
+    ],
     "ownership-lookup-gate": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "plugin-hook-before-a-shell-command": [
+      "modules/tickets/workflow-governance/89-agent-git-command-guard.md"
     ],
     "plugin-release-0-6-0": [
       "modules/tickets/workflow-governance/86-wave4-release.md"
@@ -2987,6 +2993,26 @@
         "tests/test_index_pins_content_kind.py",
         "tests/test_project_hooks_commit.py",
         "tests/test_project_hooks_install.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "git-command-guard-of-an-agent",
+        "plugin-hook-before-a-shell-command"
+      ],
+      "leaf": "modules/tickets/workflow-governance/89-agent-git-command-guard.md",
+      "ownership": "DECLARED",
+      "paths": [
+        "doc/handoffs/2026/workflow-governance/release-edits/89/git-command-guard.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/89/git_command_guard.py",
+        "doc/handoffs/2026/workflow-governance/release-edits/89/hooks-json.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/89/hooks-json.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/89/readme-agent-hook.md",
+        "tests/git_command_guard_support.py",
+        "tests/test_git_command_guard_clone.py",
+        "tests/test_git_command_guard_hook_entry.py",
+        "tests/test_git_command_guard_judging.py"
       ]
     },
     {

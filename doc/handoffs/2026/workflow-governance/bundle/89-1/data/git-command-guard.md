@@ -1,0 +1,217 @@
+# Git command guard
+
+A rule that only an agent's memory holds is not a guard. git's own hooks hold a project's checks, and an agent can go round them: a changed hooks path skips every hook, `git push --no-verify` skips the push hook, and a clone where the project's owner never turned the hooks on has no hook at all. This reference gives the plugin a hook of the agent host, run before an agent's shell command, that sees the command before it runs and refuses two things:
+
+- **a command that makes git skip its hooks** (section 4), in every folder;
+- **a commit or a push from a clone whose hooks are off**, in a project that turned the hooks on with the command of project-hooks.md (section 5).
+
+One program does the judging: git_command_guard.py, in the scripts folder of this skill, Python 3.11 with the standard library only. The host runs it through the hook's command (section 7). It exits `0` when the command may run, `2` when it is refused, which is the exit by which both hosts refuse a tool call, and `3` on a usage error.
+
+    python git_command_guard.py < <the hook's standard input>
+
+This hook sees an agent's command. It does not see a person's own terminal, a script that runs git, or a file written by another tool; git's own hook and the project's CI are the guard for those (section 9).
+
+## 1. Where it runs
+
+The hook file of the plugin, hooks/hooks.json, holds one entry for the event before a tool call, `PreToolUse`, whose matcher `Bash|PowerShell` names the two shell tools of the first host. Its command finds a Python 3.11 or later and runs the program with the hook's standard input (section 7). The first host starts the command through a POSIX shell, also on Windows, and refuses the tool call when the command exits 2, showing the agent what the command wrote on standard error; a subagent's call is judged the same way (measured on the first host, order item 0am of `REQ-20261120-044`). The second host is not measured (section 8).
+
+## 2. The input
+
+The program reads its standard input whole, as bytes, and decodes it as UTF-8. It must be one JSON object with these members; any other member is ignored:
+
+| Member | Type | Use |
+| --- | --- | --- |
+| `tool_name` | string | `PowerShell` selects the reading of section 3.2; any other name the reading of section 3.1 |
+| `tool_input` | object with a string member `command` | the command line as the agent wrote it |
+| `cwd` | string | the folder the command starts in; made absolute with `os.path.abspath` |
+
+An input that is not UTF-8, not JSON, not an object, or without one of these three members of its type is the fault `INPUT_UNREADABLE` (section 6), and the command is refused.
+
+## 3. Reading a command
+
+The command is read by a tokenizer, never by a pattern over the whole string. Reading gives a list of **simple commands**, each a list of **words**, in the order in which the reading ends them, and the folder each one starts in (section 3.4). A word has its text after quote removal and is **literal** when no part of it is an expansion: a word that holds a variable, a command substitution, an arithmetic expansion, a here-string with expansions, an unquoted `*`, `?` or `[`, or an unquoted `~` at its start is not literal. Only a literal word is ever taken as a program name, a subcommand, an option that is judged, or a folder.
+
+An unterminated quote, substitution or comment ends at the end of the text. Nothing is run, expanded or looked up while reading.
+
+### 3.1 The POSIX reading
+
+For every tool but `PowerShell`, the rules of a POSIX shell, as far as these go:
+
+- **Words** are separated by spaces and tabs. A backslash outside quotes takes the next character as it is; a backslash before a line break joins the lines. Single quotes take everything up to the next single quote as it is. Double quotes take everything up to the next unescaped double quote; inside them a backslash escapes only `$`, `` ` ``, `"`, `\` and a line break. `$'...'` takes the text with backslash escapes, as a literal word.
+- **Separators** end a simple command: a line break, `;`, `&`, `|`, `&&`, `||`, `;;`, `|&`, `(` and `)`. `(` opens a subshell and its `)` closes it (section 3.4).
+- **Comments**: an unquoted `#` at the start of a word runs to the end of its line and is not read.
+- **Redirections**: an unquoted `<` or `>` (with the digits of a word directly before it) starts a redirection. The operator runs over the characters `<` and `>`; `&` or `|` directly after it belongs to it, and when digits or `-` follow that `&` (as in `>&2` and `2>&-`), they end the redirection. Otherwise the next word is its target. Neither the operator nor the target is a word of the command.
+- **Here-documents**: `<<` or `<<-` takes the next word, after quote removal, as a delimiter. At the end of that line, the lines that follow, up to the first line equal to the delimiter, are not read; with `<<-` leading tabs are removed from each line before the comparison. `<<<` is a redirection whose next word, a here-string, is not read.
+- **Substitutions**: `$(...)` and `` `...` ``, outside quotes or inside double quotes, are read as commands, each as a subshell (section 3.4), and make the word that holds them not literal. `$((...))` is skipped to its matching `))`, `${...}` to the next `}`, and `$` followed by a name; each makes its word not literal.
+- **The command word** of a simple command is its first word that is not an assignment (a word whose text before its first `=` is a name, `[A-Za-z_][A-Za-z0-9_]*`, written without quotes) and not one of `{`, `}`, `!`, `if`, `then`, `else`, `elif`, `do`, `while`, `until`, `time`.
+
+### 3.2 The PowerShell reading
+
+For the tool `PowerShell`, the rules of the Windows shell tool, as far as these go:
+
+- **Words** are separated by spaces, tabs and carriage returns. A backtick outside single quotes takes the next character as it is; a backtick before a line break joins the lines. Single quotes take everything up to the next single quote, a doubled single quote standing for one. Double quotes take everything up to the next double quote, a doubled double quote or a backtick escape standing for one character; a `$` inside them makes the word not literal, and `$(...)` inside them is read as commands. `@'` and `@"` at the end of a line start a here-string, which runs to a line that starts with `'@` or `"@`: one word, literal only in the single-quoted form.
+- **Separators**: a line break, `;`, `|`, `&&`, `||`, `{`, `}` and `)`. `(`, `@(`, `$(` and `@{` open a group whose content is read as commands up to its closing `)` or `}`; a `$(...)` stands as one word that is not literal. A single `&` is a word (the call operator).
+- **Comments**: `#` at the start of a word runs to the end of its line; `<#` runs to the next `#>`.
+- **Redirections**: `>`, `>>`, and a digit or `*` directly before `>`; `>&` followed by a digit ends it, otherwise the next word is its target.
+- **Stop-parsing**: after `--%`, the rest of the line, up to a line break or `|`, is cut at white space into literal words.
+- **Variables**: an unquoted `$` makes its word not literal. `$env:<name>`, then optional white space and a single `=`, is an assignment of the environment variable `<name>`, whose value is the next word.
+- **The command word** of a simple command is its first word.
+
+### 3.3 Commands inside commands
+
+In every simple command, for each literal word whose **name** is one of these (the name of a word is the part after its last `/` or `\`, with trailing dots and spaces removed, case-folded, and a final `.exe` removed):
+
+| Name | Its text read as commands | Reading |
+| --- | --- | --- |
+| `sh`, `bash`, `zsh`, `dash`, `ksh`, `ash` | the word after the first later word that is `-c` or a group of short options holding `c` (`-lc`), when that word is literal | 3.1 |
+| `powershell`, `pwsh` | after the first later word that, case-folded, is a prefix of `-command` of at least two characters: the words after it, joined by spaces | 3.2 |
+| `powershell`, `pwsh` | after the first later word that is `-ec` or a prefix of `-encodedcommand` of at least two characters: the next word, decoded from base64 as UTF-16LE; a word that does not decode is not read | 3.2 |
+| `cmd` | after the first later word that is `/c` or `/k`, case ignored: the words after it, joined by spaces | 3.1 |
+| `eval`, as the command word | the words after it, joined by spaces | 3.1 |
+
+A text read this way starts in the folder of the simple command that holds it, and a folder it changes does not leave it. A text nested more than eight deep is not read.
+
+### 3.4 The folder of a simple command
+
+The first simple command starts in the input's `cwd`. A **folder change** is a simple command whose command word is:
+
+- in the POSIX reading, `cd` or `pushd`, with the words `-P`, `-L` and `--` passed over; its folder is the next word;
+- in the PowerShell reading, case-folded, `cd`, `chdir`, `sl`, `set-location`, `pushd` or `push-location`; its folder is the word after a prefix of `-path` or `-literalpath` of at least two characters, else its first word that does not start with `-`.
+
+After it, the folder is that word resolved against the current folder when it is literal, and **unknown** when it is not, when there is none, or when it is `-`. `pushd` and `push-location` first keep the current folder on a stack; `popd` and `pop-location` take it back, and an empty stack leaves the folder unknown. A folder stays unknown until the next folder change gives one. In the POSIX reading a subshell `( ... )` and a substitution keep the folder they started with for what follows them; in the PowerShell reading a folder change holds for the rest of the text, as the Windows shell tool keeps it.
+
+A folder word is resolved as a path relative to the current folder, then normalised (`os.path.normpath`). When the program runs on Windows, a word that is `/<letter>` or starts with `/<letter>/` is read as the drive `<letter>:`, as the POSIX shell of git on Windows writes it, and any other word that starts with a single `/` gives an unknown folder.
+
+### 3.5 git in a simple command
+
+A simple command **runs git** when one of its literal words has the name `git` (section 3.3). Its **git words** are the words after the first such word, to the end of the simple command. So `git`, `/usr/bin/git`, `"C:/Program Files/Git/cmd/git.exe"`, `GIT.EXE`, `env A=1 git`, `xargs git` and `sudo git` each run git; `echo git commit` does too, a doubtful shape decided toward judging (section 9).
+
+The git words are read as git reads them. First the options of git itself:
+
+| Option | Taken as |
+| --- | --- |
+| `-C <path>` | changes the folder: the path is resolved against the folder so far; a word that is not literal makes it unknown |
+| `-c <name>=<value>` | a setting on the command line (section 4.2) |
+| `--config-env=<name>=<variable>`, `--config-env <name>=<variable>` | the same |
+| `--git-dir`, `--work-tree`, `--namespace`, `--super-prefix`, `--attr-source`, each with `=<value>` or with the next word; `--exec-path` and `--list-cmds`, with or without `=<value>` | passed over |
+| `-p`, `--paginate`, `-P`, `--no-pager`, `--no-replace-objects`, `--no-lazy-fetch`, `--no-optional-locks`, `--no-advice`, `--bare`, `--literal-pathspecs`, `--glob-pathspecs`, `--noglob-pathspecs`, `--icase-pathspecs`, `--html-path`, `--man-path`, `--info-path` | passed over |
+
+The first word that is none of these is the **subcommand** when it is literal and does not start with `-`. A word that starts with `-` and is none of these, and a word that is not literal, leave the command without a subcommand; the options read before it still count. The words after the subcommand are its **arguments**.
+
+## 4. A command that makes git skip its hooks
+
+Measured on this host with git 2.54.0 in a scratch repository whose hooks each record that they ran (the leaf of ticket 89, decision 2). Each rule below gives one finding line (section 6) for each word it names.
+
+### 4.1 The skipping flag: `NO_VERIFY`
+
+In the arguments of any subcommand, up to a word `--`:
+
+- a word that is a prefix of `--no-verify` of at least six characters (`--no-v` to `--no-verify`), because git takes an unambiguous prefix of a long option (`--no-veri` skipped the hooks of a commit and `--no-verif` those of a push) and refuses an ambiguous one;
+- for the subcommands `commit` and `am`, where `-n` is that flag: a group of short options that starts with one `-` and holds `n`. The group is read from the left: `n` is the flag; a letter that takes a value ends the group, and when it is the group's last letter the next word is its value and is not judged. For `commit` the letters `F`, `m`, `c`, `C`, `t` and `U` take a value, and `S` and `u` take the rest of the group; for `am` `C` and `p` take a value and `S` the rest of the group. So `-n`, `-nm` and `-an` are the flag, and `-mn` (the message `n`) and the `-n` of `-m -n` are not.
+
+The subject of the line is the word as written. The rule holds for every subcommand, an alias among them, because the long flag skips the hooks of `commit`, `merge`, `push`, `am`, `rebase` and `pull` (each measured) and is refused by the subcommands that do not have it. `-n` of `push` (a dry run), of `merge` and of `rebase` (no diffstat) is not the flag. `--no-verify-signatures` is not a prefix of the flag.
+
+### 4.2 A hooks path on the command line: `HOOKS_PATH_OPTION`
+
+A `-c` or `--config-env` item of git's own options (section 3.5) whose name, the text before its first `=`, case-folded, is `core.hookspath`, `include.path`, or starts with `includeif.` and ends with `.path`. A changed hooks path, empty or not, ran no hook, in any case of its letters; an included file can set one (`-c include.path=<file>` ran no hook, also in a clone whose own setting names `.githooks`). The subject is the item as written.
+
+### 4.3 A hooks path through the environment: `HOOKS_PATH_ENV`
+
+An assignment, anywhere in any simple command, of the variable `GIT_CONFIG_PARAMETERS` or `GIT_CONFIG_COUNT`, its name compared in upper case: a word that is an assignment as section 3.1 defines it, in either reading and in any place of the simple command (so also after `env`, `export` or `set`), or a `$env:` assignment (section 3.2). These two variables carry settings that override the clone's own, a hooks path among them (both ran no hook); the program does not read their values. The subject is the name in upper case.
+
+`GIT_CONFIG_GLOBAL` and `GIT_CONFIG_SYSTEM` are not judged: they replace a file of lower rank than the clone's own, so they cannot turn off a hooks path that the clone sets (measured), and the tests and scratch work of the harness set them on purpose.
+
+### 4.4 A write of the hooks path: `HOOKS_PATH_CONFIG`
+
+The subcommand `config`, unless it is a read: an argument is `--get`, `--get-all`, `--get-regexp`, `--get-urlmatch`, `--list` or `-l`, or the first argument is `get` or `list`. A `config` that is not a read is refused when:
+
+- an argument, case-folded, is `core.hookspath` or `include.path`, or starts with `includeif.` and ends with `.path`; this includes `git config core.hooksPath` with no value, which reads it, decided toward refusal because `--get` says the same without doubt;
+- an argument is `--remove-section`, `remove-section`, `--rename-section` or `rename-section`, and a later argument, case-folded, is `core` or `include` or starts with `includeif.`;
+- an argument is `--edit` or `-e`, or the first argument is `edit`, because an editor can change any setting.
+
+The subject is the argument that matched first, in that order of the three items.
+
+## 5. A commit or a push from a clone whose hooks are off: `HOOKS_OFF`
+
+This rule asks for nothing in a project that never turned the hooks on. It judges a simple command that runs git with one of the subcommands `commit`, `merge`, `cherry-pick`, `revert`, `am`, `rebase`, `pull` and `push`, the commands that make a commit or send one, when its folder (sections 3.4 and 3.5) is known and is a folder. Each such folder, and each top of a work tree, is judged once, in the order the commands are read:
+
+1. **The clone.** The program runs `git -C <folder> rev-parse --show-toplevel --git-common-dir`, with its own environment less the variables `GIT_DIR`, `GIT_WORK_TREE`, `GIT_COMMON_DIR`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY` and `GIT_ALTERNATE_OBJECT_DIRECTORIES` (case ignored) and with an empty standard input. When it exits other than 0, or does not print two lines, the folder is no git repository that git can use there, and nothing is judged: git will refuse the command itself. The first line, normalised, is the **top** of the work tree; the second, resolved against the folder when it is relative, is the clone's common folder. This command starts no program of the project.
+2. **The mark.** The project turned the hooks on when the mark of project-hooks.md, `.githooks/hooks-manifest.json`, is a file in the top, or in the main worktree of the clone: the folder that holds the common folder, when the common folder's name, case-folded, is `.git`. So a linked worktree whose branch was made before the hooks were turned on is still in such a project. Without the mark nothing is judged and nothing is said.
+3. **The status.** With the mark, the program runs `project_hooks.py status --repo <top>` (project-hooks.md section 5) with the Python that runs it (`-I -X utf8`), the program project_hooks.py of its own folder, the top as working folder, the environment of step 1 and an empty standard input. Exit 0 is hooks on: nothing is judged. Exit 1 with a last line that starts `HOOKS OFF (` and one line that starts `fix: ` is hooks off: a finding `HOOKS_OFF <top>`, then each line of the status that starts `OFF `, written as `status: <line>`, and the fix of section 6. Anything else is the fault `STATUS_FAILED`; a missing project_hooks.py is `STATUS_MISSING`, one that cannot be started `STATUS_NOT_STARTED`.
+
+The program reads the mark as a file and runs nothing of the project: not its hooks, not its copy of index_pins.py, not its CI. The status reads the clone's setting and compares the project's copies with its own; it is the one place that says whether the hooks are on, so this program does not judge that itself.
+
+## 6. Output and exits
+
+With nothing found the program writes nothing and exits 0. Otherwise it writes on standard error, and nothing on standard output, and exits 2:
+
+    git command refused (<k>)
+    <finding lines>
+    <fix lines>
+    if the user insists: the user runs the command in their own terminal; this check stops agents only
+
+`<k>` is the number of finding lines with a code. The finding lines come in the order the reading ends the simple commands, so a command inside a substitution or a shell's string comes before the command that holds it; within one simple command, first its `HOOKS_PATH_ENV` lines in word order, then the lines of its git words in word order (git's own options, then the arguments); after all of them, the `HOOKS_OFF` lines, each followed by its `status:` lines.
+
+The fix lines: one for each rule present, in this order, each written once:
+
+| Rule | Fix lines |
+| --- | --- |
+| `NO_VERIFY` | `fix: run it without that option; an agent does not skip git's hooks, which are the project's checks` |
+| `HOOKS_PATH_OPTION`, `HOOKS_PATH_ENV`, `HOOKS_PATH_CONFIG` | `fix: run it without changing core.hooksPath; to read the setting, use git config --get core.hooksPath` |
+| `HOOKS_OFF`, for each top in order | `fix: the project's hooks are off in this clone; the project's owner runs this once, in <top>:`, then two spaces and the status's fix line after its `fix: `, then, when that line names project_hooks.py, two spaces and `project_hooks.py is <the absolute path of the program's project_hooks.py>` |
+
+A **fault** replaces every other line:
+
+    git command refused (1)
+    CHECK_FAULT <reason> <detail>
+    fix: the check could not judge the command, so it refuses it; tell the user the line above
+    if the user insists: the user runs the command in their own terminal; this check stops agents only
+
+The reasons are `INPUT_UNREADABLE` (section 2), `GIT_NOT_STARTED` (git cannot be started in section 5), `STATUS_MISSING`, `STATUS_NOT_STARTED`, `STATUS_FAILED` (section 5) and `UNEXPECTED`, any other error, with its type and message. A fault refuses: a check that passes when it gets no answer is no guard.
+
+A **usage error**, any argument, writes one line `usage: git_command_guard.py < hook-input.json` on standard error, nothing on standard output, and exits 3 without reading its input. Under the hook's command an exit 3 is a refusal (section 7).
+
+Every line is written as UTF-8.
+
+## 7. The hook entry and its command
+
+The entry in hooks/hooks.json, after the `SessionStart` entry, which does not change:
+
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "<the command below>",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+
+The command, one line in the file:
+
+    input=$(cat); case "$input" in *[Gg][Ii][Tt]*) ;; *) exit 0 ;; esac; check="${CLAUDE_PLUGIN_ROOT}/skills/johnny-project-takeover/scripts/git_command_guard.py"; [ -f "$check" ] || { echo "git command refused: the check $check is missing" >&2; exit 2; }; for p in "py -3" python3 python; do if $p -I -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" </dev/null >/dev/null 2>&1; then printf '%s' "$input" | $p -I -X utf8 "$check"; s=$?; [ "$s" = 0 ] && exit 0; [ "$s" = 2 ] || echo "git command refused: the check failed (exit $s)" >&2; exit 2; fi; done; echo "git command refused: no Python 3.11 or later (tried py -3, python3, python)" >&2; exit 2
+
+1. **An input that holds no `git`**, in any case of its letters, runs at once, without Python. The whole input is searched, not only the command, so a folder or a transcript path with those letters only costs the start of Python; a command cannot run git, set `GIT_CONFIG_PARAMETERS` or `GIT_CONFIG_COUNT`, or name a hooks path without them, unless it builds the name at run time or writes it with quotes or escapes inside (section 9). A host that wrote a letter of the input as a JSON `\u` escape would hide it; neither host's input was seen doing so.
+2. **The program** is found in the plugin's folder, which the host writes into the command and also gives in `CLAUDE_PLUGIN_ROOT`. A missing program refuses with its own line.
+3. **Python** is the first of `py -3`, `python3` and `python` that runs and reports 3.11 or later, `py -3` first because a `python3` of Windows can be a stub that costs time and fails. None refuses with its own line. The program exits 0 (the command runs) or 2 (refused, its lines already written); any other exit refuses with the line `git command refused: the check failed (exit <n>)`.
+4. **When the command itself fails** (its shell cannot start, or it runs past the time limit), the field `onFailure` with `block` makes the first host refuse the call; measured on version 2.1.332 (order item 0am). Without the field, or on a host or a version that does not honour it, such a failure lets the call run and the agent is told nothing (order items 0n (1) and 0am); the wrapper of items 2 and 3 still refuses every failure that happens after the shell has started.
+5. **The time limit** is 10 seconds. The longest judging measured on this host, a commit in a clone whose hooks are off, with the status asked, took about 1.5 seconds (the leaf of ticket 89, decision 4).
+
+## 8. The two hosts
+
+- **The first host** (measured, order item 0am): it reads the plugin's hooks/hooks.json; `PreToolUse` with the matcher above fires for the main agent and for a subagent, and for its shell tool of Windows under the name `PowerShell`; exit 2 refuses the call and shows the agent the standard error; the hook's input holds the members of section 2; the command is started through `/usr/bin/bash` on Windows; `CLAUDE_PLUGIN_ROOT` is in the hook's environment. A hook that does not honour `onFailure` lets a failure through (section 7 item 4).
+- **The second host** (not measured on this machine; from a summary of its documentation, not checked word for word): it reads a plugin's hooks/hooks.json, has an event before a tool call that refuses by exit 2, gives `cwd`, `tool_name` and `tool_input` on standard input, and runs a plugin's hook only after the user has trusted it, again after each change of the hook. Not known: the name of that event and of its shell tool, whether the matcher matches that tool, whether it honours `timeout` and `onFailure`, which shell starts the command. Its SessionStart hook did write the plugin's folder in place of `${CLAUDE_PLUGIN_ROOT}` (an owner finding of 2026-11-26 in `REQ-20261103-043`). Until it is verified, an agent's command on the second host may run unjudged.
+
+## 9. Not held here
+
+- **A person's own terminal.** The hook judges an agent's tool calls only. git's own hook (project-hooks.md) and the project's CI hold what a person does.
+- **What the program does not see**: a script or a program that runs git (`./commit.sh`, `make`, a test); an alias of git (`git ci -n`), whose `-n` is not judged, though its `--no-verify` is (section 4.1); a command, a subcommand or a folder built at run time (`$GIT commit`, `git $(echo commit)`, `cd "$DIR"`); the name git written with quotes or escapes inside it, which the command's first step does not let reach the program; a hooks path set through `GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` (section 4.3); a shell, a wrapper or a syntax this reference does not name. Each runs.
+- **Doubtful shapes decided toward refusal**, because a false refusal costs the agent one rewritten command and a miss is a skipped hook: the word git as an argument (`echo git commit --no-verify` unquoted); a word after a long option that takes a value (`git commit --message -n`); `git config core.hooksPath` without a value; `--no-verify` followed by `--verify`.
+- **A clone whose folder is unknown** (section 3.4), a clone named with `--git-dir` or `--work-tree`, and a commit made by a command not listed in section 5 (`git stash`, `git reset`, `git update-ref`) are not judged by section 5.
+- **A time-out or a failed start of the shell** on a host or a version without `onFailure` lets the call run (section 7 item 4).
+- **The second host** is not verified on this machine and runs the hook only after the user has trusted it (section 8).
+- **An agent's push to a protected branch** is not refused here: the list of protected branches is a file that project-hooks.md does not write yet.
