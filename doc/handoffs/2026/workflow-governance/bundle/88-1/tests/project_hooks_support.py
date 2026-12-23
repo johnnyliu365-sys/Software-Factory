@@ -37,7 +37,10 @@ ATTRIBUTES: Final[str] = ".githooks/.gitattributes"
 MARK: Final[str] = ".githooks/hooks-manifest.json"
 WRITTEN: Final[tuple[str, ...]] = (ATTRIBUTES, COPY, HOOK, MARK)
 
-FIX_MISMATCH: Final[str] = "fix: run .githooks/index_pins.py --write, stage the index, commit again"
+FIX_MISMATCH: Final[str] = (
+    "fix: write sha256: and 64 zeros in a digest cell that has no hash, run .githooks/index_pins.py --write, "
+    "stage the index, commit again"
+)
 FIX_NO_LEAF: Final[str] = "fix: stage the leaf or correct the leaf cell of the row, commit again"
 FIX_SEALED: Final[str] = "fix: a sealed row's leaf does not change; restore the leaf, stage it, commit again"
 NO_PYTHON: Final[str] = "commit refused: no Python 3.11 or later (tried py -3, python3, python)"
@@ -72,6 +75,11 @@ def sha256(data: bytes) -> str:
 
 def text_digest(text: str) -> str:
     return sha256(text.encode("utf-8"))
+
+
+def as_written(data: bytes) -> bytes:
+    """The bytes the command writes for a file beside it: a checkout with core.autocrlf=true holds CR LF there."""
+    return data.replace(b"\r\n", b"\n")
 
 
 def require_release_files() -> None:

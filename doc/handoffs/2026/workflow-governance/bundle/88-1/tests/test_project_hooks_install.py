@@ -20,6 +20,7 @@ from project_hooks_support import (
     MARK,
     WRITTEN,
     Project,
+    as_written,
     change_leaf,
     git_program,
     installed_project,
@@ -79,8 +80,8 @@ def test_install_writes_the_files_stages_them_and_turns_the_hook_on(tmp_path: Pa
     assert result.code == 0, result.text()
     assert result.lines == success("WROTE", "WROTE", "WROTE", "WROTE", "SET"), result.text()
     assert project.read_bytes(ATTRIBUTES) == b"* text eol=lf\n"
-    assert project.read_bytes(COPY) == INDEX_PINS.read_bytes()
-    assert project.read_bytes(HOOK) == HOOK_SOURCE.read_bytes()
+    assert project.read_bytes(COPY) == as_written(INDEX_PINS.read_bytes())
+    assert project.read_bytes(HOOK) == as_written(HOOK_SOURCE.read_bytes())
     mark = json.loads(project.read_bytes(MARK).decode("utf-8"))
     assert sorted(mark) == ["files", "schema", "source"]
     assert mark["schema"] == 1 and isinstance(mark["source"], str) and mark["source"].strip() != ""
@@ -107,7 +108,7 @@ def test_an_install_updates_a_copy_it_wrote_after_a_plugin_update(tmp_path: Path
     result = project.install()
     assert result.code == 0, result.text()
     assert result.lines == success("KEPT", "UPDATED", "KEPT", "UPDATED", "KEPT"), result.text()
-    assert project.read_bytes(COPY) == INDEX_PINS.read_bytes()
+    assert project.read_bytes(COPY) == as_written(INDEX_PINS.read_bytes())
 
 
 def test_install_refuses_a_file_it_did_not_write_and_writes_nothing(tmp_path: Path) -> None:

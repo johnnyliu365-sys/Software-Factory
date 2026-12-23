@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -53,7 +53,7 @@
   "tests": [
     {
       "file": "tests/project_hooks_support.py",
-      "sha256": "af05a1a803bd866302745b00fdacc2c636325d99ff1efb08af6a12737b8440a5",
+      "sha256": "d685a660c106d122626f1d92df8a00f050629e6b278962fcf147da24b6c21286",
       "install_to": "tests/project_hooks_support.py"
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "file": "tests/test_project_hooks_install.py",
-      "sha256": "ae8bca5d0fc92feb2f792d01807b3f8290d6b8eef90e0e08a5acfd6ae07586d8",
+      "sha256": "731450053853cffc0a675184711f174cda13c298d3f98f715791edc23bbf47da",
       "install_to": "tests/test_project_hooks_install.py"
     }
   ],
@@ -80,7 +80,7 @@
     },
     {
       "file": "data/project-hooks.md",
-      "sha256": "d92a646a0408d72f479dca48aa645f6af0ecb33e2cec307b0dd84fa3b4114418",
+      "sha256": "e7d0099cd92ac873fa89de911e013f57b3ab877e29a8acd14b57c865b8d9e63b",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/project-hooks.md"
     },
     {
@@ -496,7 +496,7 @@
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_repository_without_a_commit_pins_its_staged_leaf",
-      "text": "一個還沒有任何提交的新專案，也能替已暫存的票檔寫好新種釘值，讓第一個提交就能過檢查。"
+      "text": "一個還沒有任何提交的新專案，也能替已暫存的票檔寫好新種釘值。"
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_the_existing_tests_pass_unchanged_against_the_new_script",
@@ -504,23 +504,23 @@
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[no-value]",
-      "text": "提交檢查少了要檢查哪個提交時，程式只提示正確用法，不印任何結果。"
+      "text": "提交檢查少了要檢查哪個提交時，算是用法錯誤，結果一行都不印。"
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[twice]",
-      "text": "提交檢查指定了兩次要檢查的提交時，程式只提示正確用法，不印任何結果。"
+      "text": "提交檢查指定了兩次要檢查的提交時，算是用法錯誤，結果一行都不印。"
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[with-write]",
-      "text": "提交檢查不能和重寫一起用；一起用時程式只提示正確用法，不改任何檔案。"
+      "text": "提交檢查不能和重寫一起用；一起用時算是用法錯誤，結果一行都不印。"
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[with-json]",
-      "text": "提交檢查不能另外輸出報告檔；這樣用時程式只提示正確用法，也不寫出報告檔。"
+      "text": "提交檢查不能另外輸出報告檔；這樣用時算是用法錯誤，結果一行都不印，也不寫出報告檔。"
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[with-an-index]",
-      "text": "提交檢查只讀固定位置的票索引，不接受另外指定索引檔；指定時程式只提示正確用法。"
+      "text": "提交檢查只讀固定位置的票索引，不接受另外指定索引檔；指定時算是用法錯誤，結果一行都不印。"
     },
     {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_that_names_no_commit_is_a_fault_and_prints_nothing",
@@ -548,15 +548,15 @@
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_only_a_branch_that_moves_is_judged",
-      "text": "只有分支前進或新建時才檢查；打標籤、暫存修改、刪除分支、從遠端抓取、不在分支上的提交都不會啟動檢查程式。"
+      "text": "只有分支前進或新建時才檢查；打標籤、把修改先收起來再取回、刪除分支、從遠端抓取、不在分支上的提交都不會啟動檢查程式。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_rebase_is_judged_once_at_its_last_commit",
-      "text": "重新整理一串提交時，只檢查分支最後停在的那個提交；中間某個提交不一致、最後一致時，整理照常完成。"
+      "text": "重新整理一串提交時，中間的提交不會一個一個被檢查；中間某個提交不一致、最後一致時，整理照常完成。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_branch_created_or_reset_to_a_commit_that_disagrees_is_refused",
-      "text": "把分支新建或退回到一個票檔和索引不一致的提交時，一樣被拒絕，分支留在原地；退回到一致的提交則照常。"
+      "text": "把分支新建或退回到一個票檔和索引不一致、而且帶有掛勾檔案的提交時，一樣被拒絕，分支留在原地；退回到一致的提交則照常。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_row_whose_leaf_is_not_in_the_commit_is_refused",
@@ -652,39 +652,39 @@
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[nothing]",
-      "text": "什麼參數都沒給時，啟用和查詢的程式只提示正確用法，不改任何東西。"
+      "text": "什麼參數都沒給時，啟用和查詢的程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[unknown-command]",
-      "text": "指令名稱寫錯時，程式只提示正確用法，不改任何東西。"
+      "text": "指令名稱寫錯時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[no-repo]",
-      "text": "沒有指定專案資料夾時，程式只提示正確用法，不改任何東西。"
+      "text": "沒有指定專案資料夾時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[no-value]",
-      "text": "專案資料夾的選項後面沒寫資料夾時，程式只提示正確用法，不改任何東西。"
+      "text": "專案資料夾的選項後面沒寫資料夾時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[twice]",
-      "text": "專案資料夾指定了兩次時，程式只提示正確用法，不改任何東西。"
+      "text": "專案資料夾指定了兩次時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[extra]",
-      "text": "多給了一個用不到的參數時，程式只提示正確用法，不改任何東西。"
+      "text": "多給了一個用不到的參數時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[not-a-directory]",
-      "text": "指定的專案資料夾其實是一個檔案時，程式只提示正確用法，不改任何東西。"
+      "text": "指定的專案資料夾其實是一個檔案時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[unknown-option]",
-      "text": "給了程式不認得的選項時，程式只提示正確用法，不改任何東西。"
+      "text": "給了程式不認得的選項時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_folder_outside_git_is_a_fault_and_prints_nothing[install]",
-      "text": "在不是 git 專案的資料夾執行啟用指令時，算是工具故障，結果一行都不印，也不寫任何檔案。"
+      "text": "在不是 git 專案的資料夾執行啟用指令時，算是工具故障，結果一行都不印，也不在那裡寫掛勾檔案。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_a_folder_outside_git_is_a_fault_and_prints_nothing[status]",
@@ -701,7 +701,11 @@
     "這次不改規則檔和票索引範本的文字：允許把掛勾和檢查程式寫進專案的兩段，以及範本裡釘值的三欄，先寫好放著，下一版發佈時才套用。",
     "這個版本庫自己的索引不改成新種釘值，這個版本庫的掛勾資料夾也不加提交時的掛勾。",
     "票索引放在固定位置以外的專案，提交時不會被檢查。",
-    "持續整合那一步要由專案擁有者自己加進專案的持續整合設定，啟用指令不會替專案寫。"
+    "持續整合那一步要由專案擁有者自己加進專案的持續整合設定，啟用指令不會替專案寫。",
+    "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡直接拉取或合併會被拒絕，資料夾裡的檔案卻已換成對方的內容；要等有人補上一致的提交，或合併時自己重寫索引再提交。",
+    "把分支退回到還沒放進掛勾檔案的舊提交時，掛勾檔案會先從資料夾消失，檢查不會執行，分支照樣移動。",
+    "這道檢查只確認同一個提交裡票檔和索引一致；代理改了票再重寫索引就能提交，它不判斷這次修改有沒有被核准。",
+    "提交被拒絕時，畫面寫出擋下什麼、是哪一列和修正方法，但不寫這道檢查保護什麼，也不寫堅持要提交時怎麼做。"
   ],
   "sentence_language": "zh-Hant"
 }

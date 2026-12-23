@@ -28,7 +28,8 @@ A row is of the content kind when its revision cell, with white space and then b
 | content, open, digest equal | nothing | nothing |
 | content, open, digest differs | `STALE <index>:<line> <leaf>`, exit 1 | the digest cell is rewritten, the revision cell stays `same-commit` |
 | content, digest cell without a hash | `SKIP_NO_HASH_IN_CELL` | `SKIP_NO_HASH_IN_CELL` |
-| content, leaf not staged at stage 0 | `SKIP_UNTRACKED` | `SKIP_UNTRACKED` |
+| content, leaf cell names no tracked path | `SKIP_UNRESOLVED`, as for the commit kind | `SKIP_UNRESOLVED` |
+| content, leaf tracked but with no entry at stage 0 (a path in a merge conflict) | `SKIP_UNTRACKED` | `SKIP_UNTRACKED` |
 | content, sealed, digest equal | nothing | nothing |
 | content, sealed, digest differs | `SEALED_PIN_INVALID` | `SEALED_PIN_INVALID`, the row is not rewritten |
 | content, sealed, no digest | `SEALED_PIN_MISSING` | `SEALED_PIN_MISSING` |
@@ -67,7 +68,7 @@ where `<n>` is the number of rows judged; a project with no index file, or with 
 
 The first line counts the red lines. Each red line names the code, the index file's path and the line number of the row in the file, counted from 1, in the order of the index files' paths and then of the lines. Then one `fix:` line for each code that is present, in the order of the table:
 
-    fix: run .githooks/index_pins.py --write, stage the index, commit again
+    fix: write sha256: and 64 zeros in a digest cell that has no hash, run .githooks/index_pins.py --write, stage the index, commit again
     fix: stage the leaf or correct the leaf cell of the row, commit again
     fix: a sealed row's leaf does not change; restore the leaf, stage it, commit again
 
@@ -84,11 +85,11 @@ The hook is the file reference-transaction, a POSIX shell script. git runs it in
 5. It finds a Python 3.11 or later, trying `py -3`, then `python3`, then `python`, and takes the first that runs and reports such a version. When it finds none it writes `commit refused: no Python 3.11 or later (tried py -3, python3, python)` on standard error and exits 1.
 6. For each judged line it runs `index_pins.py --check --root <top> --tree <new value>`. When an exit is not 0, it writes the script's output on standard error and exits 1. git then writes `fatal: in 'prepared' phase, update aborted by the reference-transaction hook`, and `git commit` exits 128. The commit object stays in the object store, unreferenced; the index stays staged, so the fix and the next commit start from it.
 
-Every refusal says `commit refused`, also for a branch that is created or reset to such a commit.
+Every refusal says `commit refused`, also when another command moves the branch. The hook judges the commit a branch moves to, not who made it, so these are refused as well when that commit disagrees: `git pull` and `git merge` (a fast-forward or a merge commit), `git fetch` into a local branch, `git branch`, `git branch -f`, `git checkout -b` and `-B`, `git switch -c`, `git worktree add -b`, `git update-ref`, `git reset` and the end of a rebase. So while a shared branch holds a disagreeing commit made in a clone without the hook, a plain pull of it is refused until a commit that agrees is on top of it; `git merge --no-ff --no-commit <commit>`, then `index_pins.py --write`, staging the index and committing, takes it in with the repair. `git pull`, `git merge`, `git reset --hard`, `git checkout -B` and `git switch -c` write the target commit's files into the work tree and the index before git moves the branch: after their refusal the branch stays where it was, the work tree and the index hold the target's files, and `git reset --hard` puts back those of the branch; a refused rebase stops before its end, and `git rebase --abort` ends it. `git reset --hard` and `git checkout -B` to a commit that does not hold `.githooks/` remove the hook files from the work tree before git moves the branch, so no hook runs and the branch moves.
 
 A linked worktree shares the clone's `core.hooksPath`, and git runs the hook file of the worktree's own checkout. A worktree whose branch does not hold the hook files runs no hook, and nothing on the git layer says so; `status` run there says `OFF FILE_MISSING` (section 5).
 
-The hook needs git 2.29.0 or later: the release notes of 2.29.0 list a fix to how git finds this hook, so it exists there. On an older git it never runs; `install` refuses there and `status` says `OFF GIT_TOO_OLD`.
+The hook needs git 2.29.0 or later: the release notes of 2.29.0 list a fix to how git finds this hook, so it works there; what an older git does with it is not measured. `install` refuses an older git and `status` says `OFF GIT_TOO_OLD`.
 
 ## 4. Turning it on: install
 
@@ -101,8 +102,8 @@ It writes these four files, as the project's own versioned files:
 | File | Content |
 | --- | --- |
 | `.githooks/.gitattributes` | the one line `* text eol=lf`, so the hook is checked out with LF on every machine |
-| `.githooks/index_pins.py` | the bytes of index_pins.py beside the command |
-| `.githooks/reference-transaction` | the bytes of the hook file beside the command |
+| `.githooks/index_pins.py` | the bytes of index_pins.py beside the command, each CR LF written as LF |
+| `.githooks/reference-transaction` | the bytes of the hook file beside the command, each CR LF written as LF |
 | `.githooks/hooks-manifest.json` | the mark of what the command wrote |
 
 The mark is `json.dumps(document, indent=2, sort_keys=True) + "\n"`, UTF-8, where document has the keys `schema` (`1`), `source` (the plugin version the files came from, a string) and `files` (an object from each of the other three paths to the sha256 of the bytes written there). A file is the command's when the mark lists it and its bytes have the listed sha256.
@@ -132,7 +133,7 @@ Otherwise it writes the files with LF line ends, marks the hook file executable,
     next: commit the files in .githooks; in every other clone run git config core.hooksPath .githooks once
     HOOKS ON
 
-`WROTE` is a file that did not exist, `UPDATED` a file of the command whose bytes change, `KEPT` a file whose bytes stay. So after a plugin update the same command updates the copies it wrote. It sets one git setting, in the clone it is run in; linked worktrees of that clone share it. It does not commit.
+`WROTE` is a file that did not exist, `UPDATED` a file of the command whose bytes change, `KEPT` a file whose bytes stay. The setting line is `KEPT` when `git config --local --get core.hooksPath` already reads `.githooks`, else `SET`. So after a plugin update the same command updates the copies it wrote. It sets one git setting, in the clone it is run in; linked worktrees of that clone share it. It does not commit.
 
 Faults, exit 2, the reason on standard error and nothing on standard output: `--repo` is not in a git work tree; git cannot be started or a git query fails; a file cannot be read or written. Usage errors, exit 3, nothing on standard output: no command or an unknown one; `--repo` missing, given twice or without a value; an unknown option or an extra argument; `--repo` not a directory.
 
@@ -149,7 +150,7 @@ It reads, for the clone and the worktree of `--repo`, and prints one line per fi
 | `OFF FILE_MISSING <path>` | for `.githooks/reference-transaction` and `.githooks/index_pins.py`, each missing in this worktree |
 | `OFF HOOKS_PATH_UNSET core.hooksPath is not set in this clone` | the setting is absent |
 | `OFF HOOKS_PATH_OTHER core.hooksPath is <value>, not .githooks` | another value |
-| `STALE <path> differs from the copy this command would write: run project_hooks.py install again` | a file of the three that exists and whose bytes differ from what `install` would write now |
+| `STALE <path> differs from the copy this command would write: run project_hooks.py install again` | a file of the three that exists and whose bytes differ from what `install` would write now, in the order of the table of section 4 |
 
 When there is an `OFF` line, the next line is one `fix:` line, `fix: git config core.hooksPath .githooks` when the only `OFF` line is `HOOKS_PATH_UNSET`, else `fix: run project_hooks.py install --repo <top>`; the last line is `HOOKS OFF (<n>)`, where `<n>` counts the `OFF` lines, exit 1. Else the last line is `HOOKS ON`, exit 0; a `STALE` line does not turn it off. A health check, and a host hook, read the last line and the exit. Faults and usage errors as in section 4.
 
@@ -171,6 +172,9 @@ No CI system is required; any CI that can run this command line works the same w
 - A person or an agent who runs git with another `core.hooksPath`, or `-c core.hooksPath=/dev/null`, is not stopped on the machine; only the CI check of section 6 stops it, after the push.
 - A clone where the command, or `git config core.hooksPath .githooks`, was never run has no hook, and nothing on the git layer says so; `status` says so when it is run.
 - A worktree whose branch does not hold the hook files (section 3).
+- A `git reset --hard` or `git checkout -B` to a commit that does not hold `.githooks/`: it runs no hook (section 3).
+- A pull that takes in other people's commits without a repair while the shared branch holds a disagreeing commit: it is refused like a commit (section 3).
+- Whether a pin change was approved: a content pin is written in the same commit as its leaf, so the check shows that they agree, not that the change was approved (the trace of T3 to an approval record is not built).
 - An index file outside `modules/tickets/<folder>/README.md` is not read at a commit; rows of the commit kind are not judged at a commit.
 - A push: this reference adds no check at push. `git push --no-verify` skips a pre-push hook.
 - A hook of an agent host: refusing an agent's command that carries `--no-verify` or changes the hooks path, or an agent's commit in a clone where the hooks are off. That is the next ticket. It reads `status` (section 5).
