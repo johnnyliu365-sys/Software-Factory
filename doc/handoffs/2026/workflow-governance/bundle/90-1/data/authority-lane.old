@@ -1,0 +1,2 @@
+For a same-lifetime synchronous lane, the reviewer directly allocates a repository-contained
+worktree and binds the owner to its exact ticket, branch and baseline. The reviewer validates the

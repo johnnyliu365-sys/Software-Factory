@@ -1,0 +1,262 @@
+"""Ticket 90, items B and D: taking a slot, the stray check, the lock and every refusal of a take."""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from worktree_slots_support import PROGRAM, Project, made, make_project
+
+TIME: str = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"
+
+
+def test_take_hands_the_lowest_free_slot_detached_at_the_commit(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    first = project.head(project.root)
+    project.commit("b.txt")
+    done = project.slots("take", "--holder", "D90-1", "--commit", first)
+    assert done.exit == 0, done.describe()
+    assert done.lines == [f"SLOT slot-01 holder=D90-1 commit={first} branch=-", f"TAKEN {project.slot_text(1)}"]
+    assert project.head(project.slot(1)) == first
+    assert project.branch(project.slot(1)) == "-"
+    assert project.status(project.slot(1)) == []
+    report = project.slots("report")
+    assert re.fullmatch(f"SLOT slot-01 HELD D90-1 since {TIME} commit={first} branch=-", report.lines[0]), report.describe()
+
+
+def test_take_with_a_new_branch_leaves_the_slot_on_it_at_the_commit(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    done = project.slots("take", "--holder", "S-1", "--commit", head, "--branch", "implement/90-slots")
+    assert done.exit == 0, done.describe()
+    assert done.lines[0] == f"SLOT slot-01 holder=S-1 commit={head} branch=implement/90-slots"
+    assert project.branch(project.slot(1)) == "implement/90-slots"
+    assert project.head(project.slot(1)) == head
+    assert project.status(project.slot(1)) == []
+
+
+def test_take_with_an_existing_branch_at_the_commit_switches_to_it(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    project.git("branch", "fix-1", head)
+    done = project.slots("take", "--holder", "S-2", "--commit", "fix-1", "--branch", "fix-1")
+    assert done.exit == 0, done.describe()
+    assert project.branch(project.slot(1)) == "fix-1"
+    assert project.head(project.slot(1)) == head
+
+
+def test_take_refuses_a_branch_that_points_at_another_commit(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    first = project.head(project.root)
+    second = project.commit("b.txt")
+    project.git("branch", "old", first)
+    done = project.slots("take", "--holder", "S-3", "--commit", second, "--branch", "old")
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"BRANCH_ELSEWHERE old: at {first}, not {second}",
+        "fix: take the slot at the branch's tip, or name a new branch",
+        "TAKE REFUSED (1)",
+    ], done.describe()
+    assert project.slots("report").lines[0] == "SLOT slot-01 FREE"
+
+
+def test_take_refuses_a_branch_checked_out_in_another_worktree(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    done = project.slots("take", "--holder", "S-4", "--commit", head, "--branch", "main")
+    assert done.exit == 1, done.describe()
+    assert done.lines[0] == f"BRANCH_IN_USE main: checked out in {project.top}", done.describe()
+    assert done.lines[-1] == "TAKE REFUSED (1)"
+
+
+def test_take_leaves_no_file_of_anyone_before_it_in_the_slot(tmp_path: Path) -> None:
+    project = made(tmp_path, 1)
+    head = project.head(project.root)
+    slot = project.slot(1)
+    (slot / "a.txt").write_text("changed\n", encoding="utf-8")
+    (slot / "new.txt").write_text("new\n", encoding="utf-8")
+    (slot / "build").mkdir()
+    (slot / "build" / "out.cache").write_text("cache\n", encoding="utf-8")
+    done = project.slots("take", "--holder", "S-5", "--commit", head)
+    assert done.exit == 0, done.describe()
+    assert project.status(slot) == []
+    assert (slot / "a.txt").read_text(encoding="utf-8") == "a\n"
+    assert not (slot / "new.txt").exists()
+    assert not (slot / "build").exists()
+
+
+def test_take_refuses_when_every_slot_is_held_and_names_each_holder(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    assert project.slots("take", "--holder", "A-1", "--commit", head).exit == 0
+    assert project.slots("take", "--holder", "B-1", "--commit", head).exit == 0
+    done = project.slots("take", "--holder", "C-1", "--commit", head)
+    assert done.exit == 1, done.describe()
+    assert done.lines[0] == f"NO_FREE_SLOT {project.top}: 2 slots, none free", done.describe()
+    assert re.fullmatch(f"HELD slot-01 A-1 since {TIME}", done.lines[1]), done.describe()
+    assert re.fullmatch(f"HELD slot-02 B-1 since {TIME}", done.lines[2]), done.describe()
+    assert done.lines[3] == (
+        "fix: wait until a holder gives its slot back; for a holder that will not come back: "
+        f'"{project.python_text()}" "{project.program_text()}" reclaim --repo "{project.top}" --slot <slot>'
+    ), done.describe()
+    assert done.lines[4:] == ["TAKE REFUSED (1)"]
+    assert len(project.registered()) == 3
+
+
+def test_take_refuses_while_a_stray_copy_exists_and_prints_the_command_that_removes_it(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    stray = f"{project.top}/.worktrees/88-impl"
+    project.git("worktree", "add", "-q", "--detach", stray, head)
+    done = project.slots("take", "--holder", "S-6", "--commit", head)
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"STRAY {stray}: a registered worktree that is not a slot",
+        f'fix: git -C "{project.top}" worktree remove "{stray}"',
+        "TAKE REFUSED (1)",
+    ], done.describe()
+    assert project.slots("report").lines[0] == "SLOT slot-01 FREE"
+    project.git("-C", project.top, "worktree", "remove", stray)
+    assert project.slots("take", "--holder", "S-6", "--commit", head).exit == 0
+
+
+def test_a_stray_whose_folder_is_gone_is_named_with_prune(tmp_path: Path) -> None:
+    project = made(tmp_path, 1)
+    head = project.head(project.root)
+    stray = f"{project.top}/.worktrees/gone"
+    project.git("worktree", "add", "-q", "--detach", stray, head)
+    shutil.rmtree(project.root / ".worktrees" / "gone")
+    done = project.slots("take", "--holder", "S-7", "--commit", head)
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"STRAY {stray}: a registered worktree that is not a slot; its folder is gone",
+        f'fix: git -C "{project.top}" worktree prune',
+        "TAKE REFUSED (1)",
+    ], done.describe()
+
+
+PLACES: tuple[tuple[str, bool], ...] = (
+    (".claude/worktrees/first-host-run", False),
+    (".claude/worktrees-old/run", True),
+    (".claude/run", True),
+    (".worktrees/slot-1", True),
+    (".worktrees/slot-03", True),
+    (".worktrees/slot-01-old", True),
+    ("../sibling", True),
+)
+
+
+def test_only_the_slots_and_the_first_hosts_own_worktree_folder_are_not_strays(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    for place, stray in PLACES:
+        path = os.path.normpath(os.path.join(project.top, place)).replace(os.sep, "/")
+        project.git("worktree", "add", "-q", "--detach", path, head)
+        done = project.slots("report")
+        if stray:
+            assert done.exit == 1, (place, done.describe())
+            assert done.lines[2].lower() == f"stray {path}: a registered worktree that is not a slot".lower(), done.describe()
+        else:
+            assert done.exit == 0, (place, done.describe())
+        project.git("worktree", "remove", "--force", path)
+    done = project.slots("take", "--holder", "S-8", "--commit", head)
+    assert done.exit == 0, done.describe()
+
+
+def test_two_takes_at_the_same_moment_get_two_different_slots(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    argv = [sys.executable, "-I", "-X", "utf8", str(PROGRAM), "take", "--repo", str(project.root), "--commit", head]
+    started = [
+        subprocess.Popen([*argv, "--holder", name], env=project.environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        for name in ("P-1", "P-2")
+    ]
+    outputs = [process.communicate(timeout=300) for process in started]
+    assert [process.returncode for process in started] == [0, 0], outputs
+    taken = sorted(out.decode("utf-8").splitlines()[-1] for out, _ in outputs)
+    assert taken == [f"TAKEN {project.slot_text(1)}", f"TAKEN {project.slot_text(2)}"], outputs
+
+
+def test_a_take_that_finds_the_lock_held_waits_and_then_stops_as_a_fault(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    common = Path(project.git("rev-parse", "--path-format=absolute", "--git-common-dir").strip())
+    lock = common / "worktree-slots.lock"
+    lock.write_text("take X-1 pid=1 since=2026-12-24T00:00:00Z\n", encoding="utf-8")
+    done = project.slots("take", "--holder", "S-9", "--commit", head, "--lock-wait", "1")
+    assert done.exit == 2, done.describe()
+    assert done.stdout == ""
+    assert done.stderr.strip() == (
+        f"LOCK_BUSY {lock.as_posix()}: take X-1 pid=1 since=2026-12-24T00:00:00Z; "
+        "if no worktree_slots.py command is running, remove that file"
+    ), done.describe()
+    lock.unlink()
+    assert project.slots("report").lines[0] == "SLOT slot-01 FREE"
+
+
+def test_take_refuses_a_holder_that_already_holds_a_slot(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    head = project.head(project.root)
+    assert project.slots("take", "--holder", "A-1", "--commit", head).exit == 0
+    done = project.slots("take", "--holder", "A-1", "--commit", head)
+    assert done.exit == 1, done.describe()
+    assert done.lines[0] == "HOLDER_HAS_SLOT A-1: holds slot-01", done.describe()
+    assert done.lines[-1] == "TAKE REFUSED (1)"
+    assert project.slots("report").lines[1] == "SLOT slot-02 FREE"
+
+
+def test_take_refuses_a_commit_that_this_clone_does_not_have(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    done = project.slots("take", "--holder", "A-1", "--commit", "0" * 40)
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"COMMIT_UNKNOWN {'0' * 40}: names no commit of this clone",
+        "fix: name a commit of this clone; fetch it first when it is on a remote",
+        "TAKE REFUSED (1)",
+    ], done.describe()
+
+
+def test_take_in_a_project_without_the_mark_refuses_and_names_the_command_that_makes_the_slots(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    done = project.slots("take", "--holder", "A-1", "--commit", "HEAD")
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"NOT_MARKED {project.top}: no .worktree-slots.json: the project does not use fixed slots",
+        f'fix: the project\'s owner runs this once: "{project.python_text()}" "{project.program_text()}" make --repo "{project.top}"',
+        "TAKE REFUSED (1)",
+    ], done.describe()
+    assert len(project.registered()) == 1
+
+
+def test_take_passes_over_a_slot_whose_folder_is_missing(tmp_path: Path) -> None:
+    project = made(tmp_path, 2)
+    shutil.rmtree(project.slot(1))
+    done = project.slots("take", "--holder", "A-1", "--commit", "HEAD")
+    assert done.exit == 0, done.describe()
+    assert done.lines[-1] == f"TAKEN {project.slot_text(2)}"
+    assert len(project.registered()) == 3
+
+
+USAGE: tuple[tuple[str, ...], ...] = (
+    ("--holder", "A-1"),
+    ("--commit", "HEAD"),
+    ("--holder", "-A", "--commit", "HEAD"),
+    ("--holder", "A 1", "--commit", "HEAD"),
+    ("--holder", "", "--commit", "HEAD"),
+    ("--holder", "A-1", "--commit", ""),
+    ("--holder", "A-1", "--commit", "HEAD", "--lock-wait", "0"),
+    ("--holder", "A-1", "--commit", "HEAD", "--slot", "slot-01"),
+)
+
+
+def test_take_usage_errors_exit_3_and_print_nothing(tmp_path: Path) -> None:
+    project = made(tmp_path, 1)
+    for args in USAGE:
+        done = project.slots("take", *args)
+        assert done.exit == 3, (args, done.describe())
+        assert done.stdout == "", args
+    assert project.slots("report").lines[0] == "SLOT slot-01 FREE"

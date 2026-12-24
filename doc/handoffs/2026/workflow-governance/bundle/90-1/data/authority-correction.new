@@ -1,0 +1,3 @@
+`CHANGES_REQUESTED` keeps the same ticket, owner, worktree, branch, allocation and valid receipt
+by default; in a project that uses fixed slots it keeps the branch, and the correction takes a
+slot at the branch's tip (`worktree-slots.md`). Record the review commit and correction handoff, then append correction commits.

@@ -1,0 +1,2 @@
+`CHANGES_REQUESTED` keeps the same ticket, owner, worktree, branch, allocation and valid receipt
+by default. Record the review commit and correction handoff, then append correction commits.

@@ -1,0 +1,676 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md",
+    "revision": 1
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "代理做事情永遠不清垃圾"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "第三次了"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "為什麼做完事情副本永遠不刪"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "到底什麼原因"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "要講幾次"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "任何席位下「複製專案」指令時直接被擋下並被導去取固定格"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "這個給我加進harness"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "我不想再處理這種事情"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/worktree_slots_support.py",
+      "sha256": "ac506292174b32946328c7a4af0d82d5bca2fd32b73293e74c984b7e7a77fbba",
+      "install_to": "tests/worktree_slots_support.py"
+    },
+    {
+      "file": "tests/test_worktree_slots_make.py",
+      "sha256": "1ad1066ff75124e5871c0a16010b16f294c8aa0797d3390e11e6db8969e2cd39",
+      "install_to": "tests/test_worktree_slots_make.py"
+    },
+    {
+      "file": "tests/test_worktree_slots_take.py",
+      "sha256": "9f7481d773eef0ca62da15ca7a00d0bccc4d79f4f0148751d80cbd7f216e4d54",
+      "install_to": "tests/test_worktree_slots_take.py"
+    },
+    {
+      "file": "tests/test_worktree_slots_give.py",
+      "sha256": "d2f70302079fca77452b7a6bb3c68d4740ae0ef016eef92660cca39e6c25fd18",
+      "install_to": "tests/test_worktree_slots_give.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/worktree-slots.md",
+      "sha256": "a71f3e3ab07afd7b86952f2c52d8184d65f477b1f2614d0fecc4d8d3b4380a07",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/worktree-slots.md"
+    },
+    {
+      "file": "data/agents-worktree.old",
+      "sha256": "48ccf6cb5d08b6e79904b07d8849a2bafe6dc52d1a47c5e6cade74098b248f0e",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/agents-worktree.old"
+    },
+    {
+      "file": "data/agents-worktree.new",
+      "sha256": "91af437236605bee459b7a1001f4dc66e6d3812e05e883b5b77a78c7b10736a7",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/agents-worktree.new"
+    },
+    {
+      "file": "data/authority-lane.old",
+      "sha256": "7454f6fd39005cef4713325ee9bce3ee7fa4788e98b66149357ce2dd4245323d",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/authority-lane.old"
+    },
+    {
+      "file": "data/authority-lane.new",
+      "sha256": "a5fb5b4bc53239931f9b3ac419cb2a34781e12a2a52d74fdb558aa8d79c3afc7",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/authority-lane.new"
+    },
+    {
+      "file": "data/authority-correction.old",
+      "sha256": "c28a85158d727e67bc9c4935bde0aa1e8391dd4977d5c6defc68d5b1500fec0d",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/authority-correction.old"
+    },
+    {
+      "file": "data/authority-correction.new",
+      "sha256": "000350392da9be526924bc27701ac87c382ae21153ed1e5bfc6adb926aa6575d",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/authority-correction.new"
+    },
+    {
+      "file": "data/authority-residue.old",
+      "sha256": "e6ab7c35b4976d70a05e279f2b722c6ecda13c6248103d56cb9af9e930c4af95",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/authority-residue.old"
+    },
+    {
+      "file": "data/authority-residue.new",
+      "sha256": "8c46b30d39894ecd1299503c27651bf9c1cd6f02d829f4e21df66677ea5391dd",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/authority-residue.new"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_worktree_slots_make.py",
+        "tests/test_worktree_slots_take.py",
+        "tests/test_worktree_slots_give.py",
+        "tests/test_wave4_release.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/worktree_slots.py",
+        "tests/worktree_slots_support.py",
+        "tests/test_worktree_slots_make.py",
+        "tests/test_worktree_slots_take.py",
+        "tests/test_worktree_slots_give.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T2",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--platform",
+        "linux",
+        "--cache-dir",
+        "{tmp}/mypy-t2",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/worktree_slots.py",
+        "tests/worktree_slots_support.py",
+        "tests/test_worktree_slots_make.py",
+        "tests/test_worktree_slots_take.py",
+        "tests/test_worktree_slots_give.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/90-1",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/90-fixed-working-copy-slots.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_refuses_while_a_stray_copy_exists_and_prints_the_command_that_removes_it",
+      "change": "take does not look for stray copies before it hands out a slot."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_only_the_slots_and_the_first_hosts_own_worktree_folder_are_not_strays",
+      "change": "The first host's own worktree folder is matched as a text prefix of the path, so a folder whose name only begins with it is not a stray."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_only_the_slots_and_the_first_hosts_own_worktree_folder_are_not_strays",
+      "change": "Every registered worktree whose folder name starts with slot- counts as a slot, whatever its number and place."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_refuses_when_every_slot_is_held_and_names_each_holder",
+      "change": "With no free slot, take makes one more slot above the count and hands it out."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_leaves_no_file_of_anyone_before_it_in_the_slot",
+      "change": "take does not run git clean -fdx before it switches the slot."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_a_take_that_finds_the_lock_held_waits_and_then_stops_as_a_fault",
+      "change": "take does not take the lock."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_refuses_a_branch_that_points_at_another_commit",
+      "change": "take switches to an existing branch without comparing its tip with the commit."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_refuses_a_holder_that_already_holds_a_slot",
+      "change": "take does not look whether the holder already holds a slot."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_with_a_new_branch_leaves_the_slot_on_it_at_the_commit",
+      "change": "take ignores --branch and leaves the slot detached."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_give_refuses_uncommitted_work_and_says_what_is_there",
+      "change": "give reads the status with --untracked-files=no, so an untracked file is not seen."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_give_refuses_commits_on_no_branch_until_they_are_kept",
+      "change": "give does not count the commits on no branch."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_give_with_a_file_that_cannot_be_removed_says_what_is_left_and_keeps_the_slot_held",
+      "change": "give does not read the status after the clean, so a file left behind is not seen and the slot is freed."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_a_branch_given_back_can_be_taken_again_in_a_slot",
+      "change": "give does not detach the slot, so its branch stays checked out there."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_give_cleans_the_slot_and_frees_it",
+      "change": "give runs git clean -fd in place of git clean -fdx, so ignored files stay."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_reclaim_first_shows_what_the_slot_holds_and_changes_nothing",
+      "change": "reclaim without --holder takes the slot back as it does with --holder."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_reclaim_refuses_work_that_would_be_lost",
+      "change": "reclaim cleans the slot without the checks of give."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_report_finds_a_stray_copy_and_says_so_by_its_exit",
+      "change": "report prints the STRAY lines and exits 0."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_with_a_smaller_number_refuses_while_a_slot_above_it_is_held",
+      "change": "make removes every slot above the count with git worktree remove --force, held or not."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_in_a_fresh_clone_reads_the_number_from_the_mark",
+      "change": "make without --count uses 4 and does not read the mark."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_refuses_a_folder_of_the_slots_reached_through_a_link",
+      "change": "make does not look whether .worktrees is a link."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_refuses_when_the_folder_of_the_slots_is_not_ignored",
+      "change": "make does not check that .worktrees/ is ignored."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_refuses_a_folder_at_a_slot_path_that_is_not_a_slot",
+      "change": "make takes an existing folder at a slot path as a kept slot."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_remakes_a_slot_whose_folder_was_removed_by_hand_and_frees_it",
+      "change": "make keeps the table row of a slot it makes again."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_the_reference_states_what_the_guard_of_ticket_89_reads",
+      "change": "The fix line of reference section 8 loses the words that ask the seat to give the slot back."
+    },
+    {
+      "id": "M25",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_makes_four_slots_by_default_and_stages_the_mark",
+      "change": "make writes the mark without staging it."
+    },
+    {
+      "id": "M26",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_in_a_project_without_the_mark_refuses_and_names_the_command_that_makes_the_slots",
+      "change": "take in a project without the mark makes four slots and hands one out."
+    },
+    {
+      "id": "M27",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_report_lists_each_slot_with_its_holder_and_since_when",
+      "change": "report counts a missing slot as a red."
+    },
+    {
+      "id": "M28",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_passes_over_a_slot_whose_folder_is_missing",
+      "change": "take chooses the lowest slot the table does not list, without looking at its folder."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_makes_four_slots_by_default_and_stages_the_mark",
+      "text": "專案擁有者在專案裡執行一次建立指令，就得到四個依序編號的固定格，每格都停在目前的提交、裡面是乾淨的；標示檔已寫好並暫存，等擁有者提交。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_run_again_with_the_same_number_keeps_every_slot",
+      "text": "用同樣的格數再執行一次建立指令，每一格都原樣保留，格子裡的檔案不動，也不會多出新的複本。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_with_a_larger_number_adds_slots",
+      "text": "用較大的格數再執行建立指令，原有的格保留，只補上新增的格，標示檔改成新的格數。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_with_a_smaller_number_removes_the_free_slots_above_it",
+      "text": "用較小的格數再執行建立指令，超出格數而沒人使用的格會被移除，標示檔改成新的格數。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_with_a_smaller_number_refuses_while_a_slot_above_it_is_held",
+      "text": "要減少格數時，若超出的格還有人在用，建立指令會拒絕，指出是哪一格、誰在用，並寫出請持有者交還的指令；格子和標示檔都不變。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_in_a_fresh_clone_reads_the_number_from_the_mark",
+      "text": "在專案的新複本裡執行建立指令而不指定格數時，會照已提交的標示檔建立同樣數量的格。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_remakes_a_slot_whose_folder_was_removed_by_hand_and_frees_it",
+      "text": "有人手動刪掉某一格的資料夾後，報告會標出那一格不見了和原持有者；再執行一次建立指令就把它補回來，並改回沒人使用。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_refuses_a_folder_at_a_slot_path_that_is_not_a_slot",
+      "text": "某一格的位置已經有一個不是固定格的資料夾時，建立指令會拒絕並寫出那個位置，資料夾裡的檔案不動，也不建立任何一格或標示檔。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_refuses_when_the_folder_of_the_slots_is_not_ignored",
+      "text": "專案沒有把固定格所在的資料夾列為忽略時，建立指令會拒絕，並說要在忽略清單加哪一行；格子和標示檔都不建立。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_refuses_a_folder_of_the_slots_reached_through_a_link",
+      "text": "固定格所在的資料夾若是連到別處的連結，建立指令會拒絕，不會在連結指向的地方建立任何東西。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_refuses_in_a_repository_without_a_commit",
+      "text": "專案還沒有任何提交時，建立指令會拒絕，並說要先做第一個提交。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_refuses_a_mark_it_cannot_read_unless_a_number_is_given",
+      "text": "標示檔的內容讀不懂時，建立指令會拒絕；指定格數再執行一次，就把標示檔重寫成正確的內容。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_make_usage_errors_exit_3_and_print_nothing",
+      "text": "建立指令的格數不在一到九十九之間、選項寫錯、重複或多給參數時，指令什麼都不印、什麼都不做，並以用法錯誤結束。"
+    },
+    {
+      "case": "tests/test_worktree_slots_make.py::test_a_folder_outside_git_is_a_fault_and_prints_nothing",
+      "text": "在不屬於任何版本庫的資料夾執行建立、取格、交還或報告時，畫面上不印結果，只在錯誤輸出寫原因，並以工具錯誤結束，絕不當成通過。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_hands_the_lowest_free_slot_detached_at_the_commit",
+      "text": "席位取格時拿到編號最小的空格，那一格停在指定的提交、不在任何分支上，裡面沒有多餘的檔案；報告寫出這一格由誰持有、從什麼時候開始。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_with_a_new_branch_leaves_the_slot_on_it_at_the_commit",
+      "text": "取格時指定一個新的分支名稱，那一格就在指定的提交上開出這個分支並停在分支上，裡面是乾淨的。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_with_an_existing_branch_at_the_commit_switches_to_it",
+      "text": "取格時指定一個已存在、而且正好指向指定提交的分支，那一格就切到這個分支上。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_branch_that_points_at_another_commit",
+      "text": "指定的分支已存在但指向別的提交時，取格會被拒絕，畫面寫出分支目前在哪個提交，所有格都保持空著。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_branch_checked_out_in_another_worktree",
+      "text": "指定的分支正在另一個工作複本裡使用時，取格會被拒絕，並寫出它在哪個工作複本。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_leaves_no_file_of_anyone_before_it_in_the_slot",
+      "text": "空格裡就算留有改過的檔案、新增的檔案或快取資料夾，取格之後全部清掉，檔案回到指定提交的內容。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_refuses_when_every_slot_is_held_and_names_each_holder",
+      "text": "所有格都有人在用時，取格會被拒絕，畫面逐格列出持有者和開始時間，並寫出收回格的指令；不會多建任何複本。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_refuses_while_a_stray_copy_exists_and_prints_the_command_that_removes_it",
+      "text": "專案裡有一份不屬於固定格的工作複本時，取格會被拒絕，畫面寫出那份複本的位置和移除它的指令；照指令移除之後，取格就成功。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_a_stray_whose_folder_is_gone_is_named_with_prune",
+      "text": "多出來的工作複本資料夾已被刪掉、但還登記著時，取格會被拒絕，並寫出清掉這筆登記的指令。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_only_the_slots_and_the_first_hosts_own_worktree_folder_are_not_strays",
+      "text": "只有編號在格數內的固定格和第一個主機自己的工作複本資料夾不算多出來的複本；名稱只是相近的位置或放在專案旁邊的工作複本，報告都列為多出來的複本。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_two_takes_at_the_same_moment_get_two_different_slots",
+      "text": "兩個席位同時取格時，各自拿到不同的一格，不會兩個人拿到同一格。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_a_take_that_finds_the_lock_held_waits_and_then_stops_as_a_fault",
+      "text": "另一個指令一直占著鎖時，取格等候指定的秒數後停下，畫面上不印結果，錯誤輸出寫出鎖檔位置、鎖的內容和處理方法，所有格都不變。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_holder_that_already_holds_a_slot",
+      "text": "同一個席位已經持有一格時再取格，會被拒絕並寫出它持有的那一格，其他格不受影響。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_commit_that_this_clone_does_not_have",
+      "text": "指定的提交在這個複本裡不存在時，取格會被拒絕，並說要先取得那個提交。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_in_a_project_without_the_mark_refuses_and_names_the_command_that_makes_the_slots",
+      "text": "專案沒有標示採用固定格時，取格會被拒絕，並寫出專案擁有者要執行一次的建立指令；不會建立任何複本。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_passes_over_a_slot_whose_folder_is_missing",
+      "text": "某一格的資料夾被手動刪掉時，取格會跳過它，給下一個可用的格，也不另外建複本。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_usage_errors_exit_3_and_print_nothing",
+      "text": "取格時漏給持有者或提交、持有者名稱不合格式、等候秒數不合理或給了不屬於取格的選項，指令什麼都不印、什麼都不做，並以用法錯誤結束。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_give_cleans_the_slot_and_frees_it",
+      "text": "席位交還格時，格子裡的快取等被忽略的檔案會清掉，格子不在任何分支上，報告顯示它又是空格。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_a_branch_given_back_can_be_taken_again_in_a_slot",
+      "text": "席位在分支上做完並交還之後，分支保留它的提交，下一個席位取格時可以接著用同一個分支。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_give_refuses_uncommitted_work_and_says_what_is_there",
+      "text": "格子裡還有沒提交的修改或新檔案時，交還會被拒絕，畫面逐一列出這些檔案和處理方法；檔案原樣保留，格子仍由原持有者持有。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_give_refuses_commits_on_no_branch_until_they_are_kept",
+      "text": "格子裡有不在任何分支上的提交時，交還會被拒絕，並寫出提交數、目前的提交和保留它們的指令；把它們放到分支上之後，交還就成功。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_give_refuses_a_holder_that_holds_no_slot",
+      "text": "用沒有持有任何格的名稱交還時，會被拒絕，並寫出查看每一格持有者的報告指令。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_give_with_a_file_that_cannot_be_removed_says_what_is_left_and_keeps_the_slot_held",
+      "text": "交還時有檔案刪不掉，例如被其他程式開著，畫面寫出留下的檔案和處理方法，格子仍由原持有者持有；那個程式結束後再交還就成功。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_reclaim_first_shows_what_the_slot_holds_and_changes_nothing",
+      "text": "收回一個持有者不會回來的格時，先列出那一格的持有者、目前的提交、裡面的每個檔案和不在分支上的提交數，這一次什麼都不改。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_reclaim_with_the_holder_takes_back_a_slot_whose_work_is_safe",
+      "text": "照列出的持有者名稱再收回一次，格子裡沒有會遺失的工作時，格子被清乾淨並變回空格。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_reclaim_refuses_work_that_would_be_lost",
+      "text": "收回時格子裡有沒提交的新檔案，收回會被拒絕，檔案原樣保留。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_reclaim_refuses_a_holder_that_is_not_the_slots",
+      "text": "收回時給的持有者名稱和那一格的持有者不同，收回會被拒絕並寫出正確的持有者名稱，格子仍由原持有者持有。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_report_lists_each_slot_with_its_holder_and_since_when",
+      "text": "報告逐格列出空格、持有者和開始時間、所在的提交和分支，以及資料夾不見的格和補回它的指令；沒有多出來的複本時報告通過。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_report_finds_a_stray_copy_and_says_so_by_its_exit",
+      "text": "專案裡有一份不屬於固定格的工作複本時，報告列出它的位置和移除指令，並以失敗結束。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_a_copy_outside_the_worktree_list_is_not_found",
+      "text": "另外複製版本庫或整個資料夾複製做出的副本，不在版本庫的工作複本清單裡，報告看不到它們，照樣通過。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_report_in_a_project_without_the_mark_says_so",
+      "text": "專案沒有標示採用固定格時，報告會說明這一點、寫出建立指令，並以失敗結束。"
+    },
+    {
+      "case": "tests/test_worktree_slots_give.py::test_the_reference_states_what_the_guard_of_ticket_89_reads",
+      "text": "說明文件寫著三段給下一張票的掛勾讀的文字：什麼算複製專案、怎樣算採用固定格，以及被擋下的席位看到的指令；任何一段被改，這項測試就會失敗。"
+    }
+  ],
+  "not_built": [
+    "在版本庫工作複本清單以外做出的複本，例如另外複製的版本庫、整個資料夾的複製，或暫存資料夾裡為整合而做的複本，這支程式找不到，也不會移除。",
+    "人在自己的終端機裡建立工作複本或複製專案，這次不會被擋下。",
+    "席位下達複製專案的指令時在執行前就被擋下並導去取固定格，是第八十九號票的修訂要做的，這次不做。",
+    "席位的輸出資料夾和暫存資料夾，這支程式不讀也不動。",
+    "這次不發佈：程式和說明先放在開發版本庫裡等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
+    "這次不改規則檔的文字：入口檔和實作權責裡改成固定格的那幾句先寫好放著，下一版發佈時才套用；席位指示不改。",
+    "這個版本庫自己在發佈前不建立固定格；發佈之後由控制面執行一次建立指令，並先移除多出來的工作複本。",
+    "持有者的名稱只用來對照紀錄，不能證明是誰在執行指令。"
+  ],
+  "sentence_language": "zh-Hant"
+}

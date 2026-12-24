@@ -15,6 +15,9 @@
     "defect-record-after-integration": [
       "modules/tickets/workflow-governance/87-defect-after-integration.md"
     ],
+    "fixed-working-copy-slots": [
+      "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md"
+    ],
     "git-command-guard-of-an-agent": [
       "modules/tickets/workflow-governance/89-agent-git-command-guard.md"
     ],
@@ -54,8 +57,14 @@
     "spec-bundle-seat-instruction": [
       "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
     ],
+    "stray-copy-check": [
+      "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md"
+    ],
     "ticket-ownership-map": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
+    ],
+    "worktree-slot-command": [
+      "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md"
     ],
     "writer-of-the-confirmation-record": [
       "modules/tickets/workflow-governance/85-read-back-generator.md"
@@ -3013,6 +3022,32 @@
         "tests/test_git_command_guard_clone.py",
         "tests/test_git_command_guard_hook_entry.py",
         "tests/test_git_command_guard_judging.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "fixed-working-copy-slots",
+        "stray-copy-check",
+        "worktree-slot-command"
+      ],
+      "leaf": "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md",
+      "ownership": "DECLARED",
+      "paths": [
+        "doc/handoffs/2026/workflow-governance/release-edits/90/agents-worktree.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/agents-worktree.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/authority-correction.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/authority-correction.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/authority-lane.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/authority-lane.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/authority-residue.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/authority-residue.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/worktree-slots.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/90/worktree_slots.py",
+        "tests/test_worktree_slots_give.py",
+        "tests/test_worktree_slots_make.py",
+        "tests/test_worktree_slots_take.py",
+        "tests/worktree_slots_support.py"
       ]
     },
     {
