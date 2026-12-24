@@ -1,0 +1,480 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/92-no-implementation-seat-without-a-confirmed-bundle.md",
+    "revision": 1
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "把掛勾補進工廠"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "不然任何代理都不會遵守規則"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-24 (the walked acceptance path, the list of cases, no dispatch without a confirmed bundle, \"四項都A\"; the measurement of the hook before a subagent is started)",
+      "quote": "四項都A"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/subagent_start_guard_support.py",
+      "sha256": "47bf4c672bf2119ec54a142d9bf2f4957d1898b0871da3c1c5062b9df1cfacba",
+      "install_to": "tests/subagent_start_guard_support.py"
+    },
+    {
+      "file": "tests/test_subagent_start_guard_judging.py",
+      "sha256": "05624ba0e0c90580eba2e1fc7a46e1eb20c84bdcf7fb603053b2993d03586017",
+      "install_to": "tests/test_subagent_start_guard_judging.py"
+    },
+    {
+      "file": "tests/test_subagent_start_guard_hook_entry.py",
+      "sha256": "f7662b1ba52a6d32001f28d3a0d3df90000621cf2425c15e12eb54804c0d7fa6",
+      "install_to": "tests/test_subagent_start_guard_hook_entry.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/subagent-start-guard.md",
+      "sha256": "9f0367051ada4bb430e5710b7a977506c5d64e1e75bd70f378d2023f0addd2eb",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/92/subagent-start-guard.md"
+    },
+    {
+      "file": "data/hooks-json.old",
+      "sha256": "02bb8ad81d2ad4e23a1fed006d8b98e0c4c19c5f885012ae7db9c0a7dfc71709",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/92/hooks-json.old"
+    },
+    {
+      "file": "data/hooks-json.new",
+      "sha256": "ecb07257dec9e656468fd7934eafecdaa9692b7901d6eae0fdb5ac87ed25d239",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/92/hooks-json.new"
+    },
+    {
+      "file": "data/readme-subagent-hook.md",
+      "sha256": "9c32ccea80c61542851699ef1b72c0de17edb7cb3ebfee01aab3d29309111dce",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/92/readme-subagent-hook.md"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_subagent_start_guard_judging.py",
+        "tests/test_subagent_start_guard_hook_entry.py",
+        "tests/test_git_command_guard_hook_entry.py",
+        "tests/test_plugin_session_hook.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_wave4_release.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/92/subagent_start_guard.py",
+        "tests/subagent_start_guard_support.py",
+        "tests/test_subagent_start_guard_judging.py",
+        "tests/test_subagent_start_guard_hook_entry.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/92-1",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/92-no-implementation-seat-without-a-confirmed-bundle.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_paragraph_of_its_own_is_refused_with_the_code_and_what_to_do",
+      "change": "The program writes the fix line of the manifest findings in place of the fix line of NO_BUNDLE."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_start_that_is_not_the_seat_instruction_is_refused_whatever_its_wording",
+      "change": "The first line of the instruction is compared after white space at both of its ends is removed."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_the_seat_instruction_with_a_confirmed_bundle_runs",
+      "change": "A manifest path that is absolute is refused as MANIFEST_OUTSIDE."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_bundle_without_a_confirmation_record_is_refused",
+      "change": "A start whose confirmation record is missing goes ahead."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_record_that_names_another_digest_or_breaks_the_form_is_refused",
+      "change": "The program reads only the record's manifest_sha256 and does not judge the rest of its form."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_manifest_changed_after_the_confirmation_is_refused",
+      "change": "The instruction's manifest_sha256 is not compared with the sha256 of the manifest's bytes."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_an_instruction_that_names_no_manifest_or_two_is_refused",
+      "change": "When two lines start with manifest:, the first of them is used."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_manifest_outside_the_bundles_of_the_project_is_refused",
+      "change": "Any regular file below the top or the main worktree is taken as a manifest, without the place of a bundle."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_bundle_of_an_older_schema_is_judged_by_the_same_rule",
+      "change": "A manifest whose bytes hold \"schema_version\": 1 is refused as NO_BUNDLE."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_declared_seat_that_writes_no_product_code_runs",
+      "change": "The kind search is removed from the list of declared kinds."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_start_made_by_a_subagent_is_refused_whatever_its_kind",
+      "change": "A start whose input has agent_id is judged as a start of the main session."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_linked_worktree_and_a_slot_are_judged_as_their_project",
+      "change": "The main worktree is not read: the mark and the place of the manifest are looked for below the top only."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_another_tool_is_not_judged",
+      "change": "The tool name is compared with Agent and Task with case ignored."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_an_input_that_cannot_be_read_is_refused_as_a_fault",
+      "change": "An input whose tool_input has no prompt is judged as an empty instruction."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_runner_that_is_missing_refuses_as_a_fault",
+      "change": "A runner that cannot be imported lets the start go ahead."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_the_program_runs_nothing_of_the_project",
+      "change": "The input's cwd is put before the program's own folder on the import path before the runner is imported."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_an_argument_is_a_usage_error_and_nothing_is_judged",
+      "change": "The program ignores its arguments and judges its input."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_subagent_start_guard_hook_entry.py",
+      "test": "test_the_new_hook_file_keeps_every_entry_and_adds_one_hook_before_a_subagent_is_started",
+      "change": "The new hook file's entry before a subagent is started has no onFailure field."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_subagent_start_guard_hook_entry.py",
+      "test": "test_the_command_refuses_every_start_when_no_python_is_found",
+      "change": "The command exits 0 in place of 2 when it finds no Python 3.11 or later."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_subagent_start_guard_hook_entry.py",
+      "test": "test_the_command_refuses_when_the_program_is_missing_or_fails",
+      "change": "The command exits 0 when the program does not exist."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_subagent_start_guard_hook_entry.py",
+      "test": "test_the_kept_old_text_is_the_new_hook_file_of_ticket_89",
+      "change": "The kept old text loses the entry of ticket 89 before a shell command."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_subagent_start_guard_hook_entry.py",
+      "test": "test_the_command_is_ascii_and_names_the_program_in_the_plugin_folder",
+      "change": "The command names the program by a path without the plugin's folder in front of it."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_subagent_start_guard_judging.py",
+      "test": "test_a_folder_or_a_project_that_does_not_use_bundles_is_not_judged",
+      "change": "A project is taken as using bundles when it holds the folder doc/handoffs."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_subagent_start_guard_hook_entry.py",
+      "test": "test_the_command_refuses_a_paragraph_through_the_program",
+      "change": "The command exits 0 after the program, whatever the program's exit."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_folder_or_a_project_that_does_not_use_bundles_is_not_judged",
+      "text": "不使用規格包的專案，或不在任何專案裡的資料夾，啟動子代理時這個檢查不說話，照常啟動，包括子代理自己啟動的。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_paragraph_of_its_own_is_refused_with_the_code_and_what_to_do",
+      "text": "在使用規格包的專案裡，控制面用自己寫的一段話派實作席位時，啟動被擋下；代理看到被擋的原因和該怎麼做：寫規格包、給負責人看讀回、記下負責人的回答。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_start_that_is_not_the_seat_instruction_is_refused_whatever_its_wording",
+      "text": "不管怎麼措辭，只要第一行不是規格包派工指示的固定第一行，也不是清單上的席位種類宣告，就當成實作派工並擋下，例如「審查並順便修好」、種類寫錯或寫在第二行。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_the_seat_instruction_with_a_confirmed_bundle_runs",
+      "text": "派工指示是規格包的固定格式，指名專案裡的一份規格包和它的摘要，而且確認紀錄記的是同一個摘要時，席位照常啟動；在背景啟動、用絕對路徑或從子資料夾啟動也一樣。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_bundle_without_a_confirmation_record_is_refused",
+      "text": "規格包還沒有確認紀錄時，啟動被擋下；代理看到紀錄應該放在哪裡，以及要先給負責人看讀回並記下回答。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_record_that_names_another_digest_or_breaks_the_form_is_refused",
+      "text": "確認紀錄記的是另一個摘要，或紀錄的格式不對時，啟動被擋下，並說明是哪一種。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_manifest_changed_after_the_confirmation_is_refused",
+      "text": "規格包在負責人確認之後被改過時，啟動被擋下：派工指示的摘要和檔案不合，或檔案和確認紀錄不合，都會被說出來。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_an_instruction_that_names_no_manifest_or_two_is_refused",
+      "text": "派工指示沒有指名規格包、指名了兩份，或摘要缺少、重複、格式不對時，啟動被擋下，並說明缺的是哪一行。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_manifest_outside_the_bundles_of_the_project_is_refused",
+      "text": "指名的規格包不在這個專案放規格包的位置時，例如別的專案的規格包或專案裡別處的檔案，啟動被擋下；指名的檔案不存在時也一樣。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_bundle_of_an_older_schema_is_judged_by_the_same_rule",
+      "text": "舊版格式的規格包照同一條規則判斷：沒有確認紀錄就擋下，有就照常啟動。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_declared_seat_that_writes_no_product_code_runs",
+      "text": "第一行宣告不寫產品程式的席位（起草票、審查、決策支援或搜尋）時，即使規格包還沒確認，席位也照常啟動。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_start_made_by_a_subagent_is_refused_whatever_its_kind",
+      "text": "在使用規格包的專案裡，子代理再去啟動任何代理都會被擋下，不論它的指示是什麼；只有主工作階段能啟動席位。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_linked_worktree_and_a_slot_are_judged_as_their_project",
+      "text": "在專案的固定格或其他工作樹裡啟動時，照所屬專案判斷；那個工作樹的分支還沒有規格包時，用主工作樹裡規格包的絕對路徑指名就能啟動。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_another_tool_is_not_judged",
+      "text": "呼叫啟動子代理以外的工具時，這個檢查不說話。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_an_input_that_cannot_be_read_is_refused_as_a_fault",
+      "text": "主機給的輸入讀不懂時，啟動被擋下，代理看到檢查無法判斷的原因，並被告知把那一行轉告使用者。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_runner_that_is_missing_refuses_as_a_fault",
+      "text": "插件裡讀確認紀錄的執行器不見或壞掉時，實作派工被擋下，並說明是檢查本身出了問題。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_the_program_runs_nothing_of_the_project",
+      "text": "檢查不執行專案裡的任何程式，也不啟動 git；專案裡同名的檔案不會被拿來執行。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_judging.py::test_an_argument_is_a_usage_error_and_nothing_is_judged",
+      "text": "檢查程式被多給了參數時，不判斷任何東西，只印出正確用法。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_hook_entry.py::test_the_kept_old_text_is_the_new_hook_file_of_ticket_89",
+      "text": "掛勾檔改動前的版本，就是票 89 改好的掛勾檔，一個位元組都不差。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_hook_entry.py::test_the_new_hook_file_keeps_every_entry_and_adds_one_hook_before_a_subagent_is_started",
+      "text": "新的掛勾檔保留原有的每一個掛勾，只多一個在啟動子代理之前執行的掛勾，時限十秒，失敗時擋下。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_hook_entry.py::test_the_command_is_ascii_and_names_the_program_in_the_plugin_folder",
+      "text": "掛勾的指令只用 ASCII 字元，並從插件的資料夾找到檢查程式。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_hook_entry.py::test_the_command_refuses_a_paragraph_through_the_program",
+      "text": "透過掛勾的指令執行時，自己寫一段話的實作派工被擋下，確認過的規格包照常啟動，專案以外的資料夾也照常啟動。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_hook_entry.py::test_the_command_refuses_every_start_when_no_python_is_found",
+      "text": "找不到 Python 3.11 以上時，任何資料夾裡都啟動不了任何子代理，搜尋也不行，代理看到找不到 Python 的那一行。"
+    },
+    {
+      "case": "tests/test_subagent_start_guard_hook_entry.py::test_the_command_refuses_when_the_program_is_missing_or_fails",
+      "text": "檢查程式不見或異常結束時，啟動被擋下，代理看到是哪一種情形。"
+    }
+  ],
+  "not_built": [
+    "控制面仍可繞過：在指示第一行宣告不寫產品程式的席位種類（起草、審查、決策支援或搜尋），卻要那個席位寫程式或「順便修好」，這個掛勾不會發現。",
+    "控制面自己動手寫程式時沒有啟動子代理，這個掛勾看不到；那由規則、審查和 git 自己的掛勾負責。",
+    "席位啟動之後做什麼，這個掛勾不檢查；那由執行器的開工檢查、邊界閘門和審查負責。",
+    "第二個主機沒有驗證：不知道它有沒有啟動子代理的工具、叫什麼、插件的掛勾看不看得到；驗證之前，在那裡啟動子代理可能不經檢查。",
+    "在沒有「失敗就擋下」選項的主機或版本上，掛勾逾時或殼層啟動失敗時，子代理照常啟動，代理也不會被告知。",
+    "人在自己的工作階段裡啟動席位不受影響；腳本或程式直接啟動主機也不受影響。",
+    "確認紀錄是版本庫裡的檔案：這個掛勾擋得住忘了給負責人讀回的派工，擋不住沒經過負責人卻寫出來的紀錄。",
+    "還沒有任何規格包的專案、規格包放在標準位置以外的專案，以及工作階段在專案以外的資料夾時，都不檢查；代理用指令換了資料夾之後主機給的是哪個資料夾，沒有量測。",
+    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，任何資料夾裡都啟動不了任何子代理；代理自己解不開，要由使用者裝好 Python、更新或先移除插件。",
+    "這次不發佈：檢查程式、改過的掛勾檔、說明和說明書的段落先放在等待發佈的資料夾，下一版和票 89 一起發佈時才搬進插件；已發佈的 0.6.0 不變。"
+  ],
+  "sentence_language": "zh-Hant"
+}
