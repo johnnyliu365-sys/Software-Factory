@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/89-agent-git-command-guard.md",
-    "revision": 2
+    "revision": 3
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -42,12 +42,30 @@
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
       "row": "Owner answer 2026-12-23 (where the commit check binds, \"A，已登入\"; the host hook measurement)",
       "quote": "A，已登入"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "任何席位下「複製專案」指令時直接被擋下並被導去取固定格"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "這個給我加進harness"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-24 (copies left after the work is done; a seat's command that copies the project is refused and sent to a fixed slot; \"代理做事情永遠不清垃圾\", \"這個給我加進harness\")",
+      "quote": "我不想再處理這種事情"
     }
   ],
   "tests": [
     {
       "file": "tests/git_command_guard_support.py",
-      "sha256": "161d0f2912deaf6ea9e55e2ae6329189f425e65c8dd470af3c6a896fdd4d8520",
+      "sha256": "8ff4af0e5cd0296da802e33c8f5161988710c35719105ed3df69b41dd3b789ca",
       "install_to": "tests/git_command_guard_support.py"
     },
     {
@@ -64,12 +82,17 @@
       "file": "tests/test_git_command_guard_hook_entry.py",
       "sha256": "cfaee54a88bca2802cc7f5608ec9419ea2cf8647004f30b737ebaf5fe09488d3",
       "install_to": "tests/test_git_command_guard_hook_entry.py"
+    },
+    {
+      "file": "tests/test_git_command_guard_copy.py",
+      "sha256": "fe2082513b31fff143d1144688daba57a32f298d55d755c90c2e2ece689611c5",
+      "install_to": "tests/test_git_command_guard_copy.py"
     }
   ],
   "data": [
     {
       "file": "data/git-command-guard.md",
-      "sha256": "415643f5213cea87fd15d2f12c0264c98cff4e4d36fe9116a962047963d7399e",
+      "sha256": "d85589c7d2945367555c926e6052a0b7a6fdd1861f54759ce5c1ac0fc5579391",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/git-command-guard.md"
     },
     {
@@ -79,12 +102,12 @@
     },
     {
       "file": "data/hooks-json.new",
-      "sha256": "82c5c442c269b811c1855c34f6ea4df96b2d51f7227c242e9395c482b403679b",
+      "sha256": "3b5193c13e9a59c7afdc1249af52361417a130795ad1034e7f56221a7cb67816",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/hooks-json.new"
     },
     {
       "file": "data/readme-agent-hook.md",
-      "sha256": "dc62ca9aacc0d5b8b3d965b7e7df8487938abaf3a9d6439c19cc7f6217561d7e",
+      "sha256": "d3ad34479459df832d50545d38f1d8bade835c7f252fa64802ad9a22c901c670",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/readme-agent-hook.md"
     }
   ],
@@ -100,6 +123,7 @@
         "tests/test_git_command_guard_judging.py",
         "tests/test_git_command_guard_clone.py",
         "tests/test_git_command_guard_hook_entry.py",
+        "tests/test_git_command_guard_copy.py",
         "tests/test_plugin_session_hook.py",
         "tests/test_plugin_payload_boundary.py",
         "tests/test_plugin_publication.py",
@@ -133,7 +157,8 @@
         "tests/git_command_guard_support.py",
         "tests/test_git_command_guard_judging.py",
         "tests/test_git_command_guard_clone.py",
-        "tests/test_git_command_guard_hook_entry.py"
+        "tests/test_git_command_guard_hook_entry.py",
+        "tests/test_git_command_guard_copy.py"
       ],
       "cwd": "worktree",
       "expect_exit": 0,
@@ -429,7 +454,7 @@
       "id": "M32",
       "test_file": "tests/test_git_command_guard_hook_entry.py",
       "test": "test_an_ordinary_command_runs_without_starting_python",
-      "change": "The first step of the command, which lets an input without the letters g, i and t run at once, is removed."
+      "change": "The first step of the command, which lets an input without git or the name of a copy program run at once, is removed."
     },
     {
       "id": "M33",
@@ -448,6 +473,132 @@
       "test_file": "tests/test_git_command_guard_hook_entry.py",
       "test": "test_the_command_refuses_when_the_program_is_missing_or_fails",
       "change": "The command exits 0 when the program exits 1."
+    },
+    {
+      "id": "M36",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_new_worktree_of_a_project_with_slots_is_refused_with_the_command_that_takes_one",
+      "change": "git worktree add is not judged."
+    },
+    {
+      "id": "M37",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_new_worktree_of_a_project_with_slots_is_refused_with_the_command_that_takes_one",
+      "change": "The mark of fixed working copies is looked for in the top of the work tree only, not in the main worktree of the clone."
+    },
+    {
+      "id": "M38",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_new_worktree_of_a_project_with_slots_is_refused_with_the_command_that_takes_one",
+      "change": "The project of git worktree add is found from the input's cwd, not from the folder of the simple command."
+    },
+    {
+      "id": "M39",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_other_worktree_commands_run",
+      "change": "Every subcommand of git worktree is judged as add is."
+    },
+    {
+      "id": "M40",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "A local source of git clone is resolved against the input's cwd, not against the folder of the simple command."
+    },
+    {
+      "id": "M41",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "A folder inside a git folder is not replaced by the folder that holds the git folder."
+    },
+    {
+      "id": "M42",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "An address is compared with the project's remotes as written, not in its normal form."
+    },
+    {
+      "id": "M43",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "Only the project of the folder of the simple command is compared by its remotes, not the project of the input's cwd."
+    },
+    {
+      "id": "M44",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "A long option of git clone that takes a value does not take the next word."
+    },
+    {
+      "id": "M45",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_another_repository_runs",
+      "change": "An address equals a remote when it starts with the remote's normal form."
+    },
+    {
+      "id": "M46",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "A local source of git clone is judged only when it holds an entry .git."
+    },
+    {
+      "id": "M47",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_copy_of_a_subfolder_a_file_or_into_the_project_runs",
+      "change": "The last operand of cp, its destination, is judged as a source."
+    },
+    {
+      "id": "M48",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_copy_of_a_subfolder_a_file_or_into_the_project_runs",
+      "change": "cp is judged without a recursive flag."
+    },
+    {
+      "id": "M49",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_recursive_copy_of_the_top_folder_is_refused",
+      "change": "Only the whole word -Recurse makes Copy-Item recursive, not a shorter prefix of it."
+    },
+    {
+      "id": "M50",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_recursive_copy_of_the_top_folder_is_refused",
+      "change": "Only /S makes robocopy and xcopy recursive."
+    },
+    {
+      "id": "M51",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_project_without_the_mark_is_not_judged",
+      "change": "Every project is taken as using fixed working copies, with or without the mark."
+    },
+    {
+      "id": "M52",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_copy_and_another_finding_are_named_in_one_refusal_with_one_fix_line_per_project",
+      "change": "The fix line of fixed working copies is written once for each finding instead of once for each project."
+    },
+    {
+      "id": "M53",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_the_refusal_says_so_when_the_slot_program_is_missing",
+      "change": "The line that says worktree_slots.py is missing is not written."
+    },
+    {
+      "id": "M54",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_new_worktree_of_a_project_with_slots_is_refused_with_the_command_that_takes_one",
+      "change": "The fix line names the top of the work tree instead of the main worktree."
+    },
+    {
+      "id": "M55",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_the_hook_command_lets_a_recursive_cp_reach_the_program",
+      "change": "The first step of the command in hooks-json.new lets every input without the letters g, i and t run at once, as in revision02."
+    },
+    {
+      "id": "M56",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_what_the_copy_check_does_not_see_runs",
+      "change": "A source of a recursive copy is judged without holding an entry .git, so a copy of the git folder alone is refused."
     }
   ],
   "sentences": [
@@ -585,7 +736,7 @@
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_an_ordinary_command_runs_without_starting_python",
-      "text": "在路徑沒有 git 字樣的資料夾裡，不含 git 字樣的指令不必啟動 Python 就照常執行，所以電腦沒有 Python 時，那裡的一般指令不受影響。"
+      "text": "在路徑沒有 git 字樣的資料夾裡，不含 git、cp、copy 或 rsync 字樣的指令不必啟動 Python 就照常執行，所以電腦沒有 Python 時，那裡的這類指令不受影響。"
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_a_skipping_flag_through_the_program",
@@ -598,6 +749,54 @@
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_when_the_program_is_missing_or_fails",
       "text": "檢查程式不見了或執行失敗時，代理的 git 指令被擋下，並說明是哪一個原因。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_new_worktree_of_a_project_with_slots_is_refused_with_the_command_that_takes_one",
+      "text": "在有固定格的專案裡，代理新增工作樹的指令被擋下，並看到取一格來用的那一條指令；從專案的格子或子資料夾、先切換資料夾或用 -C 指定、包在另一個殼層的字串裡，以及在 Windows 殼層工具裡，都一樣被擋。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_other_worktree_commands_run",
+      "text": "在有固定格的專案裡，列出、移除、清理、鎖定、解鎖、移動和修復既有工作樹的指令照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_clone_of_the_project_is_refused",
+      "text": "代理複製有固定格的專案時被擋下：來源寫成專案資料夾、裡面的子資料夾、.git 資料夾、某一格、file:// 網址或專案遠端的網址（大小寫、結尾斜線、結尾的 .git 或 ssh 寫法不同也算），不論是從專案外、先切換資料夾或用 -C 指定，都一樣；複製這個專案的另一個複本也被擋。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_clone_of_another_repository_runs",
+      "text": "在有固定格的專案裡複製別的版本庫照常執行，包括放在專案資料夾裡的另一個版本庫、名稱只是開頭相同的網址、別的主機上或別人分叉出去的版本庫。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_recursive_copy_of_the_top_folder_is_refused",
+      "text": "遞迴複製有固定格的專案的最上層資料夾或某一格時被擋下；用 cp、rsync、robocopy、xcopy，或 Windows 殼層工具的 Copy-Item 和它的別名，都一樣。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_copy_of_a_subfolder_a_file_or_into_the_project_runs",
+      "text": "在有固定格的專案裡，複製子資料夾、複製檔案、把別處複製進專案，或沒有遞迴選項的複製，都照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_what_the_copy_check_does_not_see_runs",
+      "text": "檢查認不出的複製照常執行，例如來源是變數或萬用字元、只複製 .git 資料夾、先打包再解開，或執行複製用的腳本。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_project_without_the_mark_is_not_judged",
+      "text": "沒有固定格的專案裡，新增工作樹、複製專案和遞迴複製都照常執行，檢查程式不說話。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_a_copy_and_another_finding_are_named_in_one_refusal_with_one_fix_line_per_project",
+      "text": "一條指令裡有好幾個複製和其他問題時，一次全部列出；同一個專案取一格的指令只寫一次，兩個專案就各寫一次。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_the_refusal_says_so_when_the_slot_program_is_missing",
+      "text": "插件裡找不到取格子的程式時，複製一樣被擋下，代理還會看到那支程式不見了、要由使用者更新插件。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_the_hook_command_lets_a_recursive_cp_reach_the_program",
+      "text": "經過掛勾的指令執行時，不含 git 字樣的遞迴複製也會送去檢查並被擋下，一般的檔案複製照常執行。"
+    },
+    {
+      "case": "tests/test_git_command_guard_copy.py::test_the_slots_reference_states_what_this_check_reads",
+      "text": "固定格說明裡寫的「什麼算複製專案」、「怎樣算有固定格」和那一條取格子的指令，和這個檢查用的一字不差。"
     }
   ],
   "not_built": [
@@ -609,9 +808,11 @@
     "這次不發佈：檢查程式、改過的掛勾檔、說明和說明書的段落先放在等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
     "用 --git-dir 或 --work-tree 指定的複本、無法確定是哪個資料夾的指令，以及 stash、reset 這類不在清單上的指令，不檢查複本的掛勾是否開啟。",
     "用環境變數換掉全域或系統設定檔，或換掉使用者的主資料夾來設定掛勾位置，這次不擋；複本自己設了掛勾位置時蓋不過它，但掛勾放在 git 預設位置的專案會被這樣跳過。",
-    "這個版本庫在發佈前不受這個掛勾影響；發佈後代理在這裡略過掛勾的指令會被擋，但這個版本庫沒有開專案掛勾，不會因複本沒設定而擋提交。",
+    "這個版本庫在發佈前不受這個掛勾影響；發佈後代理在這裡略過掛勾的指令會被擋，但這個版本庫沒有開專案掛勾，不會因複本沒設定而擋提交；在控制面用固定格的程式建立格子之前，這裡也沒有固定格的標記，複製這個版本庫的指令照常執行。",
     "掛勾的指令是 POSIX 殼層的寫法；主機若用別的殼層啟動它，指令一定失敗：有「失敗就擋下」選項的主機會擋下代理的每一條殼層指令，不只是 git，沒有這個選項的主機則全部照常執行。",
-    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，代理的 git 指令全被擋；資料夾路徑含 git 字樣時（例如 GitHub），其他指令也全被擋。代理自己解不開，要由使用者裝好 Python、更新或先移除插件。"
+    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，代理的 git 指令和含 cp、copy 或 rsync 字樣的指令全被擋；資料夾路徑含 git 字樣時（例如 GitHub），其他指令也全被擋。代理自己解不開，要由使用者裝好 Python、更新或先移除插件。",
+    "複製專案的指令只在代理的殼層指令裡認得出來：人在自己的終端機裡複製、腳本或程式裡的複製、別名，以及檢查認不出的寫法，例如先打包再解開、只複製 .git 資料夾、用萬用字元或變數指定來源，或沒列出的複製程式，都照常執行。",
+    "從不在專案遠端清單上的網址複製（例如別人分叉出去的版本庫，或要經過 git 的網址改寫設定才對得上的網址），照常執行；移動或修復既有的工作樹也不擋，因為那不會多出副本。"
   ],
   "sentence_language": "zh-Hant"
 }

@@ -844,3 +844,39 @@ The review's first finding is a cost of failing closed that the draft did not st
 | --- | --- | --- | --- | --- |
 | Drafting, revision01 (`D89-1`) | 96 | 27815526 | 227389 | no expectation is recorded for a drafting seat |
 | Rule-only review of revision01 (`RR89-1`) | 94 | 24314792 | 181661 | over (110000 output, 23000000 processed): `OVER_OUTPUT`, `OVER_PROCESSED` |
+
+## Revision03: item F, the refusal of a command that copies the project (drafted 2026-12-24)
+
+The owner's instruction of 2026-12-24 (`REQ-20261120-044`, order item 0an): "任何席位下「複製專案」指令時直接被擋下並被導去取固定格" "這個給我加進harness". Ticket 90 builds the fixed slots and no host hook; the refusal before the command runs is this ticket's. Revision02 was never dispatched, so the change is a revision of the same ticket and bundle, not a reopening.
+
+A ticket-drafting seat (run `D89-3`, profile `ticket-review`, effort `high`) wrote the change from a brief of the control plane (not tracked), against `87101ca69a66ce620bc1cb040eab8374fc56c0fc`, in one working copy that the control plane made for it, reading ticket 90's reference at its revision01, before that ticket's rule-only review. The control plane copied seven files in unchanged (the leaf, the manifest, the reference, the kept new hook file, the README lines, the tests' helper and one new test file), then set the leaf's two revision cells and the manifest's `ticket.revision` to 3. Four files of the bundle keep their bytes: the kept old hook file and the three test files of revision02.
+
+### What the control plane checked of the draft
+
+The seven files hold no CR byte and end in a line break; each has the digest the seat reported. Each of the eight entries of `owner_words` names a row that occurs once as a first cell in the requirement file, and its quotation occurs in that row. The digest of each `tests` and `data` entry is that of its file. No file holds a name the repository must not hold. Looked at, not taken from the seat's statement: the seat's working copy printed nothing for `git status --porcelain --ignored` and stood at the commit above; its scratch folder was empty. The control plane did not run the tests or the red rule; the delta review does.
+
+### What the drafting seat reports
+
+- **Item F.** In a project that holds ticket 90's mark (`.worktree-slots.json` at the top of the work tree or of the main worktree; read as a file's existence only), an agent's `git worktree add`, a `git clone` whose source is the project (its top folder, a folder inside it, its git folder, a linked worktree) or the address of one of its remotes, and a recursive copy whose source is a folder that holds a `.git` entry, are refused with one new code, `PROJECT_COPY`, and the fix line of section 8 of ticket 90's reference, byte for byte. A project without the mark is refused nothing by this item.
+- **Recognised copy programs**: `cp` with a recursive flag, `rsync`, `robocopy`, `xcopy`, and the copy command of the Windows shell tool with its recursive switch. Not seen: `tar`, `git archive`, `git init` with `git fetch`, a submodule, a script or an alias, a source that is a glob or a variable, an address that is not among the project's remotes.
+- **Chosen where no rule decided**: a subfolder as a clone's source is refused; address equality ignores scheme, user, port, case, a trailing `/` and `.git`; `git worktree move` and `repair` run; a copy of the git folder alone runs; a repository of its own inside the project's folder runs.
+- **The hook entry changes** in the first step of its command only: an input that holds the words of a copy program now reaches the check program as an input that holds git's name does. So failing closed reaches further: on a machine where the check cannot run, an agent's command that names `cp`, `copy` or `rsync` is refused too.
+- **Counts**: 49 cases (12 new, none of revision02 changed), 56 mutations (21 new), 49 sentences, 13 `not_built` entries, 8 `owner_words`.
+- **Probes** in the working copy: the base runner's `red`, `49 failed`, `RED VALID`; the 12 new cases passed against a throwaway prototype; each of the 21 new mutations turned its case red; `mypy --strict` clean on five files; `LOOKUP PASS 3`; the lint passes on a copy with base and branch filled.
+- **Times** (five runs each, a host that varies between about 0.3 and 0.8 s from run to run): a git command that is not a copy shows no measurable change; a `cp` of one file now starts Python, about 0.2 s more in the median; a refused copy about 0.35 to 0.9 s.
+- **Order of dispatch**: after tickets 88 and 90 are both integrated, because the tests run ticket 90's program and pin its section 8.
+- These are the seat's statements; the delta review repeats what it needs.
+
+### What rests on ticket 90's draft
+
+The mark's name and place; the sentence on what copying the project is; the fix line and its forward slashes; the names `worktree_slots.py` and `worktree-slots.md` and their folders before and after the release; `make --repo --count`, its staging of the mark and its last line; the slot paths. The leaf's decision 14 lists them. If ticket 90's rule-only review changes any, this revision is corrected before its delta review.
+
+### Open with the owner
+
+Nothing new must be answered before the dispatch. The read-back shows: failing closed now also covers commands that name a copy program; a copy of the git folder alone runs.
+
+### Token use of the drafting of revision03
+
+| Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
+| --- | --- | --- | --- | --- |
+| `D89-3` | 75 | 18226691 | 164900 | processed 23000000, output 110000: output over |

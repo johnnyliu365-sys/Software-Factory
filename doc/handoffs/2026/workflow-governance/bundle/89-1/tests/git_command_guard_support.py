@@ -6,10 +6,10 @@ saw in the sessions of order item 0am (its keys are the control plane's record, 
 exit and its standard error.
 
 Each test builds a plugin folder of its own in a temporary folder, laid out as the release will lay it out: the
-check program beside ticket 88's project_hooks.py, index_pins.py and reference-transaction in
-skills/johnny-project-takeover/scripts/, and the changed hook file at hooks/hooks.json. Every program a test
-starts runs with an empty global git configuration, no system configuration and a home folder inside the test's
-temporary folder, so no git setting of the host or the user is read or written.
+check program beside ticket 88's project_hooks.py, index_pins.py and reference-transaction and ticket 90's
+worktree_slots.py in skills/johnny-project-takeover/scripts/, and the changed hook file at hooks/hooks.json.
+Every program a test starts runs with an empty global git configuration, no system configuration and a home
+folder inside the test's temporary folder, so no git setting of the host or the user is read or written.
 """
 
 from __future__ import annotations
@@ -34,6 +34,10 @@ HOOKS_NEW: Final[Path] = RELEASE / "hooks-json.new"
 # Ticket 88's files, read from where ticket 88 keeps them until the same release.
 RELEASE_88: Final[Path] = REPO_ROOT / "doc" / "handoffs" / "2026" / "workflow-governance" / "release-edits" / "88"
 FILES_88: Final[tuple[str, ...]] = ("project_hooks.py", "index_pins.py", "reference-transaction")
+# Ticket 90's program and reference, read from where ticket 90 keeps them until the same release.
+RELEASE_90: Final[Path] = REPO_ROOT / "doc" / "handoffs" / "2026" / "workflow-governance" / "release-edits" / "90"
+SLOTS_PROGRAM: Final[str] = "worktree_slots.py"
+SLOTS_REFERENCE: Final[Path] = RELEASE_90 / "worktree-slots.md"
 PUBLISHED_HOOKS: Final[Path] = REPO_ROOT / "hooks" / "hooks.json"
 
 SCRIPTS: Final[str] = "skills/johnny-project-takeover/scripts"
@@ -48,6 +52,22 @@ OFF_UNSET: Final[str] = "status: OFF HOOKS_PATH_UNSET core.hooksPath is not set 
 OFF_NOT_INSTALLED: Final[str] = "status: OFF NOT_INSTALLED .githooks/hooks-manifest.json is missing in this worktree"
 SET_PATH: Final[str] = "git config core.hooksPath .githooks"
 NO_PYTHON: Final[str] = "git command refused: no Python 3.11 or later (tried py -3, python3, python)"
+# The three statements of section 8 of ticket 90's reference that item F reads, byte for byte.
+SLOTS_MARK: Final[str] = ".worktree-slots.json"
+COPYING_STATEMENT: Final[str] = (
+    "Copying the project is any of these commands: `git clone` whose source is the project's top folder, a folder"
+    " inside it, its git folder or the address of one of its remotes; `git worktree add` run in any folder of the"
+    " project; a recursive copy whose source is the project's top folder. A clone of another repository is not"
+    " copying the project."
+)
+MARK_STATEMENT: Final[str] = (
+    "A project uses fixed slots when the file `.worktree-slots.json` stands at the top of its work tree or of the"
+    " main worktree of its clone."
+)
+FIX_SLOTS: Final[str] = (
+    'fix: this project uses fixed working copies; take one instead, and give it back when you are done: "<python>"'
+    ' "<program>" take --repo "<top>" --holder <run id> --commit <commit>'
+)
 
 
 @dataclass(frozen=True)
@@ -67,7 +87,7 @@ class Result:
 
 def require_release_files() -> None:
     """Every test fails here, for the right reason, while the files of the ticket do not exist."""
-    for path in (GUARD_SOURCE, HOOKS_OLD, HOOKS_NEW, *(RELEASE_88 / name for name in FILES_88)):
+    for path in (GUARD_SOURCE, HOOKS_OLD, HOOKS_NEW, *(RELEASE_88 / name for name in FILES_88), RELEASE_90 / SLOTS_PROGRAM, SLOTS_REFERENCE):
         assert path.is_file(), f"the file does not exist: {path}"
 
 
@@ -125,6 +145,7 @@ class Sandbox:
         shutil.copyfile(GUARD_SOURCE, scripts / GUARD)
         for name in FILES_88:
             shutil.copyfile(RELEASE_88 / name, scripts / name)
+        shutil.copyfile(RELEASE_90 / SLOTS_PROGRAM, scripts / SLOTS_PROGRAM)
         (self.plugin / "hooks").mkdir()
         shutil.copyfile(HOOKS_NEW, self.plugin / "hooks" / "hooks.json")
         self.guard = scripts / GUARD
@@ -209,6 +230,20 @@ def marked_project(sandbox: Sandbox, path: Path) -> Path:
     project = make_repository(sandbox, path)
     turn_hooks_on(sandbox, project)
     return project
+
+
+def use_slots(sandbox: Sandbox, project: Path) -> Path:
+    """Ticket 90's command, run by the project's owner with one slot, and its mark committed. Returns the slot."""
+    (project / ".gitignore").write_bytes(b"/.worktrees/\n")
+    git(sandbox, project, "add", ".gitignore")
+    git(sandbox, project, "commit", "-q", "-m", "ignore the slots")
+    maker = sandbox.plugin / SCRIPTS / SLOTS_PROGRAM
+    result = run([sys.executable, "-I", "-X", "utf8", str(maker), "make", "--repo", str(project), "--count", "1"], project, sandbox.env)
+    assert result.code == 0, result.text()
+    git(sandbox, project, "commit", "-q", "-m", "use fixed slots")
+    slot = project / ".worktrees" / "slot-01"
+    assert slot.is_dir() and (project / SLOTS_MARK).is_file(), result.text()
+    return slot
 
 
 def fresh_clone(sandbox: Sandbox, project: Path, path: Path) -> Path:

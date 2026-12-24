@@ -30,6 +30,9 @@
     "plugin-release-0-6-0": [
       "modules/tickets/workflow-governance/86-wave4-release.md"
     ],
+    "project-copy-guard-of-an-agent": [
+      "modules/tickets/workflow-governance/89-agent-git-command-guard.md"
+    ],
     "project-hooks-command": [
       "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md"
     ],
@@ -3008,7 +3011,8 @@
       "boundary": "DECLARED",
       "features": [
         "git-command-guard-of-an-agent",
-        "plugin-hook-before-a-shell-command"
+        "plugin-hook-before-a-shell-command",
+        "project-copy-guard-of-an-agent"
       ],
       "leaf": "modules/tickets/workflow-governance/89-agent-git-command-guard.md",
       "ownership": "DECLARED",
@@ -3020,6 +3024,7 @@
         "doc/handoffs/2026/workflow-governance/release-edits/89/readme-agent-hook.md",
         "tests/git_command_guard_support.py",
         "tests/test_git_command_guard_clone.py",
+        "tests/test_git_command_guard_copy.py",
         "tests/test_git_command_guard_hook_entry.py",
         "tests/test_git_command_guard_judging.py"
       ]
