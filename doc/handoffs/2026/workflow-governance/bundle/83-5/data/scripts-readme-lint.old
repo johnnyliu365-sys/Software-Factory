@@ -1,0 +1,3 @@
+Schema 3 adds the inputs of the read-back: the keys `sentences`, `not_built` and `sentence_language`, and the seat entry's `effort_variable`.
+
+It prints one line per defect, `<CODE> <where>: <detail>`, then `LINT PASS` (exit 0) or `LINT FAIL (<n>)` (exit 1). With `--ticket` it also requires the leaf's state row to carry the sha256 of the manifest (`STATE_DIGEST`). Exit 3: no bundle directory, a directory without a readable manifest, an extra argument, an unknown option, `--ticket` without a value or given twice, or a leaf that is not UTF-8. Exit 2: an unexpected error, never reported as a red.

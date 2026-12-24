@@ -579,3 +579,39 @@ Three lines of the dispatch file are the control plane's and not the leaf's. (1)
 | Rule-only review (`RR83-4`) | 169 | 39343649 | 143370 | `ticket-review`: 16343649 over 23000000 processed; 33370 over 110000 output |
 
 Both seats ran on `claude-opus-5-5` at effort `high`, as started. For T18: the rule-only review repeated the drafting seat's probes of pytest and wrote and ran the fix of each finding at the base, the changed test files among them; it is the third rule-only review of this ticket in a row over its expected output.
+
+## Revision11: the third reopening, the project's list of cases to test (draft and bundle `83-5`, 2026-12-24)
+
+The owner's answer of 2026-12-24 (`REQ-20261120-044`, order item 0ap, part 2 of the sample and question 3, "四項都A"; item 5 of the table of order item 0ak): a project keeps a list of the cases that must be tested; every ticket answers every open row with the test that covers it or with why it does not apply; an unanswered row stops the dispatch.
+
+The control plane asked a ticket-drafting seat (run `D91-1`, profile `ticket-review`, effort `high`) for a new ticket 91, from a brief (not tracked), against `6e9136d058472e16a8e135d4176a4f876871a007`, in one working copy that the control plane made for it. The seat found by the ownership rules that the work is not a new ticket: the manifest's key and the lint's refusals are the features `spec bundle format` and `spec bundle lint` of this ticket, which is `INTEGRATED`, so a change of them reopens it (`ticket-ownership.md` section 5; order item 0ak (5); ticket 87's decisions 1 and 4, which the owner decided in order item 0ai). The control plane accepts that: no ticket 91 exists, and this leaf is reopened as revision11 with bundle `83-5`. The lines that the read-back shows of the answers are a feature of ticket 85 and are left to a reopening of ticket 85, drafted later.
+
+The control plane copied the eleven files in unchanged: the leaf whole (it replaces revision10's text, as each reopening did), the manifest (sha256 `81f05f2186a0c1a7d88e9916b3013e872f9f5b9487792d1f73b48191fc8fae16`, `base` and `branch` `<AT_DISPATCH>`), the whole reference as it reads after the next release, two kept edits (old and new text each) and four test files.
+
+### What the control plane checked of the draft
+
+The eleven files hold no CR byte and end in a line break; only the leaf stood in the checkout before. Each entry of `owner_words` names a row that occurs once as a first cell in the requirement file, and its quotation occurs in that row. The digest of each `tests` and `data` entry is that of its file. No file holds a name the repository must not hold. Looked at, not taken from the seat's statement: the seat's working copy printed nothing for `git status --porcelain --ignored` and stood at the commit above; its scratch folder was empty. The control plane did not run the acceptance tests or the red rule; the rule-only review does.
+
+### What the drafting seat reports
+
+- **The list**: `modules/tickets/CASES.md` of the target project, a Markdown table with a fixed header; the k-th row's id is `C<k>`, so a removed row is seen; a row is `open` or `closed`, and a closed row keeps its place and gives its reason.
+- **The answers**: an optional key `cases` of a schema 3 manifest (the digest of the list it answers, and one answer per open row: the covering cases of the bundle, or a sentence why the row does not apply). No new schema number, because the runner and the read-back read no other schema as 3. As a key of the manifest it is covered by the confirmation's digest.
+- **The lint**: six new codes (an open row unanswered, an unknown row, an unknown covering case, a missing reason, another list than the one at the base, an unreadable list), each with its fix. The list is read at the manifest's base with git, never in the work tree. A project without the list gets exactly today's lines.
+- **Existing bundles**: the published tools refuse a bundle with the new key until the release; the four drafted bundles (87-1, 88-1, 89-1, 90-1) stay valid, and a test copies every committed bundle through the new lint.
+- **Where the files wait**: the whole new lint and the whole new reference under `doc/handoffs/2026/workflow-governance/release-edits/83/`, with two kept edits; V1 printed `verified`.
+- **Probes** in the working copy: the base runner's `red`, `64 failed`, `RED VALID`; with a prototype `64 passed` and the P1 set `468 passed, 1 skipped`; each of the 27 mutations turned its case red; `mypy --strict` clean; `LOOKUP PASS 3` (tickets 18, 65 and 66); the lint passes on a copy with base and branch filled.
+- These are the seat's statements; the rule-only review repeats what it needs.
+
+### Choices of the drafting seat where no rule decided
+
+Adding and closing a row are hand edits that are records, and a row is closed only on the owner's word; rows stand in id order without a gap; an entry of `pass_at_base` may cover a row; a bundle outside any git work tree and without the key is not compared; the file's place and name, with English header and state words and sentences in the owner's language; a base the repository does not hold is refused; until ticket 85 is reopened, the control plane lists the answers "does not apply" by hand in its read-back report.
+
+### Open with the owner
+
+Nothing must be answered before the dispatch. One default the owner may want changed, which would change pinned bytes: the list's header and state words are English (`id`, `state`, `case`, `closed because`; `open`, `closed`).
+
+### Token use of the drafting of revision11
+
+| Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
+| --- | --- | --- | --- | --- |
+| `D91-1` | 109 | 33836665 | 192885 | processed 23000000, output 110000: over on both |

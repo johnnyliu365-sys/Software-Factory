@@ -1,0 +1,698 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
+    "revision": 11
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "把掛勾補進工廠"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "不然任何代理都不會遵守規則"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "12345都做"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-24 (the walked acceptance path, the list of cases, no dispatch without a confirmed bundle, \"四項都A\"; the measurement of the hook before a subagent is started)",
+      "quote": "真的很累"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-24 (the walked acceptance path, the list of cases, no dispatch without a confirmed bundle, \"四項都A\"; the measurement of the hook before a subagent is started)",
+      "quote": "四項都A"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/spec_bundle_cases_support.py",
+      "sha256": "472f0e6e2f3dbcb002ec66bd087fe2432bd677bbab8296fdff6893f8e41ce592",
+      "install_to": "tests/spec_bundle_cases_support.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_cases_list.py",
+      "sha256": "1298ccf9852e014aef87706e11e935f5bbbf7cdfb9535eafa700f0ba3156a439",
+      "install_to": "tests/test_spec_bundle_cases_list.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_cases_answers.py",
+      "sha256": "2351561c0b99e4c25e21e0616f78a2331cc40ea0247be96c0197050858fc7721",
+      "install_to": "tests/test_spec_bundle_cases_answers.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_cases_kept.py",
+      "sha256": "691fee57ebeed9f580be92357e503b8658e757b3e898a8f8978bac38bca33faa",
+      "install_to": "tests/test_spec_bundle_cases_kept.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/spec-bundle.md",
+      "sha256": "a3e0bac205f5967e0b6dc49c57830792253dd8f54860bf0de0e0d5afa5ddeaa2",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/spec-bundle.md"
+    },
+    {
+      "file": "data/agents-sources.old",
+      "sha256": "8a33b753a91b45be2e70946075df3c353d199be09cf1eb8b7ea4f854ec297a62",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/agents-sources.old"
+    },
+    {
+      "file": "data/agents-sources.new",
+      "sha256": "b3d1e602b37f1e361e526baab7fdc9bf96a455c47947c4d303c57e411efe6b51",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/agents-sources.new"
+    },
+    {
+      "file": "data/scripts-readme-lint.old",
+      "sha256": "e437df55594e39702c28dcf62f42baaa3cbb909e12cc8337483f4ba9597ec9a7",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.old"
+    },
+    {
+      "file": "data/scripts-readme-lint.new",
+      "sha256": "00680e0755fb076874069d1eedfc31815d765b3785e1dce27a3d0f63a0d94a92",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.new"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_cases_list.py",
+        "tests/test_spec_bundle_cases_answers.py",
+        "tests/test_spec_bundle_cases_kept.py",
+        "tests/test_wave4_release.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_lint.py",
+        "tests/spec_bundle_cases_support.py",
+        "tests/test_spec_bundle_cases_list.py",
+        "tests/test_spec_bundle_cases_answers.py",
+        "tests/test_spec_bundle_cases_kept.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/83-5",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L2",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/83-5",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_an_open_row_without_an_answer_is_refused_with_its_row_and_what_to_do",
+      "change": "The loop that gives a CASES_UNANSWERED line for each open row without an answer is skipped."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_list_whose_rows_are_all_closed_asks_nothing",
+      "change": "Every row of the list is read as open, whatever its state cell says."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_the_list_is_read_at_the_base_and_not_in_the_work_tree",
+      "change": "The list's bytes are read from the file in the work tree instead of the blob at the base."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_answers_to_a_list_that_changed_after_they_were_written_are_refused",
+      "change": "The comparison of list_sha256 with the sha256 of the list at the base is removed."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_answers_to_a_list_that_the_base_does_not_hold_are_refused",
+      "change": "A bundle with the key cases whose base holds no list gets no line."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_bundle_of_an_older_schema_is_refused_for_each_open_row[schema-2]",
+      "change": "The comparison with the list is made for a bundle of schema 3 only."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_an_unreadable_list_refuses_every_bundle_with_one_line[id-not-in-order]",
+      "change": "A row id is checked against the form of V15 only, not against its place in the list."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_an_unreadable_list_refuses_every_bundle_with_one_line[bom]",
+      "change": "A byte-order mark at the start of the list is dropped instead of refused."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_an_unreadable_list_refuses_every_bundle_with_one_line[open-with-a-reason]",
+      "change": "An open row whose last cell holds text is accepted."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_an_unreadable_list_refuses_every_bundle_with_one_line[closed-without-a-reason]",
+      "change": "A closed row whose last cell is empty is accepted."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_list_that_is_not_a_file_at_the_base_is_unreadable",
+      "change": "Only a tree at the list's place is refused, so a link there is read as the list."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_bundle_outside_any_git_work_tree_is_not_compared",
+      "change": "A bundle with the key cases outside any git work tree gets no line."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_base_that_is_not_a_commit_of_the_repository_is_refused",
+      "change": "A base that git does not find is taken as a commit."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_bundle_in_a_linked_worktree_finds_the_list_of_its_repository",
+      "change": "Only a directory named .git marks the top, so the .git file of a linked worktree is not found."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_git_that_cannot_read_the_repository_is_a_fault",
+      "change": "Every exit of git rev-parse other than 0 is read as a base that is not a commit, never as a fault."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_an_answer_to_a_row_that_is_not_an_open_row_of_the_list_is_refused[closed]",
+      "change": "An answer to a closed row is accepted."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_a_covering_case_that_is_not_a_case_of_the_bundle_is_refused",
+      "change": "A covering case is no longer compared with the cases of sentences and pass_at_base."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_a_row_covered_by_a_case_that_passes_at_the_base_passes",
+      "change": "Only the cases of sentences count as covering cases, so an entry of pass_at_base is refused."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_an_answer_without_a_covering_case_or_a_reason_is_refused[blank-reason]",
+      "change": "A blank does_not_apply is accepted."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_an_answer_without_a_covering_case_or_a_reason_is_refused[empty-covering-list]",
+      "change": "An empty covered_by is accepted."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[row-answered-twice]",
+      "change": "The comparison with the list is made even when the key cases gave a line of its form."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_the_key_is_refused_in_schema_two",
+      "change": "The key cases is allowed in every schema."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_spec_bundle_cases_answers.py",
+      "test": "test_the_lines_stand_in_their_order_and_each_says_what_to_do",
+      "change": "The CASES_ROW_UNKNOWN lines are given in the reverse order of the answers."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_spec_bundle_cases_list.py",
+      "test": "test_a_project_without_a_list_is_refused_nothing",
+      "change": "A base that holds no list gives a CASES_LIST_MISMATCH line to every bundle."
+    },
+    {
+      "id": "M25",
+      "test_file": "tests/test_spec_bundle_cases_kept.py",
+      "test": "test_the_lint_cases_of_ticket_83_pass_against_the_new_lint",
+      "change": "The longest plain sentence of rule V13 becomes 199 characters."
+    },
+    {
+      "id": "M26",
+      "test_file": "tests/test_spec_bundle_cases_kept.py",
+      "test": "test_every_committed_bundle_passes_once_filled_in_a_project_without_a_list",
+      "change": "Every bundle is read as one with the key cases, so a bundle without it in a project without a list is refused."
+    },
+    {
+      "id": "M27",
+      "test_file": "tests/test_spec_bundle_cases_kept.py",
+      "test": "test_a_bundle_in_a_project_without_a_list_gets_the_lines_of_the_published_lint[defects]",
+      "change": "The detail of the BAD_VALUE line of a branch of another form is shortened."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_bundle_that_answers_every_open_row_passes",
+      "text": "專案的情況清單有兩列開著、一列已關閉；規格包對開著的兩列各答一次（一列指出涵蓋它的測試，一列寫不適用的理由），檢查就通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_open_row_without_an_answer_is_refused_with_its_row_and_what_to_do",
+      "text": "清單上有一列開著的情況沒有回答時，檢查不通過，並印出那一列的編號和要怎麼補：指出涵蓋它的測試，或寫出不適用的理由。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_bundle_without_the_key_is_refused_for_each_open_row",
+      "text": "規格包完全沒有回答情況清單時，清單上每一列開著的情況各印一行拒絕，一列都不漏。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_bundle_of_an_older_schema_is_refused_for_each_open_row[schema-1]",
+      "text": "舊格式第一版的規格包沒辦法回答情況清單；專案有清單時，每一列開著的情況各印一行拒絕。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_bundle_of_an_older_schema_is_refused_for_each_open_row[schema-2]",
+      "text": "舊格式第二版的規格包也一樣：專案有清單時，每一列開著的情況各印一行拒絕。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_list_whose_rows_are_all_closed_asks_nothing",
+      "text": "清單上的列全部都已關閉時，不要求規格包回答任何一列，檢查通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_list_with_no_row_asks_nothing",
+      "text": "清單只有表頭、還沒有任何一列時，什麼都不要求，檢查通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_the_list_is_read_at_the_base_and_not_in_the_work_tree",
+      "text": "檢查讀的是規格包基準提交裡的清單；之後才加進去的列，不管已提交或還沒提交，都不會讓這個規格包失敗。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_row_added_after_the_base_is_met_by_a_bundle_given_a_later_base",
+      "text": "規格包改用較新的基準提交時，會碰到之後才加的列：檢查印出清單已變（附新指紋），並要求回答新的那一列。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_answers_to_a_list_that_changed_after_they_were_written_are_refused",
+      "text": "回答寫好之後清單又改了，規格包記的清單指紋就對不上，檢查不通過，並印出現在清單的指紋和要重寫回答。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_project_without_a_list_is_refused_nothing",
+      "text": "專案沒有情況清單時，規格包不會因為這件事被拒絕，檢查照舊通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_answers_to_a_list_that_the_base_does_not_hold_are_refused",
+      "text": "專案沒有情況清單，規格包卻寫了回答時，檢查不通過，並說明要把回答拿掉。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[bom]",
+      "text": "清單檔開頭多了位元組順序記號時，判定清單讀不了，所有規格包都被拒絕，只印一行並說明要先修正清單。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[not-utf8]",
+      "text": "清單檔不是正確的 UTF-8 文字時，判定清單讀不了，只印一行並說明要先修正清單。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[no-header]",
+      "text": "清單檔裡沒有表格時，判定清單讀不了，並說找不到表頭。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[wrong-header]",
+      "text": "清單表頭不是固定的四個欄名時，判定清單讀不了，並指出是第幾行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[no-rule]",
+      "text": "表頭下面少了分隔線那一行時，判定清單讀不了，並指出是第幾行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[not-four-cells]",
+      "text": "清單某一列不是剛好四格時，判定清單讀不了，並指出第幾行有幾格。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[id-not-in-order]",
+      "text": "清單的編號跳號或不照順序（例如 C1 之後接 C3）時，判定清單讀不了，所以中間被刪掉的列會被發現。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[unknown-state]",
+      "text": "某一列的狀態不是開著或已關閉這兩種之一時，判定清單讀不了，並指出第幾行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[open-with-a-reason]",
+      "text": "開著的列卻在關閉原因那格寫了字時，判定清單讀不了，並指出第幾行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[closed-without-a-reason]",
+      "text": "已關閉的列沒有寫關閉原因時，判定清單讀不了，並指出第幾行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_an_unreadable_list_refuses_every_bundle_with_one_line[case-not-a-plain-sentence]",
+      "text": "某一列的情況含有表格會誤讀的符號時，判定清單讀不了，並指出第幾行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_list_that_is_not_a_file_at_the_base_is_unreadable",
+      "text": "基準提交裡清單的位置放的是連結而不是一般檔案時，判定清單讀不了。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_bundle_outside_any_git_work_tree_is_not_compared",
+      "text": "規格包被複製到任何版本庫之外時，沒有回答就不比對、照舊通過；有回答則被拒絕，並說明要在版本庫裡原本的位置檢查。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_base_that_is_not_a_commit_of_the_repository_is_refused",
+      "text": "規格包寫的基準提交不在它所在的版本庫裡時，讀不到清單，檢查不通過，並說明要給這個版本庫的提交。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_bundle_in_a_linked_worktree_finds_the_list_of_its_repository",
+      "text": "規格包放在同一版本庫另開的工作副本裡時，一樣找得到清單，並對每一列開著的情況要求回答。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_git_that_cannot_read_the_repository_is_a_fault",
+      "text": "版本庫壞掉、git 讀不了時，檢查不會算通過也不會算一般的拒絕，而是以工具故障結束，畫面上不印任何判定。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_list.py::test_a_row_added_and_committed_is_asked_of_the_next_bundle_only",
+      "text": "漏測的情況加成新的一列並提交後，已確認的規格包照舊通過；下一個用新基準的規格包一定要回答這一列，答了才通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_a_row_covered_by_a_case_that_passes_at_the_base_passes",
+      "text": "用一個在基準提交就已通過、守住既有行為的測試來涵蓋某一列，也算有效的回答。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_a_row_covered_by_several_cases_passes",
+      "text": "一列可以由好幾個測試一起涵蓋，檢查通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_the_answers_may_stand_in_any_order",
+      "text": "回答的順序不必跟清單一樣，檢查通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_an_answer_to_a_row_that_is_not_an_open_row_of_the_list_is_refused[not-in-the-list]",
+      "text": "回答了清單上根本沒有的編號時，檢查不通過，並說明要把這個回答拿掉。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_an_answer_to_a_row_that_is_not_an_open_row_of_the_list_is_refused[closed]",
+      "text": "回答了已關閉的列時，檢查不通過，並說明那一列已關閉、要把回答拿掉。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_a_covering_case_that_is_not_a_case_of_the_bundle_is_refused",
+      "text": "說某一列由某個測試涵蓋，但那個測試不是這個規格包裡的測試時，檢查不通過，並說明要指出規格包裡真的有的測試。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_an_answer_without_a_covering_case_or_a_reason_is_refused[neither]",
+      "text": "某一列的回答既沒有涵蓋它的測試、也沒有不適用的理由時，檢查不通過，並說明兩者要給一個。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_an_answer_without_a_covering_case_or_a_reason_is_refused[empty-covering-list]",
+      "text": "某一列說由測試涵蓋，卻一個測試都沒列時，檢查不通過，並說明至少要列一個。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_an_answer_without_a_covering_case_or_a_reason_is_refused[blank-reason]",
+      "text": "某一列答不適用，理由卻是空白時，檢查不通過，並說明要寫出為什麼不適用。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[unknown-key]",
+      "text": "回答區多了格式沒有定義的欄位時，只印這一個問題，先不跟清單比對。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[missing-digest]",
+      "text": "回答區少了清單的指紋時，只印這一個問題，先不跟清單比對。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[digest-of-another-form]",
+      "text": "清單的指紋不是六十四個小寫十六進位字元時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[answers-not-a-list]",
+      "text": "回答不是一串清單項目時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[row-of-another-form]",
+      "text": "回答寫的編號不是 C 加數字的格式時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[row-answered-twice]",
+      "text": "同一列被回答兩次時，只印這一個問題，不會再多印其他列沒回答。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[both-answers]",
+      "text": "同一個回答同時寫了涵蓋的測試和不適用的理由時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[unknown-key-in-an-answer]",
+      "text": "一個回答裡多了格式沒有定義的欄位時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[covering-not-a-list]",
+      "text": "涵蓋的測試沒有寫成一串清單時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[case-of-another-form]",
+      "text": "涵蓋的測試沒有寫成測試檔加測試名稱的格式時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[case-named-twice]",
+      "text": "同一個回答把同一個測試列了兩次時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list[reason-not-a-plain-sentence]",
+      "text": "不適用的理由含有表格會誤讀的符號時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_the_key_is_not_an_object",
+      "text": "回答區的整體格式不對時，只印這一個問題。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_the_key_is_refused_in_schema_two",
+      "text": "舊格式第二版的規格包不能放回答區，放了就被拒絕。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_the_lines_stand_in_their_order_and_each_says_what_to_do",
+      "text": "好幾個問題同時出現時，照固定順序印出：先清單指紋，再錯的回答，最後沒回答的列；每一行都附上要怎麼修。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_answers.py::test_a_reason_is_a_plain_sentence_of_up_to_two_hundred_characters",
+      "text": "不適用的理由最長可到兩百個字，兩百零一個字就被拒絕。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_the_lint_cases_of_ticket_83_pass_against_the_new_lint",
+      "text": "票 83 原本對規格包檢查的所有測試，換成新的檢查程式後仍然全部通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_a_bundle_in_a_project_without_a_list_gets_the_lines_of_the_published_lint[schema-3]",
+      "text": "沒有情況清單的專案裡，現行格式的規格包得到的檢查結果，和已發佈的 0.6.0 一字不差。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_a_bundle_in_a_project_without_a_list_gets_the_lines_of_the_published_lint[schema-2]",
+      "text": "沒有情況清單的專案裡，舊格式第二版的規格包得到的檢查結果，和已發佈的 0.6.0 一字不差。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_a_bundle_in_a_project_without_a_list_gets_the_lines_of_the_published_lint[schema-1]",
+      "text": "沒有情況清單的專案裡，舊格式第一版的規格包得到的檢查結果，和已發佈的 0.6.0 一字不差。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_a_bundle_in_a_project_without_a_list_gets_the_lines_of_the_published_lint[defects]",
+      "text": "沒有情況清單的專案裡，有其他錯誤的規格包印出的錯誤，和已發佈的 0.6.0 一字不差。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_every_committed_bundle_passes_once_filled_in_a_project_without_a_list",
+      "text": "這個版本庫裡每一個已存在的規格包（包括已寫好還沒派工的票 87 到 90），填上基準提交和分支後，在沒有清單的專案裡都通過新的檢查。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_every_committed_bundle_is_asked_the_open_row_of_a_list_that_the_project_turns_on",
+      "text": "同樣這些規格包，如果專案開了一份有一列開著的清單，每一個都只被要求回答那一列，沒有別的錯。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_each_kept_edit_finds_its_old_text_once_in_its_published_target[agents-sources]",
+      "text": "等下一版發佈時要加進入口文件的清單位置那一行，它要接在後面的原文在入口文件裡剛好出現一次。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_each_kept_edit_finds_its_old_text_once_in_its_published_target[scripts-readme-lint]",
+      "text": "等下一版發佈時要改的腳本說明那一段，原文在說明檔裡剛好出現一次。"
+    },
+    {
+      "case": "tests/test_spec_bundle_cases_kept.py::test_the_new_reference_states_the_list_its_header_and_every_new_line",
+      "text": "新的格式說明寫明清單放在哪裡、表頭長什麼樣子，以及每一種新的拒絕。"
+    }
+  ],
+  "not_built": [
+    "沒有程式檢查涵蓋某一列的測試是不是真的測到那一列的情況：這一點只能由審查逐列讀測試來判斷。",
+    "清單上沒人寫進去的情況，檢查不會發現；要靠你或審查發現漏測後，把它加成新的一列。",
+    "沒有情況清單的專案不會被檢查，行為和現在一樣。",
+    "派工時沒有附規格包的控制席位，這張票擋不住：那是另一張票（派工前掛勾）的事。",
+    "讀回裡還看不到每一列的回答和不適用的理由：那要另外重開票 85 來做，在那之前由控制面在讀回報告裡把不適用的列逐條列給你。",
+    "這次不發佈：新的檢查程式和說明先放在開發版本庫一個等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
+    "這次不在這個版本庫建立情況清單，也不改雷點登記簿；清單在發佈之後，第一次發現漏測時才由控制面建立。",
+    "清單的編號若整批重排而沒有留下跳號，或刪掉最後一列，程式看不出來，要靠審查讀清單的變更。",
+    "規格包被複製到版本庫之外、又沒有寫回答時，不會跟清單比對。"
+  ],
+  "sentence_language": "zh-Hant"
+}

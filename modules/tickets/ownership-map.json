@@ -21,6 +21,9 @@
     "git-command-guard-of-an-agent": [
       "modules/tickets/workflow-governance/89-agent-git-command-guard.md"
     ],
+    "list-of-cases-to-test": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
     "ownership-lookup-gate": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
     ],
@@ -2844,6 +2847,7 @@
       "boundary": "DECLARED",
       "features": [
         "confirmation-record-of-a-read-back",
+        "list-of-cases-to-test",
         "spec-bundle-format",
         "spec-bundle-lint",
         "spec-bundle-receipt-builder",
@@ -2853,16 +2857,16 @@
       "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
       "ownership": "DECLARED",
       "paths": [
-        "tests/spec_bundle_support.py",
-        "tests/test_spec_bundle_lint.py",
-        "tests/test_spec_bundle_reading.py",
-        "tests/test_spec_bundle_seat.py",
-        "tests/test_spec_bundle_sentences.py",
-        "tests/test_spec_bundle_unit.py",
-        "tests/test_spec_bundle_written_in.py",
-        "unreleased/skills/johnny-project-takeover/references/spec-bundle.md",
-        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
-        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_runner.py"
+        "doc/handoffs/2026/workflow-governance/release-edits/83/agents-sources.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/agents-sources.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/spec-bundle.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_lint.py",
+        "tests/spec_bundle_cases_support.py",
+        "tests/test_spec_bundle_cases_answers.py",
+        "tests/test_spec_bundle_cases_kept.py",
+        "tests/test_spec_bundle_cases_list.py"
       ]
     },
     {
