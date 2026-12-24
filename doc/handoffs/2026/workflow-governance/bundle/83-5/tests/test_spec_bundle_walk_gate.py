@@ -216,6 +216,10 @@ def _broken(name: str, entry: dict[str, object]) -> dict[str, object]:
         del document["candidate"]
     elif name == "schema-two":
         document["schema_version"] = 2
+    elif name == "duplicate-step":
+        document["steps"] = [entry, dict(entry)]
+    elif name == "out-of-order":
+        document["steps"] = [{**entry, "step": "W2"}, entry]
     return document
 
 
@@ -230,8 +234,21 @@ def _broken(name: str, entry: dict[str, object]) -> dict[str, object]:
         ("no-picture", {"picture": None}, "steps[0].picture is not <sha256>.<png|jpg|jpeg|gif|webp>"),
         ("saw-two-lines", {"saw": "看到了\n第二行"}, "steps[0].saw is not a plain sentence of V13"),
         ("walker", {"walker": "seat"}, "steps[0].walker is neither review nor owner"),
+        ("duplicate-step", {}, "steps[1].step W1 is given twice"),
+        ("out-of-order", {}, "steps[1].step W1 does not stand after the step before it"),
     ],
-    ids=["no-candidate", "schema-two", "seen-a-string", "seconds-negative", "picture-a-path", "no-picture", "saw-two-lines", "walker"],
+    ids=[
+        "no-candidate",
+        "schema-two",
+        "seen-a-string",
+        "seconds-negative",
+        "picture-a-path",
+        "no-picture",
+        "saw-two-lines",
+        "walker",
+        "duplicate-step",
+        "out-of-order",
+    ],
 )
 def test_a_record_that_breaks_its_form_is_refused(tmp_path: Path, name: str, change: dict[str, object], reason: str) -> None:
     walk = walked(tmp_path, [screen_step(1)])
@@ -299,6 +316,20 @@ def test_a_candidate_that_is_not_a_commit_of_the_repository_is_a_fault(tmp_path:
     result = walk.walk("2" * 40)
     assert result.code == 2, result.stdout + result.stderr
     assert result.stdout == "", result.stdout
+
+
+def test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    step = command_step(1, lines=("candidate",))
+    step["argv"] = ["git", "log", "-1", "--format=%s"]
+    walk = walked(tmp_path, [step])
+    other = tmp_path / "other"
+    other.mkdir()
+    git(other, "init", "-q")
+    commit_all(other, "another repository")
+    monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+    assert_walk_pass(walk.walk(), 1)
 
 
 def test_the_walk_leaves_no_clone_in_the_scratch_folder(tmp_path: Path) -> None:

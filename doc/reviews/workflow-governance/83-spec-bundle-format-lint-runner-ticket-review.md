@@ -1018,3 +1018,464 @@ Nothing must be answered before the dispatch.
 | Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
 | --- | --- | --- | --- | --- |
 | `D83-13` | 86 | 23713337 | 183643 | processed 23000000, output 110000: over on both |
+
+## Revision13 (commit `9d7ba5da`), independent `ticket-review` seat, delta review of the walked acceptance path
+
+Verdict: `CHANGES_REQUESTED`.
+
+Run id `RR83-13`, profile `ticket-review`, effort `high`. Working copy `.worktrees/slot-01`, detached at `eff7ee7dda189e609bf6b4163e920020fd563de1`; Python 3.11.9, pytest 9.1.1, mypy 2.3.0, git 2.54.0.windows.1. Reviewed: `git diff 45b4c973 9d7ba5da` of the leaf and of bundle `83-5`. The captures named below are in the review's output folder `RR83-13_<name>.txt`. A prototype result is this seat's statement, not evidence.
+
+### The decomposition
+
+`SPLIT_REQUIRED` (finding S83R13-01). `ticket-decomposition.md` admits `READY_LOW_MODEL` only for "exactly one observable closure, one implementation owner, one primary change/effect boundary", and routes to `SPLIT_REQUIRED` "when the contract is complete but more than one observable closure, owner/effect boundary or independently verifiable responsibility remains". Revision12 has one closure: the lint refuses, before the dispatch, a bundle that leaves a row of the list unanswered. Revision13 adds a second: the runner refuses, after the review, a candidate whose walk does not pass. They have two effect boundaries (the lint before the dispatch; a new runner command after the review), and they are verified independently: the 71 cases and the 93 cases are in separate files, the walk's helper takes from the cases' helper only its bundle builders, and no walk case needs the list. Decision Z1 says the same ("read per refusal ... that reading gives `SPLIT_REQUIRED`"). Its reasons for one revision are not criteria of the rule: "keep one owner or create a prior contract ticket with an explicit integration order" is met by one owner, ticket 83, and an order, revision12 then revision14; the cost of a second review and dispatch, the precedent of ticket 89 and the common release are not in the rule. The contract of revision12 is complete and reviewed (RR83-11), so nothing upstream is missing.
+
+So the control plane takes the fallback of decision Z1: revision12 is dispatched as it stands, and the walked path becomes revision14 in a bundle `83-6`, reopened from revision12's integration. What belongs to the walked path alone, exactly:
+
+- **Return to revision12.** The leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md` and every file under `doc/handoffs/2026/workflow-governance/bundle/83-5/` take their bytes at `45b4c973` back. `modules/tickets/ownership-map.json` loses what `9d7ba5da` added for `feature = walked acceptance path` (`map --repo . --write` after the leaf is back), and `modules/tickets/workflow-governance/README.md` its revision13 wording. The review record keeps its section `## Revision13` and this section as records.
+- **Files of the walked path alone** (to bundle `83-6`, with the fixes of this review): `tests/spec_bundle_walk_support.py`, `tests/test_spec_bundle_walk_key.py`, `tests/test_spec_bundle_walk_gate.py` (fixed), `tests/test_spec_bundle_walk_record.py`, `tests/test_spec_bundle_walk_kept.py`, `data/scripts-readme-runner.old`, `data/scripts-readme-runner.new`; and the walked path's changes to two files that revision12 also holds: `data/spec-bundle.md` (fixed; revision13 changed, in its opening, the list of the runner's work and the schema paragraph, then the table of section 2 and the paragraph after it, the line of rules V17 and V18 in section 3, the table of section 4, the usage block of section 5 and section 9, and added section 8) and `data/scripts-readme-lint.new` (its last sentence on the key `walk`). In bundle `83-6` these two are installed over revision12's copies, so its boundary gives them as `modify`, with the new runner and the two `scripts-readme-runner` files as `create`.
+- **Manifest entries of the walked path alone** (manifest at `9d7ba5da`, sha256 `aec803ee...9290`, or the fixed one of this review): the five `tests` entries and the two `data` entries above; the 93 entries of `sentences` (96 with the fixes) whose `case` is in a `test_spec_bundle_walk_*` file; the last six entries of `not_built` (seven with the fixes); the mutations M30 to M52 (and M53 of the fixes); in cell `P1` the four walk test files; in cell `T1` the new runner and the five walk files. In bundle `83-6` three cases pass at its base, because revision12's new lint gives the same lines as the published one for them (capture `RR83-13_split-base.txt`, run with the published lint in place of the new one and no new runner): `test_spec_bundle_walk_key.py::test_a_bundle_without_the_key_gets_the_lines_of_the_published_lint` and `test_the_key_is_unknown_in_an_older_schema[schema-1]` and `[schema-2]`. They go to `pass_at_base` of `83-6` and lose their sentences (rule V14), or that bundle's `red` is invalid.
+- **Places of the leaf of the walked path alone** (to the leaf of revision14): the boundary lines `create` of the runner, of the two `scripts-readme-runner` files and of the five walk test files; `feature = walked acceptance path` and the words "walked acceptance path" of the first lookup line; in the rows 對應規格 ID, 規格撰寫 AI, Closure revision, XSS classification and 責任邊界 the revision13 words; the paragraphs **Revision13**, **The problem of revision13** and **What the owner will see after revision13**; items R, S and T; the bullets of "Not in this revision" on the read-back's lines for the walk and on a tool that drives a screen, and the runner clause of its last bullet; the section "Decisions of revision13, with their evidence" (Z1 to Z13); in 公開契約 the clause from "the key `walk`"; the TDD list of revision13; the "revision13:" parts of the defect class table; in 完成定義 the counts 164 and nine and seven (revision12: 71, four, five), the D1 lines of the runner, the two `scripts-readme-runner` files and the five walk files, the mutations M30 to M52, and the bullet **WALK**; in 正式環境移植 SOP the words "and the walk".
+
+The fixes below are needed in either cut. With `SPLIT_REQUIRED` they are the walked path's content for bundle `83-6` and the leaf of revision14; revision12 needs none of them.
+
+### Found correct
+
+- **Form.** The changed rows of the leaf keep the template's fields; the boundary creates the 18 paths of D1; `forbid` still lists every published tree and the acceptance tests of the spec bundle tools by name. A copy of the manifest with `base` `eff7ee7dda189e609bf6b4163e920020fd563de1` and `branch` `ticket/83-r13-rr` gives `LINT PASS` with the published lint; with `--ticket` the one line `STATE_DIGEST`, as for every draft. The 16 digests of `tests` and `data` are the files' sha256. The five quotations of `owner_words` each stand in the row their `row` names, byte for byte. `ticket_ownership.py lookup` printed `CANDIDATE` for tickets 18, 65 and 66 and `LOOKUP PASS 3`; `map --check` printed `MAP OK 285`. The old texts of the kept edits `scripts-readme-runner`, `scripts-readme-lint` and `agents-sources` occur once in their targets. Capture `RR83-13_form.txt`.
+- **Red at the base.** The base runner's `red` on the filled copy printed `164 failed`, `RED VALID`, exit 0 (`RR83-13_red-base.txt`).
+- **The key, the record and the gate** read without a choice in these places, and my prototype followed them: the lines and order of the lint (8.3), the four new codes word for word, the record's place and name (100 characters for this repository, under the 120 of `tests/test_tracked_path_length.py`), the lines of `walk` and `walk-record` and their order (8.5, 8.6), `WALK NOT_NAMED` and `WALK DOCUMENTS_ONLY` as the one line of WALK.txt with its step line.
+- **Mutations.** I applied all 23 mutations M30 to M52 to my prototype by hand, in their sentences' sense, and ran each named case: each was red (`RR83-13_mutations.txt`; M41 run a second time in its faithful form).
+- **The bundles that exist.** The bundles `83-1` to `92-1` give the same lines from the published lint and from my prototype lint (`RR83-13_bundles-lint.txt`); the kept case gives `WALK NOT_NAMED` for each committed bundle.
+- **The published tools on a bundle with the key** refuse it: the lint prints `UNKNOWN_KEY manifest: the key "walk" is not defined` and `LINT FAIL (1)`, the runner's `check` `LINT exit=1`, and `walk` is an unknown command (`RR83-13_published-tools.txt`). A project on 0.6.0 sees nothing of this revision.
+- **The exemption and the bundles without the key** are said where the owner reads them: `not_built` holds that a bundle without the key passes and that the review holds the rule, and section 8.2 assigns the refusal of a new bundle without the key to the rule-only review. Nothing compares `documents_only` with the boundary block; only the review and the read-back of ticket 85's reopening show it. That is said in 8.2.
+- **The not-the-implementer rule.** Z4 and 8.7 say plainly that the seat id is a word in a file and that the control plane and the code review hold the rule. A record that names a candidate cannot lie in that candidate's own tree, because a commit cannot name itself; so the program does hold that the implementing seat cannot commit the record of its own candidate.
+
+### The prototype (step 4)
+
+Written from section 8 alone on copies of the published lint and runner, before reading the tests' expectations (capture `RR83-13_proto-first.txt`): 84 passed and 8 failed of the 92 cases other than the regression case. Two choices made the failures, and both are findings: the `<reason>` of `WALK_RECORD_INVALID`, which the tests pin word for word and the reference does not give (four cases, finding S83R13-06), and whether `walk-record` makes the record's folder, which the tests need and the reference does not say (four cases, finding S83R13-06). With those two changed, the 93 cases passed in 375.75 s (`RR83-13_proto-93.txt`). Other choices that no test decides are findings S83R13-05, S83R13-06 and S83R13-09: what the lines are compared with, how the kind of a picture is found, whether a record entry given twice or out of order breaks the form, what order the checks of one entry take, and the environment of a command step.
+
+### Attacks (step 7)
+
+Probes of my prototype in scratch repositories (`RR83-13_probes.txt`, `RR83-13_probe-hang.txt`):
+
+- p01: a review entry with the seat id `implementation-1`, the sentence "看到了。" and a picture of one byte `x` named by its sha256 gives `WALK PASS 1`. p12: a text file named `.png` is taken by `walk-record` and passes.
+- p02: an owner's entry whose quotation was never said and whose source file does not exist gives `WALK PASS 1`.
+- p03: a picture removed after the record gives `WALK_PICTURE_MISSING`.
+- p04: with `GIT_DIR` of another repository in the environment of `walk`, a command step `git log -1 --format=%s` printed the other repository's commit (`another repository`), not the candidate's: the step does not run on the candidate. The same effect can make a step pass wrongly (finding S83R13-05).
+- p05: a variable of the walker's environment and a file outside the clone reach the step and stand in its capture.
+- p06: a step that starts a child holding the pipe and the clone, limit 2 s: `walk` returned after 15.9 s, because the kill reaches the step's own process only and the clone removal waited for the child; a child that lives longer leaves the clone, a tool fault (finding S83R13-05).
+- p07: the byte FF is matched by the expected line `\xff`, and a printed line `exit=0` by `exit=0`, which the capture writes `\exit=0` (finding S83R13-05).
+- p08: `sys.exit(256)` gives exit 256 on this host, never equal to an `exit` of 0 to 255; on a POSIX host the same program exits 0.
+- p09: a record with an entry given twice, or out of the order of the steps, is refused only because my prototype chose so; no case pins it (finding S83R13-06). A record with CR LF is read; one with a byte-order mark is refused.
+- p10: `documents_only` on a candidate that adds a file gives `WALK DOCUMENTS_ONLY`.
+- p11: `walk-record` refuses a second entry for a step in one record, but writes a second record of the same candidate in another file, which `walk` then passes (finding S83R13-08).
+
+**What the gate proves.** For a command step: that the program, run once in a fresh clone of the candidate with the environment of whoever runs `walk`, ended before its limit with its exit and printed each named line in order; not that the lines mean what `see` says. For a review seat's screen step: only that a record names this manifest and candidate and holds an entry of the review seat with `seen` true, seconds within the limit and a file in the evidence folder whose sha256 is its name; not who walked, what was seen, or that the file is a picture. For an owner's step: only that such an entry holds a quotation of the form of section 6; not that the owner said it or that its row exists. The gate stops a walk that was skipped or a record that was left incomplete; it does not stop one that was forged, and it acts only when the control plane runs it.
+
+**The gate's place.** `walk` is run by the review seat and by the control plane; `integrate.py` does not run it. A control plane that does not run it integrates. The leaf's sentence "checked by a program before the integration" and the reference's "A candidate is not integrated while that run prints `WALK FAIL`" read as a gate; it is a rule of the control plane (finding S83R13-03).
+
+**The release.** After the split, three whole copies wait under `release-edits/83/` (the lint, the runner, the reference) with three kept edits, and the release must also carry ticket 85's reopening and the two rule edits of decision Z1 and finding S83R13-02. Ticket 87's item D, a later reopening of ticket 83 that adds the key `defect_record`, meets the copies, not the published scripts, if it comes before the release; the leaf does not say so (finding S83R13-10).
+
+### The owner's words (step 8)
+
+Part 1 of the sample and the answers to questions 1 and 2 are given, except where the findings say: the steps are named in the manifest, so the confirmation fixes them; the review seat walks with its own tools, the owner walks what it cannot reach, and the control plane records the owner's words; a missing step, a step over its limit or one not seen is refused. The read-back that shows the steps waits for ticket 85's reopening, which the release carries. Two departures from the sample are small and stated: a command step has a capture and no picture, and an owner's step may have no picture, its evidence being the owner's words, as question 1 A ("記成證據") reads. Nothing is built that the owner did not ask for.
+
+What each one does and what it costs, per ticket. The ticket's author names 1 to 20 steps, each with where, what is done, what must be seen and the seconds, and for a command step its argv, exit and lines; or says `documents_only` and why. The review seat runs `walk` once (measured below: about two seconds for three small command steps on this repository), walks each screen step with its host's tools, takes a picture and runs `walk-record` for it. The owner walks each step that is the owner's, once, and answers in words; the control plane writes the row, runs `walk-record` for it, copies the review seat's record beside the bundle, commits it, and runs `walk` again before the integration. Still not caught: a forged record or picture, a picture of the wrong screen, an owner's entry not said by the owner, a false `documents_only`, a new bundle without the key, an integration that skips `walk`, a command step whose result depends on the walker's environment, and a second record file of one candidate.
+
+### Time (step 9)
+
+My prototype's `walk` with three command steps (the published lint on bundle `83-4`, `ticket_ownership.py map --check`, `git log -1`) on this repository at `eff7ee7d`, five runs: 1.6, 2.8, 2.5, 1.9 and 2.3 s of wall time, each `WALK PASS 3`, the steps measured 0.1, 0.2 and 0.0 s; the clone is most of it (`RR83-13_timing.txt`). One small step, five runs: 0.0 s each (`RR83-13_probe-hang.txt`). The regression case `test_the_runner_cases_of_ticket_83_pass_against_the_new_runner` alone: 213.41 s (`RR83-13_regression-set.txt`); the leaf does not state it. Cell P1 has no time limit (the runner's `run` gives a cell none), so it fits; P1 now holds about eight minutes of cases.
+
+### Findings
+
+| Id | Severity | Drift | Location | Finding |
+| --- | --- | --- | --- | --- |
+| S83R13-01 | high | (b) | leaf decision Z1, Z13 (a); bundle `83-5` | One revision holds two observable closures with two effect boundaries, each verifiable alone: `SPLIT_REQUIRED` under `ticket-decomposition.md` |
+| S83R13-02 | medium | (c) | reference 8.7; leaf Z1 | `AGENTS.md` P0 says a screenshot or a file not committed is not review evidence; a picture of a walk is both, and 8.7 makes it the evidence the code review reads |
+| S83R13-03 | medium | (a) | leaf paragraph "The problem of revision13", the bullet on `walk`, Z6; reference 8.6 | The words read as a program that stops the integration; nothing runs `walk` at the integration, so it is a rule of the control plane |
+| S83R13-04 | medium | (a) | `not_built`; sentences of two cases; leaf Z5, Z11 | No program ties an owner's entry to words the owner said or to its row, and the owner is not told; two sentences say "依你的原話" of what the test does not show |
+| S83R13-05 | medium | (b) | reference 8.6 step 3; leaf Z2, Z3 | A command step gets the variables that point git at another repository (p04), its children are not ended and can make the clone removal a fault (p06), and the reference does not say what `lines` is compared with (p07) |
+| S83R13-06 | medium | (a) | reference 8.4, 8.5; test `test_a_record_that_breaks_its_form_is_refused` | The tests pin the reasons of `WALK_RECORD_INVALID` word for word and need `walk-record` to make the record's folder, and the reference gives neither; an entry given twice or out of order is not pinned by any case; how a picture's kind is found is not said |
+| S83R13-07 | low | (a) | nine sentences of `sentences` | Sentences wider than their cases |
+| S83R13-08 | low | (b) | reference 8.4, 8.7; leaf Z4 | "never rewritten" holds for one file only: a second record of the same candidate in another file passes (p11) |
+| S83R13-09 | low | (b) | reference 8.6; leaf Z6 | A command step at exactly its limit is ended, so "a step at its limit passes" holds for screen steps only; the line rounds the measure |
+| S83R13-10 | low | (c) | leaf Z8 | A later reopening of ticket 83 before the release (ticket 87's item D) meets the whole copies under `release-edits/83/`; the leaf does not say so |
+
+#### S83R13-01
+
+Exact fix: the cut of section "The decomposition" above. The control plane returns the leaf, bundle `83-5`, the ownership map and the index row to their bytes at `45b4c973`, dispatches revision12 as it stands, and after revision12's integration drafts revision14 of this leaf in bundle `83-6` from the places, files and entries listed there, with the fixes below applied, three cases moved to `pass_at_base` as listed, a new base, and the state row of a reopening from that integration. No leaf edit of this finding: the leaf of revision12 is restored, not edited.
+
+#### S83R13-02
+
+Exact fix: the reference (section 8.7, in `RR83-13_new/`) and these edits.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit p0-screenshot, old:
+
+```text
+applies the kept edits of tickets 83 and 85 to the root documents; not drafted here.
+```
+
+new:
+
+```text
+applies the kept edits of tickets 83 and 85 to the root documents; not drafted here. The same release carries an edit of `AGENTS.md`, section P0 on permissions, whose line that a screenshot or a file that is not committed is not review evidence a picture of a walk breaks: the picture is a screenshot kept outside the repository, and section 8.7 makes it the evidence of its step that the code review reads. Both edits are rule-bearing; each is drafted and passes its own rule-only review before that release, and the release does not move section 8 without them (rule-only review RR83-13, finding S83R13-02).
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit p0-not-in-revision, old:
+
+```text
+a refusal of `integrate.py` (decision Z1); a line of `CodeReview.md` on the walk (decision Z1).
+```
+
+new:
+
+```text
+a refusal of `integrate.py` (decision Z1); a line of `CodeReview.md` on the walk and an edit of the line of `AGENTS.md`, section P0 on permissions, on review evidence (decision Z1).
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit p0-release-sop, old:
+
+```text
+drafts the reopening of ticket 85 for the answers and the walk (decisions U1 and Z1),
+```
+
+new:
+
+```text
+drafts the reopening of ticket 85 for the answers and the walk (decisions U1 and Z1) and the edits of `CodeReview.md` and `AGENTS.md` that decision Z1 names,
+```
+
+#### S83R13-03
+
+Exact fix: the reference (section 8.6, "Who runs it", in `RR83-13_new/`) and these edits.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit gate-problem, old:
+
+```text
+and checked by a program before the integration.
+```
+
+new:
+
+```text
+and checked by a program that the review seat runs before its verdict and the control plane runs before the integration; the integration script does not run it, so the check before the integration is a rule of the control plane (decision Z1).
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit gate-owner-sees, old:
+
+```text
+The review seat runs it before its verdict and the control plane before the integration (section 8.6).
+```
+
+new:
+
+```text
+The review seat runs it before its verdict and the control plane before the integration (section 8.6); `integrate.py` does not run it, so nothing refuses an integration that skips it (decision Z1).
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit gate-z6, old:
+
+```text
+The review seat runs it before its verdict; the control plane runs it before the integration, and a candidate is not integrated while that run prints `WALK FAIL`.
+```
+
+new:
+
+```text
+The review seat runs it before its verdict; the control plane runs it before the integration, and a candidate is not integrated while that run prints `WALK FAIL`: a rule of the control plane, which no program holds, because `integrate.py` does not run `walk` (decision Z1).
+```
+
+#### S83R13-04
+
+Exact fix: in the manifest (in `RR83-13_new/`), `not_built` gains, last, the entry "你那一步的紀錄由控制面依你的原話寫下；沒有程式比對那句話真的在它寫的需求檔那一列裡，由程式碼審查對照那一列來看。"; the sentences of `test_an_owner_step_recorded_from_the_owner_words_passes` and `test_the_owner_step_is_recorded_from_the_owner_words_and_the_walk_waits_for_it` change as listed under S83R13-07; the reference 8.7 names the row. And these edits.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit owner-words-z5, old:
+
+```text
+The entry then holds the quotation, `seen`, the seconds and the picture or `null`.
+```
+
+new:
+
+```text
+The entry then holds the quotation, `seen`, the seconds and the picture or `null`; no program compares the quotation with the row it names, and the code review reads the entry against that row (section 8.7).
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit owner-words-count, old:
+
+```text
+`not_built` gains six entries:
+```
+
+new:
+
+```text
+`not_built` gains seven entries:
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit owner-words-z11, old:
+
+```text
+`integrate.py` does not refuse a candidate whose walk does not pass. `owner_words` keeps
+```
+
+new:
+
+```text
+`integrate.py` does not refuse a candidate whose walk does not pass; and, added by the rule-only review RR83-13 (finding S83R13-04), no program checks that an owner's entry quotes words the owner said, or that its row is a row of the requirement file it names. `owner_words` keeps
+```
+
+#### S83R13-05
+
+Exact fix: the reference (section 8.6 step 3, in `RR83-13_new/`): a command step runs with the runner's environment less the variables that point git at another repository (section 7.3); the processes it started are not ended, and a clone one of them holds is a tool fault; `lines` is compared with the lines of the output as section 5.4 reads them, before the escapes of the capture. The test file `tests/test_spec_bundle_walk_gate.py` gains the case `test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step`; the manifest its sentence and the mutation M53. And these edits.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit step-lines, old:
+
+```text
+`lines` (1 to 20 lines of V18, compared whole and in order)
+```
+
+new:
+
+```text
+`lines` (1 to 20 lines of V18, compared whole and in order with the lines of the output as section 5.4 reads them, not with the escaped lines of the capture; a line that holds a time, a path or a number that changes from run to run cannot be named)
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit step-environment, old:
+
+```text
+so it rests on no seat's word, and it has no walker:
+```
+
+new:
+
+```text
+so it rests on no seat's word, and it has no walker; it runs with the environment of whoever runs `walk`, less the variables that point git at another repository (rule-only review RR83-13, finding S83R13-05), so it reaches what that seat reaches, the network and the user's files among them, and a step whose output depends on them can differ between the review seat's run and the control plane's:
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit step-children, old:
+
+```text
+a command step that does not end is ended at its limit;
+```
+
+new:
+
+```text
+a command step that does not end is ended at its limit, and the processes it started itself are not ended, so a clone that one of them holds cannot be removed and is a tool fault, as in `red`;
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit step-tdd, old:
+
+```text
+3. 外部失敗／fail-closed：`test_the_walk_stops_when_the_lint_does_not_pass`, 
+```
+
+new:
+
+```text
+3. 外部失敗／fail-closed：`test_the_walk_stops_when_the_lint_does_not_pass`, `test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step`, 
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit step-defect-class, old:
+
+```text
+| 3 | 權限繞過 | 是 | revision13: a record of another candidate or another manifest,
+```
+
+new:
+
+```text
+| 3 | 權限繞過 | 是 | revision13: a `GIT_DIR` of another repository in the environment of `walk`, which no command step gets; a record entry given twice or out of the order of the steps (`[duplicate-step]`, `[out-of-order]`); a record of another candidate or another manifest,
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit counts-z10, old:
+
+```text
+printed `164 failed` and `RED VALID`, exit 0. With the prototype, the 89 cases of the files of the key, the walk and the record passed, and so did the four kept cases.
+```
+
+new:
+
+```text
+printed `164 failed` and `RED VALID`, exit 0. With the prototype, the 89 cases of the files of the key, the walk and the record passed, and so did the four kept cases. The rule-only review RR83-13 added three cases and the mutation M53 (findings S83R13-05 and S83R13-06); its run of the base runner's `red` on the fixed bundle printed `167 failed` and `RED VALID`, and its own prototype gave `96 passed`.
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit counts-mutations-z10, old:
+
+```text
+The mutations M30 to M52 each name the case
+```
+
+new:
+
+```text
+The mutations M30 to M53 each name the case
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit counts-z11, old:
+
+```text
+One sentence per new case, ninety-three, in `zh-Hant`.
+```
+
+new:
+
+```text
+One sentence per new case, ninety-six, in `zh-Hant`.
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit counts-z12, old:
+
+```text
+against 164 written cases.
+```
+
+new:
+
+```text
+against 167 written cases.
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit counts-red, old:
+
+```text
+**RED**: `RED VALID`, 164 cases, every one failed. RED0 at the dispatch base is the evidence; before it, the drafting seat's run of the base runner's `red` on a filled copy of the bundle gave `164 failed` and `RED VALID` (decision Z10).
+```
+
+new:
+
+```text
+**RED**: `RED VALID`, 167 cases, every one failed. RED0 at the dispatch base is the evidence; before it, the rule-only review's run of the base runner's `red` on a filled copy of the fixed bundle gave `167 failed` and `RED VALID` (decision Z10).
+```
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit counts-mutations, old:
+
+```text
+the manifest's `mutations` M01 to M52,
+```
+
+new:
+
+```text
+the manifest's `mutations` M01 to M53,
+```
+
+#### S83R13-06
+
+Exact fix: the reference (in `RR83-13_new/`): section 8.4 gains a paragraph that gives every `<reason>` of `WALK_RECORD_INVALID` in the order of the checks, an entry given twice and one out of the order of the steps among them, and says that an entry of the form of rule V17 that names no screen step is `WALK_STEP_UNKNOWN`, not a defect of the form; section 8.5 says that a picture's kind is the end of its file name after the last dot, in lower case, and that the folders of `--record` and `--evidence` are made when absent. The test `test_a_record_that_breaks_its_form_is_refused` gains the forms `[duplicate-step]` and `[out-of-order]`, the manifest their sentences. And this edit.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit record-forms, old:
+
+```text
+`test_a_record_that_breaks_its_form_is_refused` (eight forms)
+```
+
+new:
+
+```text
+`test_a_record_that_breaks_its_form_is_refused` (ten forms)
+```
+
+#### S83R13-07
+
+Exact fix: in the manifest (in `RR83-13_new/`), the `text` of these nine cases is:
+
+- `tests/test_spec_bundle_walk_key.py::test_a_bundle_without_the_key_gets_the_lines_of_the_published_lint`: "一份沒有寫驗收路徑、放在版本庫之外的規格包，新的檢查印出的和已發佈的檢查完全一樣。" The case compares one passing bundle outside any work tree; with section 7 the new lint does add lines for a bundle without the key in a work tree (section 7.5).
+- `tests/test_spec_bundle_walk_gate.py::test_a_command_step_is_walked_on_the_candidate_and_not_on_the_work_tree`: "命令列步驟是在要整合的那個提交上執行，工作目錄裡沒提交的改動不會影響結果。" The case shows a work tree change that does not make a right candidate fail, not one that cannot make a wrong one pass.
+- `tests/test_spec_bundle_walk_gate.py::test_a_step_at_its_limit_passes`: "畫面步驟記下的秒數剛好等於時限時，走查會通過。" A command step at its limit is ended.
+- `tests/test_spec_bundle_walk_gate.py::test_an_owner_step_recorded_from_the_owner_words_passes`: "你那一步的紀錄寫著看到了、秒數在時限內時，走查會通過。"
+- `tests/test_spec_bundle_walk_gate.py::test_the_walk_leaves_no_clone_in_the_scratch_folder`: "走查正常做完後，暫存資料夾裡不會留下複製的專案。"
+- `tests/test_spec_bundle_walk_record.py::test_a_recorded_step_is_never_rewritten`: "同一份紀錄裡已經記下的一步，記錄指令不會再改寫它。" A second record file of the same candidate is written (p11).
+- `tests/test_spec_bundle_walk_record.py::test_the_walk_given_must_be_of_the_walker_that_the_step_names[review]`: "該由你走的步驟，用審查席位走過的形式記錄時會被拒絕。" Anyone may give the owner's options.
+- `tests/test_spec_bundle_walk_record.py::test_the_owner_step_is_recorded_from_the_owner_words_and_the_walk_waits_for_it`: "你那一步的紀錄寫進來之前，走查會一直拒絕；控制面寫進你的那一句話和秒數之後才通過。"
+- `tests/test_spec_bundle_walk_kept.py::test_the_runner_cases_of_ticket_83_pass_against_the_new_runner`: "新的執行器通過票 83 原有的十個執行器測試檔。"
+
+#### S83R13-08
+
+Exact fix: the reference 8.7 (in `RR83-13_new/`) says that nothing stops a second record of the same candidate in another file and that the control plane gives `walk` the one committed beside the bundle. And this edit.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit record-second-file, old:
+
+```text
+so a correction is walked again into a new file and no record is rewritten;
+```
+
+new:
+
+```text
+so a correction is walked again into a new file and `walk-record` rewrites no record; nothing stops a second record of the same candidate in another file, and before the integration the control plane gives `walk` the one committed beside the bundle (section 8.7);
+```
+
+#### S83R13-09
+
+Exact fix: the reference 8.6 (in `RR83-13_new/`): a command step passes only when it ended before its limit, and its `<s>` is its measure rounded to one decimal while the comparison uses the measure itself. And this edit.
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit seconds-limit, old:
+
+```text
+a command still running at its limit is ended;
+```
+
+new:
+
+```text
+a command still running at its limit is ended, so a command step passes only when it ends before its limit, while a screen step whose entry gives exactly the limit passes;
+```
+
+#### S83R13-10
+
+Leaf `modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md`, edit release-copies, old:
+
+```text
+ticket_ownership.py imports the runner's reading of the boundary from its own folder;
+```
+
+new:
+
+```text
+A later reopening of this ticket before that release, such as the key `defect_record` of ticket 87's item D (`87-defect-after-integration.md`, decision 4), changes the whole copies under `release-edits/83/` and not the published scripts, and the release moves the copies of the last integrated revision. ticket_ownership.py imports the runner's reading of the boundary from its own folder;
+```
+
+#### With all fixes applied in the working copy
+
+- The published lint on the fixed bundle with `base` and `branch` filled: `LINT PASS`, exit 0; my prototype lint the same.
+- The base runner's `red` on it: `167 failed`, `RED VALID`, exit 0 (`RR83-13_red-fixed.txt`).
+- My prototype changed to the fixed rules: `96 passed` of the four walk files (`RR83-13_proto-fixed-96.txt`); M53 applied to it turns its case red (`RR83-13_mutations.txt`).
+- `mypy --strict --python-version 3.11` on the prototype lint and runner and the nine test files of cell T1: `Success: no issues found in 11 source files` (`RR83-13_fixed-checks.txt`).
+- The fixed manifest equals the filled one but for `base` and `branch`, which stay `<AT_DISPATCH>`; `ticket.revision` stays 13.
+
+### Questions only the owner can answer
+
+None.
+
+### Residue
+
+- The owner's step may have no picture, and a command step has a capture and no picture; part 1 of the sample asks a picture for each step. Question 1 A makes the owner's words the evidence of the owner's step, so this review reads it as given; the read-back of ticket 85's reopening should show it.
+- On this host a program can exit above 255 (p08), so a step written for another platform may never match its `exit`; the reference says nothing of the platform.
+- A command step's seconds include the start of the program; a first run on a cold cache is slower. The steps measured here were 0.0 to 0.2 s against limits of 60 s; Z6's "a limit with room to spare" is the only guard.
+- The regression case takes 213 s, about half of the new files' time; the leaf states no time for cell P1.
+- `walk` takes `--record` and `--evidence` as given: the record's place beside the bundle is a convention that no program checks, and the evidence folder is the walker's.
+- The prototypes of this review are not kept; the working copy was reset.
+
+### Files of the fixes
+
+Under `RR83-13_new/`, each the whole fixed file at its repository-relative path:
+
+| File | sha256 |
+| --- | --- |
+| `doc/handoffs/2026/workflow-governance/bundle/83-5/manifest.json` | `4a854feb044da9eb1313144cc5e80ee98c60e65bba558f8a245eac348b103d4e` |
+| `doc/handoffs/2026/workflow-governance/bundle/83-5/tests/test_spec_bundle_walk_gate.py` | `c58e64a8a4980e865fb184a2a6578cdd99d89958d6149494cee1c12e400cb572` |
+| `doc/handoffs/2026/workflow-governance/bundle/83-5/data/spec-bundle.md` | `83f54de9353c3d369d9ec9c3c59d96fb34ddc3cd1a330f82c1b877e5a931eb3a` |
+
+The manifest's digests of `tests` and `data` name these files; its `ticket.revision` is 13 and its `base` and `branch` are `<AT_DISPATCH>`.
+
+## The walked path's draft with the delta review's fixes (control plane, 2026-12-24)
+
+The delta review found `SPLIT_REQUIRED` (S83R13-01): one revision may hold one observable closure, and the list of cases and the walked acceptance path are two. The control plane takes the fallback of decision Z1. So that the reviewed work is not lost, the control plane first applied the review's fixes to the draft, word for word, in the commit that holds this section: the three whole files of the reviewer (the manifest, the reference and one test file, each hashed and its digest found in the section) and the section's twenty-four leaf edits, each old text occurring exactly once. The leaf's revision cells and the manifest's `ticket.revision` were left at 13. That commit is the source of the walked path for bundle `83-6`; the section above lists exactly what of it belongs to the walked path alone, and that three walk cases pass at that bundle's base and go to its `pass_at_base`. The next commit returns the ticket to revision12.
+
+### Token use of revision13
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting (`D83-13`) | 86 | 23713337 | 183643 | over on both (110000 output, 23000000 processed) |
+| Delta rule-only review (`RR83-13`) | 100 | 27287418 | 144596 | over on both |

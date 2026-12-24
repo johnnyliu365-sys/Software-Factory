@@ -77,7 +77,7 @@
     },
     {
       "file": "tests/test_spec_bundle_walk_gate.py",
-      "sha256": "3249437d969593133c3eb1fe4a9b26a04447aa5bb59174a0ddec9b49e3f90257",
+      "sha256": "c58e64a8a4980e865fb184a2a6578cdd99d89958d6149494cee1c12e400cb572",
       "install_to": "tests/test_spec_bundle_walk_gate.py"
     },
     {
@@ -94,7 +94,7 @@
   "data": [
     {
       "file": "data/spec-bundle.md",
-      "sha256": "d5bb6dbe20537c3952b9f86b15ad5acd83b543a3aa573fed43e069e3c09fd191",
+      "sha256": "83f54de9353c3d369d9ec9c3c59d96fb34ddc3cd1a330f82c1b877e5a931eb3a",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/spec-bundle.md"
     },
     {
@@ -618,6 +618,12 @@
       "test_file": "tests/test_spec_bundle_walk_kept.py",
       "test": "test_every_committed_bundle_names_no_walk_and_the_walk_says_so",
       "change": "walk judges a bundle without the key walk as one with steps."
+    },
+    {
+      "id": "M53",
+      "test_file": "tests/test_spec_bundle_walk_gate.py",
+      "test": "test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step",
+      "change": "A command step runs with the variables that point git at another repository, as the runner's own environment holds them."
     }
   ],
   "sentences": [
@@ -915,7 +921,7 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_key.py::test_a_bundle_without_the_key_gets_the_lines_of_the_published_lint",
-      "text": "沒有寫驗收路徑的規格包，新的檢查印出的每一行都和已發佈的檢查一樣，不會多出任何拒絕。"
+      "text": "一份沒有寫驗收路徑、放在版本庫之外的規格包，新的檢查印出的和已發佈的檢查完全一樣。"
     },
     {
       "case": "tests/test_spec_bundle_walk_key.py::test_the_key_is_unknown_in_an_older_schema[schema-1]",
@@ -1059,7 +1065,7 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_is_walked_on_the_candidate_and_not_on_the_work_tree",
-      "text": "命令列步驟是在要整合的那個提交上執行，工作目錄裡沒提交的東西不會讓它通過。"
+      "text": "命令列步驟是在要整合的那個提交上執行，工作目錄裡沒提交的改動不會影響結果。"
     },
     {
       "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_that_ends_with_another_exit_is_not_seen",
@@ -1083,7 +1089,7 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_gate.py::test_an_owner_step_recorded_from_the_owner_words_passes",
-      "text": "你走過的步驟依你的原話記下、看到了、在時限內時，走查會通過。"
+      "text": "你那一步的紀錄寫著看到了、秒數在時限內時，走查會通過。"
     },
     {
       "case": "tests/test_spec_bundle_walk_gate.py::test_a_screen_step_without_a_record_is_refused",
@@ -1127,7 +1133,7 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_gate.py::test_a_step_at_its_limit_passes",
-      "text": "量到的秒數剛好等於時限時，走查會通過。"
+      "text": "畫面步驟記下的秒數剛好等於時限時，走查會通過。"
     },
     {
       "case": "tests/test_spec_bundle_walk_gate.py::test_a_picture_that_is_not_in_the_evidence_folder_by_its_sha256_is_refused[missing]",
@@ -1182,6 +1188,14 @@
       "text": "紀錄裡走的人不是審查席位也不是你時，走查會說紀錄格式不對。"
     },
     {
+      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[duplicate-step]",
+      "text": "紀錄裡同一步寫了兩次時，走查會說紀錄格式不對。"
+    },
+    {
+      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[out-of-order]",
+      "text": "紀錄裡的步驟沒有照步驟順序排列時，走查會說紀錄格式不對。"
+    },
+    {
       "case": "tests/test_spec_bundle_walk_gate.py::test_the_lines_stand_in_step_order_and_each_refusal_says_what_to_do",
       "text": "走查的結果依步驟順序一步一行，每一個拒絕都寫出要怎麼修。"
     },
@@ -1202,8 +1216,12 @@
       "text": "要走的提交不在版本庫裡時，走查會當成工具錯誤停下，不會當成通過。"
     },
     {
+      "case": "tests/test_spec_bundle_walk_gate.py::test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step",
+      "text": "執行走查的環境裡有指向別的版本庫的設定時，命令列步驟裡的 git 讀的仍是要整合的那個提交。"
+    },
+    {
       "case": "tests/test_spec_bundle_walk_gate.py::test_the_walk_leaves_no_clone_in_the_scratch_folder",
-      "text": "走查做完後，暫存資料夾裡不會留下複製的專案。"
+      "text": "走查正常做完後，暫存資料夾裡不會留下複製的專案。"
     },
     {
       "case": "tests/test_spec_bundle_walk_record.py::test_the_review_seat_records_its_step_with_its_picture_named_by_sha256",
@@ -1211,11 +1229,11 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_record.py::test_the_owner_step_is_recorded_from_the_owner_words_and_the_walk_waits_for_it",
-      "text": "你那一步依你的原話記下之前，走查會一直拒絕；記下之後才通過。"
+      "text": "你那一步的紀錄寫進來之前，走查會一直拒絕；控制面寫進你的那一句話和秒數之後才通過。"
     },
     {
       "case": "tests/test_spec_bundle_walk_record.py::test_a_recorded_step_is_never_rewritten",
-      "text": "已經記下的一步不能再改寫；要重走就要在新的提交上走。"
+      "text": "同一份紀錄裡已經記下的一步，記錄指令不會再改寫它。"
     },
     {
       "case": "tests/test_spec_bundle_walk_record.py::test_a_step_that_is_not_a_screen_step_of_the_bundle_is_refused[a-command-step]",
@@ -1227,7 +1245,7 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_record.py::test_the_walk_given_must_be_of_the_walker_that_the_step_names[review]",
-      "text": "審查席位不能代替你記下該由你走的步驟。"
+      "text": "該由你走的步驟，用審查席位走過的形式記錄時會被拒絕。"
     },
     {
       "case": "tests/test_spec_bundle_walk_record.py::test_the_walk_given_must_be_of_the_walker_that_the_step_names[owner]",
@@ -1263,7 +1281,7 @@
     },
     {
       "case": "tests/test_spec_bundle_walk_kept.py::test_the_runner_cases_of_ticket_83_pass_against_the_new_runner",
-      "text": "新的執行器通過票 83 原有的執行器測試，原本的每個指令行為都沒變。"
+      "text": "新的執行器通過票 83 原有的十個執行器測試檔。"
     },
     {
       "case": "tests/test_spec_bundle_walk_kept.py::test_every_committed_bundle_names_no_walk_and_the_walk_says_so",
@@ -1295,7 +1313,8 @@
     "讀回裡還看不到驗收路徑的每一步：那要重開票 85 來做，下一版發佈時和新的檢查一起發佈。",
     "走畫面步驟的不是寫程式的那個席位，這一點沒有程式能擋：由控制面另開審查席位、紀錄寫出席位名稱、審查來核對。",
     "沒有寫驗收路徑的規格包照樣通過；下一版發佈之後的新規格包都要寫，這條規則由審查把關，讀回也會告訴你。",
-    "整合腳本這次不會因為走查沒過而拒絕；這個版本庫的整合前由控制面跑走查。"
+    "整合腳本這次不會因為走查沒過而拒絕；這個版本庫的整合前由控制面跑走查。",
+    "你那一步的紀錄由控制面依你的原話寫下；沒有程式比對那句話真的在它寫的需求檔那一列裡，由程式碼審查對照那一列來看。"
   ],
   "sentence_language": "zh-Hant"
 }
