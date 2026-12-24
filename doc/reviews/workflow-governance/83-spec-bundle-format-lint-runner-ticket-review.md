@@ -1479,3 +1479,11 @@ The delta review found `SPLIT_REQUIRED` (S83R13-01): one revision may hold one o
 | --- | --- | --- | --- | --- |
 | Drafting (`D83-13`) | 86 | 23713337 | 183643 | over on both (110000 output, 23000000 processed) |
 | Delta rule-only review (`RR83-13`) | 100 | 27287418 | 144596 | over on both |
+
+## Returned to revision12 (control plane, 2026-12-24)
+
+By finding S83R13-01 the leaf and every file of bundle `83-5` have their bytes of commit `45b4c973` (revision12) again, the index row says revision12, and the ownership map was rebuilt, so it no longer holds the feature of the walked path. Revision12 is the closure revision that is dispatched: the project's list of cases to test, 71 cases, manifest sha256 `1ffec5d4ef7ab7a0e70413b9a8afb7a5a8b62bfa669b39dffc947f8418619c0a`.
+
+The walked acceptance path waits: it becomes the next revision of this ticket in a bundle `83-6`, reopened from revision12's integration. Its source is the commit `6f1bf2a13ece07cf0febbc6e678bfab80544dfba` (the draft of `D83-13` with the fixes of `RR83-13` applied), read with `git show 6f1bf2a1:<path>`; the section of `RR83-13` above lists what of it belongs to the walked path alone. Its content was reviewed once; when it is cut into bundle `83-6` only the cut is new (the boundary's `modify` entries, the three cases that pass at that base, the counts), and that cut gets its own rule-only review.
+
+Two findings of that review reach beyond the walked path and are kept for the tickets they touch: the P0 line of `AGENTS.md` says a screenshot or an uncommitted file is not review evidence, and a walk's picture is both (S83R13-02): the release that carries the walked path carries a reviewed edit of that line; and no program runs the walk before the integration, so "not integrated while the walk fails" is a rule of the control plane until the integration script refuses (S83R13-03).

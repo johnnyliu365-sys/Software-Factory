@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
-    "revision": 13
+    "revision": 12
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -64,37 +64,12 @@
       "file": "tests/test_spec_bundle_cases_kept.py",
       "sha256": "7f9f2a2b2da954fbdd0e9f2531144b38b3650cd5f95382d2f0bcc19246117248",
       "install_to": "tests/test_spec_bundle_cases_kept.py"
-    },
-    {
-      "file": "tests/spec_bundle_walk_support.py",
-      "sha256": "2348183f48c3ad2b3ab29c32b82482c9dfb1c272f591047dd9492371d29c8709",
-      "install_to": "tests/spec_bundle_walk_support.py"
-    },
-    {
-      "file": "tests/test_spec_bundle_walk_key.py",
-      "sha256": "b196b2b3679932329929200304b73daf180bf99ef5eb7cd4e21034550a9b3bf5",
-      "install_to": "tests/test_spec_bundle_walk_key.py"
-    },
-    {
-      "file": "tests/test_spec_bundle_walk_gate.py",
-      "sha256": "c58e64a8a4980e865fb184a2a6578cdd99d89958d6149494cee1c12e400cb572",
-      "install_to": "tests/test_spec_bundle_walk_gate.py"
-    },
-    {
-      "file": "tests/test_spec_bundle_walk_record.py",
-      "sha256": "62c0744159848f6ada16ccbead5d4d2531281b5dd26b4a77ab712bad50314dac",
-      "install_to": "tests/test_spec_bundle_walk_record.py"
-    },
-    {
-      "file": "tests/test_spec_bundle_walk_kept.py",
-      "sha256": "80f1c4c0e1e674ef663e438aec4035b9d656b441a6c79f183bcf6e4510f6d681",
-      "install_to": "tests/test_spec_bundle_walk_kept.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle.md",
-      "sha256": "83f54de9353c3d369d9ec9c3c59d96fb34ddc3cd1a330f82c1b877e5a931eb3a",
+      "sha256": "1d374ad473501dd2008712159da030b664711915886653c790a81318b613dacf",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/spec-bundle.md"
     },
     {
@@ -114,18 +89,8 @@
     },
     {
       "file": "data/scripts-readme-lint.new",
-      "sha256": "48e1e31f7ece794805d2b6a3ab5e8164e755344468e0fcb1bc473a3ae7806739",
+      "sha256": "b67dc060ab4f76d1481efe489affec71a77752afa3084e4d228b534da38e7769",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.new"
-    },
-    {
-      "file": "data/scripts-readme-runner.old",
-      "sha256": "44c2a2ec17ecf5f671672c04c641466470a80a09f1e1c4e1d95dd975759e7f33",
-      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-runner.old"
-    },
-    {
-      "file": "data/scripts-readme-runner.new",
-      "sha256": "0a2f9bee0a4a66f5a10318a867bbeaee27066ef68cf55a6d1275262b17750c82",
-      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-runner.new"
     }
   ],
   "edits": [],
@@ -140,10 +105,6 @@
         "tests/test_spec_bundle_cases_list.py",
         "tests/test_spec_bundle_cases_answers.py",
         "tests/test_spec_bundle_cases_kept.py",
-        "tests/test_spec_bundle_walk_key.py",
-        "tests/test_spec_bundle_walk_gate.py",
-        "tests/test_spec_bundle_walk_record.py",
-        "tests/test_spec_bundle_walk_kept.py",
         "tests/test_wave4_release.py",
         "tests/test_plugin_payload_boundary.py",
         "tests/test_plugin_publication.py",
@@ -173,16 +134,10 @@
         "--cache-dir",
         "{tmp}/mypy-t1",
         "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_lint.py",
-        "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_runner.py",
         "tests/spec_bundle_cases_support.py",
         "tests/test_spec_bundle_cases_list.py",
         "tests/test_spec_bundle_cases_answers.py",
-        "tests/test_spec_bundle_cases_kept.py",
-        "tests/spec_bundle_walk_support.py",
-        "tests/test_spec_bundle_walk_key.py",
-        "tests/test_spec_bundle_walk_gate.py",
-        "tests/test_spec_bundle_walk_record.py",
-        "tests/test_spec_bundle_walk_kept.py"
+        "tests/test_spec_bundle_cases_kept.py"
       ],
       "cwd": "worktree",
       "expect_exit": 0,
@@ -480,150 +435,6 @@
       "test_file": "tests/test_spec_bundle_cases_list.py",
       "test": "test_a_variable_that_points_git_at_another_repository_is_not_followed",
       "change": "git runs with the lint's whole environment, GIT_DIR included."
-    },
-    {
-      "id": "M30",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_the_key_says_either_its_steps_or_documents_only[both]",
-      "change": "A key walk that gives both steps and documents_only is read as one that gives steps."
-    },
-    {
-      "id": "M31",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_a_walk_names_one_to_twenty_steps[twenty-one]",
-      "change": "The number of steps has no upper limit."
-    },
-    {
-      "id": "M32",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_the_steps_are_numbered_in_their_order",
-      "change": "A step id is checked against the form W and a number only, not against its place."
-    },
-    {
-      "id": "M33",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_an_owner_step_says_why_the_review_seat_cannot_walk_it",
-      "change": "An owner's step without owner_because is accepted."
-    },
-    {
-      "id": "M34",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_a_step_value_that_breaks_its_rule_is_refused[seconds-over-an-hour]",
-      "change": "The seconds of a step are not compared with 3600."
-    },
-    {
-      "id": "M35",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_a_step_value_that_breaks_its_rule_is_refused[placeholder]",
-      "change": "A command step may hold every placeholder that a cell may hold."
-    },
-    {
-      "id": "M36",
-      "test_file": "tests/test_spec_bundle_walk_key.py",
-      "test": "test_the_key_is_unknown_in_an_older_schema[schema-2]",
-      "change": "The key walk is allowed in schema 2."
-    },
-    {
-      "id": "M37",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_command_step_is_walked_on_the_candidate_and_not_on_the_work_tree",
-      "change": "The command steps run in the work tree instead of the clone of the candidate."
-    },
-    {
-      "id": "M38",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_command_step_that_ends_with_another_exit_is_not_seen",
-      "change": "The exit of a command step is not compared with the step's exit."
-    },
-    {
-      "id": "M39",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_the_lines_must_be_printed_in_their_order",
-      "change": "Each expected line is looked for from the start of the output, so the lines may come in any order."
-    },
-    {
-      "id": "M40",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_command_step_over_its_limit_is_ended_and_refused",
-      "change": "A command step runs with a limit of an hour instead of its own seconds."
-    },
-    {
-      "id": "M41",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_screen_step_without_a_record_is_refused",
-      "change": "A record that is not a file is read as a record of this walk without entries."
-    },
-    {
-      "id": "M42",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_record_of_another_candidate_or_manifest_is_refused[candidate]",
-      "change": "The candidate of the record is not compared with the candidate given."
-    },
-    {
-      "id": "M43",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_bundle_changed_after_the_walk_is_walked_again",
-      "change": "The manifest_sha256 of the record is not compared with the manifest's."
-    },
-    {
-      "id": "M44",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_screen_step_that_was_not_seen_is_refused",
-      "change": "An entry whose seen is false is judged as seen."
-    },
-    {
-      "id": "M45",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_screen_step_over_its_limit_is_refused[review]",
-      "change": "The seconds of an entry are not compared with the step's limit."
-    },
-    {
-      "id": "M46",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_picture_that_is_not_in_the_evidence_folder_by_its_sha256_is_refused[changed]",
-      "change": "A picture counts as present when a file of its name exists, whatever its bytes."
-    },
-    {
-      "id": "M47",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_an_entry_of_the_other_walker_is_refused",
-      "change": "The walker of an entry is not compared with the walker of its step."
-    },
-    {
-      "id": "M48",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_record_that_breaks_its_form_is_refused[no-picture]",
-      "change": "An entry of the review seat may name no picture."
-    },
-    {
-      "id": "M49",
-      "test_file": "tests/test_spec_bundle_walk_record.py",
-      "test": "test_a_recorded_step_is_never_rewritten",
-      "change": "walk-record adds an entry for a step that the record already holds."
-    },
-    {
-      "id": "M50",
-      "test_file": "tests/test_spec_bundle_walk_record.py",
-      "test": "test_the_walk_given_must_be_of_the_walker_that_the_step_names[owner]",
-      "change": "walk-record does not compare the walker given with the walker of the step."
-    },
-    {
-      "id": "M51",
-      "test_file": "tests/test_spec_bundle_walk_record.py",
-      "test": "test_the_owner_step_is_recorded_from_the_owner_words_and_the_walk_waits_for_it",
-      "change": "walk-record writes the owner's answer with an empty quote."
-    },
-    {
-      "id": "M52",
-      "test_file": "tests/test_spec_bundle_walk_kept.py",
-      "test": "test_every_committed_bundle_names_no_walk_and_the_walk_says_so",
-      "change": "walk judges a bundle without the key walk as one with steps."
-    },
-    {
-      "id": "M53",
-      "test_file": "tests/test_spec_bundle_walk_gate.py",
-      "test": "test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step",
-      "change": "A command step runs with the variables that point git at another repository, as the runner's own environment holds them."
     }
   ],
   "sentences": [
@@ -910,390 +721,6 @@
     {
       "case": "tests/test_spec_bundle_cases_kept.py::test_the_new_reference_states_the_list_its_header_and_every_new_line",
       "text": "新的格式說明寫明清單放在哪裡、表頭長什麼樣子，以及每一種新的拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_bundle_with_steps_of_both_kinds_passes",
-      "text": "規格包寫了命令列的步驟、審查席位走的畫面步驟和你走的畫面步驟時，檢查會通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_bundle_of_documents_only_passes",
-      "text": "規格包說明這次只改文件、並寫出理由時，檢查會通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_bundle_without_the_key_gets_the_lines_of_the_published_lint",
-      "text": "一份沒有寫驗收路徑、放在版本庫之外的規格包，新的檢查印出的和已發佈的檢查完全一樣。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_the_key_is_unknown_in_an_older_schema[schema-1]",
-      "text": "第 1 版格式的規格包若寫了驗收路徑，檢查會說這一欄在那一版沒有定義。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_the_key_is_unknown_in_an_older_schema[schema-2]",
-      "text": "第 2 版格式的規格包若寫了驗收路徑，檢查會說這一欄在那一版沒有定義。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_the_key_says_either_its_steps_or_documents_only[neither]",
-      "text": "驗收路徑既沒寫步驟、也沒說只改文件時，檢查會拒絕，並說要寫出步驟或寫出只改文件的理由。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_the_key_says_either_its_steps_or_documents_only[both]",
-      "text": "驗收路徑同時寫了步驟又說只改文件時，檢查會拒絕，並說只留下真的那一個。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_walk_names_one_to_twenty_steps[none]",
-      "text": "驗收路徑一個步驟都沒有時，檢查會拒絕，並說至少寫一步、最多二十步。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_walk_names_one_to_twenty_steps[twenty-one]",
-      "text": "驗收路徑超過二十步時，檢查會拒絕，並說最多二十步。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_the_steps_are_numbered_in_their_order",
-      "text": "步驟的編號沒有照順序寫成 W1、W2 時，檢查會指出每一個編錯的步驟，並說要照順序編號。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_an_owner_step_says_why_the_review_seat_cannot_walk_it",
-      "text": "要由你走的步驟沒有寫審查席位為什麼走不到時，檢查會拒絕，並說要寫出理由。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_of_the_review_seat_gives_no_owner_reason",
-      "text": "由審查席位走的步驟卻寫了要你走的理由時，檢查會拒絕，並說拿掉理由或改成由你走。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[kind]",
-      "text": "步驟的種類不是命令列也不是畫面時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[seconds-zero]",
-      "text": "步驟最多等待的秒數寫成 0 時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[seconds-over-an-hour]",
-      "text": "步驟最多等待的秒數超過一小時時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[exit]",
-      "text": "命令列步驟要求的結束碼超出 0 到 255 時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[no-line]",
-      "text": "命令列步驟沒有寫任何一行要看到的輸出時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[empty-line]",
-      "text": "命令列步驟要看到的某一行是空的時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[line-with-a-tab]",
-      "text": "命令列步驟要看到的某一行含有定位字元這類控制字元時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[placeholder]",
-      "text": "命令列步驟的指令用了 python 以外的替換記號時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[walker]",
-      "text": "畫面步驟的走的人不是審查席位也不是你時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[see-with-a-bar]",
-      "text": "步驟要看到的結果含有表格會讀錯的直線符號時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[where-blank]",
-      "text": "步驟的起點只寫了空白時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_step_value_that_breaks_its_rule_is_refused[reason-too-long]",
-      "text": "要你走的理由超過兩百個字時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_documents_only_reason_is_a_plain_sentence",
-      "text": "只改文件的理由含有標記符號時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_value_of_the_wrong_type_is_refused[walk-a-list]",
-      "text": "驗收路徑寫成清單而不是物件時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_value_of_the_wrong_type_is_refused[steps-an-object]",
-      "text": "步驟寫成一個物件而不是清單時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_value_of_the_wrong_type_is_refused[seconds-a-boolean]",
-      "text": "秒數寫成真假值時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_value_of_the_wrong_type_is_refused[seconds-a-string]",
-      "text": "秒數寫成文字時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_value_of_the_wrong_type_is_refused[lines-a-string]",
-      "text": "要看到的輸出寫成一段文字而不是一行一行的清單時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_value_of_the_wrong_type_is_refused[step-a-string]",
-      "text": "某一步只寫了一個名稱而不是步驟內容時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_a_shell_string_is_refused_in_a_command_step",
-      "text": "命令列步驟透過命令殼執行指令時，檢查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_each_kind_has_exactly_its_keys[a-command-key-in-a-screen-step]",
-      "text": "畫面步驟寫了只屬於命令列步驟的欄位時，檢查會說這一欄沒有定義。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_each_kind_has_exactly_its_keys[no-lines]",
-      "text": "命令列步驟少了要看到的輸出時，檢查會說這一欄必填。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_each_kind_has_exactly_its_keys[no-walker]",
-      "text": "畫面步驟少了由誰來走時，檢查會說這一欄必填。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_each_kind_has_exactly_its_keys[no-seconds]",
-      "text": "步驟少了最多等待的秒數時，檢查會說這一欄必填。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_key.py::test_the_lines_of_the_key_stand_before_the_lines_of_the_files",
-      "text": "驗收路徑的問題會列在規格包檔案的問題前面。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_that_prints_its_lines_in_time_passes",
-      "text": "命令列步驟在時限內印出要看到的每一行時，走查會通過，並留下那次輸出的紀錄檔。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_is_walked_on_the_candidate_and_not_on_the_work_tree",
-      "text": "命令列步驟是在要整合的那個提交上執行，工作目錄裡沒提交的改動不會影響結果。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_that_ends_with_another_exit_is_not_seen",
-      "text": "命令列步驟的結束碼不是要求的那一個時，走查會拒絕，並說兩個結束碼各是多少。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_whose_line_is_not_printed_is_not_seen",
-      "text": "命令列步驟沒有印出要看到的某一行時，走查會拒絕，並說是哪一行。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_the_lines_must_be_printed_in_their_order",
-      "text": "要看到的幾行必須照寫下的順序印出，順序不對時走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_command_step_over_its_limit_is_ended_and_refused",
-      "text": "命令列步驟超過最多等待的秒數還沒結束時，會被停下來，走查會拒絕，並說超過了幾秒的時限。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_screen_step_walked_by_the_review_seat_and_seen_in_time_passes",
-      "text": "審查席位走過畫面步驟、看到了、在時限內、附上照片時，走查會通過，並寫出是哪個審查席位和哪張照片。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_an_owner_step_recorded_from_the_owner_words_passes",
-      "text": "你那一步的紀錄寫著看到了、秒數在時限內時，走查會通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_screen_step_without_a_record_is_refused",
-      "text": "有畫面步驟卻沒有走查紀錄時，走查會拒絕，並說要先走過並記錄；命令列步驟照樣會跑。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_lacks_a_step_is_refused_and_says_who_walks_it[review]",
-      "text": "紀錄少了審查席位該走的步驟時，走查會拒絕，並說由審查席位走過再記錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_lacks_a_step_is_refused_and_says_who_walks_it[owner]",
-      "text": "紀錄少了你該走的步驟時，走查會拒絕，並說請你走過、由控制面依你的原話記錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_of_another_candidate_or_manifest_is_refused[candidate]",
-      "text": "紀錄寫的是另一個提交時，走查會拒絕，並說要走這一個提交。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_of_another_candidate_or_manifest_is_refused[manifest]",
-      "text": "紀錄寫的是另一份規格包時，走查會拒絕，並說要走這一份規格包。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_candidate_changed_after_the_walk_is_walked_again",
-      "text": "走過之後程式又改了、產生新的提交時，舊的紀錄不算數，要重新走。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_bundle_changed_after_the_walk_is_walked_again",
-      "text": "走過之後規格包的步驟又改了時，舊的紀錄不算數，要重新走。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_screen_step_that_was_not_seen_is_refused",
-      "text": "走的人說沒看到該看到的結果時，走查會拒絕，並說修正後在新的提交上重走。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_screen_step_over_its_limit_is_refused[review]",
-      "text": "審查席位量到的秒數超過時限時，走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_screen_step_over_its_limit_is_refused[owner]",
-      "text": "你說的秒數超過時限時，走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_step_at_its_limit_passes",
-      "text": "畫面步驟記下的秒數剛好等於時限時，走查會通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_picture_that_is_not_in_the_evidence_folder_by_its_sha256_is_refused[missing]",
-      "text": "紀錄寫的照片不在證據資料夾裡時，走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_picture_that_is_not_in_the_evidence_folder_by_its_sha256_is_refused[changed]",
-      "text": "證據資料夾裡的照片內容和紀錄寫的雜湊值不符時，走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_an_owner_picture_is_checked_when_one_is_named",
-      "text": "你那一步的紀錄有寫照片時，那張照片也要在證據資料夾裡，否則走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_an_entry_of_the_other_walker_is_refused",
-      "text": "該由你走的步驟卻記成審查席位走的時，走查會拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_an_entry_for_a_step_that_is_not_a_screen_step_is_refused",
-      "text": "紀錄裡寫了命令列步驟時，走查會拒絕，因為命令列步驟由程式自己跑，不靠任何人的說法。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[no-candidate]",
-      "text": "紀錄少了提交編號時，走查會說紀錄格式不對，要重寫。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[schema-two]",
-      "text": "紀錄的格式版本不是 1 時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[seen-a-string]",
-      "text": "紀錄裡有沒有看到寫成文字而不是真假值時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[seconds-negative]",
-      "text": "紀錄裡的秒數是負的時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[picture-a-path]",
-      "text": "紀錄裡的照片寫成路徑而不是雜湊值的檔名時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[no-picture]",
-      "text": "審查席位的紀錄沒有照片時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[saw-two-lines]",
-      "text": "審查席位寫下看到的內容分成兩行時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[walker]",
-      "text": "紀錄裡走的人不是審查席位也不是你時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[duplicate-step]",
-      "text": "紀錄裡同一步寫了兩次時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_record_that_breaks_its_form_is_refused[out-of-order]",
-      "text": "紀錄裡的步驟沒有照步驟順序排列時，走查會說紀錄格式不對。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_the_lines_stand_in_step_order_and_each_refusal_says_what_to_do",
-      "text": "走查的結果依步驟順序一步一行，每一個拒絕都寫出要怎麼修。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_bundle_that_names_no_walk_passes_and_says_so",
-      "text": "規格包沒有寫驗收路徑時，走查會通過，並明說這份規格包沒有寫路徑。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_bundle_of_documents_only_passes_and_says_so",
-      "text": "規格包說只改文件時，走查會通過，並明說這是只改文件的票。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_the_walk_stops_when_the_lint_does_not_pass",
-      "text": "規格包本身的檢查不通過時，走查不會開始。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_candidate_that_is_not_a_commit_of_the_repository_is_a_fault",
-      "text": "要走的提交不在版本庫裡時，走查會當成工具錯誤停下，不會當成通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_a_variable_that_points_git_at_another_repository_does_not_reach_a_step",
-      "text": "執行走查的環境裡有指向別的版本庫的設定時，命令列步驟裡的 git 讀的仍是要整合的那個提交。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_gate.py::test_the_walk_leaves_no_clone_in_the_scratch_folder",
-      "text": "走查正常做完後，暫存資料夾裡不會留下複製的專案。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_the_review_seat_records_its_step_with_its_picture_named_by_sha256",
-      "text": "審查席位記下一步時，紀錄寫著看到了什麼、幾秒、照片，照片以內容的雜湊值命名放進證據資料夾。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_the_owner_step_is_recorded_from_the_owner_words_and_the_walk_waits_for_it",
-      "text": "你那一步的紀錄寫進來之前，走查會一直拒絕；控制面寫進你的那一句話和秒數之後才通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_recorded_step_is_never_rewritten",
-      "text": "同一份紀錄裡已經記下的一步，記錄指令不會再改寫它。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_step_that_is_not_a_screen_step_of_the_bundle_is_refused[a-command-step]",
-      "text": "記錄命令列步驟會被拒絕，因為那一步由程式自己跑。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_step_that_is_not_a_screen_step_of_the_bundle_is_refused[no-such-step]",
-      "text": "記錄規格包裡沒有的步驟會被拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_the_walk_given_must_be_of_the_walker_that_the_step_names[review]",
-      "text": "該由你走的步驟，用審查席位走過的形式記錄時會被拒絕。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_the_walk_given_must_be_of_the_walker_that_the_step_names[owner]",
-      "text": "審查席位該走的步驟，不能用你的原話記下。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_record_of_another_candidate_is_not_added_to",
-      "text": "紀錄寫的是另一個提交時，不會再往裡面加新的一步。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_review_walk_needs_its_seat_its_sentence_and_its_picture[no-picture]",
-      "text": "審查席位記錄時沒有附照片，就不會寫進紀錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_review_walk_needs_its_seat_its_sentence_and_its_picture[saw-with-a-bar]",
-      "text": "審查席位寫下看到的內容含有標記符號時，不會寫進紀錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_review_walk_needs_its_seat_its_sentence_and_its_picture[seat-with-a-space]",
-      "text": "審查席位的名稱格式不對時，不會寫進紀錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_review_walk_needs_its_seat_its_sentence_and_its_picture[no-seat]",
-      "text": "審查席位記錄時沒寫是哪個席位，就不會寫進紀錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_a_review_walk_needs_its_seat_its_sentence_and_its_picture[both-walkers]",
-      "text": "同一次記錄同時給了審查席位和你的原話時，不會寫進紀錄。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_record.py::test_the_entries_stand_in_step_order",
-      "text": "不論先記哪一步，紀錄都照步驟順序排列，走查照樣通過。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_kept.py::test_the_runner_cases_of_ticket_83_pass_against_the_new_runner",
-      "text": "新的執行器通過票 83 原有的十個執行器測試檔。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_kept.py::test_every_committed_bundle_names_no_walk_and_the_walk_says_so",
-      "text": "這個版本庫裡已提交的每一份規格包都沒有寫驗收路徑，走查都會通過並明說沒有路徑，所以沒有一份因此失效。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_kept.py::test_the_kept_edit_of_the_runner_section_finds_its_old_text_once",
-      "text": "下一版發佈時要改的腳本說明，原本那段文字在已發佈的說明裡剛好出現一次。"
-    },
-    {
-      "case": "tests/test_spec_bundle_walk_kept.py::test_the_new_reference_states_the_walk_its_record_and_every_new_line",
-      "text": "新的格式說明寫出了驗收路徑、走查紀錄和每一個新的拒絕代碼。"
     }
   ],
   "not_built": [
@@ -1307,14 +734,7 @@
     "這次不在這個版本庫建立情況清單，也不改雷點登記簿；清單在發佈之後，第一次發現漏測時才由控制面建立。",
     "清單的編號若整批重排而沒有留下跳號，或刪掉最後一列，程式看不出來，要靠審查讀清單的變更。",
     "規格包被複製到版本庫之外、又沒有寫回答時，不會跟清單比對。",
-    "清單放錯資料夾（不在 modules/tickets 底下）時，檢查看不出來，當成沒有清單。",
-    "沒有程式檢查照片拍到的是不是步驟要看到的畫面：這一點由程式碼審查逐張對照步驟來看。",
-    "這次不做能操作瀏覽器、畫面或手機的工具；畫面步驟由審查席位用它所在主機的工具走，走不到的改成由你走。",
-    "讀回裡還看不到驗收路徑的每一步：那要重開票 85 來做，下一版發佈時和新的檢查一起發佈。",
-    "走畫面步驟的不是寫程式的那個席位，這一點沒有程式能擋：由控制面另開審查席位、紀錄寫出席位名稱、審查來核對。",
-    "沒有寫驗收路徑的規格包照樣通過；下一版發佈之後的新規格包都要寫，這條規則由審查把關，讀回也會告訴你。",
-    "整合腳本這次不會因為走查沒過而拒絕；這個版本庫的整合前由控制面跑走查。",
-    "你那一步的紀錄由控制面依你的原話寫下；沒有程式比對那句話真的在它寫的需求檔那一列裡，由程式碼審查對照那一列來看。"
+    "清單放錯資料夾（不在 modules/tickets 底下）時，檢查看不出來，當成沒有清單。"
   ],
   "sentence_language": "zh-Hant"
 }
