@@ -190,8 +190,16 @@ def unanswered(row: str) -> str:
 
 
 def committed_bundles() -> list[Path]:
-    """Every bundle directory committed under doc/handoffs of this repository, in path order."""
-    return sorted(manifest.parent for manifest in COMMITTED_BUNDLES.glob("*/*/bundle/*/manifest.json"))
+    """Every bundle directory committed under doc/handoffs of this repository without the key `cases`, in path order.
+
+    A bundle with the key answers this repository's own list by that list's sha256, so it is not a bundle of a
+    project without a list, and its answers do not answer the list that a test turns on.
+    """
+    found: list[Path] = []
+    for manifest in sorted(COMMITTED_BUNDLES.glob("*/*/bundle/*/manifest.json")):
+        if "cases" not in obj(json.loads(manifest.read_bytes().decode("utf-8"))):
+            found.append(manifest.parent)
+    return found
 
 
 def copy_filled(source: Path, target: Path, base: str) -> None:

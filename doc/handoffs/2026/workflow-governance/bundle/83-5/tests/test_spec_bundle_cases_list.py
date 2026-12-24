@@ -7,7 +7,9 @@ bundle at its place in that repository, and runs the new lint on it as a command
 
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -15,6 +17,7 @@ import pytest
 from spec_bundle_cases_support import (
     LIST_PATH,
     NEW_CASE,
+    NEW_LINT,
     REASON,
     answer,
     assert_one,
@@ -32,7 +35,7 @@ from spec_bundle_cases_support import (
     rewrite,
     unanswered,
 )
-from spec_bundle_support import git, sha256_bytes
+from spec_bundle_support import commit_all, git, sha256_bytes
 
 THREE_ROWS = list_bytes(open_row(1), open_row(2, "每一種支援的裝置"), closed_row(3))
 
@@ -174,6 +177,26 @@ UNREADABLE: list[tuple[str, bytes, str]] = [
         list_bytes(open_row(1, "數量 > 一個畫面")),
         "line 5: the case: the text holds the character",
     ),
+    (
+        "no-first-bar",
+        list_bytes(open_row(1)) + "C2 | open | 每一種支援的裝置 | |\n".encode("utf-8"),
+        "line 6: a line that holds a bar but does not start with |",
+    ),
+    (
+        "full-width-bars",
+        list_bytes(open_row(1)) + "\uff5c C2 \uff5c open \uff5c 每一種支援的裝置 \uff5c \uff5c\n".encode("utf-8"),
+        "line 6: a line that holds a bar but does not start with |",
+    ),
+    (
+        "no-last-bar",
+        list_bytes() + "| C1 | open | 數量超過一個畫面能顯示的筆數\n".encode("utf-8"),
+        "line 5: a table line that does not end with |",
+    ),
+    (
+        "reason-not-a-plain-sentence",
+        list_bytes(closed_row(1, reason="這個專案已沒有 <重複送出>")),
+        "line 5: the reason: the text holds the character",
+    ),
 ]
 
 
@@ -201,6 +224,35 @@ def test_a_list_that_is_not_a_file_at_the_base_is_unreadable(tmp_path: Path) -> 
     make_bundle(bundle, base)
     detail = assert_one(new_lint(bundle), "CASES_LIST_UNREADABLE", LIST_PATH)
     assert detail.startswith("not a file at the base (mode 120000); to fix: "), detail
+
+
+def test_a_list_whose_name_differs_only_in_case_is_unreadable(tmp_path: Path) -> None:
+    repo, _ = make_repo(tmp_path, None)
+    named = repo / "modules" / "tickets" / "cases.md"
+    named.parent.mkdir(parents=True)
+    named.write_bytes(list_bytes(open_row(1)))
+    base = commit_all(repo, "a list under another name")
+    bundle = bundle_in(repo)
+    make_bundle(bundle, base)
+    detail = assert_one(new_lint(bundle), "CASES_LIST_UNREADABLE", LIST_PATH)
+    assert detail.startswith("named cases.md, not CASES.md; to fix: "), detail
+
+
+def test_a_variable_that_points_git_at_another_repository_is_not_followed(tmp_path: Path) -> None:
+    other, _ = make_repo(tmp_path / "other", list_bytes(open_row(1)))
+    repo, base = make_repo(tmp_path / "mine", None)
+    bundle = bundle_in(repo)
+    make_bundle(bundle, base)
+    assert NEW_LINT.is_file(), f"the new lint does not exist: {NEW_LINT}"
+    completed = subprocess.run(
+        [sys.executable, "-I", "-X", "utf8", str(NEW_LINT), str(bundle)],
+        capture_output=True,
+        check=False,
+        env={**os.environ, "GIT_DIR": str(other / ".git")},
+    )
+    output = completed.stdout.decode("utf-8", errors="backslashreplace").replace("\r\n", "\n")
+    assert completed.returncode == 0, output + completed.stderr.decode("utf-8", errors="backslashreplace")
+    assert output == "LINT PASS\n", output
 
 
 def test_a_bundle_outside_any_git_work_tree_is_not_compared(tmp_path: Path) -> None:

@@ -2,7 +2,9 @@
 manifest (reference sections 2, 3, 4 and 7.2).
 
 Each test writes a git repository whose base commit holds a list, and a bundle at its place there whose
-answers are changed in one way, and runs the new lint on it as a command line.
+answers are changed in one way, and runs the new lint on it as a command line. A test of a line that stops the
+comparison with the list writes a base whose list has a fourth open row that no answer names, so a comparison
+made all the same would add lines.
 """
 
 from __future__ import annotations
@@ -34,20 +36,21 @@ from spec_bundle_cases_support import (
 from spec_bundle_support import obj, read_manifest, write_manifest
 
 LISTED = list_bytes(open_row(1), open_row(2, "每一種支援的裝置"), closed_row(3))
+GROWN = list_bytes(open_row(1), open_row(2, "每一種支援的裝置"), closed_row(3), open_row(4, "同一個動作連做兩次"))
 
 Change = Callable[[dict[str, object]], None]
 
 
-def answered_bundle(tmp_path: Path) -> Path:
-    """A bundle that answers both open rows: C1 with a new case, C2 with a reason."""
-    repo, base = make_repo(tmp_path, LISTED)
+def answered_bundle(tmp_path: Path, at_base: bytes = LISTED) -> Path:
+    """A bundle that answers both open rows of LISTED, C1 with a new case and C2 with a reason; `at_base` is the list at its base."""
+    repo, base = make_repo(tmp_path, at_base)
     bundle = bundle_in(repo)
     make_bundle(bundle, base, cases_key(LISTED, answer("C1", NEW_CASE), answer("C2", reason=REASON)))
     return bundle
 
 
-def changed(tmp_path: Path, change: Change) -> Path:
-    bundle = answered_bundle(tmp_path)
+def changed(tmp_path: Path, change: Change, at_base: bytes = LISTED) -> Path:
+    bundle = answered_bundle(tmp_path, at_base)
     manifest = read_manifest(bundle)
     change(obj(manifest["cases"]))
     write_manifest(bundle, manifest)
@@ -101,7 +104,7 @@ def test_a_covering_case_that_is_not_a_case_of_the_bundle_is_refused(tmp_path: P
     def unknown(cases: dict[str, object]) -> None:
         answers(cases)[0] = answer("C1", "tests/test_feature.py::test_nothing_like_it")
 
-    found = assert_one(new_lint(changed(tmp_path, unknown)), "CASES_CASE_UNKNOWN", "cases.answers[0].covered_by[0]")
+    found = assert_one(new_lint(changed(tmp_path, unknown, GROWN)), "CASES_CASE_UNKNOWN", "cases.answers[0].covered_by[0]")
     assert found == (
         '"tests/test_feature.py::test_nothing_like_it" is neither the case of an entry of sentences nor an entry'
         " of pass_at_base; to fix: name a case of this bundle that tests the row"
@@ -132,7 +135,7 @@ def _blank_reason(cases: dict[str, object]) -> None:
 def test_an_answer_without_a_covering_case_or_a_reason_is_refused(
     tmp_path: Path, change: Change, where: str, detail: str
 ) -> None:
-    found = assert_one(new_lint(changed(tmp_path, change)), "CASES_REASON_MISSING", where)
+    found = assert_one(new_lint(changed(tmp_path, change, GROWN)), "CASES_REASON_MISSING", where)
     assert found == detail, found
 
 
@@ -208,11 +211,22 @@ FORM: list[tuple[str, Change, str, str]] = [
 def test_answers_of_the_wrong_form_give_one_line_and_are_not_compared_with_the_list(
     tmp_path: Path, change: Change, code: str, where: str
 ) -> None:
-    assert_one(new_lint(changed(tmp_path, change)), code, where)
+    assert_one(new_lint(changed(tmp_path, change, GROWN)), code, where)
+
+
+def test_the_lines_of_the_form_of_the_key_stand_before_the_lines_of_the_files(tmp_path: Path) -> None:
+    bundle = changed(tmp_path, _blank_reason, GROWN)
+    (bundle / "notes.txt").write_bytes(b"not listed\n")
+    assert_only(
+        new_lint(bundle),
+        "CASES_REASON_MISSING cases.answers[1].does_not_apply: the reason is blank; to fix: say why the row does not"
+        " apply to this revision",
+        "FILE_UNLISTED notes.txt: no entry of the manifest lists this file",
+    )
 
 
 def test_the_key_is_not_an_object(tmp_path: Path) -> None:
-    bundle = answered_bundle(tmp_path)
+    bundle = answered_bundle(tmp_path, GROWN)
     rewrite(bundle, cases=["C1"])
     assert_one(new_lint(bundle), "WRONG_TYPE", "cases")
 

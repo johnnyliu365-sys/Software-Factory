@@ -1,8 +1,8 @@
 """Ticket 83 revision11 acceptance: what the list of cases leaves as it was (reference sections 7.3 and 7.5).
 
 A project without a list is refused nothing new: the new lint gives the lines of the published lint, the
-lint cases of ticket 83 pass against it, and every bundle committed in this repository passes it once its
-`base` and `branch` are filled. The kept edits that the next release applies still find their old texts.
+lint cases of ticket 83 pass against it, and every bundle committed in this repository without the key `cases`
+passes it once its `base` and `branch` are filled. The kept edits that the next release applies still find their old texts.
 """
 
 from __future__ import annotations
