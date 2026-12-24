@@ -17,13 +17,11 @@ from subagent_start_guard_support import (
     FIX_CONFIRMATION,
     FIX_FAULT,
     FIX_MANIFEST,
-    FIX_NESTED,
     FIX_NO_BUNDLE,
     KINDS,
     LAST,
     MANIFEST,
     MANIFEST_BYTES,
-    NESTED,
     NO_BUNDLE,
     PARAGRAPH,
     PREFIX,
@@ -216,12 +214,13 @@ def test_a_declared_seat_that_writes_no_product_code_runs(tmp_path: Path) -> Non
         allowed(judge(sandbox, f'seat_kind: "{kind}"', project, background=True))
 
 
-def test_a_start_made_by_a_subagent_is_refused_whatever_its_kind(tmp_path: Path) -> None:
+def test_a_start_made_by_a_subagent_is_judged_by_the_same_rule(tmp_path: Path) -> None:
     sandbox = Sandbox(tmp_path / "sandbox")
     project, _ = bundle_project(sandbox, tmp_path / "project")
-    for prompt in (PARAGRAPH, 'seat_kind: "search"\nFind the tests.', seat_instruction(MANIFEST, DIGEST)):
-        result = judge(sandbox, prompt, project, subagent=True)
-        assert refused(result) == [PREFIX + NESTED, FIX_NESTED, LAST], result.text()
+    result = judge(sandbox, PARAGRAPH, project, subagent=True)
+    assert refused(result) == [PREFIX + NO_BUNDLE, FIX_NO_BUNDLE, LAST], result.text()
+    allowed(judge(sandbox, 'seat_kind: "search"\nFind the tests.', project, subagent=True))
+    allowed(judge(sandbox, seat_instruction(MANIFEST, DIGEST), project, subagent=True))
 
 
 def test_a_linked_worktree_and_a_slot_are_judged_as_their_project(tmp_path: Path) -> None:

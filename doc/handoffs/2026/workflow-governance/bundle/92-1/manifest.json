@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/92-no-implementation-seat-without-a-confirmed-bundle.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -35,12 +35,12 @@
   "tests": [
     {
       "file": "tests/subagent_start_guard_support.py",
-      "sha256": "47bf4c672bf2119ec54a142d9bf2f4957d1898b0871da3c1c5062b9df1cfacba",
+      "sha256": "3ce11313783a4d4620dfddecfd6c428d456c89b7830caab633cb54f10c52669a",
       "install_to": "tests/subagent_start_guard_support.py"
     },
     {
       "file": "tests/test_subagent_start_guard_judging.py",
-      "sha256": "05624ba0e0c90580eba2e1fc7a46e1eb20c84bdcf7fb603053b2993d03586017",
+      "sha256": "5094815103948e3d5cd6ce94ece8e1ddfffd84811eda2db415e41af247a5d9bc",
       "install_to": "tests/test_subagent_start_guard_judging.py"
     },
     {
@@ -52,7 +52,7 @@
   "data": [
     {
       "file": "data/subagent-start-guard.md",
-      "sha256": "9f0367051ada4bb430e5710b7a977506c5d64e1e75bd70f378d2023f0addd2eb",
+      "sha256": "4fae75be5599406fdfe162e1281423996b09e4010263900ff41582b09189b51b",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/92/subagent-start-guard.md"
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "file": "data/readme-subagent-hook.md",
-      "sha256": "9c32ccea80c61542851699ef1b72c0de17edb7cb3ebfee01aab3d29309111dce",
+      "sha256": "73f192812800049da55a55bf9f4d36ff4f70e1d77c1948b17ec399bd44e2b5c0",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/92/readme-subagent-hook.md"
     }
   ],
@@ -284,8 +284,8 @@
     {
       "id": "M11",
       "test_file": "tests/test_subagent_start_guard_judging.py",
-      "test": "test_a_start_made_by_a_subagent_is_refused_whatever_its_kind",
-      "change": "A start whose input has agent_id is judged as a start of the main session."
+      "test": "test_a_start_made_by_a_subagent_is_judged_by_the_same_rule",
+      "change": "A start whose input has agent_id goes ahead whatever its instruction."
     },
     {
       "id": "M12",
@@ -412,8 +412,8 @@
       "text": "第一行宣告不寫產品程式的席位（起草票、審查、決策支援或搜尋）時，即使規格包還沒確認，席位也照常啟動。"
     },
     {
-      "case": "tests/test_subagent_start_guard_judging.py::test_a_start_made_by_a_subagent_is_refused_whatever_its_kind",
-      "text": "在使用規格包的專案裡，子代理再去啟動任何代理都會被擋下，不論它的指示是什麼；只有主工作階段能啟動席位。"
+      "case": "tests/test_subagent_start_guard_judging.py::test_a_start_made_by_a_subagent_is_judged_by_the_same_rule",
+      "text": "在使用規格包的專案裡，子代理再去啟動代理時照同一條規則判斷：自己寫一段話的實作派工被擋下，宣告種類的席位和確認過的規格包照常啟動。"
     },
     {
       "case": "tests/test_subagent_start_guard_judging.py::test_a_linked_worktree_and_a_slot_are_judged_as_their_project",
@@ -466,6 +466,8 @@
   ],
   "not_built": [
     "控制面仍可繞過：在指示第一行宣告不寫產品程式的席位種類（起草、審查、決策支援或搜尋），卻要那個席位寫程式或「順便修好」，這個掛勾不會發現。",
+    "控制面也可以照固定第一行，指名專案裡任何一份已確認的規格包（不論是哪張票、多舊），再在指示裡要求別的工作；這個掛勾只看第一行和指名規格包的那兩行，不看其他內容。",
+    "誰可以啟動其他代理（例如實作席位不得再派別的代理）仍是規則，這個掛勾不擋；子代理啟動代理時只照同一條規則判斷。",
     "控制面自己動手寫程式時沒有啟動子代理，這個掛勾看不到；那由規則、審查和 git 自己的掛勾負責。",
     "席位啟動之後做什麼，這個掛勾不檢查；那由執行器的開工檢查、邊界閘門和審查負責。",
     "第二個主機沒有驗證：不知道它有沒有啟動子代理的工具、叫什麼、插件的掛勾看不看得到；驗證之前，在那裡啟動子代理可能不經檢查。",
@@ -473,7 +475,7 @@
     "人在自己的工作階段裡啟動席位不受影響；腳本或程式直接啟動主機也不受影響。",
     "確認紀錄是版本庫裡的檔案：這個掛勾擋得住忘了給負責人讀回的派工，擋不住沒經過負責人卻寫出來的紀錄。",
     "還沒有任何規格包的專案、規格包放在標準位置以外的專案，以及工作階段在專案以外的資料夾時，都不檢查；代理用指令換了資料夾之後主機給的是哪個資料夾，沒有量測。",
-    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，任何資料夾裡都啟動不了任何子代理；代理自己解不開，要由使用者裝好 Python、更新或先移除插件。",
+    "找不到 Python 3.11、找不到檢查程式、主機沒給插件的資料夾，或主機給的輸入讀不懂時，任何資料夾裡都啟動不了任何子代理；代理自己解不開，要由使用者裝好 Python、更新或先移除插件。",
     "這次不發佈：檢查程式、改過的掛勾檔、說明和說明書的段落先放在等待發佈的資料夾，下一版和票 89 一起發佈時才搬進插件；已發佈的 0.6.0 不變。"
   ],
   "sentence_language": "zh-Hant"

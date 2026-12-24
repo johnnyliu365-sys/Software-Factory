@@ -49,10 +49,6 @@ MANIFEST_BYTES: Final[bytes] = b'{"schema_version": 3, "made_by": "the test"}\n'
 
 PREFIX: Final[str] = "subagent start refused: "
 LAST: Final[str] = "this check judges the start of a seat only; it does not judge what a started seat does"
-FIX_NESTED: Final[str] = (
-    "fix: in a project that uses spec bundles only the main session starts a seat; return to the agent that"
-    " started you and say what you needed"
-)
 FIX_NO_BUNDLE: Final[str] = (
     "fix: write the ticket's spec bundle, show the owner its read-back, record the owner's answer beside the bundle,"
     " then start the seat with the seat instruction of spec-bundle-seat-instruction.md; a seat that writes no product"
@@ -69,7 +65,6 @@ FIX_CONFIRMATION: Final[str] = (
 )
 FIX_FAULT: Final[str] = "fix: the check could not judge the start, so it refuses it; tell the user the line above"
 NO_BUNDLE: Final[str] = "NO_BUNDLE the instruction is not the seat instruction of a spec bundle"
-NESTED: Final[str] = "NESTED_START a subagent starts a seat"
 NO_PYTHON: Final[str] = "subagent start refused: no Python 3.11 or later (tried py -3, python3, python)"
 PARAGRAPH: Final[str] = (
     "Implement ticket 7. Change src/app.py so that the report shows the totals, add tests, and commit when they pass."
