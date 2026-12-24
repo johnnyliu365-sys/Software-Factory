@@ -217,3 +217,22 @@ def test_a_folder_outside_git_is_a_fault_and_prints_nothing(tmp_path: Path) -> N
         assert done.exit == 2, done.describe()
         assert done.stdout == ""
         assert done.stderr.strip() != ""
+
+
+def test_make_refuses_to_remake_a_held_slot_with_commits_on_no_branch(tmp_path: Path) -> None:
+    project = made(tmp_path, 1)
+    head = project.head(project.root)
+    assert project.slots("take", "--holder", "A-1", "--commit", head).exit == 0
+    loose = project.commit("b.txt", cwd=project.slot(1))
+    shutil.rmtree(project.slot(1))
+    done = project.slots("make")
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"COMMITS_ON_NO_BRANCH slot-01: 1 commits on no branch, head {loose}",
+        f'fix: keep them on a branch: git -C "{project.top}" branch <name> {loose}; then run make again',
+        "MAKE REFUSED (1)",
+    ], done.describe()
+    project.git("branch", "kept", loose)
+    again = project.slots("make")
+    assert again.exit == 0, again.describe()
+    assert again.lines[0] == "SLOT slot-01 REMADE (was held by A-1)", again.describe()

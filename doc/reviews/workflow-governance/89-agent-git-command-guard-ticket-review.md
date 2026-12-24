@@ -880,3 +880,7 @@ Nothing new must be answered before the dispatch. The read-back shows: failing c
 | Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
 | --- | --- | --- | --- | --- |
 | `D89-3` | 75 | 18226691 | 164900 | processed 23000000, output 110000: output over |
+
+### Compared with ticket 90 revision02 (control plane, 2026-12-24)
+
+Ticket 90's rule-only review (`RR90-1`) returned `CHANGES_REQUESTED` and its sixteen fixes were applied as ticket 90 revision02. The control plane compared every item of this leaf's decision 14 with the fixed reference `bundle/90-1/data/worktree-slots.md`, by a script that reads the three strings of this bundle's helper (`COPYING_STATEMENT`, `MARK_STATEMENT`, `FIX_SLOTS`) and counts each in the reference: each occurs exactly once. The mark's name, the program's name, the usage line of `make`, its line `MARK .worktree-slots.json count=`, its last line `SLOTS MADE`, the refusal when `.worktrees/` is not ignored, "both with forward slashes" and the sentence "So `make` is not refused by that guard." each occur once. So no byte that this revision pins changed. What changed in the reference's section 8 is one citation in the sentence before that one, which this bundle does not pin. Decision 14 still calls ticket 90 "revision01 ... before its rule-only review" and cites a line number of ticket 90's leaf, which the fifteen leaf edits may have moved: both are put to the delta review.

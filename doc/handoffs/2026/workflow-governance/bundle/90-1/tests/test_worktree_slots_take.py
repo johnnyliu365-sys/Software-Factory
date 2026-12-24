@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -97,8 +98,8 @@ def test_take_refuses_when_every_slot_is_held_and_names_each_holder(tmp_path: Pa
     done = project.slots("take", "--holder", "C-1", "--commit", head)
     assert done.exit == 1, done.describe()
     assert done.lines[0] == f"NO_FREE_SLOT {project.top}: 2 slots, none free", done.describe()
-    assert re.fullmatch(f"HELD slot-01 A-1 since {TIME}", done.lines[1]), done.describe()
-    assert re.fullmatch(f"HELD slot-02 B-1 since {TIME}", done.lines[2]), done.describe()
+    assert re.fullmatch(f"  HELD slot-01 A-1 since {TIME}", done.lines[1]), done.describe()
+    assert re.fullmatch(f"  HELD slot-02 B-1 since {TIME}", done.lines[2]), done.describe()
     assert done.lines[3] == (
         "fix: wait until a holder gives its slot back; for a holder that will not come back: "
         f'"{project.python_text()}" "{project.program_text()}" reclaim --repo "{project.top}" --slot <slot>'
@@ -260,3 +261,66 @@ def test_take_usage_errors_exit_3_and_print_nothing(tmp_path: Path) -> None:
         assert done.exit == 3, (args, done.describe())
         assert done.stdout == "", args
     assert project.slots("report").lines[0] == "SLOT slot-01 FREE"
+
+
+def test_take_that_cannot_clean_the_slot_makes_no_branch_and_leaves_it_free(tmp_path: Path) -> None:
+    project = made(tmp_path, 1)
+    head = project.head(project.root)
+    slot = project.slot(1)
+    holder: subprocess.Popen[bytes] | None = None
+    locked = slot / "held"
+    if sys.platform == "win32":
+        code = "import sys,time;f=open(sys.argv[1],'w');print('open',flush=True);time.sleep(120)"
+        holder = subprocess.Popen([sys.executable, "-c", code, str(slot / "held.cache")], stdout=subprocess.PIPE)
+        assert holder.stdout is not None and holder.stdout.readline().strip() == b"open"
+        entry = "  !! held.cache"
+    else:
+        locked.mkdir()
+        (locked / "inner.cache").write_text("cache\n", encoding="utf-8")
+        locked.chmod(stat.S_IRUSR | stat.S_IXUSR)
+        entry = "  !! held/"
+    try:
+        done = project.slots("take", "--holder", "S-10", "--commit", head, "--branch", "new-work")
+    finally:
+        if holder is not None:
+            holder.kill()
+            holder.wait()
+        if locked.exists():
+            locked.chmod(stat.S_IRWXU)
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        "NOT_CLEANED slot-01: 1 entries could not be removed",
+        entry,
+        "fix: stop the process that holds these files open, then run the command again; the slot stays free",
+        "TAKE REFUSED (1)",
+    ], done.describe()
+    assert project.branch(slot) == "-"
+    assert project.git_result("rev-parse", "--verify", "--quiet", "refs/heads/new-work").exit == 1
+    again = project.slots("take", "--holder", "S-10", "--commit", head, "--branch", "new-work")
+    assert again.exit == 0, again.describe()
+    assert project.branch(slot) == "new-work"
+
+
+def test_a_stray_with_work_or_a_lock_is_named_with_what_keeps_it(tmp_path: Path) -> None:
+    project = made(tmp_path, 1)
+    head = project.head(project.root)
+    worked = f"{project.top}/.worktrees/87-impl"
+    kept = f"{project.top}/.worktrees/87-kept"
+    project.git("worktree", "add", "-q", "--detach", worked, head)
+    loose = project.commit("b.txt", cwd=Path(worked))
+    (Path(worked) / "new.txt").write_text("new\n", encoding="utf-8")
+    project.git("worktree", "add", "-q", "--lock", "--detach", kept, head)
+    done = project.slots("take", "--holder", "S-11", "--commit", head)
+    assert done.exit == 1, done.describe()
+    assert done.lines == [
+        f"STRAY {worked}: a registered worktree that is not a slot",
+        "  1 changes would be lost",
+        f"  1 commits on no branch, head {loose}",
+        "fix: keep its work first: commit or remove its changes, and keep its commits on a branch with"
+        f' git -C "{worked}" switch -c <name>; then: git -C "{project.top}" worktree remove "{worked}"',
+        f"STRAY {kept}: a registered worktree that is not a slot; it is locked",
+        f'fix: git -C "{project.top}" worktree unlock "{kept}"; then run the command again',
+        "TAKE REFUSED (2)",
+    ], done.describe()
+    assert (Path(worked) / "new.txt").is_file()
+    assert len(project.registered()) == 4

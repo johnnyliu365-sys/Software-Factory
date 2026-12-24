@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md",
-    "revision": 1
+    "revision": 2
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -70,12 +70,12 @@
     },
     {
       "file": "tests/test_worktree_slots_make.py",
-      "sha256": "1ad1066ff75124e5871c0a16010b16f294c8aa0797d3390e11e6db8969e2cd39",
+      "sha256": "0f04707206473dcade1f5c8ed00fa689706c0f48c30ef1688764282da947c648",
       "install_to": "tests/test_worktree_slots_make.py"
     },
     {
       "file": "tests/test_worktree_slots_take.py",
-      "sha256": "9f7481d773eef0ca62da15ca7a00d0bccc4d79f4f0148751d80cbd7f216e4d54",
+      "sha256": "ee718c5cc1b0676bb040b377e660f324881f9934b3c1e47d36b034385b994153",
       "install_to": "tests/test_worktree_slots_take.py"
     },
     {
@@ -87,7 +87,7 @@
   "data": [
     {
       "file": "data/worktree-slots.md",
-      "sha256": "a71f3e3ab07afd7b86952f2c52d8184d65f477b1f2614d0fecc4d8d3b4380a07",
+      "sha256": "ed52a91371313bcc3cfea7f1d8bfc566291f3d6c0679ff9aa080771ec86f8a90",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/worktree-slots.md"
     },
     {
@@ -474,6 +474,24 @@
       "test_file": "tests/test_worktree_slots_take.py",
       "test": "test_take_passes_over_a_slot_whose_folder_is_missing",
       "change": "take chooses the lowest slot the table does not list, without looking at its folder."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_that_cannot_clean_the_slot_makes_no_branch_and_leaves_it_free",
+      "change": "take sets the branch before it reads the status, so a slot it cannot clean is left on the new branch."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_a_stray_with_work_or_a_lock_is_named_with_what_keeps_it",
+      "change": "take prints the same fix line for every stray, without reading its lock, its changes or its commits on no branch."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_refuses_to_remake_a_held_slot_with_commits_on_no_branch",
+      "change": "make remakes a held slot whose folder is gone without counting the commits on no branch of its head."
     }
   ],
   "sentences": [
@@ -534,6 +552,10 @@
       "text": "在不屬於任何版本庫的資料夾執行建立、取格、交還或報告時，畫面上不印結果，只在錯誤輸出寫原因，並以工具錯誤結束，絕不當成通過。"
     },
     {
+      "case": "tests/test_worktree_slots_make.py::test_make_refuses_to_remake_a_held_slot_with_commits_on_no_branch",
+      "text": "持有中的格的資料夾被手動刪掉、但它還有不在任何分支上的提交時，建立指令會拒絕補回那一格，寫出提交數、目前的提交和把它們放到分支上的指令；放好之後再執行就補回來。"
+    },
+    {
       "case": "tests/test_worktree_slots_take.py::test_take_hands_the_lowest_free_slot_detached_at_the_commit",
       "text": "席位取格時拿到編號最小的空格，那一格停在指定的提交、不在任何分支上，裡面沒有多餘的檔案；報告寫出這一格由誰持有、從什麼時候開始。"
     },
@@ -547,7 +569,7 @@
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_branch_that_points_at_another_commit",
-      "text": "指定的分支已存在但指向別的提交時，取格會被拒絕，畫面寫出分支目前在哪個提交，所有格都保持空著。"
+      "text": "指定的分支已存在但指向別的提交時，取格會被拒絕，畫面寫出分支目前在哪個提交，第一格仍是空格。"
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_branch_checked_out_in_another_worktree",
@@ -579,7 +601,7 @@
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_a_take_that_finds_the_lock_held_waits_and_then_stops_as_a_fault",
-      "text": "另一個指令一直占著鎖時，取格等候指定的秒數後停下，畫面上不印結果，錯誤輸出寫出鎖檔位置、鎖的內容和處理方法，所有格都不變。"
+      "text": "另一個指令一直占著鎖時，取格等候指定的秒數後停下，畫面上不印結果，錯誤輸出寫出鎖檔位置、鎖的內容和處理方法，第一格仍是空格。"
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_holder_that_already_holds_a_slot",
@@ -600,6 +622,14 @@
     {
       "case": "tests/test_worktree_slots_take.py::test_take_usage_errors_exit_3_and_print_nothing",
       "text": "取格時漏給持有者或提交、持有者名稱不合格式、等候秒數不合理或給了不屬於取格的選項，指令什麼都不印、什麼都不做，並以用法錯誤結束。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_take_that_cannot_clean_the_slot_makes_no_branch_and_leaves_it_free",
+      "text": "取格時若有檔案清不掉，例如被其他程式開著，取格會被拒絕並寫出留下的檔案；那一格仍是空格、不在任何分支上，也不會開出指定的分支；那個程式結束後再取格就成功。"
+    },
+    {
+      "case": "tests/test_worktree_slots_take.py::test_a_stray_with_work_or_a_lock_is_named_with_what_keeps_it",
+      "text": "多出來的工作複本裡還有沒提交的檔案或不在分支上的提交時，取格會被拒絕並逐項列出，寫出先保留這些工作再移除的指令；被鎖住的複本則寫出解鎖的指令；檔案原樣保留。"
     },
     {
       "case": "tests/test_worktree_slots_give.py::test_give_cleans_the_slot_and_frees_it",
@@ -670,7 +700,10 @@
     "這次不發佈：程式和說明先放在開發版本庫裡等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
     "這次不改規則檔的文字：入口檔和實作權責裡改成固定格的那幾句先寫好放著，下一版發佈時才套用；席位指示不改。",
     "這個版本庫自己在發佈前不建立固定格；發佈之後由控制面執行一次建立指令，並先移除多出來的工作複本。",
-    "持有者的名稱只用來對照紀錄，不能證明是誰在執行指令。"
+    "持有者的名稱只用來對照紀錄，不能證明是誰在執行指令。",
+    "多出來的工作複本，程式不會自己移除：取格會被拒絕、報告會失敗，各自寫出移除指令，由控制面照著做。",
+    "席位結束時沒有程式自動交還它的格：控制面要執行交還指令；沒交還的格一直算有人在用，格子用完時取格會被拒絕並列出持有者。",
+    "空格裡的東西在取格時一律清掉：沒有取格就在格子裡做的事，或交還之後還在寫檔的程式留下的東西，都會被清掉。"
   ],
   "sentence_language": "zh-Hant"
 }
