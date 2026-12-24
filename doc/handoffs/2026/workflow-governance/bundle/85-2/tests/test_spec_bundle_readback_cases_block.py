@@ -24,10 +24,12 @@ from spec_bundle_readback_support import (
     LEAF,
     ROW_ANSWER,
     SOURCE,
+    commit_all,
     git,
     obj,
     sha256_bytes,
     write_answer,
+    write_manifest,
 )
 from spec_bundle_readback_cases_support import (
     KEPT_CASE,
@@ -194,6 +196,7 @@ def test_a_closed_row_is_counted_and_not_shown(tmp_path: Path) -> None:
     block = block_of(shown(project, tmp_path / "read-back.md"), HEADING, SOURCES)
     assert "- 回答: 開著的列 1 列：測試涵蓋 1 列，回答不適用 0 列；已關閉的列 2 列，不必回答" in block.split("\n"), block
     assert TWICE not in block and DEVICE not in block and "| C1 " not in block and "| C3 " not in block, block
+    assert TWICE_CLOSED not in block and NO_SCREEN not in block, block
 
 
 @pytest.mark.parametrize(
@@ -329,6 +332,39 @@ def test_a_variable_that_points_git_at_another_repository_is_not_followed(tmp_pa
     env["GIT_DIR"] = str(other / ".git")
     block = block_of(shown(project, tmp_path / "read-back.md", env), HEADING, SOURCES)
     assert f"| C1 | {SCREEN} | 涵蓋：S2 {SENTENCE_ONE} |" in block.split("\n"), block
+
+
+def test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base(tmp_path: Path) -> None:
+    listed = list_bytes(open_row(1, SCREEN))
+    project = make_cases_project(tmp_path, listed, cases_key(listed, covered("C1", CASE_ONE)))
+    out = tmp_path / "read-back.md"
+    args = ["show", "--bundle", str(project.bundle), "--repo", str(project.repo / "doc"), "--out", str(out)]
+    result = new_readback(project.script, *args)
+    assert result.code == 0, result.explain()
+    block = block_of(out.read_bytes(), HEADING, SOURCES)
+    assert [line for line in block.split("\n") if line.startswith("| C")] == [f"| C1 | {SCREEN} | 涵蓋：S2 {SENTENCE_ONE} |"]
+
+
+def test_the_objects_of_another_repository_named_in_the_environment_are_not_read(tmp_path: Path) -> None:
+    listed = list_bytes(open_row(1, SCREEN))
+    project = make_cases_project(tmp_path, listed, cases_key(listed, covered("C1", CASE_ONE)), lint=STAND_IN_LINT)
+    other = tmp_path / "other"
+    (other / LEAF).parent.mkdir(parents=True)
+    (other / LEAF).write_bytes((project.repo / LEAF).read_bytes())
+    (other / LIST_PATH).parent.mkdir(parents=True)
+    (other / LIST_PATH).write_bytes(listed)
+    git(other, "init", "-q")
+    foreign = commit_all(other, "a base that only another repository holds")
+    manifest = obj(json.loads((project.bundle / "manifest.json").read_bytes().decode("utf-8")))
+    manifest["base"] = foreign
+    write_manifest(project.bundle, manifest)
+    env = dict(os.environ)
+    env["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = str(other / ".git" / "objects")
+    out = tmp_path / "read-back.md"
+    result = new_readback(project.script, *project.show_args(out), env=env)
+    assert result.code == 2, result.explain()
+    assert result.raw == b""
+    assert not out.exists()
 
 
 @pytest.mark.parametrize("case", ["unanswered", "closed-row", "unknown-case"])

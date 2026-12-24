@@ -44,12 +44,20 @@ LIST_STATEMENTS = (
     "The list is the file modules/tickets/CASES.md of the project, beside its ticket leaves;",
     "    | id | state | case | closed because |\n    | --- | --- | --- | --- |\n",
     "The file is cut into lines at each LF, and one CR at the end of a line is removed.",
+    "A table line is a line that, with white space at both ends removed, starts with `|`;",
     "A table line must also end with `|`; its cells are the text between its first and its last `|`, cut at each"
     " `|`, each with white space at both ends removed.",
     "- The first table line is the header: exactly the four cells `id`, `state`, `case` and `closed because`, in"
     " this order.",
+    "- The second table line is the rule: four cells, each one or more `-`, with an optional `:` at either end.",
+    "- Each later table line is a row of four cells.",
     "The id of the k-th row is `C<k>`, where `<k>` is the row's place counted from 1 (rule V15)",
     "The state is `open` or `closed`.",
+    "The case is a plain sentence of rule V13 that names one case to test.",
+    "- **V13 Plain sentence.** A string that is not blank, has no white space at either end, is at most 200 characters"
+    " (Unicode code points) long, holds no character of the Unicode general categories `Cc`, `Cf`, `Co`, `Cs`, `Cn`,"
+    " `Zl` and `Zp`",
+    "or `does_not_apply`, a plain sentence of V13 that says why the row's case is not a case of this revision.",
     "| `list_sha256` | string | the sha256 of the bytes of the list at the manifest's base, as git holds them"
     " (rule V3) |",
     '- `{"row": "C1", "covered_by": ["<case>", ...]}`: the row is covered by these cases of the bundle. A covering'
@@ -67,7 +75,9 @@ LIST_STATEMENTS = (
     "When no directory holds one, the bundle is in no git work tree: a bundle without `cases` is compared with"
     " nothing and gets no line of this section, and a bundle with `cases` gets `CASES_LIST_UNREADABLE cases`",
     "Whether and how the read-back shows them is the matter of spec-bundle-readback.md.",
-    "\n## 8. Not in this format\n",
+    "The lint checks that each open row of the list at the base has exactly one answer, that each answer names an open"
+    " row, that a covering case is a case that the bundle names in `sentences` or `pass_at_base`, that a reason is given"
+    " and is a plain sentence, and that the answers name the list at the base by its sha256.",
 )
 
 # What the new reference states of the block (spec-bundle-readback.md, section 3).
@@ -191,3 +201,4 @@ def test_the_kept_edit_finds_its_old_text_once_in_the_published_scripts_readme()
     new = README_NEW.read_bytes()
     assert PUBLISHED_README.read_bytes().count(old) == 1
     assert new.startswith(old[:-1]) and new.endswith(b"\n") and new != old
+    assert b"`cases`" in new and b"`CASES_LIST_DIFFERS`" in new

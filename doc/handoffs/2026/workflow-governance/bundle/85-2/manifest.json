@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
-    "revision": 5
+    "revision": 6
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -52,19 +52,19 @@
     },
     {
       "file": "tests/test_spec_bundle_readback_cases_block.py",
-      "sha256": "bebdac8274c06648ea25afc0d56e1ae959aa1f259e4ea1d59d5e4a51e3c1627a",
+      "sha256": "c47db9f6d5778b5bbdee8af6bbb5517582296343ef4edfb9467ff65cd6384123",
       "install_to": "tests/test_spec_bundle_readback_cases_block.py"
     },
     {
       "file": "tests/test_spec_bundle_readback_cases_kept.py",
-      "sha256": "d94808e88c6daa05c80f2e7b2dcbf2c2511312e8e6e204ff4c4659bd7d5d8021",
+      "sha256": "c9938c3321271762b034863ba7087affabc18f8bcd3297c04414ecdf75b45ed1",
       "install_to": "tests/test_spec_bundle_readback_cases_kept.py"
     }
   ],
   "data": [
     {
       "file": "data/spec-bundle-readback.md",
-      "sha256": "d69d81884094c0633eb63372bc196af6a4241e6fc4aefda492fb43055e3e38cb",
+      "sha256": "8c60832b9d822a0f881200f0b0903b3c3209225da49ef4802f4851fdd79af657",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/85/spec-bundle-readback.md"
     },
     {
@@ -405,7 +405,7 @@
       "id": "M20",
       "test_file": "tests/test_spec_bundle_readback_cases_block.py",
       "test": "test_a_bundle_without_answers_gets_the_bytes_of_the_published_script[no-open-row]",
-      "change": "Without the key cases the list at the base is read and its answers looked for."
+      "change": "Without the key cases, a block of the answers is written for the list at the base, as for a manifest whose cases answers no row."
     },
     {
       "id": "M21",
@@ -460,6 +460,18 @@
       "test_file": "tests/test_spec_bundle_readback_cases_block.py",
       "test": "test_the_answers_stand_in_their_block_before_the_sources",
       "change": "The case of a row is taken from the fourth cell of the list instead of the third."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base",
+      "change": "The folder modules/tickets is listed at the base relative to --repo instead of from the top of the tree."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_objects_of_another_repository_named_in_the_environment_are_not_read",
+      "change": "GIT_ALTERNATE_OBJECT_DIRECTORIES is left in the environment of git."
     }
   ],
   "sentences": [
@@ -497,7 +509,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row",
-      "text": "涵蓋的測試和那一列的情況毫不相干，或不適用的理由只有一個字時，這一段照樣把情況和那句測試句子、那個理由並排列出，讀回照常產生，讓你一眼看出不對。"
+      "text": "涵蓋的測試和那一列的情況毫不相干，或不適用的理由只有一個字時，這一段照樣把情況和那句測試句子、那個理由並排列出，讀回照常產生；對不對由你判斷，程式不判斷。"
     },
     {
       "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_bundle_without_answers_gets_the_bytes_of_the_published_script[no-list]",
@@ -544,6 +556,14 @@
       "text": "環境變數把 git 指向另一個版本庫時，讀回產生器不理會，照樣讀你指定的版本庫裡基準提交的清單和票。"
     },
     {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base",
+      "text": "你指定的版本庫是工作目錄裡的一個資料夾時，讀回產生器照樣從基準提交的最上層找到清單，顯示它的列和回答。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_the_objects_of_another_repository_named_in_the_environment_are_not_read",
+      "text": "環境變數要 git 另外去讀別的版本庫的物件時，讀回產生器不理會；基準提交只在別的版本庫裡時，它當成工具故障停下，什麼都不印、不寫出讀回。"
+    },
+    {
       "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[unanswered]",
       "text": "旁邊的檢查若沒有擋下一列沒回答的開著的列，讀回產生器當成工具故障停下，什麼都不印、不寫出讀回。"
     },
@@ -573,7 +593,7 @@
     },
     {
       "case": "tests/test_spec_bundle_readback_cases_kept.py::test_the_reference_of_the_list_states_what_this_script_reads",
-      "text": "票 83 的格式說明裡，讀回產生器依靠的那幾句（清單放哪、表格的樣子、回答的兩種寫法、在基準提交裡怎麼找清單、去掉哪些 git 環境變數）都還在；那幾句一改，這個測試就不通過。"
+      "text": "票 83 的格式說明裡，讀回產生器依靠的那幾句（清單放哪、表格的樣子、情況和理由只能是簡單的句子、回答的兩種寫法、檢查程式擋下哪些回答、在基準提交裡怎麼找清單、去掉哪些 git 環境變數）都還在；那幾句一改，這個測試就不通過。"
     },
     {
       "case": "tests/test_spec_bundle_readback_cases_kept.py::test_the_new_reference_states_the_block_its_words_and_its_refusals",
@@ -593,7 +613,8 @@
     "很長的清單不會被縮短或分組：每一個開著的列和每一個涵蓋的測試都照順序列出，讀回會跟著變長。",
     "確認紀錄的格式不改：回答本來就是規格包清單的一部分，紀錄裡的指紋已經涵蓋它們。",
     "已關閉的列不逐列顯示，只算列數；它們的關閉理由要看清單本身。",
-    "發佈以前，有回答的規格包要由控制面在報告裡手寫列出回答；發佈之後才由讀回顯示。"
+    "發佈以前，已發佈的檢查程式不接受寫了回答的規格包，所以這段時間不會有這種規格包被讀回或派工；發佈之後，讀回才顯示回答。",
+    "清單在基準提交之後才加的列，這張票不必回答，讀回也不會顯示；要等之後基準提交較新的規格包才會被問到。"
   ],
   "sentence_language": "zh-Hant"
 }

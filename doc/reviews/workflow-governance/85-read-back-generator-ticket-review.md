@@ -626,3 +626,410 @@ Nothing must be answered before the dispatch.
 | Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
 | --- | --- | --- | --- | --- |
 | `D85-5` | 124 | 37070249 | 166708 | processed 23000000, output 110000: over on both |
+
+## Revision05 (commit `b4c033e7`), independent `ticket-review` seat
+
+Run `RR85-5`, profile `ticket-review`, effort `high`, in the working copy `.worktrees/slot-01`, detached at `05df54acff0b1617326fba0469dff44d0fb7173f`, with Python 3.11 of the venv, pytest 9.1.1 and mypy 2.3.0. The seat did not draft this revision. Every number below was measured by this seat unless it says it is the drafting seat's.
+
+**Verdict: `CHANGES_REQUESTED`.** Three findings of medium severity and twelve of low severity, each with its exact fix. No question for the owner.
+
+### Found correct
+
+- **The template, field by field.** Every row of the table is present and filled; the `johnny-boundary`, `johnny-ownership` and `johnny-ownership-lookup` blocks are present; the first line of 使用者拍板與可觀察結果 is `Process tier: strict.`; the six defect classes have a row each; 角色指派, the N/A reason of the frontend section, the four TDD items, 完成定義 with the mutation evidence, 正式環境移植 and 完成回寫 are there.
+- **The reopening, by `ticket-ownership.md` section 5.** The 狀態 row is `PLANNED`; reopened from `INTEGRATED` at the full id `a1ea35d91a492a15b0a84ddbc949b192bfca9bb1`, which is the commit the integration record names (`wave3-integration-2026-11-18.md`, section "Ticket 85 (2026-12-20, wave 4)", column "Integration commit", `a1ea35d9`; `git log -1`: "integrate ticket 85 revision04 (9e7e8b45)"); the reason is one sentence that names the change and the requests; the row carries no digest token (item 3). The Agent Context binding row names revision05, and the Closure revision row says a new closure revision whose first code review is its initial review (items 1 and 4). The boundary changes, so the leaf carries a lookup block (item 5).
+- **What a reopening must keep.** Compared with revision04 (`git show b4c033e7^:<leaf>`, the same bytes as at `41430d2d`): the two features of the ownership block are kept; revision04's decisions 1 to 17, its TDD lists, its owner's words and its 完成定義 are replaced by a pointer to `41430d2d`, which holds them; its completion record (`9e7e8b45`, integrated at `a1ea35d9`) is kept; its digest token stays in history and in its review records. Nothing that section 5 requires was lost.
+- **Ownership and cut.** `ticket_ownership.py lookup` on the leaf printed the three candidates of the block (tickets 18, 65 and 66) and `LOOKUP PASS 3`; `map --check` printed `MAP OK 285`; `gate --base b4c033e7^ --candidate b4c033e7` printed `OWNERSHIP PASS`. The block changes the feature `spec bundle read-back generator`, which this `INTEGRATED` ticket owns, so it is a reopening and not a new ticket; ticket 83's decision U1 gives the same cut. One observable closure: the owner reads, before the confirmation, each open row with its answer, from a read-back that refuses answers to another list; the reading of the list cannot be accepted without the block, so they are one closure (`ticket-decomposition.md`, Closed decision and Decomposition method).
+- **The manifest.** With `base` `05df54ac…` and `branch` `wave4/ticket-85-revision05` in a copy, the published lint printed `LINT PASS`, and so did this seat's prototype of ticket 83's lint (RR85-5_lint.txt). The digests of the three `tests` and the three `data` entries are those of their files. Every file of the bundle has LF line ends, no CR byte, and ends in a line break.
+- **The owner's words.** Each of the five `row` values is the first cell of exactly one table row of `REQ-20261120-044.md`, its date is in the row, and its quotation stands in that row. The leaf's reading of order item 0ap ("真的很累" is not an instruction; question 3 A, "檢查不過，不能派工") matches the requirement.
+- **The kept edit.** `data/scripts-readme-readback.old` occurs exactly once in `skills/johnny-project-takeover/scripts/README.md` at the commit above (bytes 76978 to 77443); it does not overlap ticket 83's `scripts-readme-lint.old` (bytes 71809 to 72410), and after ticket 83's edit is applied it still occurs once.
+- **The reference against the published one.** Every difference is an addition for the block, and each is listed in step 4 below; the sections on ownership, the record's form, standard output and the line on replies are unchanged.
+- **The prototype from the reference alone.** This seat wrote a copy of the published script with the block added, and a prototype of ticket 83's lint section 7 (the key `cases`, the form of the answers, the list at the base), from the two references, before reading the tests' expectations. All 30 cases passed against them at the first run (RR85-5_prototype_cases.txt holds the run after the fixes, 32 passed). So the reference fixes the block, its words and its refusals closely enough that an implementer who reads it gets the pinned bytes.
+- **Red at the base.** The base runner's `red` on the copy printed `30 tests collected`, `30 failed`, `RED VALID`, `exit=0`, each case failing with `AssertionError: the script does not exist` (RR85-5_red.txt).
+- **The mutations.** Twenty of the twenty-nine were applied to the prototype. Nineteen turned their named case red (M02 to M05, M07 to M09, M11, M13 to M17, M21 to M23, M25, M27, M29); M20, as its change is written, did not (finding S85R5-05). Each of the twenty-nine changes is possible in the script.
+- **A bundle without the key.** Through the prototype beside the prototype lint and through the published script beside the published lint, each of the fifteen committed bundles (the fourteen and `85-2`), as committed and as a copy whose `base` is `HEAD`, gave the same exit, the same lines and the same file: 30 of 30 runs; 13 read-backs written, among them `85-1` as committed with the confirmed sha256 `45f0bb02…` (RR85-5_committed_bundles.txt).
+- **The P1 set** with the prototype in place: `518 passed, 1 skipped` (RR85-5_p1_prototype.txt). **V1** with the prototype and the data files in place: `verified c25dfa86b385d50ddbec2b45f19d05c6c03a62d3`, exit 0 (RR85-5_v1.txt).
+- **mypy** `--strict --python-version 3.11` on the helper and the two test files: clean.
+
+### Step 3: what the red proves
+
+At this base and at the real dispatch base alike, every case fails on its first line, `assert NEW_SCRIPT.is_file(), "the script does not exist"`, before it reads ticket 83's files. So the red proves what section 5.4 asks of a revision that adds whole files: no case passes without the revision's work. It does not show the missing behaviour case by case; for that, the mutations carry the proof, and the prototype runs above show that the cases tell a script that keeps the rules from one that breaks them. After ticket 83 is integrated, the red is the same 30 failures, by the same assertion. One case, `test_the_reference_of_the_list_states_what_this_script_reads`, reads only ticket 83's file once the guard passes, so no change of this ticket's script can turn it red: it is a pin of a dependency, as ticket 89's decision 14, and it carries no mutation, which is right.
+
+### Step 4: the choices the reference left open (RR85-5_probes.txt)
+
+1. The listing of the folder. The reference says `git ls-tree -z <base> -- modules/tickets/`, run in `--repo`; the published script reads the leaf with `--full-tree`. This seat's first prototype followed the words: with `--repo` a folder of the work tree it lists nothing and refuses with `CASES_LIST_DIFFERS … the base holds no list`, although the base holds the list; with `--full-tree` it shows the block. No case tells the two apart. Finding S85R5-01.
+2. A fault and a refusal together. With `OWNERSHIP_UNSAID` and an open row without an answer, beside a lint that passes everything, the prototype faults (exit 2, nothing on standard output); a script that refuses first (exit 1) passes every case too. Finding S85R5-10.
+3. What "a list that is not of that form" covers after the lint passed. The prototype checks the header and rule rows, four cells, the ids and the states, and decodes UTF-8; it does not apply rule V13 to the cells, because the reference leaves that to the lint. No case gives a list of another form beside a lint that passes it, so either reading passes. The safety of the shown text then rests on the lint's rule V13, which finding S85R5-03 pins.
+
+### Step 6: the mutations (RR85-5_mutations.txt)
+
+Before the fixes: M02, M03, M04, M05, M07, M08, M09, M11, M13, M14, M15, M16, M17, M21, M22, M23, M25, M27 and M29, each `MUTATION RED`. M20, applied as its change says (the list is read and its answers looked for, and nothing else), stayed green; a patch that writes a block for a manifest without the key turns it red. Two probes of statements of the leaf: removing `GIT_ALTERNATE_OBJECT_DIRECTORIES` from the variables the script removes left `test_a_variable_that_points_git_at_another_repository_is_not_followed` green (the line headed `P-alternates`), and writing the closed rows' reasons into the block left `test_a_closed_row_is_counted_and_not_shown` green (`P-closed-reason`).
+
+After the fixes, with the fixed tests and the prototype changed to the fixed rule: M09, M11, M13, M17, M29, the changed M20 (`M20-fixed`), M30, M31 and `P-closed-reason` each `MUTATION RED`. The line `M31 … not_followed … NOT RED` in the capture is the probe above run once more under its new name before its case existed; the line after it, against `test_the_objects_of_another_repository_named_in_the_environment_are_not_read`, is M31's.
+
+### Step 7: the design (RR85-5_probes.txt)
+
+**The owner's purpose.** The block for (a) a cover that has nothing to do with its row and (b) a reason of one word, as the owner reads it in Traditional Chinese:
+
+```text
+## 要測的情況清單的回答
+
+- 清單: modules/tickets/CASES.md，基準提交裡的版本，指紋（sha256）：2ad5c88acacbf7dbb9095d4a169c7da6fd1fcb31e6e06aa8ab348a8356dcee77
+- 回答: 開著的列 2 列：測試涵蓋 1 列，回答不適用 1 列；已關閉的列 0 列，不必回答
+
+| # | 要測的情況 | 這張票的回答 |
+| --- | --- | --- |
+| C1 | 數量超過一個畫面能顯示的筆數 | 涵蓋：S3 第三個測試通過時，你會看到第三件事做好了。 |
+| C2 | 每一種支援的裝置 | 不適用：不 |
+
+這一段只列出每一列的回答：沒有程式檢查涵蓋的測試是否真的測到那一列，也沒有檢查不適用的理由是否成立。
+```
+
+A reader sees within a minute that the sentence of S3 says nothing of a number above one screen, and that "不" is no reason. The cover is shown by the covering test's own sentence, which says what the owner sees when that test passes: it is about the test's behaviour, not a statement about the row, and the block shows it as the ticket's answer (heading "回答", label "回答", column "這張票的回答"). The closing line then says that no program judges it. Judged enough: the block is framed as answers on three lines and disclaimed on the fourth. The counts line, "測試涵蓋 1 列", reads like a fact on its own; it stands under the label "回答", so this seat makes no finding of it (Residue).
+
+(c) Twelve open rows, each covered by three cases: 36 table rows, 46 lines, 1971 characters; the case stands on the first row of its three. Every row is readable, but not in a minute; the length is the owner's choice "2A", a long read-back given whole. (d) A row covered only by an entry of `pass_at_base`: `| C1 | … | 涵蓋：基準提交時就通過的測試 tests/test\_feature.py::test\_kept（沒有句子） |`. The owner sees that no new test covers the row, and sees a test's name, which only an engineer can judge; the words say it has no sentence.
+
+**The bytes.** A covering case without a sentence holding a bar, a backtick, an HTML tag, full-width characters or right-to-left letters is shown with each markup character after a backslash, in both languages; a right-to-left override (U+202E) or a line separator (U+2028) gives `UNSHOWABLE cases.answers[0].covered_by[0]: U+…`; a name of 1000 characters is shown whole in one line of 1077 characters (finding S85R5-11). A cell of the list or a reason with a bar, a backtick, `<`, U+202E, U+200B or 201 characters is refused by the lint beside the script (`LINT exit=1`); a full-width bar, right-to-left letters and 200 characters pass and are shown as written. A line break cannot reach a cell: the list is cut at each LF, and rule V11 keeps control characters out of a name. The table's rows are GitHub-flavoured Markdown rows of three cells, and an escaped bar does not end a cell. The fixed words exist in both columns and say the same; the English "1 closed rows" keeps the published style of a number before a plural.
+
+**The list at the base.** `--repo` another repository without the base: a tool fault (`git cat-file -t … exited 128`), as today. `--repo` a linked worktree of the bundle's repository: the same read-back as the repository itself. `--repo` a folder of the work tree: finding S85R5-01. A list changed between the lint's run and the script's read: both read the blob at a full commit id, which does not change; a different list can come only from a `--repo` that is not the bundle's repository, and then the digest differs and the script refuses (`CASES_LIST_DIFFERS`). A list whose digest matches and whose form the lint refuses: the real lint refuses it first, so the owner sees no read-back and the line `LINT exit=1`, and the lint's own line says the problem; the script faults only beside a lint that disagrees with it, and a fault, never shown as a pass, is the right answer to two tools that disagree. Each of the eight variables set to an empty repository: the same read-back as without it; a base that only another repository holds, reached through `GIT_ALTERNATE_OBJECT_DIRECTORIES`: the prototype faults, and the published script follows the variable and writes a read-back (finding S85R5-02).
+
+**The order of refusals.** Beside a lint that passes everything, a leaf in state `INTEGRATED`, a quotation with U+200B, answers to another list and a hidden covering case gave, in this order, `OWNERSHIP_UNSAID`, `UNSHOWABLE owner_words[0].quote`, `CASES_LIST_DIFFERS`, `UNSHOWABLE cases.answers[0].covered_by[0]` and `READBACK REFUSED (4)`, exit 1, as the reference orders them. `LANGUAGE_UNSUPPORTED fr` with `cases` stands alone; `LINT exit=1` stands alone.
+
+**The pin on ticket 83.** Of the seventeen statements, sixteen are statements the script rests on; the heading "## 8. Not in this format" is one it does not rest on. Missing are the statements that make the block safe without a check of its own: what a table line is, the rule row, the rows of four cells, the case and the reason as plain sentences of rule V13 and that rule's characters, and what the lint checks of the answers, on which the fault rests. A later revision of ticket 83 (bundle `83-6`, the walked path) that rewrites the reference turns the case red in its own full suite when it changes a pinned statement, and the leaf does not say who changes the pin. Finding S85R5-03.
+
+**The release.** Ticket 83's lint and reference and this ticket's script and reference must move over the published files in one commit, because the script runs the lint beside it: the new script beside the published lint refuses nothing new, but the published lint refuses `cases`, so no read-back of a bundle with answers could be made. Then the two kept edits of the scripts README (they do not overlap), ticket 83's `agents-sources` edit, the helper constants of both tickets, and the folders are deleted. The kept edit's case cannot be kept after the folder is deleted (finding S85R5-14). Until the release the hand listing of answers has nothing to list (finding S85R5-08). V1 printed `verified c25dfa86…` with every file of this revision in place.
+
+**The confirmation.** The record names the manifest's digest, and the manifest holds `list_sha256` and every answer, so the confirmation covers the list and the answers. A row added to the list after the confirmation does not change the list at the bundle's base, which is a full commit id; the bundle needs no new answer (spec-bundle.md section 7.5), and nothing needs to stop the dispatch. A base filled again after the confirmation changes the manifest, and `check` refuses it, since the record names the old digest. What the owner is not told is that such a row is not asked of this ticket (finding S85R5-09).
+
+### Step 9: time (RR85-5_probes.txt, "timing")
+
+Five runs of `show` each, on this host: the prototype on a bundle with thirty open rows (fifteen covered by two cases, fifteen that do not apply), median 0.350 s (0.333 to 0.897); the published script on the same bundle without the key, in a project without a list, median 0.229 s (0.219 to 0.714); the prototype on that bundle without the key, median 0.291 s, the difference being the lint of the list, which runs git for a filled base.
+
+### Findings
+
+| Id | Severity | Drift | Location | Finding |
+| --- | --- | --- | --- | --- |
+| S85R5-01 | medium | (b) | `data/spec-bundle-readback.md` section 3, *Reading the list*; leaf Y4 | The list is listed with `git ls-tree -z <base> -- modules/tickets/` in `--repo`, while the leaf is read with `--full-tree`. With `--repo` a folder of the work tree the listing finds no list and refuses the bundle with a false `CASES_LIST_DIFFERS`; no case tells the two readings apart |
+| S85R5-02 | medium | (a) | leaf Y4; tests | The leaf says every git command runs without the eight variables, pinned by the `GIT_DIR` case; the published script already removes `GIT_DIR`, and nothing pins the three new ones. The published script follows `GIT_ALTERNATE_OBJECT_DIRECTORIES` and reads a base that only another repository holds |
+| S85R5-03 | medium | (b) | `test_the_reference_of_the_list_states_what_this_script_reads`; leaf Y2; sentence of that case | The pin misses the statements of ticket 83 that the block rests on for its safety and its fault (a table line, the rule row, four cells, the case and the reason as plain sentences of rule V13, what the lint checks of the answers), pins a heading that it does not rest on, and the leaf does not say what a later revision of ticket 83 does to it |
+| S85R5-04 | low | (a) | sentence of `test_a_closed_row_is_counted_and_not_shown` | The sentence says the closing reason is not seen; the test does not look for it, and a block that shows the reasons passes |
+| S85R5-05 | low | (a) | mutation M20 | A patch that does what M20's change says stays green |
+| S85R5-06 | low | (a) | sentence and test of the kept edit | The sentence says the new text describes the block; the test only checks that the new text extends the old |
+| S85R5-07 | low | (a) | sentence of `test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row` | "讓你一眼看出不對" says what the owner perceives, which no test shows |
+| S85R5-08 | low | (a) | `not_built` entry 9; leaf Y8 | The owner is told that before the release the control plane lists the answers by hand; the published lint refuses every bundle with `cases`, so there is nothing to list, and no program checks it |
+| S85R5-09 | low | (a) | `not_built` | Nothing tells the owner that a row added to the list after the base is neither answered by this ticket nor shown |
+| S85R5-10 | low | (b) | reference section 3 | Whether a fault wins over refusal lines found before it is not said; both readings pass every case |
+| S85R5-11 | low | (a) | reference section 3, *The block* | "a line of the block is bounded" is not true of a covering case without a sentence, whose name rule V11 does not limit |
+| S85R5-12 | low | (c) | leaf, 使用者拍板與可觀察結果 | "Revision05 adds the items A to E below" while the items it adds are D to H |
+| S85R5-13 | low | (c) | leaf Y1; 完成定義 | The map is to be written and committed at the dispatch, but it was committed with the leaf at `b4c033e7` (`MAP OK 285` now) |
+| S85R5-14 | low | (b) | leaf Y7 | The release "may keep" the kept edit's case, which reads the folder that the release deletes and an old text that the edit removes |
+| S85R5-15 | low | (c) | leaf Y12 (e) | The choice departs from the cut of ticket 83's decision U1 without saying so |
+
+#### S85R5-01
+
+The reference, and the leaf's Y4, take `--full-tree`, as the leaf is read; a new case pins it; its sentence and mutation M30 are in the fixed manifest. The fixed files are under `RR85-5_new/`. Before the fix this seat's literal prototype printed `CASES_LIST_DIFFERS modules/tickets/CASES.md: the base holds no list, …` for `--repo <repo>/doc`; with the fix, the block.
+
+Fixed `data/spec-bundle-readback.md`, *Reading the list*: "`git ls-tree -z --full-tree <base> -- modules/tickets/` lists the entries of the folder modules/tickets at the base, from the top of the tree whatever folder of the work tree `--repo` names, as the leaf is read (section 2), and …". New case `test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base` in `tests/test_spec_bundle_readback_cases_block.py`; sentence and mutation M30 in the manifest.
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y4-reading, old:
+
+```text
+it reads the list at the manifest's base of `--repo` with `git ls-tree -z <base> -- modules/tickets/` and `git cat-file blob`, the entry whose path is exactly modules/tickets/CASES.md and is a file, never the work tree (`test_the_list_is_read_at_the_base_and_not_in_the_work_tree`), with every git command run without the eight variables of ticket 83's section 7.3 (the published script removes five; `test_a_variable_that_points_git_at_another_repository_is_not_followed`).
+```
+
+new:
+
+```text
+it reads the list at the manifest's base of `--repo` with `git ls-tree -z --full-tree <base> -- modules/tickets/` and `git cat-file blob`, the entry whose path is exactly modules/tickets/CASES.md and is a file, never the work tree (`test_the_list_is_read_at_the_base_and_not_in_the_work_tree`), from the top of the tree as the leaf is read, so that a `--repo` that is a folder of the work tree reads the same list (`test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base`; without `--full-tree` the listing is relative to that folder, finds no list and refuses the bundle, as the rule-only review RR85-5 measured), with every git command run without the eight variables of ticket 83's section 7.3 (the published script removes five, `GIT_DIR` among them; `test_a_variable_that_points_git_at_another_repository_is_not_followed` pins `GIT_DIR`, and `test_the_objects_of_another_repository_named_in_the_environment_are_not_read` pins `GIT_ALTERNATE_OBJECT_DIRECTORIES`, which the published script follows; `GIT_NAMESPACE` and `GIT_PREFIX` are removed and not pinned).
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit tdd-normal, old:
+
+```text
+`test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row`, `test_the_record_of_a_bundle_with_answers_is_written_from_the_read_back_that_shows_them`.
+```
+
+new:
+
+```text
+`test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row`, `test_the_record_of_a_bundle_with_answers_is_written_from_the_read_back_that_shows_them`, `test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base`.
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit defect-row-1, old:
+
+```text
+a `GIT_DIR` of another repository in the environment |
+```
+
+new:
+
+```text
+a `GIT_DIR` of another repository in the environment, and the objects of another repository named by `GIT_ALTERNATE_OBJECT_DIRECTORIES`; a `--repo` that is a folder of the work tree |
+```
+
+#### S85R5-02
+
+A new case gives a base that only another repository holds, beside a lint that passes everything, with `GIT_ALTERNATE_OBJECT_DIRECTORIES` naming that repository's objects: the script must fault (exit 2, nothing on standard output, no file); a script that follows the variable writes a read-back (the published script did, exit 0). Mutation M31 removes the variable from the set. The case count of the leaf follows the two new cases.
+
+New case `test_the_objects_of_another_repository_named_in_the_environment_are_not_read` in `tests/test_spec_bundle_readback_cases_block.py`; sentence and mutation M31 in the manifest. The leaf's Y4 is edit y4-reading above, and its TDD list:
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit tdd-fail-closed, old:
+
+```text
+`test_a_variable_that_points_git_at_another_repository_is_not_followed`, `test_answers_that_do_not_fit
+```
+
+new:
+
+```text
+`test_a_variable_that_points_git_at_another_repository_is_not_followed`, `test_the_objects_of_another_repository_named_in_the_environment_are_not_read` (exit 2, nothing on standard output, no file), `test_answers_that_do_not_fit
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y1-cases, old:
+
+```text
+a finite matrix of 30 cases
+```
+
+new:
+
+```text
+a finite matrix of 32 cases
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y9-review-red, old:
+
+```text
+The mutations M01 to M29 each name the case they must turn red;
+```
+
+new:
+
+```text
+The rule-only review RR85-5 added the cases `test_a_repo_given_as_a_folder_of_its_work_tree_reads_the_list_at_the_base` and `test_the_objects_of_another_repository_named_in_the_environment_are_not_read` and the mutations M30 and M31; its run of the base runner's `red` on the fixed bundle, with `base` `05df54acff0b1617326fba0469dff44d0fb7173f` and `branch` filled, printed `32 failed`, `RED VALID` and `exit=0`, each case failing with `AssertionError: the script does not exist`, and its own prototype gave `32 passed`. The mutations M01 to M31 each name the case they must turn red;
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y10-counts, old:
+
+```text
+One sentence per case, thirty, in `zh-Hant`
+```
+
+new:
+
+```text
+One sentence per case, thirty-two, in `zh-Hant`
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit dod-red, old:
+
+```text
+**RED**: `RED VALID`, 30 cases, every one failed.
+```
+
+new:
+
+```text
+**RED**: `RED VALID`, 32 cases, every one failed.
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit dod-mutations, old:
+
+```text
+the manifest's `mutations` M01 to M29,
+```
+
+new:
+
+```text
+the manifest's `mutations` M01 to M31,
+```
+
+#### S85R5-03
+
+`LIST_STATEMENTS` of `tests/test_spec_bundle_readback_cases_kept.py` drops `"\n## 8. Not in this format\n"` and adds six statements of `release-edits/83/spec-bundle.md`, each found exactly once in bundle `83-5`'s reference: "A table line is a line that, with white space at both ends removed, starts with `|`;", "- The second table line is the rule: …", "- Each later table line is a row of four cells.", "The case is a plain sentence of rule V13 that names one case to test.", the start of rule V13 up to its seven categories, "or `does_not_apply`, a plain sentence of V13 that says why the row's case is not a case of this revision." and the first sentence of section 7.6, "The lint checks that each open row …". Twenty-two statements in all. The case's sentence names the two new parts. The leaf says what a later revision of ticket 83 does.
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y2-pin, old:
+
+```text
+which requires each of seventeen statements of `release-edits/83/spec-bundle.md` to stand there exactly once (the list's place and table, the line cut, the cells, the header, the ids and states, `list_sha256`, the two forms of an answer, the listing of the folder at the base, the file entry, the eight git variables, a bundle outside a work tree, the sentence that leaves the read-back to this reference, and the heading of section 8), so a change of any of them in ticket 83's review or integration turns that case red here, as ticket 89 pins ticket 90's statements (its decision 14).
+```
+
+new:
+
+```text
+which requires each of twenty-two statements of `release-edits/83/spec-bundle.md` to stand there exactly once (the list's place and table, the line cut, what a table line is, the cells, the header, the rule row, the rows of four cells, the ids and states, the case a plain sentence of rule V13 and the characters that rule keeps out, `list_sha256`, the two forms of an answer and the reason a plain sentence of rule V13, the listing of the folder at the base, the file entry, the eight git variables, a bundle outside a work tree, the sentence that leaves the read-back to this reference, and what the lint checks of the answers), so a change of any of them in ticket 83's review or integration turns that case red here, as ticket 89 pins ticket 90's statements (its decision 14). The block shows a case and a reason without a check of its own because the lint holds them to rule V13, and the script faults on answers that do not fit because the lint refuses them, so those statements are pinned; a heading, which the script does not rest on, is not (rule-only review RR85-5, finding S85R5-03). A later revision of ticket 83 that changes a pinned statement, such as the revision of bundle `83-6` for the walked path, turns this case red in its own cell F1; the control plane drafts that revision together with the reopening of this ticket that follows it (decision Y11), which changes the pin, and dispatches neither before both are drafted.
+```
+
+#### S85R5-04
+
+The test also requires that neither closing reason stands in the block: `assert TWICE_CLOSED not in block and NO_SCREEN not in block, block`, after the assertion on the cases. With it, the probe that writes the reasons into the block turns the case red. The sentence stays as it is. The fixed test file is under `RR85-5_new/`.
+
+#### S85R5-05
+
+M20's change becomes "Without the key cases, a block of the answers is written for the list at the base, as for a manifest whose cases answers no row." Applied as written, it turned `[no-open-row]` red. The fixed manifest is under `RR85-5_new/`.
+
+#### S85R5-06
+
+The kept edit's test also requires `assert b"`cases`" in new and b"`CASES_LIST_DIFFERS`" in new`, the two words the new text adds. The sentence stays. The fixed test file is under `RR85-5_new/`.
+
+#### S85R5-07
+
+The sentence of `test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row` becomes "涵蓋的測試和那一列的情況毫不相干，或不適用的理由只有一個字時，這一段照樣把情況和那句測試句子、那個理由並排列出，讀回照常產生；對不對由你判斷，程式不判斷。" The fixed manifest is under `RR85-5_new/`.
+
+#### S85R5-08
+
+Entry 9 of `not_built` becomes "發佈以前，已發佈的檢查程式不接受寫了回答的規格包，所以這段時間不會有這種規格包被讀回或派工；發佈之後，讀回才顯示回答。" The fixed manifest is under `RR85-5_new/`.
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y8-interim, old:
+
+```text
+Until the release the control plane's interim stands: it lists by hand in its report the answers of any bundle with `cases` (ticket 83, decision U13 (f)); a bundle with `cases` cannot pass the published lint anyway, so no read-back is made of one until the release.
+```
+
+new:
+
+```text
+Until the release no bundle with `cases` is read back or dispatched: the published lint refuses the key (`UNKNOWN_KEY`, ticket 83's decision U3), and the published script and the runner's `check` run it first. So the control plane's interim of ticket 83, decision U13 (f), to list by hand in its report the answers of any bundle with `cases`, has nothing to list here, and no program checks it; entry 9 of `not_built` tells the owner so.
+```
+
+#### S85R5-09
+
+`not_built` gains a tenth entry: "清單在基準提交之後才加的列，這張票不必回答，讀回也不會顯示；要等之後基準提交較新的規格包才會被問到。" (spec-bundle.md section 7.5 of ticket 83). The fixed manifest is under `RR85-5_new/`.
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y10-not-built, old:
+
+```text
+`not_built` holds nine entries, among them the four the brief requires:
+```
+
+new:
+
+```text
+`not_built` holds ten entries, among them one that the rule-only review RR85-5 added (a row added to the list after the base is neither answered by this ticket nor shown) and the four the brief requires:
+```
+
+#### S85R5-10
+
+The reference, in the paragraph that begins "When the digest is the list's", ends: "… met here, after the lint passed, they are a tool fault (section 7), and nothing is shown, whatever lines of refusal the command has found before: a tool fault is never reported as a red." The fixed reference is under `RR85-5_new/`. No case pins it, and no byte that a case pins changes.
+
+#### S85R5-11
+
+The reference, in *The block*, reads: "A case of the list, a reason and a sentence are plain sentences of rule V13, at most 200 characters each, so a line of the block that shows them is bounded; a covering case without a sentence is shown by its name, whole, as `pass_at_base` writes it, and rule V11 sets no limit to the length of a name." The fixed reference is under `RR85-5_new/`.
+
+#### S85R5-12
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit items-letters, old:
+
+```text
+Revision05 adds the items A to E below and nothing else.
+```
+
+new:
+
+```text
+Revision05 adds the items D to H below and nothing else.
+```
+
+#### S85R5-13
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y1-map, old:
+
+```text
+`map --check` printed `MAP_STALE`, because the boundary changed; the control plane runs `map --write` at the dispatch base and commits the map with the leaf.
+```
+
+new:
+
+```text
+`map --check` printed `MAP_STALE` in the seat's working copy, because the boundary changed; the control plane ran `map --write` and committed the map with the leaf at `b4c033e7` (the rule-only review RR85-5 at `05df54ac`: `LOOKUP PASS 3`, `MAP OK 285`).
+```
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit dod-map, old:
+
+```text
+and `map --repo . --write`, because the boundary changes, and commits the map with the leaf;
+```
+
+new:
+
+```text
+and `map --repo . --check` (the map was committed with the leaf at `b4c033e7`; when a leaf committed after the draft makes it print `MAP_STALE`, it runs `map --repo . --write` and commits the map);
+```
+
+#### S85R5-14
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y7-release, old:
+
+```text
+after which the two cases that compare the new script with the published one compare the script with itself and the kept edit's case has no folder to read, which the release may keep, adapt or drop; deletes the folder.
+```
+
+new:
+
+```text
+after which the two cases that compare the new script with the published one compare the script with itself, which the release may keep or drop, and the kept edit's case has no folder to read and its old text no longer stands once in the README, so the release adapts or drops it; deletes the folder.
+```
+
+#### S85R5-15
+
+Leaf `modules/tickets/workflow-governance/85-read-back-generator.md`, edit y12-e, old:
+
+```text
+(e) Whether the block's source lines are added to the block of sources: chosen no;
+```
+
+new:
+
+```text
+(e) Whether the block's source lines are added to the block of sources: chosen no, which departs from the cut that ticket 83's decision U1 sketched ("the block of sources gains one line per covering case", and table rows for the "does not apply" answers only), because the block itself shows each covering case;
+```
+
+### Questions only the owner can answer
+
+None. Every fix follows from a rule, a measured run or the owner's recorded answers; none changes what the owner asked for.
+
+### Residue
+
+- What the owner will read: before the sources, one more part that names the list at the base and its digest, the counts of open, covered, "does not apply" and closed rows, and one table row for each open row's answer, a cover in the words of its test's sentence and a reason as written, then a line that says no program judges them. It lets the owner catch a cover whose sentence is about something else, a reason that is no reason, a row covered only by a test that already passed, and answers to another list. It cannot show whether a test whose sentence sounds right truly tests the row, a case nobody put on the list, a row added after the base, or the reasons of closed rows.
+- The counts line "測試涵蓋 N 列" can be read as a fact when read alone; it stands under the label "回答" and the closing line follows the table. No finding; a later reopening may write "這張票答測試涵蓋的".
+- A long list cannot be read in a minute (twelve rows by three cases: 36 table rows). The owner's "2A" gives the read-back whole, with a summary by groups that the control plane writes by hand in the chat (order item 0y (2)); the leaf quotes only "a long read-back is given whole".
+- A name of `pass_at_base` is shown with a backslash before each markup character, which a reader of the raw file sees; this is the published rule for every value.
+- Ticket 83's leaf (decision U1) still describes the block as a count and rows for "does not apply" only; that leaf is ticket 83's, and finding S85R5-15 records the departure here.
+- The drafting seat's Y6 counts were taken at `5daaf24c`; at `05df54ac` the same 30 runs gave 13 read-backs, 8 `SCHEMA`, 7 `LINT exit=1` (the six drafts and `85-2` as committed) and 2 `OWNERSHIP_UNSAID` (`86-1` and `86-2` filled), because `85-1` filled now reads the reopened leaf.
+- No release was simulated in this working copy; the order above is read from the leaves of tickets 83 and 85.
+- The prototypes, the probes and the filled copies were written in the working copy and in scratch only, and were removed.
+
+### Files of the fixes
+
+All fixes applied in the working copy: the published lint printed `LINT PASS` on the fixed bundle with `base` `05df54ac…` and `branch` `wave4/ticket-85-revision05`, and so did this seat's prototype of ticket 83's lint (RR85-5_fixed_lint_mypy.txt); the base runner's `red` printed `32 failed`, `RED VALID`, `exit=0` (RR85-5_red_fixed.txt); this seat's prototypes, changed to the fixed rules, gave `32 passed` (RR85-5_prototype_cases.txt); `mypy --strict --python-version 3.11` printed `Success: no issues found in 4 source files` on the prototype and the three test files; the P1 set gave `520 passed, 1 skipped` (RR85-5_p1_fixed.txt); with the seventeen edits applied to the leaf in the working copy, `ticket_ownership.py lookup` printed `LOOKUP PASS 3` and `map --check` printed `MAP OK 285`, and the rows "Agent Context binding", "Closure revision" and "狀態" were unchanged.
+
+| File | sha256 |
+| --- | --- |
+| `RR85-5_new/doc/handoffs/2026/workflow-governance/bundle/85-2/manifest.json` | `015402a40d88a7e625eb97776df02b464d158c4b70bae8f6982fa384081c61e0` |
+| `RR85-5_new/doc/handoffs/2026/workflow-governance/bundle/85-2/data/spec-bundle-readback.md` | `8c60832b9d822a0f881200f0b0903b3c3209225da49ef4802f4851fdd79af657` |
+| `RR85-5_new/doc/handoffs/2026/workflow-governance/bundle/85-2/tests/test_spec_bundle_readback_cases_block.py` | `c47db9f6d5778b5bbdee8af6bbb5517582296343ef4edfb9467ff65cd6384123` |
+| `RR85-5_new/doc/handoffs/2026/workflow-governance/bundle/85-2/tests/test_spec_bundle_readback_cases_kept.py` | `c9938c3321271762b034863ba7087affabc18f8bcd3297c04414ecdf75b45ed1` |
+
+The manifest keeps `ticket.revision` 5 and `base` and `branch` `<AT_DISPATCH>`; its digests of `tests` and `data` are those of the files above. The helper and the kept edit's two data files do not change.
+
+## Revision06: the exact fixes applied (control plane, 2026-12-24)
+
+Under the strict tier the control plane applied the fifteen fixes of `RR85-5` word for word, and there is no further rule-only round (L-19).
+
+- The four files the reviewer left whole under its output folder (the manifest, the reference and two test files) were hashed, each digest was found in the section, and they were copied in unchanged.
+- The reviewer left no whole leaf. The control plane applied the section's seventeen leaf edits by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision06, the manifest's `ticket.revision` is 6, and the index row says revision06. The state row is unchanged. The manifest's sha256 is now `6e38745650a3ac401e82abd114b614d7f48a455f3384634070c3771c37b5a6aa`, with `base` and `branch` `<AT_DISPATCH>`: 31 mutations, 32 sentences, 10 `not_built` entries.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint, the red rule, the prototype run and mypy on the fixed files are the reviewer's statements; the control plane did not repeat them.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood at its commit; its scratch folder was empty. Its captures were not committed and were removed with its output folder; a capture name in the section above names a file that no longer exists (order item 0ao). The working copy was removed too: no seat is running.
+- The reviewer's residue is carried with the ticket's code review.
+
+### What the control plane tells the owner of this review (2026-12-24)
+
+Three medium findings, all fixed: the list was read with a git command that finds nothing when the repository is given as a folder inside the work tree, which gave a false refusal; one of the git variables the script must not follow was pinned by no test, and with it the published script wrote a read-back of a base that only another repository holds; and the test that pins ticket 83's reference missed the statements the block's safety rests on. What the block lets the owner catch: a cover whose sentence is about something else, a reason that is no reason, a row covered only by a test that already passed at the base, and answers to another list. What it cannot: whether a test whose sentence sounds right really tests the row; a case nobody put on the list; a row added after the base; and a long list is not read in a minute (twelve rows with three covers each gave thirty-six table rows). The red at the base proves only that the script does not exist; the mutations carry the proof of behaviour.
+
+### Token use of revision05 and revision06
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision05 (`D85-5`) | 124 | 37070249 | 166708 | over on both (110000 output, 23000000 processed) |
+| Rule-only review of revision05 (`RR85-5`) | 92 | 23564884 | 130713 | over on both |
