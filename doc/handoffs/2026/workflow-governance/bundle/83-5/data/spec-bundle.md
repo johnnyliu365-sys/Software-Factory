@@ -5,9 +5,9 @@ A spec bundle is the machine part of one ticket: typed values, fixed texts as da
 Two scripts work on a bundle. Both are Python 3.11 with the standard library only, and both use the exit codes of every gate script: `0` pass, `1` red, `2` tool fault, `3` usage error.
 
 - spec_bundle_lint.py checks a bundle against this format.
-- spec_bundle_runner.py checks a worktree and the owner's confirmation against a bundle, installs the bundle, proves the acceptance tests red at the base, runs the cells, applies the mutations, verifies a candidate and builds the receipt.
+- spec_bundle_runner.py checks a worktree and the owner's confirmation against a bundle, installs the bundle, proves the acceptance tests red at the base, runs the cells, applies the mutations, verifies a candidate, builds the receipt, records the walk of a candidate and judges it.
 
-This text is schema 3 of the format. Schema 2 is the same format without the keys and the line of `check` that this text marks as schema 3. Schema 1 is schema 2 without the keys, the placeholder and the steps that this text marks as schema 2. Both scripts take a bundle of any of the three schemas, so a frozen bundle of schema 1 or 2 is never rewritten. A new bundle is written in schema 3. Schema 3 has one optional key, `cases`, with which a bundle answers the project's list of cases to test (section 7); a bundle without it is read as before, and a project without that list is refused nothing new.
+This text is schema 3 of the format. Schema 2 is the same format without the keys and the line of `check` that this text marks as schema 3. Schema 1 is schema 2 without the keys, the placeholder and the steps that this text marks as schema 2. Both scripts take a bundle of any of the three schemas, so a frozen bundle of schema 1 or 2 is never rewritten. A new bundle is written in schema 3. Schema 3 has one optional key, `cases`, with which a bundle answers the project's list of cases to test (section 7); a bundle without it is read as before, and a project without that list is refused nothing new. Schema 3 has a second optional key, `walk`, with which a bundle names the steps that show a user the result of its revision, or says that the revision changes documents only (section 8); a bundle without it names no walk.
 
 ## 1. Place and pin
 
@@ -47,8 +47,9 @@ The manifest, manifest.json, is one JSON object, UTF-8 without a byte-order mark
 | `not_built` | list of strings | schema 3 only, at least one: what the revision does not build, each a plain-language sentence (rule V13) |
 | `sentence_language` | string | schema 3 only: the language of every `text` of `sentences` and every entry of `not_built`, as a tag matching `[a-z]{2,3}(-[A-Za-z0-9]{1,8})*`, such as `zh-Hant` or `en` |
 | `cases` | object | schema 3 only, optional: the bundle's answers to the project's list of cases to test, an object with exactly the keys `list_sha256` and `answers` (section 7.2); required when the list at the manifest's base has an open row, and not allowed when the base holds no list |
+| `walk` | object | schema 3 only, optional: the steps that show a user the result of the revision, or the reason it has none, an object with exactly one of the keys `steps` and `documents_only` (section 8.1) |
 
-The keys `owner_words`, `sentences`, `not_built` and `sentence_language`, with the seat entry, hold every input of the read-back that the bundle gives (section 6): the owner's words, one sentence per case that the revision adds or changes, and what is not built, in the language the owner reads, and the seat, whose `effort_variable` of `null` the read-back states (section 5.2). They are keys of the manifest so that the manifest's digest, which the confirmation record names, covers the sentences the owner confirmed: a sentence changed after the confirmation is a changed manifest, and `check` stops it. A program that makes the read-back reads these keys and nothing else of the bundle, and makes no model call, so each sentence is shown to the owner as it is written. Whether the revision reopens a ticket is not in the bundle: the ticket leaf's `狀態` row says it. The lint checks the form of the language tag only; whether a text is written in that language is judged by the rule-only review. The key `cases` is a key of the manifest for the same reason: the digest that the confirmation record names covers each answer and, through `list_sha256`, the list that was answered, so an answer changed after the confirmation is a changed manifest too (section 7.2).
+The keys `owner_words`, `sentences`, `not_built` and `sentence_language`, with the seat entry, hold every input of the read-back that the bundle gives (section 6): the owner's words, one sentence per case that the revision adds or changes, and what is not built, in the language the owner reads, and the seat, whose `effort_variable` of `null` the read-back states (section 5.2). They are keys of the manifest so that the manifest's digest, which the confirmation record names, covers the sentences the owner confirmed: a sentence changed after the confirmation is a changed manifest, and `check` stops it. A program that makes the read-back reads these keys and nothing else of the bundle, and makes no model call, so each sentence is shown to the owner as it is written. Whether the revision reopens a ticket is not in the bundle: the ticket leaf's `狀態` row says it. The lint checks the form of the language tag only; whether a text is written in that language is judged by the rule-only review. The key `cases` is a key of the manifest for the same reason: the digest that the confirmation record names covers each answer and, through `list_sha256`, the list that was answered, so an answer changed after the confirmation is a changed manifest too (section 7.2). The key `walk` is one for the same reason: a step changed after the confirmation is a changed manifest (section 8.1).
 
 A cell:
 
@@ -90,6 +91,7 @@ A mutation:
 - **V14 Sentence.** The `case` of each entry of `sentences` is a case of rule V11, is not an entry of `pass_at_base`, and is given at most once; its `text` obeys V13. Whether every case that is not in `pass_at_base` has a sentence, and whether each sentence names a case that exists, needs the cases, which only a collection gives: `red` judges it (section 5.4), and the lint does not.
 - **V15 Row id.** `C` followed by a number without a leading zero, matching `C[1-9][0-9]{0,5}`: the id of a row of the list of cases (section 7.1).
 - **V16 Answer.** An entry of `cases.answers` is an object with the key `row`, a row id of V15 that no other answer gives, and exactly one of two keys: `covered_by`, a list of at least one case of rule V11, none given twice, each the `case` of an entry of `sentences` or an entry of `pass_at_base`; or `does_not_apply`, a plain sentence of V13 that says why the row's case is not a case of this revision. Whether the row is an open row of the list, and whether the answers name the list at the base, needs the list, which the lint reads at the base (section 7.3).
+- **V17 Step id** and **V18 Expected line**: the id of a step of the key `walk`, and a line that a command step must print (section 8.1).
 
 An acceptance test is an entry of `tests` whose `install_to` ends in a file name that matches `test_*.py`; other entries of `tests` (a shared helper module) are installed and not run on their own.
 
@@ -105,7 +107,7 @@ The lint prints one line per defect, `<CODE> <where>: <detail>`, then `LINT PASS
 | `UNKNOWN_KEY` | a key the format does not define, `pass_at_base` and `mutations` in schema 1 and the keys of schema 3 only in schema 1 or 2 among them |
 | `MISSING_KEY` | a required key is absent |
 | `WRONG_TYPE` | a value of the wrong JSON type; `true` and `false` are not integers; a seat value that is not a string |
-| `BAD_VALUE` | a value of the right type that breaks its rule: `schema_version`, `revision`, `base`, `branch`, a date, a blank `row`, a digest, an id, a group, a capture, `cwd`, `expect_exit`, `input_digest`, an empty argv or first item, an unknown placeholder, a case (V11), a mutation's `test_file`, `test` or `change` (V12), a plain sentence (V13), a sentence's `case` (V14), an empty `not_built`, a `sentence_language` or an `effort_variable` of the wrong form, a `list_sha256` of the wrong form, a row id (V15), a row answered twice, an answer that gives both `covered_by` and `does_not_apply`, a covering case that breaks V11 or is named twice in one answer, and a `does_not_apply` that is not blank and breaks V13 (V16) |
+| `BAD_VALUE` | a value of the right type that breaks its rule: `schema_version`, `revision`, `base`, `branch`, a date, a blank `row`, a digest, an id, a group, a capture, `cwd`, `expect_exit`, `input_digest`, an empty argv or first item, an unknown placeholder, a case (V11), a mutation's `test_file`, `test` or `change` (V12), a plain sentence (V13), a sentence's `case` (V14), an empty `not_built`, a `sentence_language` or an `effort_variable` of the wrong form, a `list_sha256` of the wrong form, a row id (V15), a row answered twice, an answer that gives both `covered_by` and `does_not_apply`, a covering case that breaks V11 or is named twice in one answer, and a `does_not_apply` that is not blank and breaks V13 (V16), and in a step of `walk` a `kind`, `seconds`, `exit`, `walker`, placeholder, line (V18) or number of lines that breaks its rule (section 8.3) |
 | `SHELL_STRING` | an `argv` that is a string, or whose first item holds `:` or is a shell (V7) |
 | `PATH_ESCAPES` | a repository path that breaks V1, or a bundle path that breaks V2 |
 | `FILE_MISSING` | a bundle path that names no regular file |
@@ -122,6 +124,10 @@ The lint prints one line per defect, `<CODE> <where>: <detail>`, then `LINT PASS
 | `CASES_LIST_MISMATCH` | `cases` where the base holds no list, or a `list_sha256` that is not the sha256 of the list at the base |
 | `CASES_ROW_UNKNOWN` | an answer to a row that is not an open row of the list at the base |
 | `CASES_UNANSWERED` | an open row of the list at the base that no answer names |
+| `WALK_CHOICE` | a key `walk` that gives neither or both of `steps` and `documents_only` (section 8.3) |
+| `WALK_STEP_COUNT` | a `walk.steps` without a step, or with more than 20 |
+| `WALK_STEP_ID` | a step whose id breaks V17 |
+| `WALK_OWNER_REASON` | an owner's step without `owner_because`, or a step of the review seat with it |
 | `STATE_DIGEST` | only with `--ticket`: the ticket's state row does not carry the manifest's sha256, by the reading of dispatch lint rule R7 |
 
 One defect gives one code: a string `argv` is `SHELL_STRING` and not `WRONG_TYPE`; a malformed digest is `BAD_VALUE` and not `DIGEST_MISMATCH`; a missing file is `FILE_MISSING` and not `DIGEST_MISMATCH`; a bundle path that breaks V2 is `PATH_ESCAPES` and not `FILE_MISSING`; a mutation id that is already used or is a step name is `DUPLICATE_ID`, and its capture is then not judged; a value inside an object of the wrong type is not judged; a blank `does_not_apply` is `CASES_REASON_MISSING` and not `BAD_VALUE`. Each line of a `CASES_` code ends with what to do, and section 7.4 gives every such line and the order of the lines of the comparison with the list.
@@ -144,6 +150,13 @@ Exit 3: no bundle directory, an extra argument, an unknown option, a directory w
     python spec_bundle_runner.py receipt  --bundle DIR --worktree DIR --out DIR --candidate SHA --tool PATH [--tool PATH ...]
                                           [--extra-cell ID ...] [--statement FILE]
     python spec_bundle_runner.py boundary --ticket FILE CHANGE [CHANGE ...]
+    python spec_bundle_runner.py walk     --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID --candidate SHA
+                                          --record FILE --evidence DIR
+    python spec_bundle_runner.py walk-record --bundle DIR --out DIR --record FILE --candidate SHA --evidence DIR --step ID
+                                          --seen yes|no --seconds SECONDS [--picture FILE]
+                                          (--seat ID --saw TEXT | --date DATE --source PATH --row TEXT --quote TEXT)
+
+The commands `walk` and `walk-record` are section 8.6 and 8.5.
 
 `--bundle` is the bundle directory, `--worktree` the seat's worktree, `--out` the directory of the captures, the patches and the receipt (created when absent), `--scratch` the directory of disposable clones, `--run-id` one item of V4 that names every clone, directory and lock the command creates, `--lock-root` the directory of the host full-suite lock (section 5.5), `--lock-renew` how often a held lock is renewed (section 5.5), and `--pytest-timeout` the time limit of each pytest command of `red` and `mutate` (section 5.4). `--candidate` is a full 40-hex commit id.
 
@@ -439,6 +452,152 @@ The lint checks that each open row of the list at the base has exactly one answe
 
 No program checks that a covering test truly tests its row's case, or that a reason is true: the rule-only review of the bundle reads each covering case against its row, and each reason. An answer that is written when the base is filled at the dispatch, after that review, to a row that was added or changed since, is read by no review; the read-back shows it to the owner only as spec-bundle-readback.md says. A case that nobody has put on the list is not found. A project without the list is not checked, and neither is a list in another folder. A bundle copied outside any git work tree, without `cases`, is not compared with the list. A renumbering that leaves no gap, and the removal of the last row, are not seen.
 
-## 8. Not in this format
+## 8. The walked acceptance path
 
-The generator of the read-back and of its record (it reads the keys of section 2 and writes the record of section 6); a check of the model that the seat runs on; a check, at integration, of the model and the effort that each seat ran on; skipping a cell by its input digest; the ownership block and the ownership map (they live in the ticket leaf); a check that a covering test truly tests its row's case (section 7.6); and the read-back's lines for the answers to the list of cases (spec-bundle-readback.md).
+A revision whose result a user can see names the steps that show that result: where the user starts, what is done, what must be seen, and the most seconds to wait for it. After the implementation, the review seat, which did not write the code, walks each step on the candidate with real tools, and `walk` refuses the candidate until every step has been walked, seen and done in time. A step that the review seat cannot reach, such as one on a physical phone, is the owner's: the bundle says so and why, the owner walks it once, and the control plane records the owner's words as that step's evidence.
+
+### 8.1 The key walk
+
+The key `walk` of the manifest, in schema 3 only and optional (section 8.2), is an object with exactly one of two keys:
+
+| Key | Type | Value |
+| --- | --- | --- |
+| `steps` | list | 1 to 20 steps, in the order a user walks them |
+| `documents_only` | string | a plain sentence of rule V13 that says why no user sees a result of this revision |
+
+A step is an object. Every step has these keys:
+
+| Key | Type | Value |
+| --- | --- | --- |
+| `id` | string | rule V17 |
+| `kind` | string | `command` or `screen` |
+| `where` | string | a plain sentence of rule V13: the command line, the screen or the page where the step starts |
+| `do` | string | a plain sentence of rule V13: what is done |
+| `see` | string | a plain sentence of rule V13: what must be seen |
+| `seconds` | integer | `1` to `3600`: the most seconds a user waits, from what is done to what must be seen |
+
+A command step, whose `kind` is `command`, has also exactly these keys:
+
+| Key | Type | Value |
+| --- | --- | --- |
+| `argv` | list of strings | the program and its arguments, rule V7, with `{python}` as its only placeholder |
+| `exit` | integer | `0` to `255`: the exit the program must have |
+| `lines` | list of strings | 1 to 20 lines of rule V18 that the program must print, in this order |
+
+A screen step, whose `kind` is `screen`, has also the key `walker`, `review` when the review seat walks it and `owner` when the owner walks it, and, only when it is `owner`, the key `owner_because`: a plain sentence of rule V13 that says why the review seat cannot reach the step. A step whose `kind` is neither is judged on the keys that every step has, and the keys of the two kinds are allowed in it without being judged.
+
+- **V17 Step id.** The id of the k-th step is `W<k>`, where `<k>` is its place counted from 1: `W1`, `W2` and so on, in this order.
+- **V18 Expected line.** A string that is not empty and holds no character of the Unicode general category `Cc`. It is compared whole with each line of the program's output.
+
+`where`, `do`, `see`, `seconds`, `walker` and `owner_because` are what the owner reads, in the language of `sentence_language`; `argv`, `exit` and `lines` are what a program compares. A result that a command can print, such as the contents of a file or the answer of a local server, is written as a command step, so that it rests on no seat's word.
+
+The key `walk` is a key of the manifest for the reason the other inputs of the read-back are (section 2): the digest that the confirmation record names covers every step, so a step changed after the confirmation is a changed manifest, which `check` stops, and a changed step is a new bundle that the owner confirms again (section 1).
+
+### 8.2 Which bundle names a walk, and from when
+
+- A revision whose result a user sees or runs names its steps: a screen, a page, a command and what it prints, or a file that a program of the project reads.
+- A revision that changes only text that people read, and no program, test or file that a program reads, gives `documents_only` and its reason. Whether the reason is true is judged by the rule-only review, and the read-back shows the reason to the owner before the confirmation (spec-bundle-readback.md); no program can tell.
+- A bundle without the key names no walk and claims no exemption. The lint gives it no line, and `walk` passes it with the line `WALK NOT_NAMED`. Every bundle written before the release that publishes this section is such a bundle, frozen or still a draft, and it keeps meeting the format it was written in. A bundle written for a revision that is dispatched after that release carries the key. No program can tell when a bundle was written, so after that release the rule-only review refuses a bundle without the key, and the read-back tells the owner that the bundle names no walk.
+
+### 8.3 The lint's lines
+
+The lines of the form of `walk` stand among the lines of the manifest's keys, directly after those of `cases` (section 7.4) and before the lines `DUPLICATE_PATH`, `FILE_MISSING`, `DIGEST_MISMATCH` and `FILE_UNLISTED`. The key in schema 1 or 2 is `UNKNOWN_KEY`. A key of the other kind of step is `UNKNOWN_KEY`, a key of its own kind that is absent is `MISSING_KEY`, a value of the wrong JSON type is `WRONG_TYPE`, an `argv` that is a string or names a shell is `SHELL_STRING`, and a `kind`, `seconds`, `exit`, `walker`, placeholder, plain sentence, line (V18) or number of lines that breaks its rule is `BAD_VALUE`, each in the form of section 4. Within a step the lines stand in the order of its keys in the tables above. Four codes are new, and each of their lines ends with what to do:
+
+| Line | When |
+| --- | --- |
+| `WALK_CHOICE walk: the key gives neither steps nor documents_only; to fix: name the steps that show the result a user sees, or say in documents_only why this revision has none` | an object without either key; the only line of the key |
+| `WALK_CHOICE walk: the key gives both steps and documents_only; to fix: keep the one that is true` | both keys; the only line of the key |
+| `WALK_STEP_COUNT walk.steps: <n> steps, not 1 to 20; to fix: name at least 1 step and at most 20` | no step, or more than 20; the only line of the key |
+| `WALK_STEP_ID walk.steps[<i>].id: <value> is not W<k>; to fix: number the steps W1, W2 and so on, in their order` | an id that breaks V17, where `<k>` is `<i>` plus 1 |
+| `WALK_OWNER_REASON walk.steps[<i>]: the step is the owner's and gives no owner_because; to fix: say in owner_because why the review seat cannot walk it` | an owner's step without its reason |
+| `WALK_OWNER_REASON walk.steps[<i>].owner_because: the step is the review seat's; to fix: remove owner_because, or make the step the owner's` | a review seat's step with a reason |
+
+### 8.4 The record of a walk
+
+The record of a walk is the file beside the bundle directory whose name is the directory's name followed by .walk-, the candidate's full id and .json:
+
+    doc/handoffs/<year>/<feature>/bundle/<ticket-id>-<n>.walk-<candidate>.json
+
+So each candidate has its own record. A record is appended to, one entry at a time, and never rewritten; a new candidate, such as a correction, is walked again into a new record. It is one JSON object, UTF-8 without a byte-order mark; a key given twice and a non-finite constant make it invalid. It has exactly these keys:
+
+| Key | Type | Value |
+| --- | --- | --- |
+| `schema_version` | integer | `1` |
+| `manifest_sha256` | string | the sha256 of the bytes of the manifest.json that was walked: 64 lower-case hex digits |
+| `candidate` | string | the full id of the commit that was walked: 40 lower-case hex digits |
+| `steps` | list | one entry for each screen step that was walked, in the order of the steps, each step at most once |
+
+An entry of the review seat has exactly the keys `step` (the step's id), `walker` (`review`), `seat` (the run id of the review seat, one item of rule V4), `saw` (a plain sentence of rule V13: what the seat saw), `seen` (`true` when what must be seen was seen, else `false`), `seconds` (a finite number `>= 0`: the seconds the seat measured from what is done to what must be seen) and `picture` (the picture's name). An entry of the owner has exactly the keys `step`, `walker` (`owner`), `owner_answer` (the owner's words about the walk, quoted verbatim, and the row of a requirement file that records them, an object as in section 6), `seen` and `seconds` (as the owner's words give them) and `picture` (the picture's name, or `null` when the owner gave none).
+
+A picture's name is the sha256 of its bytes, a dot and its kind in lower case: `png`, `jpg`, `jpeg`, `gif` or `webp`. Pictures may be large, so the repository holds none: each is kept in the evidence folder of the walk, outside the repository, under its name, and the record names it. The capture of a command step is written by `walk` (section 8.6). A seat's transcript is not evidence and is kept nowhere.
+
+The record is written with `walk-record` (section 8.5): by the review seat, for each screen step that it walked, into a record in its own out folder; by the control plane, for each of the owner's steps, from the owner's words as a requirement row records them, the way the confirmation record is written from the owner's answer (section 6). The control plane copies the review seat's record beside the bundle, adds the owner's entries and commits it, as a record (specification-ticketing.md, section rule-process-tier, **Records**). `walk` reads the record that it is given and never reads one from the candidate, so no commit of the implementing seat can hold it.
+
+### 8.5 walk-record
+
+    python spec_bundle_runner.py walk-record --bundle DIR --out DIR --record FILE --candidate SHA --evidence DIR --step ID
+                                             --seen yes|no --seconds SECONDS [--picture FILE]
+                                             (--seat ID --saw TEXT | --date DATE --source PATH --row TEXT --quote TEXT)
+
+Adds one entry, for the screen step `--step`, to the record `--record`, and makes the record, naming the manifest's sha256 and `--candidate`, when no file is there. `--seat` and `--saw` give a walk of the review seat, which needs `--picture`; `--date`, `--source`, `--row` and `--quote` give the owner's words, and `--picture` is then optional. `--seen` says whether what must be seen was seen, and `--seconds` gives the seconds measured. The picture is copied into `--evidence` under its name (section 8.4). The entries are written in the order of the steps, and the record as `json.dumps(document, ensure_ascii=False, indent=2)` followed by a line feed, encoded as UTF-8; a whole number of seconds is written as an integer. The command runs the lint first (section 5.1) and writes LINT.txt in `--out`.
+
+On success it prints `WALK_RECORDED <step> <absolute path of the record>` and exits 0. It writes nothing, prints one line, of the code `WALK_STEP_UNKNOWN`, `WALK_WALKER`, `WALK_RECORD_INVALID`, `WALK_RECORD_OTHER` or `WALK_STEP_RECORDED`, and exits 1 when:
+
+| Line | When |
+| --- | --- |
+| `WALK_STEP_UNKNOWN <step>: it is not a screen step of the bundle; to fix: give the id of a screen step` | `--step` names a command step or no step |
+| `WALK_WALKER <step>: the walk given is <walker>'s and the step is <walker>'s; to fix: record the walk of the walker that the step names` | a walk of the review seat for the owner's step, or the owner's words for a step of the review seat; `<walker>'s` is `the review seat's` or `the owner's` |
+| `WALK_RECORD_INVALID record: <reason>; to fix: write the record again with walk-record` | a record there that breaks the form of section 8.4 |
+| `WALK_RECORD_OTHER record: it names the manifest <sha256> and the candidate <sha>; to fix: record this walk in a new record` | a record of another manifest or another candidate |
+| `WALK_STEP_RECORDED <step>: the record already holds the step; to fix: a record is never rewritten, so walk a new candidate` | an entry for the step is already there |
+
+Exit 3, with nothing on standard output and nothing written: an option missing, unknown or given twice; neither or both of the two sets of options, or a set given in part; a `--seen` other than `yes` or `no`; a `--seconds` that is not a finite number `>= 0`; a `--seat` that breaks rule V4; a `--saw` that breaks rule V13; a walk of the review seat without `--picture`; a picture that cannot be read or is not of one of the five kinds; owner's words that break the form of section 6. Exit 2: a file that cannot be read or written.
+
+### 8.6 walk
+
+    python spec_bundle_runner.py walk --bundle DIR --worktree DIR --out DIR --scratch DIR --run-id ID --candidate SHA
+                                      --record FILE --evidence DIR
+
+`--worktree` is a work tree of the repository that holds the candidate, `--record` the record of the walk of the candidate and `--evidence` the folder of its pictures. The command runs the lint first (section 5.1). Then:
+
+1. A bundle without the key `walk` gives the one line `WALK NOT_NAMED`, and one with `documents_only` the one line `WALK DOCUMENTS_ONLY`; both exit 0, and nothing else is done.
+2. The candidate must be a commit of the repository; otherwise it is a tool fault.
+3. **The command steps.** In one clone `<scratch>/<run-id>-walk` of the repository (no hard links, `core.autocrlf=false`) with the candidate checked out, each command step runs in the order of the steps, at the top of the clone, with `{python}` replaced by the interpreter that runs the runner, with the runner's environment, an empty standard input, and its standard output and standard error on one pipe. Its seconds are measured from its start to its end, and a program that has not ended after the step's `seconds` is ended. Its capture is WALK-<id>.txt in `--out`, in the form of section 5.1. The work tree is not read for it, and the clone is removed before the command returns.
+4. **The screen steps.** When the bundle has a screen step, the record `--record` is read. A record that is not a file gives `WALK_RECORD_MISSING`, one that breaks the form of section 8.4 `WALK_RECORD_INVALID`, and one of another manifest or another candidate `WALK_RECORD_OTHER`; each is then the only line about the record, and no screen step is judged.
+
+WALK.txt in `--out` holds, in this order: at most one line about the record; one line for each step, in the order of the steps, where a screen step has its line only when the record could be read and names this manifest and this candidate; a `WALK_STEP_UNKNOWN` line for each entry of the record that names no screen step, in the order of the record; then `WALK PASS <n>`, where `<n>` is the number of steps, or `WALK FAIL (<k>)`, where `<k>` is the number of lines that are not `WALK_OK` lines. The exit is 0 for `WALK PASS` and 1 for `WALK FAIL`, and the step line is `WALK exit=<n> capture=<out>/WALK.txt`. In the lines, `<s>` is a number of seconds written with one decimal, `<limit>` the step's `seconds` and `<value>` a value as JSON writes it.
+
+The line of a command step is the first of these that applies: `WALK_TOO_SLOW` when it was ended or took more than its `seconds`; `WALK_NOT_SEEN` when its exit is not the step's `exit`, or when a line of `lines` is not a line of its output after the line found for the one before it; else `WALK_OK`. The line of a screen step is the first of these that applies: `WALK_STEP_MISSING`; `WALK_WALKER`; `WALK_PICTURE_MISSING`, when the entry names a picture; `WALK_NOT_SEEN`, when `seen` is `false`; `WALK_TOO_SLOW`, when `seconds` is more than the step's; else `WALK_OK`.
+
+| Line | When |
+| --- | --- |
+| `WALK_OK <id>: command, <s> of at most <limit> seconds, capture WALK-<id>.txt` | a command step that printed its lines, with its exit, in time |
+| `WALK_OK <id>: screen, walked by the review seat <seat>, <s> of at most <limit> seconds, picture <name>` | a step of the review seat, seen in time, with its picture |
+| `WALK_OK <id>: screen, walked by the owner, <s> of at most <limit> seconds` | the owner's step, seen in time; `, picture <name>` follows when the entry names one |
+| `WALK_TOO_SLOW <id>: not done after <limit> seconds, so it was ended; to fix: make the step faster in a new candidate, or write a new bundle whose limit the owner confirms` | a command step ended at its limit |
+| `WALK_TOO_SLOW <id>: <s> seconds, more than the most of <limit>; to fix: make the step faster in a new candidate, or write a new bundle whose limit the owner confirms` | a command step or an entry over its limit |
+| `WALK_NOT_SEEN <id>: the exit is <n>, not <m>; to fix: make the command end as the step says, in a new candidate` | a command step with another exit; a program that cannot be started has the exit 127 |
+| `WALK_NOT_SEEN <id>: the line <value> was not printed after the lines before it; to fix: make the command print what the step says, in a new candidate` | the first line of `lines` that was not found |
+| `WALK_NOT_SEEN <id>: the walker did not see what the step says must be seen; to fix: correct the candidate and walk the step again on the new candidate` | an entry whose `seen` is `false` |
+| `WALK_STEP_MISSING <id>: the record has no entry for the step; to fix: the review seat walks it and records it with walk-record` | a step of the review seat without an entry |
+| `WALK_STEP_MISSING <id>: the record has no entry for the step; to fix: the owner walks it, and the control plane records the owner's words with walk-record` | the owner's step without an entry |
+| `WALK_WALKER <id>: the entry is <walker>'s and the step is <walker>'s; to fix: record the walk of the walker that the step names` | an entry of the other walker |
+| `WALK_PICTURE_MISSING <id>: <name> is not a file with that sha256 in the evidence folder; to fix: put the picture of the walk in the evidence folder under the name of its sha256` | a picture that is absent, or whose bytes have another sha256 |
+| `WALK_RECORD_MISSING record: <path> is not a file; to fix: walk the screen steps and record each with walk-record` | no record, where `<path>` is its absolute path |
+| `WALK_RECORD_INVALID record: <reason>; to fix: write the record again with walk-record` | a record that breaks the form of section 8.4 |
+| `WALK_RECORD_OTHER record: it names the manifest <sha256> and the candidate <sha>; to fix: walk the candidate <candidate> of the manifest <manifest> and record that walk` | a record of another manifest or another candidate, as when the candidate or the bundle changed after the walk |
+| `WALK_STEP_UNKNOWN record.steps[<i>]: <id> is not a screen step of the bundle; to fix: write the record again without it` | an entry for a command step or for no step |
+
+Exit 2: git cannot be started or fails, the candidate is not a commit of the repository, a clone cannot be made or removed, a scratch entry of the run id is already there (section 5), or a file cannot be read or written. Exit 3: a usage error, as in section 5.
+
+**Who runs it, and the seconds.** The review seat runs `walk` in its own working copy, with its own record, before it gives its verdict: that run is its walk of the command steps and the check of its own record. The control plane runs it again before the candidate is integrated, with the record committed beside the bundle and the evidence folder, and the integration record names the capture of that run. A candidate is not integrated while that run prints `WALK FAIL`. Each run measures the command steps again, and a step passes only when that run's own measure is within the limit; so a step whose seconds vary from run to run must have a limit with room to spare. A refusal of the run before the integration is not turned into a pass by running again: the candidate is corrected, or a new bundle with a new limit is confirmed by the owner.
+
+### 8.7 What a program checks here, and what it cannot
+
+The lint checks the form of the steps before the dispatch, and the digest that the confirmation record names fixes them. `walk` runs each command step itself on the candidate and compares its exit, its lines and its seconds, so a command step rests on no seat's word. For the screen steps it checks that the record exists, names this manifest and this candidate, holds an entry of the step's walker for each step, that the picture of each entry is in the evidence folder under its sha256, that what must be seen was seen, and that the seconds are within the limit.
+
+No program checks that a picture shows what its step says, that what a seat says it saw is true, or that the owner's words say what the owner's entry says: the code review reads each picture against its step, and each owner's entry against the row it quotes. No tool that drives a browser, a screen or a device is part of this format. A review seat walks a screen step with the tools of its host, and whether a host gives a seat such tools is not measured here; a seat that cannot walk or picture a step of its own returns `BLOCKED` for it, and the step becomes the owner's in a new bundle that the owner confirms. That the seat that walked a screen step is not the seat that wrote the code is not checked by a program: the control plane starts a review seat of its own, the record names that seat's run id, and the code review reads it. What a program holds of it is that the record lies outside the candidate and that the command steps rest on no seat's word. A record is a file of the repository: `walk` stops a walk that was skipped, not one that is forged.
+
+## 9. Not in this format
+
+The generator of the read-back and of its record (it reads the keys of section 2 and writes the record of section 6); a check of the model that the seat runs on; a check, at integration, of the model and the effort that each seat ran on; skipping a cell by its input digest; the ownership block and the ownership map (they live in the ticket leaf); a check that a covering test truly tests its row's case (section 7.6); the read-back's lines for the answers to the list of cases and for the walk (spec-bundle-readback.md); a tool that drives a browser, a screen or a device, and a check that a picture shows what its step says (section 8.7); and a refusal of the integration script, integrate.py, of a candidate whose walk does not pass (section 8.6 says who runs `walk` before an integration).

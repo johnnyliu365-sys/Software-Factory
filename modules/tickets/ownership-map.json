@@ -75,6 +75,9 @@
     "ticket-ownership-map": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
     ],
+    "walked-acceptance-path": [
+      "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
     "worktree-slot-command": [
       "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md"
     ],
@@ -2852,7 +2855,8 @@
         "spec-bundle-lint",
         "spec-bundle-receipt-builder",
         "spec-bundle-runner",
-        "spec-bundle-seat-instruction"
+        "spec-bundle-seat-instruction",
+        "walked-acceptance-path"
       ],
       "leaf": "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md",
       "ownership": "DECLARED",
@@ -2861,12 +2865,20 @@
         "doc/handoffs/2026/workflow-governance/release-edits/83/agents-sources.old",
         "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.new",
         "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-lint.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-runner.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/scripts-readme-runner.old",
         "doc/handoffs/2026/workflow-governance/release-edits/83/spec-bundle.md",
         "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_lint.py",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_runner.py",
         "tests/spec_bundle_cases_support.py",
+        "tests/spec_bundle_walk_support.py",
         "tests/test_spec_bundle_cases_answers.py",
         "tests/test_spec_bundle_cases_kept.py",
-        "tests/test_spec_bundle_cases_list.py"
+        "tests/test_spec_bundle_cases_list.py",
+        "tests/test_spec_bundle_walk_gate.py",
+        "tests/test_spec_bundle_walk_kept.py",
+        "tests/test_spec_bundle_walk_key.py",
+        "tests/test_spec_bundle_walk_record.py"
       ]
     },
     {

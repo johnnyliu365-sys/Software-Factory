@@ -983,3 +983,38 @@ Two high findings. A row added to the list without its first bar, or with full-w
 | --- | --- | --- | --- | --- |
 | Drafting, revision11 (`D91-1`) | 109 | 33836665 | 192885 | over on both (110000 output, 23000000 processed) |
 | Rule-only review of revision11 (`RR83-11`) | 115 | 32467837 | 143732 | over on both |
+
+## Revision13: the walked acceptance path, on top of revision12 (drafted 2026-12-24)
+
+The owner's answer of 2026-12-24 (`REQ-20261120-044`, order item 0ap, part 1 of the sample, questions 1 and 2, "四項都A"; item 4 of the table of order item 0ak; theme T10): a ticket names the steps a user can see; the review seat, not the seat that wrote the code, walks them with real tools, and the owner walks what it cannot reach; every ticket whose result a user can see carries the steps, and a ticket of documents only is exempt.
+
+A ticket-drafting seat (run `D83-13`, profile `ticket-review`, effort `high`) wrote the change from a brief of the control plane (not tracked), against `3c714b90c3f17798f35637bf1ed5112c266403fc`, in one working copy that the control plane made for it. Revision12 was not dispatched, so the change is a further revision of the same ticket and bundle `83-5`. The control plane copied the eleven files in unchanged (the leaf, the manifest, the reference, one changed kept text, one new kept edit of two files, a helper and four new test files), then set the leaf's two revision cells and the manifest's `ticket.revision` to 13. The manifest's sha256 is now `aec803ee8e4079c9546ca5849c93e42a6b1277e01ad5db7c3e7cea2761009290`.
+
+### The decomposition question, put to the delta review
+
+The bundle now holds two closures: the list of cases (71 cases) and the walked path (93 more; 164 in all, 52 mutations). The drafting seat says that, read per refusal, the decomposition rule's "exactly one observable closure" makes this `SPLIT_REQUIRED`, and that the rule's own exit for two slices that write one contract is one owner; with one owner and one leaf the only split is in time. Its fallback: revision12 is dispatched as it stands, and the walked path becomes the next revision in a bundle `83-6`, reopened from revision12's integration. The control plane keeps one revision for the review to judge, because ticket 89 took a third item before its dispatch and its delta review did not object; if the review finds `SPLIT_REQUIRED`, the control plane returns this ticket to revision12 and keeps the walked path's files for bundle `83-6`.
+
+### What the control plane checked of the draft
+
+The eleven files hold no CR byte and end in a line break; the leaf and the manifest have the digests the seat reported. Each entry of `owner_words` names a row that occurs once as a first cell in the requirement file, and its quotation occurs in that row. The digest of each `tests` and `data` entry is that of its file. No file holds a name the repository must not hold. Looked at, not taken from the seat's statement: the seat's working copy printed nothing for `git status --porcelain --ignored` and stood at the commit above; its scratch folder was empty. The control plane did not run the tests or the red rule; the delta review does.
+
+### What the drafting seat reports
+
+- **The key**: `walk`, an optional key of a schema 3 manifest; exactly one of `steps` (1 to 20) or `documents_only` (a sentence). A step has an id `W<k>`, a kind, where, what is done, what must be seen and the most seconds. A command step adds the command, its exit and the lines it must print; a screen step adds who walks it (`review` or `owner`) and, for the owner, why. Four new lint codes.
+- **Two kinds of step**: the runner's new `walk` runs every command step itself on the candidate and compares the exit, the lines and the seconds, so such a step rests on no seat's word; for a screen step the program checks what the record says.
+- **The record**: a file beside the bundle that names the manifest's digest and the candidate; the review seat writes its entries with `walk-record`; the control plane adds the owner's entries from the owner's words in a requirement row; pictures are named by digest and kept outside the repository.
+- **The gate**: `walk` refuses a missing record, a missing step, another candidate or bundle, a step not seen, and a step over its seconds; each line says the step and what to do. The review seat runs it before its verdict and the control plane before the integration. The integration script itself does not refuse.
+- **Existing bundles**: a bundle without the key gets no lint line and `WALK NOT_NAMED`; the key is not required by a program, so frozen bundles stay valid; that a new bundle carries the key is held by the rule-only review and, after ticket 85's reopening, shown in the read-back.
+- **Probes** in the working copy: the base runner's `red`, `164 failed`, `RED VALID`; the walk's cases passed against a throwaway prototype (`89 passed`, and 4 of 4 of the kept file); each of the 23 new mutations turned its case red; `mypy --strict` clean on eleven files; `LOOKUP PASS 3`; the published lint passes on a copy with base and branch filled. Not run: revision12's list and answers files against the prototype, which held no section 7.
+- **Cuts of other tickets, none drafted**: ticket 85's reopening (the read-back's block for the answers and a block for the steps); a refusal in the integration script (a new ticket, not now); one line of `CodeReview.md` naming the walk capture as review evidence (a kept edit of the next release).
+- These are the seat's statements; the delta review repeats what it needs.
+
+### Open with the owner
+
+Nothing must be answered before the dispatch.
+
+### Token use of the drafting of revision13
+
+| Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
+| --- | --- | --- | --- | --- |
+| `D83-13` | 86 | 23713337 | 183643 | processed 23000000, output 110000: over on both |

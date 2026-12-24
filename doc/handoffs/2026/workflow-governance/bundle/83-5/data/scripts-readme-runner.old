@@ -1,0 +1,12 @@
+    python spec_bundle_runner.py boundary --ticket FILE CHANGE [CHANGE ...]
+
+Runs a ticket's spec bundle in the seat's worktree. The contract is section 5 of `skills/johnny-project-takeover/references/spec-bundle.md`, and the fields of a seat's dispatch are in `skills/johnny-project-takeover/references/spec-bundle-seat-instruction.md`. Every command but `boundary` first runs the lint beside the runner and stops when it does not pass. Each step prints one line, `<ID> exit=<n> capture=<path>`, and writes its capture in the directory `--out`.
+
+- `check` judges the worktree's commit, its branch, a clean status and the owner's confirmation record. The record is the file beside the bundle directory whose name is the directory's name followed by .confirmation.json; it names the sha256 of the manifest and quotes the owner's answer (reference section 6). In schema 3 a fifth line reads the effort the seat runs on from the variable that the seat entry's `effort_variable` names: `EFFORT OK`, `EFFORT MISMATCH` or `EFFORT UNREADABLE`, or `EFFORT NOT_CHECKED` when the manifest names no variable. Every other line must be `OK` or `CLEAN`, or `check` exits 1.
+- `install` asks the same lines, then writes the tests and data files of the bundle and applies its exact edits. It writes nothing when one edit fails.
+- `red` proves at the base that the acceptance tests fail. In schema 2 and 3 the cases of `pass_at_base` must pass and every other case must fail. In schema 3 each failing case needs a sentence, and each sentence needs a case. Among the defect lines are `RED TIMEOUT`, `RED DESELECTED`, `RED SENTENCE_MISSING` and `RED SENTENCE_UNMATCHED`; the last line is `RED VALID` or `RED INVALID (<n>)`.
+- `run` runs the cells of one group. A cell with `host_lock` runs only under the host full-suite lock in `--lock-root`, and a lock that a cell holds is renewed every `--lock-renew` seconds (default 60).
+- `verify` judges a candidate: each changed path against the leaf's boundary, and each installed file and edit byte for byte.
+- `mutate` (schema 2 and 3) applies the patch of each mutation to a clone of the candidate and requires its named case red. It refuses a patch that changes a test file or a file that pytest reads before a test.
+- `receipt` builds the receipt from the captures, in the grammar of `evidence_gate.py`.
+- `boundary` judges changes against a leaf's `johnny-boundary` block by the rules of the boundary gate.
