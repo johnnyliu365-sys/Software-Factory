@@ -127,12 +127,18 @@ def test_a_clone_of_the_project_is_refused(tmp_path: Path) -> None:
         (f"git clone {REMOTE} ../copy", project, "Bash", f"clone {REMOTE}"),
         ("git clone https://example.invalid/owner/project ../copy", project, "Bash", "clone https://example.invalid/owner/project"),
         ("git clone https://example.invalid/owner/project/ ../copy", project, "Bash", "clone https://example.invalid/owner/project/"),
+        ("git clone https://example.invalid//owner/project ../copy", project, "Bash", "clone https://example.invalid//owner/project"),
         ("git clone git@example.invalid:owner/project.git ../copy", project, "Bash", "clone git@example.invalid:owner/project.git"),
         ("git clone ssh://git@example.invalid:22/owner/project ../../copy", slot, "Bash", "clone ssh://git@example.invalid:22/owner/project"),
         (f"cd '{elsewhere.as_posix()}' && git clone https://example.invalid/owner/project copy", project, "Bash", "clone https://example.invalid/owner/project"),
         (f"git clone '{project}' copy", elsewhere, "PowerShell", f"clone {project}"),
     ):
         assert_copy_refused(sandbox, judge(sandbox, command, cwd, tool), subject, project)
+    upstream = tmp_path / "upstream.git"
+    git(sandbox, tmp_path, "init", "-q", "--bare", str(upstream))
+    git(sandbox, project, "remote", "add", "upstream", upstream.as_posix())
+    for source in ("../upstream.git", "../upstream", f"file://{upstream.as_posix()}"):
+        assert_copy_refused(sandbox, judge(sandbox, f"git clone {source} ../again", project), f"clone {source}", project)
     stray = fresh_clone(sandbox, project, tmp_path / "stray")
     assert_copy_refused(sandbox, judge(sandbox, f"git clone '{stray.as_posix()}' again", elsewhere), f"clone {stray.as_posix()}", stray)
 
@@ -164,7 +170,9 @@ def test_a_recursive_copy_of_the_top_folder_is_refused(tmp_path: Path) -> None:
         ("cp -r .worktrees/slot-01 ../copy", project, "Bash", "cp .worktrees/slot-01"),
         ("rsync -a ./ ../copy", project, "Bash", "rsync ./"),
         ("robocopy . ../copy /E", project, "Bash", "robocopy ."),
+        ("robocopy . ../copy //E", project, "Bash", "robocopy ."),
         ("xcopy . ../copy /E /I", project, "Bash", "xcopy ."),
+        ("xcopy . ../copy //S //I", project, "Bash", "xcopy ."),
         ("Copy-Item -Recurse . ..\\copy", project, "PowerShell", "copy-item ."),
         ("cp -r . ..\\copy", project, "PowerShell", "cp ."),
         ("copy -Recurse -Path . -Destination ..\\copy", project, "PowerShell", "copy ."),
@@ -255,10 +263,15 @@ def test_the_hook_command_lets_a_recursive_cp_reach_the_program(tmp_path: Path) 
     sandbox, project, _, _ = setup(tmp_path)
     words = re.compile(r"git|copy|rsync|(?<![a-z0-9_])cpi?(?![a-z0-9_])")
     assert words.search(str(project).casefold()) is None, f"the case needs a folder whose path holds none of those words: {project}"
-    for command, subject in (("cp -r . ../copy", "cp ."), ("robocopy . ../copy /E", "robocopy .")):
+    for command, subject in (
+        ("cp -r . ../x", "cp ."),
+        ("echo start\ncp -r . ../x", "cp ."),
+        ("echo start\n\tcp -r . ../x", "cp ."),
+        ("robocopy . ../copy /E", "robocopy ."),
+    ):
         result = run_hook(sandbox, command, project)
         assert_copy_refused(sandbox, result, subject, project)
-    plain = run_hook(sandbox, "cp README.md ../copy.md", project)
+    plain = run_hook(sandbox, "cp README.md ../x.md", project)
     assert plain.code == 0 and plain.stderr == "", plain.text()
 
 

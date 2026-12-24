@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/89-agent-git-command-guard.md",
-    "revision": 3
+    "revision": 4
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -85,14 +85,14 @@
     },
     {
       "file": "tests/test_git_command_guard_copy.py",
-      "sha256": "fe2082513b31fff143d1144688daba57a32f298d55d755c90c2e2ece689611c5",
+      "sha256": "52ab39f988edcc2f10633dff96268c58b0663df340f9a0e006ed598ccfcd4bc4",
       "install_to": "tests/test_git_command_guard_copy.py"
     }
   ],
   "data": [
     {
       "file": "data/git-command-guard.md",
-      "sha256": "d85589c7d2945367555c926e6052a0b7a6fdd1861f54759ce5c1ac0fc5579391",
+      "sha256": "6af995d40dc8d4df5a65aae9491679cbffd9414ab8188446c9e00710ac06dd00",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/git-command-guard.md"
     },
     {
@@ -102,12 +102,12 @@
     },
     {
       "file": "data/hooks-json.new",
-      "sha256": "3b5193c13e9a59c7afdc1249af52361417a130795ad1034e7f56221a7cb67816",
+      "sha256": "02bb8ad81d2ad4e23a1fed006d8b98e0c4c19c5f885012ae7db9c0a7dfc71709",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/hooks-json.new"
     },
     {
       "file": "data/readme-agent-hook.md",
-      "sha256": "d3ad34479459df832d50545d38f1d8bade835c7f252fa64802ad9a22c901c670",
+      "sha256": "c0dd252f7f0d2c1c6429028cd9f0afeb9f5ec2df84ba5123e8fb5a25c6123ed2",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/89/readme-agent-hook.md"
     }
   ],
@@ -599,6 +599,24 @@
       "test_file": "tests/test_git_command_guard_copy.py",
       "test": "test_what_the_copy_check_does_not_see_runs",
       "change": "A source of a recursive copy is judged without holding an entry .git, so a copy of the git folder alone is refused."
+    },
+    {
+      "id": "M57",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_the_hook_command_lets_a_recursive_cp_reach_the_program",
+      "change": "The first step of the command in hooks-json.new does not take cp after a JSON escape of a line break or a tab as a word, so such an input runs at once."
+    },
+    {
+      "id": "M58",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_recursive_copy_of_the_top_folder_is_refused",
+      "change": "In the POSIX reading a word of two slashes, such as //E, is not read as a switch of robocopy and xcopy."
+    },
+    {
+      "id": "M59",
+      "test_file": "tests/test_git_command_guard_copy.py",
+      "test": "test_a_clone_of_the_project_is_refused",
+      "change": "A local source of git clone is never compared with the local remotes of the project."
     }
   ],
   "sentences": [
@@ -736,7 +754,7 @@
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_an_ordinary_command_runs_without_starting_python",
-      "text": "在路徑沒有 git 字樣的資料夾裡，不含 git、cp、copy 或 rsync 字樣的指令不必啟動 Python 就照常執行，所以電腦沒有 Python 時，那裡的這類指令不受影響。"
+      "text": "在路徑沒有 git、cp、copy 或 rsync 字樣的資料夾裡，指令和它的說明都不含這些字樣時，不必啟動 Python 就照常執行，所以電腦沒有 Python 時，那裡的這類指令不受影響。"
     },
     {
       "case": "tests/test_git_command_guard_hook_entry.py::test_the_command_refuses_a_skipping_flag_through_the_program",
@@ -760,7 +778,7 @@
     },
     {
       "case": "tests/test_git_command_guard_copy.py::test_a_clone_of_the_project_is_refused",
-      "text": "代理複製有固定格的專案時被擋下：來源寫成專案資料夾、裡面的子資料夾、.git 資料夾、某一格、file:// 網址或專案遠端的網址（大小寫、結尾斜線、結尾的 .git 或 ssh 寫法不同也算），不論是從專案外、先切換資料夾或用 -C 指定，都一樣；複製這個專案的另一個複本也被擋。"
+      "text": "代理複製有固定格的專案時被擋下：來源寫成專案資料夾、裡面的子資料夾、.git 資料夾、某一格、file:// 網址，或專案某個遠端的網址或路徑（大小寫、結尾斜線、結尾的 .git 或 ssh 寫法不同也算），不論是從專案外、先切換資料夾或用 -C 指定，都一樣；複製這個專案的另一個複本也被擋。"
     },
     {
       "case": "tests/test_git_command_guard_copy.py::test_a_clone_of_another_repository_runs",
@@ -768,7 +786,7 @@
     },
     {
       "case": "tests/test_git_command_guard_copy.py::test_a_recursive_copy_of_the_top_folder_is_refused",
-      "text": "遞迴複製有固定格的專案的最上層資料夾或某一格時被擋下；用 cp、rsync、robocopy、xcopy，或 Windows 殼層工具的 Copy-Item 和它的別名，都一樣。"
+      "text": "遞迴複製有固定格的專案的最上層資料夾或某一格時被擋下；用 cp、rsync、robocopy、xcopy（在 Windows 上 git 附的 POSIX 殼層裡把選項寫成 //E 也算），或 Windows 殼層工具的 Copy-Item 和它的別名，都一樣。"
     },
     {
       "case": "tests/test_git_command_guard_copy.py::test_a_copy_of_a_subfolder_a_file_or_into_the_project_runs",
@@ -792,7 +810,7 @@
     },
     {
       "case": "tests/test_git_command_guard_copy.py::test_the_hook_command_lets_a_recursive_cp_reach_the_program",
-      "text": "經過掛勾的指令執行時，不含 git 字樣的遞迴複製也會送去檢查並被擋下，一般的檔案複製照常執行。"
+      "text": "經過掛勾的指令執行時，不含 git 或 copy 字樣的遞迴複製也會送去檢查並被擋下，寫在第二行或 tab 之後也一樣；一般的檔案複製照常執行。"
     },
     {
       "case": "tests/test_git_command_guard_copy.py::test_the_slots_reference_states_what_this_check_reads",
@@ -810,9 +828,9 @@
     "用環境變數換掉全域或系統設定檔，或換掉使用者的主資料夾來設定掛勾位置，這次不擋；複本自己設了掛勾位置時蓋不過它，但掛勾放在 git 預設位置的專案會被這樣跳過。",
     "這個版本庫在發佈前不受這個掛勾影響；發佈後代理在這裡略過掛勾的指令會被擋，但這個版本庫沒有開專案掛勾，不會因複本沒設定而擋提交；在控制面用固定格的程式建立格子之前，這裡也沒有固定格的標記，複製這個版本庫的指令照常執行。",
     "掛勾的指令是 POSIX 殼層的寫法；主機若用別的殼層啟動它，指令一定失敗：有「失敗就擋下」選項的主機會擋下代理的每一條殼層指令，不只是 git，沒有這個選項的主機則全部照常執行。",
-    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，代理的 git 指令和含 cp、copy 或 rsync 字樣的指令全被擋；資料夾路徑含 git 字樣時（例如 GitHub），其他指令也全被擋。代理自己解不開，要由使用者裝好 Python、更新或先移除插件。",
+    "找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，代理的 git 指令和含 cp、copy 或 rsync 字樣的指令全被擋；資料夾路徑或指令的說明含這些字樣時（例如 GitHub 資料夾），其他指令也全被擋。代理自己解不開，要由使用者裝好 Python、更新或先移除插件。",
     "複製專案的指令只在代理的殼層指令裡認得出來：人在自己的終端機裡複製、腳本或程式裡的複製、別名，以及檢查認不出的寫法，例如先打包再解開、只複製 .git 資料夾、用萬用字元或變數指定來源，或沒列出的複製程式，都照常執行。",
-    "從不在專案遠端清單上的網址複製（例如別人分叉出去的版本庫，或要經過 git 的網址改寫設定才對得上的網址），照常執行；移動或修復既有的工作樹也不擋，因為那不會多出副本。"
+    "從不在專案遠端清單上的網址複製（例如別人分叉出去的版本庫，或要經過 git 的網址改寫設定才對得上的網址），或代理在專案以外的資料夾裡用專案遠端的網址複製，照常執行；移動或修復既有的工作樹也不擋，因為那不會多出副本。"
   ],
   "sentence_language": "zh-Hant"
 }

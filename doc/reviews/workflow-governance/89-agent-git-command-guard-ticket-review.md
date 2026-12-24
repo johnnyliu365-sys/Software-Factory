@@ -884,3 +884,294 @@ Nothing new must be answered before the dispatch. The read-back shows: failing c
 ### Compared with ticket 90 revision02 (control plane, 2026-12-24)
 
 Ticket 90's rule-only review (`RR90-1`) returned `CHANGES_REQUESTED` and its sixteen fixes were applied as ticket 90 revision02. The control plane compared every item of this leaf's decision 14 with the fixed reference `bundle/90-1/data/worktree-slots.md`, by a script that reads the three strings of this bundle's helper (`COPYING_STATEMENT`, `MARK_STATEMENT`, `FIX_SLOTS`) and counts each in the reference: each occurs exactly once. The mark's name, the program's name, the usage line of `make`, its line `MARK .worktree-slots.json count=`, its last line `SLOTS MADE`, the refusal when `.worktrees/` is not ignored, "both with forward slashes" and the sentence "So `make` is not refused by that guard." each occur once. So no byte that this revision pins changed. What changed in the reference's section 8 is one citation in the sentence before that one, which this bundle does not pin. Decision 14 still calls ticket 90 "revision01 ... before its rule-only review" and cites a line number of ticket 90's leaf, which the fifteen leaf edits may have moved: both are put to the delta review.
+
+## Revision03 (commit `fcda82a5`), independent `ticket-review` seat, delta review of item F
+
+Run id `RR89-3`, profile `ticket-review`, effort `high`. Reviewed: `git diff 595e4da7 fcda82a5` of the leaf and of bundle `89-1`, read whole at `ff43b4f0d463d62c41d79e0ef943f6c42e942ca9` in the working copy `.worktrees/slot-01`; sections 1, 2, 3, 4 and 8 of ticket 90's reference at revision02 (`52a20362`). Python 3.11.9, pytest 9.1.1, mypy 2.3.0, git 2.54.0.windows.1, Git Bash 5.3.9. The captures named below are in `.worktrees/89-rr3-out/`.
+
+**Verdict: `CHANGES_REQUESTED`.** Item F is the instruction of order item 0an, and its rules are close to right. One finding is high: the first step of the hook's command lets a recursive `cp` run unjudged when it stands on a later line of the command or after a tab, and no test pins the new `cp` words at all. Two are medium, six are low. Each has an exact fix below. With every fix applied, the lint passes, the base runner's `red` is valid, mypy is clean, and the prototype passes the 12 cases.
+
+### Found correct
+
+- **Form.** The changed fields of the leaf follow the template. The state row is `PLANNED` with no digest. The tier line is `Process tier: strict`. The boundary adds one `create` entry (`tests/test_git_command_guard_copy.py`) and the `forbid` entries for ticket 90's paths. The ownership block adds `project copy guard of an agent`. `ticket_ownership.py lookup` printed tickets 18, 65 and 66 and `LOOKUP PASS 3`. `map --check` printed `MAP OK 284`. The manifest's sha256 is `6e3ce994c00a4972ab51c2ba6d87f0594941714f4ec673a6d6f21f7b2b774d95`. As drafted, the lint printed `BAD_VALUE base`, `BAD_VALUE branch` and `LINT FAIL (2)`. With `base` set to the commit above and `branch` set to `cp/wave3-89-guard`, it printed `LINT PASS`. With `--ticket` it printed only `STATE_DIGEST`, as every leaf does before its dispatch. So the digests of `tests` and `data` match the files. Each of the eight `owner_words` has a row of `REQ-20261120-044.md` whose first cell matches it byte for byte, and its quote is in that row. The three new quotes are the owner's words of order item 0an (`RR89-3_form.txt`).
+- **Revision, not reopening.** The ticket was never dispatched and is not `INTEGRATED`, so `ticket-ownership.md` section 5 does not apply. Writing a revision is a record that is "reviewed under that ticket's tier" (`specification-ticketing.md`, rule-process-tier). Ticket 90's section 9 hands the refusal to "ticket 89's, in a revision". The feature `plugin hook before a shell command` is this leaf's. The reason the leaf gives is the rule's.
+- **Red at the base.** The base runner's `red` on the filled copy collected 49 cases and printed `49 failed`, `RED VALID`, exit 0. Every case failed with `AssertionError: the file does not exist` (`RR89-3_red.txt`).
+- **The fix line** of section 6 is, byte for byte, the line of ticket 90's section 8. The helper's `COPYING_STATEMENT`, `MARK_STATEMENT` and `FIX_SLOTS` equal ticket 90's `HANDED_TO_TICKET_89` of `test_worktree_slots_give.py` at revision02, and each stands in revision02's reference as a line. I repeat the control plane's finding: no pinned byte changed between ticket 90's revision01 and revision02. `make --repo DIR [--count N]`, `SLOTS MADE <N>`, `<top>/.worktrees/slot-NN`, the refusal `NOT_IGNORED`, "both with forward slashes" and "So `make` is not refused by that guard." all stand in revision02 (`RR89-3_ticket90.txt`). The filling (`<python>`, `<program>` and the project's folder, with forward slashes; `<run id>` and `<commit>` as written) and the extra line for a missing `worktree_slots.py` are pinned by `assert_fix` and by `test_the_refusal_says_so_when_the_slot_program_is_missing`. Like `HOOKS_OFF`'s "then two spaces and", the extra line is a line of its own.
+- **No git call for a command that is not a copy.** My prototype counted the git commands of section 5a. There were none for `git status`, `git log -1`, `git commit -m x`, `ls -la`, `cp a b`, `cp -r sub ../x` and `git worktree list`. A refused `git worktree add`, `git clone .` and `cp -r .` each made one call. A clone of another address made two (`RR89-3_hook-time.txt`).
+- **The mark.** With the mark only in the main worktree, a command in a linked worktree on an older branch is refused. With the mark in neither, and in a folder that is no repository, nothing is said. A folder inside a git folder is judged as the folder above it (`git -C <x>/.git/refs rev-parse …` exits 128, measured) (`RR89-3_probes.txt` W1, W4, W5, W7, A10).
+- **False refusals the rule avoids, measured on the prototype:** a copy of a subfolder, of a build output, of a fixture that is a small repository, of a vendored repository, or of a bare fixture whose path ends in `.git`; `cp` of one file; a commit message, a quoted string or a file named `cp`; a clone of a vendored repository or of a bare fixture inside the project (`rev-parse` exits 128 in a bare repository); a clone of `…/owner/project-tools`, of a fork and of `project.wiki` (`RR89-3_probes.txt` C10 to C17, A11, A12, A21 to A23).
+- **The sentences** of the twelve new cases each match their test, except the four that the findings below change. `not_built` 9 and 12 are true. `not_built` 11 and 13 are changed below.
+- **Decision 7.** Nothing of item F acts here before the release. After ticket 90's `make` and the committed mark, an agent's `git worktree add`, a clone of this repository and `cp -r` of its folder are refused here, the control plane's own commands included. The bundle runner's disposable clones of `red`, `run` and `mutate` are made by a program, so they are not refused (residue below).
+
+### Step 4: the prototype, from section 5a alone (`RR89-3_mutations.txt`)
+
+I read the tests in the order the brief gives, before step 4. I wrote the prototype from the text of section 5a and section 6 only, on a stand-in reader that holds the two readings, `cd`, `Set-Location`, git's `-C`, `sh -c`, `cmd /c`, `eval` and `--no-verify`. Its stand-ins are a `make` of ticket 90 (section 3: `check-ignore`, `worktree add --detach`, the mark staged, `SLOTS MADE 1`) and empty files for ticket 88's three files. In the working copy it passed the 12 cases on the first run (`12 passed`). In the hook-entry file it passed six of seven cases. The seventh needs item B's `HOOKS_PATH_ENV`, which the stand-in does not hold. I chose between two readings at five places, and each one is a finding: the `rsync` row (S89R3-04); the base a local source is resolved against when it is compared with a local remote, whether `file://` is removed there, and which project's folder the fix line names when both projects match (S89R3-05); and, in the normal form of an address, the `@`, the `:` of a port and the `/` at the start of a path (S89R3-05).
+
+### Step 6: the mutations (`RR89-3_mutations.txt`, `RR89-3_mutations-fixed.txt`)
+
+M36 to M56 are each possible as one change of the program, or of `hooks-json.new` for M55. Each names a case that it turns red. I applied all 21 to the prototype and to `hooks-json.new`, and M32 to `hooks-json.new` (the first step removed). Each turned its named case red with an assertion. With no mutation the 12 cases pass. With the fixes applied, M36 to M59 (the three new ones included) are again each red, and with no mutation the 12 cases pass. M32's new sentence matches what M32 changes.
+
+### Step 7: attack (`RR89-3_probes.txt`, `RR89-3_real-tools.txt`, `RR89-3_first-step.txt`, `RR89-3_hook-time.txt`)
+
+Scratch projects with ticket 90's mark were made in `.worktrees/89-rr3-scratch/` with an empty global configuration and `GIT_CONFIG_NOSYSTEM=1`. Each command was judged by the prototype. git, robocopy, xcopy and the Windows shell tool were measured where the reading depends on what they do.
+
+- **Refused as section 5a says:** `git clone` with `--branch main`, `-c a.b=c`, `--`, `-qb`, `git -C sub clone ..`, a junction to the project, `.\` in the Windows shell tool, `git@host:/owner/project`; `git worktree add` from a linked worktree and from inside `.git`; `cp -rf`, `-Rv`, `-pr`, `--recur`, `./.`, `.git/..`, `/usr/bin/cp`, `sudo cp`, a junction; `robocopy … /e`; `xcopy /s` in the Windows shell tool; `cmd /c xcopy`; `Copy-Item . ..\x -Recurse` and with `-Destination` first; `cpi -r`; `rsync -av --exclude .git .`.
+- **Copies that run, and which section 9 already names:** an abbreviated long option (`git clone --dep 1 file://…` made a shallow clone, measured); a source through a variable (`"$PWD"`, `$pwd`); `Copy-Item … -Recurse:$true`, which falls under the shapes section 5a does not name.
+- **Copies that run, and which section 9 does not name** (S89R3-01, -02, -06): `cp -r . ../x` on a later line of the command or after a tab, through the hook's command (exit 0, no Python); `robocopy . ../x //E` and `xcopy . ../x //E //I`, which in Git Bash are the spellings that copy the tree, while `/E` copied nothing (robocopy exit 16, xcopy exit 4); `git clone https://host//owner/project`; the address of a remote from a session whose folder is outside the project; `file:///…/sp%20ace`, which git decoded and cloned; `Copy-Item -Path .\* -Recurse -Force`, which copied the hidden `.git` folder and the mark (measured in the Windows shell tool).
+- **False refusals that section 9 does not name** (S89R3-09): `git init -q && git worktree add ../w` in a folder of the project that exists and is not yet a repository is refused, because the folder's project is the outer project before the command runs. `cmd /c xcopy …` gives two lines for one copy: one from the read string and one from the outer simple command, which holds the word `xcopy` too. This is the same doubled line that revision02 gives for `cmd /c git …` (residue).
+- **The address comparison.** Toward refusal, as section 9 decides: scheme, user, port, case, a trailing `/` and `.git`. Toward refusal and not decided anywhere: by the old text, two IPv6 hosts in `[…]` cut at their first `:` compare equal. Toward running: `//` at the start of the path, a mirror host, `url.<base>.insteadOf` (named), a fork (named), and a session outside the project.
+- **The first step of the hook's command.** Of 70 ordinary command lines of an agent, each with a description as an agent writes one, 3 reached Python before revision03 and 9 after it. The new six are `javac -cp`, `java -cp`, two `cp` of a file, `grep -i copyright` and `Copy-Item a.txt b.txt`. With a neutral description the count was also 9. `scp`, `.cpp`, `tcpdump`, `cpio` and `test_cpu.py` do not match. `copyright` and `-cp` do. Through Git Bash with the prototype, five runs each: `ls -la` 58 to 474 ms both before and after; `cp src/a.json src/b.json` 57 to 467 ms before (no Python) and 222 to 642 ms after; `java -cp …` 57 to 472 and 219 to 658; a refused `cp -r .` 236 to 676 ms. This host's runs jump between about 0.2 and 0.65 s. What fails closed that did not before: with no Python 3.11, no program or no plugin folder, every command whose input holds `copy`, `rsync`, `cp` or `cpi` is refused. The input means its command, its folder, its transcript path and the description the agent gives it (S89R3-07). With the fix of S89R3-01, 11 of the 70 reach Python: the two multi-line copies are added.
+- **The fix line in the Windows shell tool.** The fix line starts with a quoted path. By ticket 90's section 2, it runs there only with `& ` before it. The refusal does not say so (S89R3-09).
+
+### Step 9: the owner's words
+
+With ticket 90, item F gives what order item 0an asks: "任何席位下「複製專案」指令時直接被擋下並被導去取固定格". A seat's clone, new worktree or recursive copy of the project is refused before it runs, in every seat the hook sees, and the refusal names the one `take` command. "這個給我加進harness" is the hook of the plugin. I found nothing the owner did not ask for. After the release, the control plane's own copies in this checkout are refused too, as decision 7 says. That is what "任何席位" means here.
+
+What the owner pays:
+- A few more commands start Python. Six of seventy ordinary commands, each about 0.2 to 0.6 s on this host.
+- Where Python 3.11, the program or the plugin folder is missing, those commands are refused too. So is every command in a folder, or with a description, that holds those words. The agent cannot get out alone, and the owner installs Python or updates or removes the plugin.
+- A few doubtful shapes are refused: `echo cp -r . x`, a folder inside the project as a clone source, an address that differs only in scheme or case, and `git init` followed by a copy in one command line.
+
+What still is not stopped:
+- a person's own terminal;
+- a script or program that copies, the runner's own clones among them;
+- an alias;
+- `tar` or `git archive`, `git init` with `git fetch`, `git submodule add`, a bundle file;
+- an abbreviated long option, a source that is not literal, a glob (in the Windows shell tool with `-Force` it copies `.git`), and a `file://` with `%` escapes;
+- a fork or mirror, `insteadOf`, a remote's address from outside the project, and a copy of `.git` alone;
+- the second host, which is not verified;
+- a time-out on a host without `onFailure`.
+
+### Findings
+
+| Id | Severity | Drift | Location | Finding |
+| --- | --- | --- | --- | --- |
+| S89R3-01 | high | (a) | `data/hooks-json.new`; reference section 7 item 1; `test_the_hook_command_lets_a_recursive_cp_reach_the_program` | The input is JSON, so a command on a later line, or after a tab, starts after `\n` or `\t`. The letter before `cp` is then `n` or `t`, and the first step lets `echo start` + line break + `cp -r . ../x` run without Python (measured through the hook's command, exit 0). The case cannot see this, because its commands hold `copy` (`../copy`, `robocopy`): no test pins the `cp` and `cpi` words of the step |
+| S89R3-02 | medium | (a) | reference section 5a item 4, the switch; `test_a_recursive_copy_of_the_top_folder_is_refused` | In Git Bash, `/E` becomes `E:/`. `robocopy … /E` copied nothing (exit 16) and `xcopy … /E /I` exited 4. The spelling that copies is `//E`, and section 5a does not read it as a switch, so that copy runs. The test pins only the spelling that does not work |
+| S89R3-03 | medium | (c) | leaf, 完成定義與證據, **MH** | MH has the reviewer make "a disposable clone of the candidate", a copy of the project. Order item 0an is against that, item F refuses it after `make` here, and ticket 90 revision02's MH replaced it with the reviewer's own working copy and `git apply -R` |
+| S89R3-04 | low | (b) | reference section 5a, the `rsync` row | "as for `cp`" can be read to make `t` and `S` stop the group and take a value. Then `rsync -rt ./ ../x` loses its source and `-tr` is not recursive. Read the other way, both are refused |
+| S89R3-05 | low | (b), (a) | reference section 5a item 3, the comparison with the remotes | Left open: what a local source is resolved against; whether `file://` is removed from source and remote; which project's folder the fix line names when the projects of the `cwd` and of the folder both match; in the normal form, which `@`, which `:` (an IPv6 host) and how many `/` at the start of a path. No case pins a local remote |
+| S89R3-06 | low | (a) | reference section 9; leaf, the bullet of item F; `not_built` 13 | Three copies run that section 9 does not list: the address of a remote from a session outside the project (the leaf says "the address of one of its remotes" without that limit); `file://` with `%` escapes, which git decodes (measured); a glob in the Windows shell tool with `-Force`, which copied `.git` (measured), while section 9 says a glob "does not match the git folder" |
+| S89R3-07 | low | (a) | reference section 7 item 1; leaf, the bullet on Python; `not_built` 11; the sentence of `test_an_ordinary_command_runs_without_starting_python`; `data/readme-agent-hook.md` | The first step searches the whole input, so the description the agent gives a command counts too, for example "Copy the example settings". The texts name only the folder and the transcript path, and three of them name only `git` for the folder |
+| S89R3-08 | low | (c) | leaf, decision 14 | Decision 14 rests on ticket 90 "revision01 … before its rule-only review" and cites "leaf line 130". Revision02's section 1 now reads the mark "at `<top>` only". So a mark that stands only in a linked worktree makes this check refuse and the fix line's `take` refuse `NOT_MARKED`, and no text of this ticket says so |
+| S89R3-09 | low | (a) | reference sections 6 and 9 | Two shapes are left unsaid. `git init` and then a copy, in one command line, in a folder of the project that is not yet a repository, is refused (a false refusal). And the fix line needs `& ` in the Windows shell tool (ticket 90 section 2), which the refusal does not say |
+
+The fixed bundle files are written whole under `RR89-3_new/`. Each edit to them is listed in its finding below.
+
+#### S89R3-01: `cp` after a JSON escape, and a test that pins the `cp` words
+
+Bundle, `data/hooks-json.new` and reference section 7, the command: after `*[!A-Za-z0-9_][Cc][Pp][Ii][!A-Za-z0-9_]*` add `|*"\\"[nrt][Cc][Pp][!A-Za-z0-9_]*|*"\\"[nrt][Cc][Pp][Ii][!A-Za-z0-9_]*`. The backslash is quoted because bash 5.3 does not match `*\\[n]c*` against `a\ncp`, while `*"\\"[n]c*` matches (measured, `RR89-3_real-tools.txt`). A first draft of this fix with `\\[nrt]` left the case red. In the JSON file the text is `*\"\\\\\"[nrt]…`, written by `json.dumps(indent=2, ensure_ascii=False)`.
+
+Reference section 7 item 1. After "and `cp` or `cpi` with no letter, digit or `_` directly before or after it", add: ", where a JSON escape of a line break, a carriage return or a tab (`\n`, `\r`, `\t`) directly before it counts as no letter, because the input is JSON and a command on a later line, or after a tab, starts after such an escape (measured by the rule-only review RR89-3: without it, `echo start`, a line break and `cp -r . ../x` ran without Python)".
+
+`tests/test_git_command_guard_copy.py`, `test_the_hook_command_lets_a_recursive_cp_reach_the_program`: the commands become `cp -r . ../x`, `echo start\ncp -r . ../x`, `echo start\n\tcp -r . ../x` and `robocopy . ../copy /E`, and the plain copy becomes `cp README.md ../x.md`. So the `cp` words alone carry three of the four inputs.
+
+Manifest: new mutation `M57` (`The first step of the command in hooks-json.new does not take cp after a JSON escape of a line break or a tab as a word, so such an input runs at once.`). The sentence of the case becomes `經過掛勾的指令執行時，不含 git 或 copy 字樣的遞迴複製也會送去檢查並被擋下，寫在第二行或 tab 之後也一樣；一般的檔案複製照常執行。`
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit decision-13-first-step, old:
+
+```text
+The step now also passes `copy`, `rsync`, and `cp` or `cpi` as a word, to the program (reference section 7 item 1).
+```
+
+new:
+
+```text
+The step now also passes `copy`, `rsync`, and `cp` or `cpi` as a word, also after the JSON escape of a line break or a tab, which revision03 missed (the rule-only review RR89-3), to the program (reference section 7 item 1).
+```
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit decision-8-mutations, old:
+
+```text
+Fifty-six mutations name their case; D89-1 applied twelve of them to its prototype (M01, M02, M12, M15, M17, M19, M21, M26, M27, M29, M32 and M34), and D89-3 applied M36 to M56 to its own, and ran the case: each failed. Mutations M31 to M35 and M55 change the kept hook file, a data file, not a test.
+```
+
+new:
+
+```text
+Fifty-nine mutations name their case; D89-1 applied twelve of them to its prototype (M01, M02, M12, M15, M17, M19, M21, M26, M27, M29, M32 and M34), D89-3 applied M36 to M56 to its own, and the rule-only review RR89-3 applied M32 and M36 to M59 to its own, and ran the case: each failed. Mutations M31 to M35, M55 and M57 change the kept hook file, a data file, not a test.
+```
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit dod-mutations, old:
+
+```text
+the manifest's `mutations` M01 to M56, each patch
+```
+
+new:
+
+```text
+the manifest's `mutations` M01 to M59, each patch
+```
+
+#### S89R3-02: the switch of `robocopy` and `xcopy` in the POSIX reading
+
+Reference section 5a, after the table. Old: "A switch is a word of `/` followed only by letters, digits and the characters `:`, `*`, `+` and `-`; a parameter is a literal word". New: "A switch is a word of `/` followed only by letters, digits and the characters `:`, `*`, `+` and `-`; in the POSIX reading a word of `//` followed only by those is a switch as well, and is compared with its first `/` removed, because the POSIX shell of git on Windows turns `/E` into the path `E:/` and passes `//E` on as `/E` (measured by the rule-only review RR89-3: there `robocopy <source> <target> /E` copied nothing and exited 16, while `//E` copied the folder and its subfolders, and so did `xcopy` with `//E //I`). A parameter is a literal word".
+
+`test_a_recursive_copy_of_the_top_folder_is_refused` gains `("robocopy . ../copy //E", project, "Bash", "robocopy .")` and `("xcopy . ../copy //S //I", project, "Bash", "xcopy .")`. Manifest: new mutation `M58` (`In the POSIX reading a word of two slashes, such as //E, is not read as a switch of robocopy and xcopy.`). The sentence of the case becomes `遞迴複製有固定格的專案的最上層資料夾或某一格時被擋下；用 cp、rsync、robocopy、xcopy（在 Windows 上 git 附的 POSIX 殼層裡把選項寫成 //E 也算），或 Windows 殼層工具的 Copy-Item 和它的別名，都一樣。`
+
+#### S89R3-03: MH without a copy of the project
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit mh-working-copy, old:
+
+```text
+at least two patches applied with `git apply` in a disposable clone of the candidate and the named test file run whole, the named case failing;
+```
+
+new:
+
+```text
+at least two patches applied with `git apply` in the reviewer's own working copy, detached at the candidate, and the named test file run whole, the named case failing, each patch then reverted with `git apply -R`, so that no copy of the project is made beside the working copies;
+```
+
+#### S89R3-04: the `rsync` row written out
+
+Reference section 5a, the `rsync` row.
+
+The third cell ("Recursive when") becomes: a word before `--` that is a group of short options holding `r` or `a` before any `e`, or a prefix of `--recursive` of at least five characters or of `--archive` of at least four, before any `=`.
+
+The fourth cell ("Its sources") becomes: every word that does not start with `-` and every word after `--`, less the values of `-e` (the rest of the group, or the next word when the letter is the group's last) and of `--rsh` (after `=`, or the next word); all but the last. A `t` or an `S` in a group neither ends it nor takes a value.
+
+This is the reading of my prototype. rsync is not installed on this host, so it is not measured (residue).
+
+#### S89R3-05: the comparison with the remotes
+
+Reference section 5a item 3, second bullet.
+
+The old sentence "A local source equals a local remote when the two paths, the remote's resolved against the top, each normalised (`os.path.normcase` of `os.path.normpath`) and without a final `.git` component or suffix, are equal. An address equals an address when their normal forms are equal." becomes: "A source is compared only with a remote of its own kind, local or address, by the rule above. A local source equals a local remote when the two paths, each with `file://` removed as in the item above, the source's resolved against the folder of the simple command and the remote's against the top, each normalised (`os.path.normcase` of `os.path.normpath`) and without a final `.git` component or suffix, are equal. An address equals an address when their normal forms are equal. The project of the input's `cwd` is compared first; the first project one of whose remotes equals the source is the project of the finding."
+
+In the normal form: "the host is written without a user before its last `@` and without a port after its last `:` that is not inside `[` and `]`", and "without the `/` signs at its start".
+
+`test_a_clone_of_the_project_is_refused` gains `("git clone https://example.invalid//owner/project ../copy", project, "Bash", "clone https://example.invalid//owner/project")`. After the table of cases it gains a bare repository `upstream.git` beside the project, added as the remote `upstream`, and the sources `../upstream.git`, `../upstream` and `file://<upstream>`, each refused with the project's fix line. Manifest: new mutation `M59` (`A local source of git clone is never compared with the local remotes of the project.`). The sentence of the case becomes `代理複製有固定格的專案時被擋下：來源寫成專案資料夾、裡面的子資料夾、.git 資料夾、某一格、file:// 網址，或專案某個遠端的網址或路徑（大小寫、結尾斜線、結尾的 .git 或 ssh 寫法不同也算），不論是從專案外、先切換資料夾或用 -C 指定，都一樣；複製這個專案的另一個複本也被擋。`
+
+#### S89R3-06: three copies that run, said
+
+Reference section 9, "Copies this hook does not see". "an address written in a form that `url.<base>.insteadOf` expands, and an address that is not among the project's remotes, such as a fork. Each runs;" becomes "an address written in a form that `url.<base>.insteadOf` expands, an address that is not among the project's remotes, such as a fork, and the address of one of its remotes when neither the input's `cwd` nor the folder of the simple command is in the project, since only the remotes of those two folders' projects are compared; a `file://` source with `%` escapes, which git decodes and section 5a does not (measured by the rule-only review RR89-3); in the Windows shell tool, a glob as a source, as in `Copy-Item -Path .\* -Recurse -Force`, which copied the git folder too (measured by the rule-only review RR89-3). Each runs;".
+
+In "decided toward running", "a glob as a source, which in the POSIX shell does not match the git folder;" becomes "a glob as a source, which in the POSIX shell does not match the git folder (in the Windows shell tool it can: above);".
+
+Manifest, `not_built` 13 becomes `從不在專案遠端清單上的網址複製（例如別人分叉出去的版本庫，或要經過 git 的網址改寫設定才對得上的網址），或代理在專案以外的資料夾裡用專案遠端的網址複製，照常執行；移動或修復既有的工作樹也不擋，因為那不會多出副本。`
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit what-owner-sees-clone, old:
+
+```text
+`git clone` of the project's folder, a folder inside it, its git folder, a slot or the address of one of its remotes;
+```
+
+new:
+
+```text
+`git clone` of the project's folder, a folder inside it, its git folder, a slot, or, from a folder of the project, the address of one of its remotes;
+```
+
+#### S89R3-07: the description counts
+
+Reference section 7 item 1. "so a folder or a transcript path with one of them only costs the start of Python" becomes "so a folder, a transcript path or the description the agent gives the command with one of them only costs the start of Python". "and in a folder whose path holds one, such as a folder named GitHub, every shell command" becomes "and in a folder whose path holds one, such as a folder named GitHub, or for a command whose description holds one, such as `Copy the file`, every shell command".
+
+`data/readme-agent-hook.md`: "專案資料夾的路徑裡有 git 這三個字母時（例如放在 GitHub 資料夾裡），連其他指令也全部擋下。" becomes "專案資料夾的路徑裡有 git、cp、copy 或 rsync 這些字樣時（例如放在 GitHub 資料夾裡），或代理替指令寫的說明裡有這些字樣時，連其他指令也全部擋下。"
+
+Manifest: `not_built` 11 becomes `找不到 Python 3.11、找不到檢查程式，或主機沒給插件的資料夾時，代理的 git 指令和含 cp、copy 或 rsync 字樣的指令全被擋；資料夾路徑或指令的說明含這些字樣時（例如 GitHub 資料夾），其他指令也全被擋。代理自己解不開，要由使用者裝好 Python、更新或先移除插件。` The sentence of `test_an_ordinary_command_runs_without_starting_python` becomes `在路徑沒有 git、cp、copy 或 rsync 字樣的資料夾裡，指令和它的說明都不含這些字樣時，不必啟動 Python 就照常執行，所以電腦沒有 Python 時，那裡的這類指令不受影響。` The test's description, "a command of the test", holds none of the words, and a folder that held one would make the case fail, so the sentence is no wider than the case.
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit what-owner-sees-python, old:
+
+```text
+in a folder whose path does not hold them either, does not even start Python. Where the check cannot run (no Python 3.11, the program missing, or a host that does not give the plugin's folder), every git command and every such copy command of an agent is refused, and in a folder whose path holds those letters, such as one named GitHub, every shell command of an agent;
+```
+
+new:
+
+```text
+in a folder whose path does not hold them either and with a description that does not hold them, does not even start Python. Where the check cannot run (no Python 3.11, the program missing, or a host that does not give the plugin's folder), every git command and every such copy command of an agent is refused, and in a folder whose path holds those words, such as one named GitHub, or for a command whose description holds them, every shell command of an agent;
+```
+
+#### S89R3-08: decision 14 against ticket 90 revision02
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit decision-14-head, old:
+
+```text
+14. **What rests on ticket 90's draft** (revision01, `PLANNED`, before its rule-only review), each to be checked by the control plane after that review: the mark's name and place, "A project uses fixed slots when the file `.worktree-slots.json` stands at the top of its work tree or of the main worktree of its clone." (its reference section 8, and section 1's "The mark");
+```
+
+new:
+
+```text
+14. **What rests on ticket 90** (revision02, `PLANNED`, after its rule-only review RR90-1; compared with revision02 by the control plane and by the rule-only review RR89-3, which found no pinned byte changed): the mark's name and place, "A project uses fixed slots when the file `.worktree-slots.json` stands at the top of its work tree or of the main worktree of its clone." (its reference section 8; its section 1's "The mark" reads the mark at `<top>` only, so a mark that stands only in a linked worktree makes this check refuse and `take` refuse `NOT_MARKED`, reference section 9);
+```
+
+Leaf `modules/tickets/workflow-governance/89-agent-git-command-guard.md`, edit decision-14-line, old:
+
+```text
+(its section heading and leaf line 130)
+```
+
+new:
+
+```text
+(its heading and its leaf's boundary entry `create = doc/handoffs/2026/workflow-governance/release-edits/90/worktree-slots.md`)
+```
+
+The reference's side of this finding is the last sentence that S89R3-09 adds to section 9.
+
+#### S89R3-09: two shapes said
+
+Reference section 9, "decided toward refusal". "a source of `rsync` written with a trailing `/`, which copies the folder's content." becomes "a source of `rsync` written with a trailing `/`, which copies the folder's content; a command line that makes a repository with `git init` in a folder of the project that is not one yet and then adds a worktree, clones or copies there, because each folder is judged as it stands before the command runs; a mark that stands only in a linked worktree, which section 8 of worktree-slots.md counts and its program does not: a copy there is refused, and the `take` of the fix line then refuses `NOT_MARKED` (worktree-slots.md section 1) until the project's owner runs `make` in the main worktree."
+
+Reference section 6, at the end of the `PROJECT_COPY` row, after "`worktree_slots.py is missing at <program>; the user updates the plugin`", add: ". In the Windows shell tool the line's command runs only with `& ` before it (worktree-slots.md section 2); the refusal does not say so, and the agent writes it there as it fills `<run id>` and `<commit>`". No line of the refusal changes. The pinned line stays as ticket 90 wrote it.
+
+### Questions only the owner can answer
+
+None. Every fix follows from the owner's words of order item 0an, ticket 90's reference, or a measurement.
+
+### Residue
+
+- `rsync` is not installed on this host. The `rsync` row is read, not measured.
+- Abbreviated long options of `cp` (`--target`) and of `git clone` are not read. Section 9 already covers them as shapes section 5a does not name.
+- `Copy-Item … -Recurse:$true` is not read as recursive, because its word is not literal.
+- `cmd /c` and `eval` give a copy's line twice, once from the read text and once from the outer command. This is the form revision02 already gives for git.
+- The runner's disposable clones (`spec-bundle.md` 5.4, 5.5, 5.9) are copies of the project that a program makes, so the hook does not see them. They are removed before the runner returns.
+- My red runs made the runner's own clone `RR89-3-red` in my scratch folder, and the runner removed it.
+- One probe of mine (A8) named a path that does not exist, so its result says nothing.
+- The prototype is a stand-in. Its results are this seat's statement. The evidence is what the cells give at the dispatch base.
+
+### Files of the fixes
+
+Under `.worktrees/89-rr3-out/RR89-3_new/`. `ticket.revision` stays 3, and `base` and `branch` stay `<AT_DISPATCH>`:
+
+| File | sha256 |
+| --- | --- |
+| `doc/handoffs/2026/workflow-governance/bundle/89-1/manifest.json` | `5ef277e0c2ba3f64a2b0539a76316ef973ca4882a7ff3d7e8c77274b83081cc4` |
+| `doc/handoffs/2026/workflow-governance/bundle/89-1/data/git-command-guard.md` | `6af995d40dc8d4df5a65aae9491679cbffd9414ab8188446c9e00710ac06dd00` |
+| `doc/handoffs/2026/workflow-governance/bundle/89-1/data/hooks-json.new` | `02bb8ad81d2ad4e23a1fed006d8b98e0c4c19c5f885012ae7db9c0a7dfc71709` |
+| `doc/handoffs/2026/workflow-governance/bundle/89-1/data/readme-agent-hook.md` | `c0dd252f7f0d2c1c6429028cd9f0afeb9f5ec2df84ba5123e8fb5a25c6123ed2` |
+| `doc/handoffs/2026/workflow-governance/bundle/89-1/tests/test_git_command_guard_copy.py` | `52ab39f988edcc2f10633dff96268c58b0663df340f9a0e006ed598ccfcd4bc4` |
+
+The manifest's `tests` and `data` digests are those of these files. The manifest gains `M57`, `M58` and `M59` after `M56`. Four sentences and `not_built` 11 and 13 change, and nothing else of it. The other files of the bundle do not change. Their digests are those of revision03.
+
+With every fix applied in the working copy (`RR89-3_fixed-checks.txt`):
+- The lint, with `base` and `branch` filled, printed `LINT PASS`. As written, with `<AT_DISPATCH>`, it printed only `BAD_VALUE base` and `BAD_VALUE branch`.
+- The base runner's `red` printed `49 failed` and `RED VALID`, exit 0, each case failing with `AssertionError: the file does not exist` (`RR89-3_red-fixed.txt`).
+- `mypy --strict --python-version 3.11` on the five test files printed `Success: no issues found in 5 source files`.
+- The prototype, changed to the fixed rules, passed the 12 cases (`12 passed`) and six of seven cases of the hook-entry file. The seventh needs item B.
+- The leaf edits of this section, applied in the working copy, each found their old text once. `ticket_ownership.py lookup` and `map --check` passed after them.
+
+## Revision04: the exact fixes of the delta review applied (control plane, 2026-12-24)
+
+Under the strict tier the control plane applied the nine fixes of `RR89-3` word for word, and there is no further rule-only round (L-19).
+
+- The five files the reviewer left whole under its output folder (the manifest, the reference, the kept new hook file, the README lines and the new test file) were hashed against the digests the section gives and copied in unchanged.
+- The reviewer left no whole leaf. The control plane applied the section's eight leaf edits by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision04, the manifest's `ticket.revision` is 4, and the index row says revision04. The manifest's sha256 is now `6259084c5619bd7acbfc9afd9e81ab0e42d3d308fd0f49c317d2f43ac0625ef2`, with `base` and `branch` `<AT_DISPATCH>`: 7 cells, 59 mutations, 49 sentences, 13 `not_built` entries, 8 `owner_words`.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint, the red rule, the prototype run and mypy on the fixed files are the reviewer's statements; the control plane did not repeat them.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood at its commit; its scratch folder was empty. Its captures were not committed and were removed with its output folder; a capture name in the section above names a file that no longer exists (order item 0ao). The working copy was removed too: no seat is running.
+- The reviewer's residue is carried with the ticket's code review.
+
+### What the control plane tells the owner of this review (2026-12-24)
+
+The high finding was a hole in the first step of the hook's command: the host gives the command as JSON, where a line break is the two characters `\n`, so a copy on a second line of a command slipped past the check without Python; the fix reads those forms too. The cost the owner pays, as the reviewer measured it on seventy ordinary command lines of an agent: three started Python before item F, eleven with it and its fix, each about 0.2 to 0.65 s on this host; and where the check cannot run (no Python 3.11, the program missing, the plugin's folder not given), an agent loses every command whose input holds the words of a copy program, the folder's path and the command's description included. Not stopped: a person's own terminal; a script, a program or an alias; `tar`, `git archive`, `git init` with `git fetch`, a submodule, a bundle; an abbreviated long option of `git clone`; a source that is not literal; a fork or a mirror; a copy of the git folder alone; the second host, which is not verified.
+
+### Token use of revision03 and revision04
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision03 (`D89-3`) | 75 | 18226691 | 164900 | output over (110000 output, 23000000 processed) |
+| Delta rule-only review of revision03 (`RR89-3`) | 89 | 23365079 | 175271 | over on both |
