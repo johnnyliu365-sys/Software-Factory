@@ -1,0 +1,599 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
+    "revision": 5
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "12345都做"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-24 (the walked acceptance path, the list of cases, no dispatch without a confirmed bundle, \"四項都A\"; the measurement of the hook before a subagent is started)",
+      "quote": "真的很累"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-24 (the walked acceptance path, the list of cases, no dispatch without a confirmed bundle, \"四項都A\"; the measurement of the hook before a subagent is started)",
+      "quote": "四項都A"
+    },
+    {
+      "date": "2026-12-11",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-11 (ticket 85's read-back sentences, what counts as a confirmation, the place of the reopened ticket 84, \"AAA\")",
+      "quote": "AAA"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner decisions 2026-12-18 (ticket 85 before its rule-only review, \"1A2A3B\"; the issues are updated after the dispatch)",
+      "quote": "1A2A3B"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/spec_bundle_readback_cases_support.py",
+      "sha256": "2cc6027aba56fdd36bedda71533461ed3ce216c599d993caf246f6dd188f0279",
+      "install_to": "tests/spec_bundle_readback_cases_support.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_readback_cases_block.py",
+      "sha256": "bebdac8274c06648ea25afc0d56e1ae959aa1f259e4ea1d59d5e4a51e3c1627a",
+      "install_to": "tests/test_spec_bundle_readback_cases_block.py"
+    },
+    {
+      "file": "tests/test_spec_bundle_readback_cases_kept.py",
+      "sha256": "d94808e88c6daa05c80f2e7b2dcbf2c2511312e8e6e204ff4c4659bd7d5d8021",
+      "install_to": "tests/test_spec_bundle_readback_cases_kept.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/spec-bundle-readback.md",
+      "sha256": "d69d81884094c0633eb63372bc196af6a4241e6fc4aefda492fb43055e3e38cb",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/85/spec-bundle-readback.md"
+    },
+    {
+      "file": "data/scripts-readme-readback.old",
+      "sha256": "a292f274b5bfa3a89e9b51bc0712044c8638634a4c1f90a1062df4c21fc38455",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/85/scripts-readme-readback.old"
+    },
+    {
+      "file": "data/scripts-readme-readback.new",
+      "sha256": "0e8ce75e957ec83333a6ee188bd3894247534685e7b279c7d9250426c9724715",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/85/scripts-readme-readback.new"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_readback_cases_block.py",
+        "tests/test_spec_bundle_readback_cases_kept.py",
+        "tests/test_spec_bundle_readback_show.py",
+        "tests/test_spec_bundle_readback_record.py",
+        "tests/test_spec_bundle_readback_unit.py",
+        "tests/test_wave4_release.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "U1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_spec_bundle_readback_cases_unit.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "U1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/85/spec_bundle_readback.py",
+        "tests/spec_bundle_readback_cases_support.py",
+        "tests/test_spec_bundle_readback_cases_block.py",
+        "tests/test_spec_bundle_readback_cases_kept.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T2",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t2",
+        "tests/test_spec_bundle_readback_cases_unit.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "T2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/85-2",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/85-read-back-generator.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L2",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "doc/handoffs/2026/workflow-governance/release-edits/83/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/85-2",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/85-read-back-generator.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_answers_stand_in_their_block_before_the_sources",
+      "change": "The block of the answers is not written."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_rows_stand_in_the_order_of_the_list_and_not_of_the_answers",
+      "change": "The open rows are written in the order of the answers instead of the order of the list."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_row_covered_by_several_cases_shows_each_case_on_its_own_line_in_the_order_of_its_answer",
+      "change": "Only the first covering case of a row is written."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_row_covered_by_several_cases_shows_each_case_on_its_own_line_in_the_order_of_its_answer",
+      "change": "The covering cases of a row are written in the order of their sentences instead of the order of the answer."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_covering_case_that_passes_at_the_base_is_shown_by_its_name",
+      "change": "A covering case of pass_at_base is written in the form of a covering case with a sentence."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_closed_row_is_counted_and_not_shown",
+      "change": "A closed row is joined with the answers as if it were open."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_closed_row_is_counted_and_not_shown",
+      "change": "The number of closed rows is written as 0."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_list_without_an_open_row_gives_the_counts_and_no_table[all-closed]",
+      "change": "The table of the block is written even when the list has no open row."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_answers_to_another_list_are_refused_even_when_the_lint_beside_passes_them[another-sha]",
+      "change": "The sha256 of the list is not compared with cases.list_sha256."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_answers_to_another_list_are_refused_even_when_the_lint_beside_passes_them[no-list]",
+      "change": "A base without a list gives no CASES_LIST_DIFFERS line."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_answers_to_another_list_are_refused_even_when_the_lint_beside_passes_them[other-case-name]",
+      "change": "The list is found by its path with case ignored."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_list_is_read_at_the_base_and_not_in_the_work_tree",
+      "change": "The list is read from the work tree instead of the base."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_variable_that_points_git_at_another_repository_is_not_followed",
+      "change": "GIT_DIR is left in the environment of git."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_covering_case_with_a_character_that_cannot_be_seen_is_refused[zero-width-space]",
+      "change": "A covering case without a sentence that holds a character that cannot be seen gives no UNSHOWABLE line."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[unanswered]",
+      "change": "An open row without an answer is left out instead of ending in a tool fault."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[closed-row]",
+      "change": "An answer to a row that is not open is passed over instead of ending in a tool fault."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[unknown-case]",
+      "change": "A covering case that the bundle does not hold is shown as a case without a sentence."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_an_english_bundle_gets_the_block_in_english_words",
+      "change": "The heading of the block of an English bundle is written in Traditional Chinese."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_answers_stand_in_their_block_before_the_sources",
+      "change": "The block is written after the heading of the sources instead of before it."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_bundle_without_answers_gets_the_bytes_of_the_published_script[no-open-row]",
+      "change": "Without the key cases the list at the base is read and its answers looked for."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row",
+      "change": "The reason of a row that does not apply is not written."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_read_back_without_the_block_is_refused_for_a_bundle_with_answers",
+      "change": "record compares the read-backs without their block of the answers."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_covering_case_that_passes_at_the_base_is_shown_by_its_name",
+      "change": "The name of a covering case without a sentence is written without escaping its markup characters."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_answers_stand_in_their_block_before_the_sources",
+      "change": "Every open row is counted as covered."
+    },
+    {
+      "id": "M25",
+      "test_file": "tests/test_spec_bundle_readback_cases_kept.py",
+      "test": "test_the_read_back_cases_of_ticket_85_pass_against_the_new_script",
+      "change": "Without the key cases one more empty line is written before the heading of the sources."
+    },
+    {
+      "id": "M26",
+      "test_file": "tests/test_spec_bundle_readback_cases_kept.py",
+      "test": "test_every_committed_bundle_without_answers_gets_the_bytes_of_the_published_script",
+      "change": "Without the key cases one more empty line is written before the heading of the sources."
+    },
+    {
+      "id": "M27",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_a_bundle_with_answers_outside_any_git_work_tree_gets_no_read_back",
+      "change": "The lint beside the script is not run."
+    },
+    {
+      "id": "M28",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_record_of_a_bundle_with_answers_is_written_from_the_read_back_that_shows_them",
+      "change": "record makes the read-back again without its block of the answers."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_spec_bundle_readback_cases_block.py",
+      "test": "test_the_answers_stand_in_their_block_before_the_sources",
+      "change": "The case of a row is taken from the fourth cell of the list instead of the third."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_the_answers_stand_in_their_block_before_the_sources",
+      "text": "規格包回答了專案的情況清單時，讀回在「每一列的出處」前面多一段：清單和它的指紋，開著幾列、測試涵蓋幾列、回答不適用幾列、已關閉幾列，再照清單順序逐列列出情況和這張票的回答；讀回其他部分和以前一樣。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_an_english_bundle_gets_the_block_in_english_words",
+      "text": "句子是英文的規格包，這一段的標題、標籤、欄名、涵蓋和不適用的字樣以及最後那句說明也是英文；清單裡的情況和理由照原文出現，不翻譯。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_the_rows_stand_in_the_order_of_the_list_and_not_of_the_answers",
+      "text": "這一段照清單的順序（C1、C2、C3）逐列列出，不照規格包裡回答寫下的順序。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_row_covered_by_several_cases_shows_each_case_on_its_own_line_in_the_order_of_its_answer",
+      "text": "一列由好幾個測試涵蓋時，每個測試各佔一行，照回答裡寫的順序，各附上讀回上方那一列的編號（S 幾）和那個測試的句子。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_covering_case_that_passes_at_the_base_is_shown_by_its_name",
+      "text": "涵蓋某一列的是基準提交時就已通過的測試時，因為它沒有句子，這一段直接寫出那個測試的名稱，並註明它是基準提交時就通過、沒有句子的測試。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_closed_row_is_counted_and_not_shown",
+      "text": "已關閉的列只算進已關閉的列數，不逐列列出，看不到它的情況和關閉的理由。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_list_without_an_open_row_gives_the_counts_and_no_table[all-closed]",
+      "text": "清單的列全部已關閉時，這一段只寫清單、指紋和各項列數（開著的列 0 列），不出現表格。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_list_without_an_open_row_gives_the_counts_and_no_table[no-row]",
+      "text": "清單還沒有任何一列時，這一段只寫清單、指紋和各項列數（全部是 0 列），不出現表格。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_cover_that_has_nothing_to_do_with_its_row_stands_beside_the_row",
+      "text": "涵蓋的測試和那一列的情況毫不相干，或不適用的理由只有一個字時，這一段照樣把情況和那句測試句子、那個理由並排列出，讀回照常產生，讓你一眼看出不對。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_bundle_without_answers_gets_the_bytes_of_the_published_script[no-list]",
+      "text": "專案沒有情況清單、規格包也沒有寫回答時，讀回和已發佈的讀回產生器做出來的每個位元組都一樣，沒有多出這一段。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_bundle_without_answers_gets_the_bytes_of_the_published_script[no-open-row]",
+      "text": "清單沒有開著的列、規格包也沒有寫回答時，讀回和已發佈的讀回產生器做出來的每個位元組都一樣，沒有多出這一段。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_to_another_list_are_refused_even_when_the_lint_beside_passes_them[another-sha]",
+      "text": "規格包回答的是另一份清單（指紋對不上）時，即使旁邊的檢查沒有擋，讀回產生器自己也拒絕，不產生讀回，並印出基準提交裡清單的指紋和要怎麼補。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_to_another_list_are_refused_even_when_the_lint_beside_passes_them[no-list]",
+      "text": "規格包寫了回答、基準提交裡卻沒有情況清單時，即使旁邊的檢查沒有擋，讀回產生器也拒絕，不產生讀回，並說要怎麼補。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_to_another_list_are_refused_even_when_the_lint_beside_passes_them[other-case-name]",
+      "text": "基準提交裡的清單檔名只差大小寫（cases.md）時，讀回產生器不把它當成清單，拒絕產生讀回。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_the_list_is_read_at_the_base_and_not_in_the_work_tree",
+      "text": "讀回顯示的是基準提交裡的清單；工作目錄裡之後改過或加了列的清單不會被拿來顯示。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_to_another_list_are_refused_by_the_lint_beside_the_script_first",
+      "text": "規格包回答的是另一份清單時，旁邊的清單檢查先擋下，讀回產生器只說檢查沒有通過，不產生讀回。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_bundle_with_answers_outside_any_git_work_tree_gets_no_read_back",
+      "text": "寫了回答的規格包被複製到版本庫之外時，旁邊的清單檢查讀不到清單而擋下，不產生讀回。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_covering_case_with_a_character_that_cannot_be_seen_is_refused[zero-width-space]",
+      "text": "沒有句子的涵蓋測試名稱裡有看不見的字元（零寬空格）時，讀回產生器拒絕，並指出是哪一個回答的第幾個測試，因為你會確認一個看不見的名稱。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_covering_case_with_a_character_that_cannot_be_seen_is_refused[word-joiner]",
+      "text": "沒有句子的涵蓋測試名稱裡有另一種看不見的字元（字詞連接符）時，讀回產生器同樣拒絕，並指出是哪一個。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_variable_that_points_git_at_another_repository_is_not_followed",
+      "text": "環境變數把 git 指向另一個版本庫時，讀回產生器不理會，照樣讀你指定的版本庫裡基準提交的清單和票。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[unanswered]",
+      "text": "旁邊的檢查若沒有擋下一列沒回答的開著的列，讀回產生器當成工具故障停下，什麼都不印、不寫出讀回。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[closed-row]",
+      "text": "旁邊的檢查若沒有擋下對已關閉的列的回答，讀回產生器當成工具故障停下，不寫出讀回。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_answers_that_do_not_fit_the_list_are_a_tool_fault_when_the_lint_beside_passes_them[unknown-case]",
+      "text": "旁邊的檢查若沒有擋下規格包裡沒有的涵蓋測試，讀回產生器當成工具故障停下，不寫出讀回。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_the_record_of_a_bundle_with_answers_is_written_from_the_read_back_that_shows_them",
+      "text": "有回答的規格包，你回覆讀回之後，確認紀錄照舊寫成同樣的格式，指紋涵蓋這些回答；紀錄是拿含有這一段的讀回比對過才寫的。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_block.py::test_a_read_back_without_the_block_is_refused_for_a_bundle_with_answers",
+      "text": "交給你的讀回如果少了這一段，寫確認紀錄時會被拒絕，不寫任何紀錄。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_kept.py::test_the_read_back_cases_of_ticket_85_pass_against_the_new_script",
+      "text": "票 85 原有的讀回測試，換成新的讀回產生器、放在新的清單檢查旁邊執行，全部照樣通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_kept.py::test_every_committed_bundle_without_answers_gets_the_bytes_of_the_published_script",
+      "text": "這個版本庫裡每一個沒有回答的規格包，不論照存放的樣子或填上基準提交後，新的讀回產生器印出的字和做出的讀回，都和已發佈的那一版一模一樣。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_kept.py::test_the_reference_of_the_list_states_what_this_script_reads",
+      "text": "票 83 的格式說明裡，讀回產生器依靠的那幾句（清單放哪、表格的樣子、回答的兩種寫法、在基準提交裡怎麼找清單、去掉哪些 git 環境變數）都還在；那幾句一改，這個測試就不通過。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_kept.py::test_the_new_reference_states_the_block_its_words_and_its_refusals",
+      "text": "新的說明文件寫出這一段的位置、繁體中文和英文的每一個固定字樣，以及兩種拒絕和看不見字元的那一行。"
+    },
+    {
+      "case": "tests/test_spec_bundle_readback_cases_kept.py::test_the_kept_edit_finds_its_old_text_once_in_the_published_scripts_readme",
+      "text": "下一版發佈時要改的腳本說明那一段，在已發佈的說明裡還找得到而且只有一處，新的那段多寫了這一段的說明。"
+    }
+  ],
+  "not_built": [
+    "沒有程式檢查涵蓋某一列的測試是不是真的測到那一列，也沒有程式檢查不適用的理由是不是真的：讀回只把回答列給你看，不替你判斷；這要靠你和票的審查逐列讀。",
+    "走一遍主要流程的步驟，讀回這次還不顯示：那是票 83 之後的另一個修訂，到時再重開這張票。",
+    "沒有情況清單的專案，讀回不會多出任何東西，和以前一樣。",
+    "這次不改情況清單的格式、清單的檢查程式或執行器，它們是票 83 的工作；讀回產生器只照它們讀。",
+    "這次不發佈：新的讀回產生器和說明先放在開發版本庫一個等待發佈的資料夾，下一版和票 83 的新檢查一起發佈；已發佈的 0.6.0 不變。",
+    "很長的清單不會被縮短或分組：每一個開著的列和每一個涵蓋的測試都照順序列出，讀回會跟著變長。",
+    "確認紀錄的格式不改：回答本來就是規格包清單的一部分，紀錄裡的指紋已經涵蓋它們。",
+    "已關閉的列不逐列顯示，只算列數；它們的關閉理由要看清單本身。",
+    "發佈以前，有回答的規格包要由控制面在報告裡手寫列出回答；發佈之後才由讀回顯示。"
+  ],
+  "sentence_language": "zh-Hant"
+}

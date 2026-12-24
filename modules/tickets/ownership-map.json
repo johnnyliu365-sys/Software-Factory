@@ -2908,12 +2908,14 @@
       "leaf": "modules/tickets/workflow-governance/85-read-back-generator.md",
       "ownership": "DECLARED",
       "paths": [
-        "tests/spec_bundle_readback_support.py",
-        "tests/test_spec_bundle_readback_record.py",
-        "tests/test_spec_bundle_readback_show.py",
-        "tests/test_spec_bundle_readback_unit.py",
-        "unreleased/skills/johnny-project-takeover/references/spec-bundle-readback.md",
-        "unreleased/skills/johnny-project-takeover/scripts/spec_bundle_readback.py"
+        "doc/handoffs/2026/workflow-governance/release-edits/85/scripts-readme-readback.new",
+        "doc/handoffs/2026/workflow-governance/release-edits/85/scripts-readme-readback.old",
+        "doc/handoffs/2026/workflow-governance/release-edits/85/spec-bundle-readback.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/85/spec_bundle_readback.py",
+        "tests/spec_bundle_readback_cases_support.py",
+        "tests/test_spec_bundle_readback_cases_block.py",
+        "tests/test_spec_bundle_readback_cases_kept.py",
+        "tests/test_spec_bundle_readback_cases_unit.py"
       ]
     },
     {

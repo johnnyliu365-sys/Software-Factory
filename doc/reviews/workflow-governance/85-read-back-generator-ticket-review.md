@@ -592,3 +592,37 @@ The message to the owner (2026-12-18) held the file, a summary by groups written
 **The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-85-1.yaml` (linted without `--ticket`, because the state row holds the manifest's digest): the fields of the bundle's seat instruction with this host's values, for a new `implementation-standard` seat in `.worktrees/85-generator`, run id `JAS85-1`, out directory `.worktrees/85-generator-out`. Its `steps` are those of the leaf's **Order** bullet, with the runner's own `check`, `install` and `red` first: this is the first bundle whose seat does none of them by hand. Before the seat was started the control plane looked up the provider's current models (order item 0x, 2026-12-20): no newer model in the seat's tier, no change proposed.
 
 Five lines of the dispatch file are the control plane's and not the leaf's. (1) "after a commit that follows a run of any other step, run that step again", so that every capture is of the candidate. (2) "each patch is checked by you to apply and to parse before mutate runs it" (ticket 83, S83R8-01). (3) "starting an agent of your own" among the prohibitions (`AGENTS.md`, P0; order item 0o). (4) "every fixed word of the read-back is the reference's, byte for byte, in both languages, and none is worded by you": the English line on replies is the drafting seat's wording and was read by no rule-only review, so the code review judges it, and the implementing seat changes none. (5) "naming a model or a provider in the script or in a test of yours" among the prohibitions (order items 0w and 0x).
+
+## Revision05: the reopening, the read-back shows the answers to the list of cases (draft and bundle `85-2`, 2026-12-24)
+
+Ticket 83 revision12 gives a project a list of the cases that must be tested, which every bundle answers; its rule-only review found that the answers reach no reader before the confirmation (finding S83R11-03), so the new lint is not released before the read-back shows them. The read-back generator is this ticket's feature, and this ticket is `INTEGRATED`, so the change reopens it (`REQ-20261120-044`, order items 0ak item 5 and 0ap; ticket 83's decision U1).
+
+A ticket-drafting seat (run `D85-5`, profile `ticket-review`, effort `high`) wrote revision05 of the leaf and bundle `85-2` from a brief of the control plane (not tracked), against `5daaf24c208cb9dfa75bec5b01336f407dae3dae`, in one working copy that the control plane made for it. The control plane copied the eight files in unchanged: the leaf whole (it replaces revision04's text; the decisions of revisions 01 to 04 are kept by a pointer to the commit that holds them), the manifest (sha256 `3a083437e63fc5c81c9ea7b99b9ed3e5c4b8516d765bdf8c3d6d0bc84ddf5bfc`, `base` and `branch` `<AT_DISPATCH>`), the whole reference as it reads after the next release, one kept edit (old and new text) and three test files.
+
+### What the control plane checked of the draft
+
+The eight files hold no CR byte and end in a line break; only the leaf stood in the checkout before; the leaf and the manifest have the digests the seat reported. Each entry of `owner_words` names a row that occurs once as a first cell in the requirement file, and its quotation occurs in that row. The digest of each `tests` and `data` entry is that of its file. No file holds a name the repository must not hold. Looked at, not taken from the seat's statement: the seat's working copy printed nothing for `git status --porcelain --ignored` and stood at the commit above; its scratch folder was empty. The control plane did not run the acceptance tests or the red rule; the rule-only review does.
+
+### What the drafting seat reports
+
+- **The block**, shown only for a bundle whose manifest holds `cases`, after the closing sentence and before the sources: the list and its digest; one line of counts (open rows, covered, answered "does not apply", closed); one table row per answer, in the list's order: the row's id, the case in the list's words, and either the covering case's own plain sentence of the bundle or the reason; a closing line saying that no program judges the answers. A cover that is an entry of `pass_at_base` is shown by its name, because it has no sentence. A closed row is counted only.
+- **The list is the one at the base**: the script lists the folder at the manifest's base in `--repo`, reads the list, and refuses a bundle whose `list_sha256` is not that list's (`CASES_LIST_DIFFERS`), so the owner is never shown answers to another list. Everything else of the list's form is the lint's to judge; the script runs the lint beside it and nothing of the project.
+- **A bundle without `cases`** gives today's bytes: the fourteen committed bundles gave the same exit, lines and file through the prototype as through the published script, and revision04's 68 cases run against the new script.
+- **Order of dispatch**: after ticket 83 revision12 is `INTEGRATED`; the script and the tests run ticket 83's lint where it then stands (`release-edits/83/`), not a second copy; one test pins seventeen statements of ticket 83's reference.
+- **Where the files wait**: the whole script and the whole reference under `doc/handoffs/2026/workflow-governance/release-edits/85/`, with one kept edit; the release moves them in the same version as ticket 83's; V1 printed `verified`.
+- **Probes** in the working copy: the base runner's `red`, `30 failed`, `RED VALID`; with prototypes of this script and of ticket 83's lint `30 passed`, and the P1 set `518 passed, 1 skipped`; each of the 29 mutations turned its case red; `mypy --strict` clean; `LOOKUP PASS 3` (tickets 18, 65 and 66); the published lint passes on a copy with base and branch filled.
+- These are the seat's statements; the rule-only review repeats what it needs.
+
+### Choices of the drafting seat where no rule decided
+
+The block's place; a closed row is counted only; the script checks the list's digest itself; a list or answers that do not fit after the lint passed are a tool fault, not a refusal; no new lines in the block of sources; a cover with a sentence is shown by its sentence only.
+
+### Open with the owner
+
+Nothing must be answered before the dispatch.
+
+### Token use of the drafting of revision05
+
+| Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
+| --- | --- | --- | --- | --- |
+| `D85-5` | 124 | 37070249 | 166708 | processed 23000000, output 110000: over on both |
