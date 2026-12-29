@@ -1,0 +1,904 @@
+{
+  "schema_version": 3,
+  "ticket": {
+    "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
+    "revision": 5
+  },
+  "base": "<AT_DISPATCH>",
+  "branch": "<AT_DISPATCH>",
+  "seat": {
+    "profile": "implementation-standard",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "effort_variable": "CLAUDE_EFFORT"
+  },
+  "owner_words": [
+    {
+      "date": "2026-12-09",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner finding and decision 2026-12-09 (a refusal bound at git's own hook, \"AA\")",
+      "quote": "AA"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "把掛勾補進工廠"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "不然任何代理都不會遵守規則"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+      "quote": "12345都做"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-23 (the four questions of the hook package, \"4項都A\")",
+      "quote": "4項都A"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-23 (where the commit check binds, \"A，已登入\"; the host hook measurement)",
+      "quote": "A，已登入"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-29 (the three questions on ticket 88: a pull of commits already on the remote, where the commit check binds, the stop message; \"都照建議\")",
+      "quote": "都照建議"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/project_hooks_support.py",
+      "sha256": "60d24768c99997d0b68c81b269143935a90e2d6f57700a13778c09c80c6a1e5d",
+      "install_to": "tests/project_hooks_support.py"
+    },
+    {
+      "file": "tests/test_index_pins_content_kind.py",
+      "sha256": "909681481c8ef8bad00cd456f1e2804795030201266d4dd6847603f6ad3e392b",
+      "install_to": "tests/test_index_pins_content_kind.py"
+    },
+    {
+      "file": "tests/test_project_hooks_commit.py",
+      "sha256": "78775573e807d2cec962b74f55933d144ae7f570b5cf477e9b7eb054eb76aa93",
+      "install_to": "tests/test_project_hooks_commit.py"
+    },
+    {
+      "file": "tests/test_project_hooks_install.py",
+      "sha256": "e59c961141eeddad6322fb85715f556c653f2d8676362344759c5d00c3e3c0d4",
+      "install_to": "tests/test_project_hooks_install.py"
+    }
+  ],
+  "data": [
+    {
+      "file": "data/reference-transaction",
+      "sha256": "1ae7f318c2188e7aef62563e9eb69a4a46862de7b540f687c6aa4169b56e1824",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/reference-transaction"
+    },
+    {
+      "file": "data/project-hooks.md",
+      "sha256": "ff30c3e06fa09e1f0c5c7fe4aa800aaf129814c1fd1e7a7224250a7808dc4ba8",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/project-hooks.md"
+    },
+    {
+      "file": "data/workflow-ownership.old",
+      "sha256": "7bde8b4e2deb3549888b8afa161123bc05fb4897ac526a6570b59740ff1622c4",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/workflow-ownership.old"
+    },
+    {
+      "file": "data/workflow-ownership.new",
+      "sha256": "693ed59d1ad00a153317103cff346b059400e16747f3781ed169d8111170dfc9",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/workflow-ownership.new"
+    },
+    {
+      "file": "data/agents-ownership.old",
+      "sha256": "26b12a00eabc01805288f71c03b70c137d0335ac7370feb4d598abb2805c9ba3",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/agents-ownership.old"
+    },
+    {
+      "file": "data/agents-ownership.new",
+      "sha256": "947d14981d787198326d3883e25d34c2c1a657bcc5d5d5e3fe7ee960b99fcdc2",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/agents-ownership.new"
+    },
+    {
+      "file": "data/tickets-index-template.old",
+      "sha256": "29459097db5ae4e35e83b97f2367fe961b4cd8c023a08110955717f61374f4fd",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/tickets-index-template.old"
+    },
+    {
+      "file": "data/tickets-index-template.new",
+      "sha256": "105d2b5fc35aec56aadf7893610a087f737305629a743667f62cfc7bb2ca276a",
+      "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/tickets-index-template.new"
+    }
+  ],
+  "edits": [],
+  "cells": [
+    {
+      "id": "P1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests/test_index_pins_content_kind.py",
+        "tests/test_project_hooks_commit.py",
+        "tests/test_project_hooks_install.py",
+        "tests/test_gate_index_pins.py",
+        "tests/test_wave4_release.py",
+        "tests/test_plugin_payload_boundary.py",
+        "tests/test_plugin_publication.py",
+        "tests/test_tracked_path_length.py",
+        "tests/test_gate_contract.py",
+        "-q",
+        "-rfEs",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "P1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "T1",
+      "group": "tests",
+      "argv": [
+        "{python}",
+        "-m",
+        "mypy",
+        "--strict",
+        "--python-version",
+        "3.11",
+        "--cache-dir",
+        "{tmp}/mypy-t1",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/index_pins.py",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/project_hooks.py",
+        "tests/project_hooks_support.py",
+        "tests/test_index_pins_content_kind.py",
+        "tests/test_project_hooks_commit.py",
+        "tests/test_project_hooks_install.py"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "T1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F0",
+      "group": "base",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "base_clone",
+      "expect_exit": null,
+      "capture": "F0.txt",
+      "host_lock": true,
+      "input_digest": null
+    },
+    {
+      "id": "V1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-m",
+        "library.local_orchestration.plugin_publication",
+        "--repo",
+        ".",
+        "--manifest",
+        ".claude-plugin/plugin.json",
+        "--marketplace",
+        ".claude-plugin/marketplace.json",
+        "--ref",
+        "refs/heads/publication-0.6.0",
+        "--verify-only"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "V1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "D1",
+      "group": "checks",
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "{base}",
+        "{head}"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "D1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "L1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+        "../../doc/handoffs/2026/workflow-governance/bundle/88-2",
+        "--ticket",
+        "../../modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md"
+      ],
+      "cwd": "worktree",
+      "expect_exit": 0,
+      "capture": "L1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "X1",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "skills/johnny-project-takeover/scripts/index_pins.py",
+        "--check",
+        "--root",
+        "."
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "X1.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "X2",
+      "group": "checks",
+      "argv": [
+        "{python}",
+        "-I",
+        "-X",
+        "utf8",
+        "doc/handoffs/2026/workflow-governance/release-edits/88/index_pins.py",
+        "--check",
+        "--root",
+        "."
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "X2.txt",
+      "host_lock": false,
+      "input_digest": null
+    },
+    {
+      "id": "F1",
+      "group": "final",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "worktree",
+      "expect_exit": null,
+      "capture": "F1.txt",
+      "host_lock": true,
+      "input_digest": null
+    }
+  ],
+  "pass_at_base": [],
+  "mutations": [
+    {
+      "id": "M01",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_no_verify_does_not_skip_the_check",
+      "change": "The installer writes the hook file as .githooks/pre-commit instead of .githooks/reference-transaction."
+    },
+    {
+      "id": "M02",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_only_a_branch_that_moves_is_judged",
+      "change": "The hook judges every line in the state prepared, not only the lines whose ref starts with refs/heads/."
+    },
+    {
+      "id": "M03",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_only_a_branch_that_moves_is_judged",
+      "change": "The hook judges a line whose new value equals its old value."
+    },
+    {
+      "id": "M04",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_rebase_is_judged_once_at_its_last_commit",
+      "change": "The hook judges a line whose ref is HEAD as well."
+    },
+    {
+      "id": "M05",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_branch_created_or_reset_to_a_commit_that_disagrees_is_refused",
+      "change": "The hook skips a line whose old value is all zeros."
+    },
+    {
+      "id": "M06",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_the_check_reads_the_commit_not_the_work_tree_or_the_index",
+      "change": "The tree check reads the index file from the index of the work tree instead of from the tree it is given."
+    },
+    {
+      "id": "M07",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_every_red_row_is_listed_in_order_with_one_fix_line_per_code",
+      "change": "A fix line is printed after each red line instead of once per code at the end."
+    },
+    {
+      "id": "M08",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_sealed_row_whose_leaf_changed_is_refused",
+      "change": "A sealed content row whose digest differs is reported as INDEX_PIN_MISMATCH."
+    },
+    {
+      "id": "M09",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_row_whose_leaf_is_not_in_the_commit_is_refused",
+      "change": "A content row whose leaf names no blob of the tree is not judged."
+    },
+    {
+      "id": "M10",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_rows_of_the_commit_kind_are_not_judged_at_a_commit",
+      "change": "A row of the commit kind is judged at a commit as a content row."
+    },
+    {
+      "id": "M11",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_missing_python_or_script_refuses_the_commit",
+      "change": "The hook exits 0 when it finds no Python 3.11 or later."
+    },
+    {
+      "id": "M12",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_project_without_a_ticket_index_passes_in_one_line",
+      "change": "The tree check reads every Markdown file of the tree as an index file."
+    },
+    {
+      "id": "M13",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_write_pins_the_staged_leaf_and_keeps_the_rest_of_the_row",
+      "change": "--write rewrites the revision cell of a content row to the leaf's last commit."
+    },
+    {
+      "id": "M14",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_the_staged_bytes_are_pinned_not_the_work_tree",
+      "change": "A content row is pinned to the leaf's bytes in the work tree instead of its staged blob."
+    },
+    {
+      "id": "M15",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_sealed_content_row_is_verified_and_never_rewritten",
+      "change": "--write rewrites the digest cell of a sealed content row."
+    },
+    {
+      "id": "M16",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_repository_without_a_commit_pins_its_staged_leaf",
+      "change": "A content row asks git log for the leaf's last commit before it reads the staged leaf."
+    },
+    {
+      "id": "M17",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_the_existing_tests_pass_unchanged_against_the_new_script",
+      "change": "A row of the commit kind whose revision cell holds no hash is no longer reported as SKIP_NO_HASH_IN_CELL."
+    },
+    {
+      "id": "M18",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_install_refuses_a_file_it_did_not_write_and_writes_nothing",
+      "change": "A file of the project at a path the command writes is overwritten."
+    },
+    {
+      "id": "M19",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_install_refuses_a_copy_changed_by_hand",
+      "change": "A file the mark lists is updated without comparing its bytes with the listed sha256."
+    },
+    {
+      "id": "M20",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_install_refuses_a_hooks_path_of_the_projects_own",
+      "change": "core.hooksPath is set to .githooks whatever value it held."
+    },
+    {
+      "id": "M21",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_install_refuses_when_the_clone_has_active_hooks",
+      "change": "The files of the default hooks folder are not looked at."
+    },
+    {
+      "id": "M22",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_install_refuses_files_of_the_project_in_githooks_unless_the_path_already_names_it",
+      "change": "The other entries of .githooks are not looked at."
+    },
+    {
+      "id": "M23",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_install_writes_the_files_stages_them_and_turns_the_hook_on",
+      "change": "The mark is written without sorted keys."
+    },
+    {
+      "id": "M24",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_a_second_install_keeps_what_it_wrote",
+      "change": "Every file is written again and reported as UPDATED."
+    },
+    {
+      "id": "M25",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_status_says_on_after_install_and_gives_one_fix_when_the_setting_is_missing",
+      "change": "status prints the install command as the fix when the only OFF line is HOOKS_PATH_UNSET."
+    },
+    {
+      "id": "M26",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_status_in_a_worktree_whose_branch_lacks_the_hook_files",
+      "change": "status reads the mark of the main worktree instead of the worktree of --repo."
+    },
+    {
+      "id": "M27",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_status_names_a_stale_copy_and_stays_on",
+      "change": "A STALE line turns the status off."
+    },
+    {
+      "id": "M28",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_a_usage_error_exits_3_with_nothing_on_standard_output[twice]",
+      "change": "A --repo given twice keeps the last value."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked",
+      "change": "The hook judges a move whose new commit a remote-tracking ref already reaches."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked",
+      "change": "The hook starts Python for a move to a commit that a remote-tracking ref reaches and the check passes it there, instead of the hook passing it before Python is started."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_only_a_commit_that_a_remote_tracking_ref_reaches_passes_unchecked",
+      "change": "The hook counts a commit that any ref reaches (--all) as held by a remote, instead of one that a remote-tracking ref reaches."
+    },
+    {
+      "id": "M32",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_that_makes_a_merge_passes_a_disagreement_that_came_from_the_remote",
+      "change": "The hook runs the check without --moved-from, so no red row that came in from a remote is left out."
+    },
+    {
+      "id": "M33",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_merge_made_by_a_pull_is_refused_for_a_disagreement_of_this_clones_own_side",
+      "change": "When one red row of a commit came in from a remote, every red row of that commit is left out."
+    },
+    {
+      "id": "M34",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_with_rebase_passes_a_disagreement_that_came_from_the_remote",
+      "change": "A red row is left out only when a parent of the commit that a remote-tracking ref reaches holds it, not a boundary commit of the commits the move adds."
+    },
+    {
+      "id": "M35",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked",
+      "change": "A red row is also left out when a boundary commit that the old value reaches holds it."
+    },
+    {
+      "id": "M36",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_commit_whose_row_and_leaf_disagree_is_refused_with_the_code_the_row_and_the_fix",
+      "change": "The refusal of the check has no why line."
+    },
+    {
+      "id": "M37",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_missing_python_or_script_refuses_the_commit",
+      "change": "The hook writes no why line after its own two refusal lines."
+    },
+    {
+      "id": "M38",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_the_ci_command_judges_the_tip_in_a_clone_of_depth_one_without_hooks",
+      "change": "The check of a tree passes a commit that a remote-tracking ref reaches, also without --moved-from."
+    },
+    {
+      "id": "M39",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[moved-from-without-tree]",
+      "change": "--moved-from is accepted without --tree."
+    },
+    {
+      "id": "M40",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked",
+      "change": "The hook does not count the remote-tracking values that the same transaction writes."
+    },
+    {
+      "id": "M41",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_separator_line_under_a_content_row_does_not_hide_the_rows",
+      "change": "The check of a commit takes a row that a separator line follows as a header, also when its revision cell under the open header is same-commit."
+    },
+    {
+      "id": "M42",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_separator_line_under_a_content_row_does_not_hide_the_rows",
+      "change": "--check without --tree takes a row that a separator line follows as a header, also when its revision cell under the open header is same-commit, unless the row holds a commit pin."
+    },
+    {
+      "id": "M43",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_merging_pull_is_refused_when_this_clones_side_changed_the_same_leaf_as_the_remote",
+      "change": "A red row is left out when a red row that a remote brought has the same code, index file and row text, whatever its leaf blob."
+    },
+    {
+      "id": "M44",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_leaf_cell_that_is_a_repository_path_is_judged",
+      "change": "The check of a commit resolves a leaf cell only relative to the folder of its index file, never as a repository path."
+    },
+    {
+      "id": "M45",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_fault_of_the_check_inside_the_hook_refuses_the_commit_with_the_why_line",
+      "change": "The hook refuses the commit only when the check exits 1, so a fault of the check lets the commit through."
+    },
+    {
+      "id": "M46",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_kind_cell_without_backticks_is_a_content_row",
+      "change": "A revision cell counts as same-commit only when it is written with backticks."
+    },
+    {
+      "id": "M47",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_content_row_whose_leaf_is_a_gitlink_is_a_red_not_a_fault",
+      "change": "The leaf of a content row is read as a blob whatever its mode at stage 0, a gitlink among them."
+    },
+    {
+      "id": "M48",
+      "test_file": "tests/test_project_hooks_install.py",
+      "test": "test_the_refusal_of_a_hook_of_the_project_in_githooks_says_what_to_do",
+      "change": "The PROJECT_HOOKS refusal tells the person to add the check to the hook or to move it into .githooks."
+    }
+  ],
+  "sentences": [
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_write_pins_the_staged_leaf_and_keeps_the_rest_of_the_row",
+      "text": "新一種釘值的索引列，重寫時只改摘要那一格，換成已暫存的票檔內容的摘要；同列其他格和檔案其他行都不變。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_check_reports_a_stale_content_row_and_write_repairs_it",
+      "text": "票檔改了而索引列沒改時，檢查程式指出是哪個索引檔的哪一行過期；重寫一次之後，檢查就通過。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_the_staged_bytes_are_pinned_not_the_work_tree",
+      "text": "釘的是已暫存、要提交的那份票檔內容，不是工作資料夾裡還沒暫存的修改。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_file_with_both_kinds_is_judged_row_by_row",
+      "text": "同一個索引檔裡新舊兩種釘值並存時，每一列照自己的種類判定和重寫：舊的一種照舊釘到最後改動它的提交，新的一種釘到已暫存的內容。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_sealed_content_row_is_verified_and_never_rewritten",
+      "text": "已封存的新種釘值列只核對不重寫：票檔內容和釘值不符時檢查程式拒絕，索引檔一個字都不改；相符時通過。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_repository_without_a_commit_pins_its_staged_leaf",
+      "text": "一個還沒有任何提交的新專案，也能替已暫存的票檔寫好新種釘值。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_the_existing_tests_pass_unchanged_against_the_new_script",
+      "text": "釘值檢查程式原有的全部測試，一個字不改，對新版程式全部通過：舊的釘值照舊讀、照舊判定。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[no-value]",
+      "text": "提交檢查少了要檢查哪個提交時，算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[twice]",
+      "text": "提交檢查指定了兩次要檢查的提交時，算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[with-write]",
+      "text": "提交檢查不能和重寫一起用；一起用時算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[with-json]",
+      "text": "提交檢查不能另外輸出報告檔；這樣用時算是用法錯誤，結果一行都不印，也不寫出報告檔。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[with-an-index]",
+      "text": "提交檢查只讀固定位置的票索引，不接受另外指定索引檔；指定時算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[moved-from-without-tree]",
+      "text": "只給了分支原本的位置、沒給要檢查的提交時，算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[moved-from-twice]",
+      "text": "提交檢查指定了兩次分支原本的位置時，算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_that_names_no_commit_is_a_fault_and_prints_nothing",
+      "text": "要檢查的提交不存在時，算是工具故障，不算通過也不算拒絕，結果一行都不印，原因寫在錯誤訊息裡。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_project_without_a_ticket_index_passes_in_one_line",
+      "text": "專案沒有票索引時，提交檢查以一行通過，不拒絕；放在票索引固定位置以外的索引檔不會被讀。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_content_row_whose_leaf_is_a_gitlink_is_a_red_not_a_fault",
+      "text": "索引列指向的票檔在暫存區裡其實是一個子模組時，檢查和重寫都回報這一列有問題，不算工具故障，索引檔也不改。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_commit_whose_row_and_leaf_agree_is_made",
+      "text": "掛勾啟用後，票檔和它的索引列一致時，提交照常完成。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_commit_whose_row_and_leaf_disagree_is_refused_with_the_code_the_row_and_the_fix",
+      "text": "票檔改了、索引列沒改就提交時，提交被拒絕，畫面寫出這道檢查保護什麼、代碼、索引檔、第幾行和修正的指令；分支沒有前進，暫存的內容還在。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_no_verify_does_not_skip_the_check",
+      "text": "提交時加上略過檢查的選項，這道檢查一樣會擋下，不會被略過。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_the_fix_the_refusal_names_lets_the_next_commit_through",
+      "text": "照拒絕訊息寫的做法重寫索引、把索引加入暫存再提交一次，提交就成功，索引裡的釘值是新票檔的摘要。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_only_a_branch_that_moves_is_judged",
+      "text": "只有分支前進或新建時才檢查；打標籤、把修改先收起來再取回、刪除分支、從遠端抓取、不在分支上的提交都不會啟動檢查程式。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_rebase_is_judged_once_at_its_last_commit",
+      "text": "重新整理一串提交時，中間的提交不會一個一個被檢查；中間某個提交不一致、最後一致時，整理照常完成。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_branch_created_or_reset_to_a_commit_that_disagrees_is_refused",
+      "text": "把分支新建或退回到一個只在這個複本裡、票檔和索引不一致、而且帶有掛勾檔案的提交時，一樣被拒絕，分支留在原地；退回到一致的提交則照常。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_row_whose_leaf_is_not_in_the_commit_is_refused",
+      "text": "索引列指向的票檔不在這次提交裡時，提交被拒絕，畫面指出是哪一行並說明怎麼修正。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_sealed_row_whose_leaf_changed_is_refused",
+      "text": "已封存的票被改了內容時，提交被拒絕，畫面說明封存的票不能改，要把票檔還原。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_every_red_row_is_listed_in_order_with_one_fix_line_per_code",
+      "text": "一次提交有好幾列不一致時，第一行寫出共幾列，第二行說明這道檢查保護什麼，接著依索引檔和行號全部列出，最後每一種問題各給一行修正方法。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_rows_of_the_commit_kind_are_not_judged_at_a_commit",
+      "text": "舊的一種釘值在提交時不檢查，因為它指向的提交還不存在；這種列過期不會擋下提交。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_the_check_reads_the_commit_not_the_work_tree_or_the_index",
+      "text": "檢查讀的是要提交的那個提交本身，不是工作資料夾，也不是暫存區；暫存區裡的修正不會讓一個不一致的提交過關。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_missing_python_or_script_refuses_the_commit",
+      "text": "找不到可用的 Python，或專案裡的檢查程式不見了時，提交被拒絕，畫面寫出一行原因，下一行說明這道檢查保護什麼，不會默默放行。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_linked_worktree_whose_branch_holds_the_hook_is_judged",
+      "text": "在同一個專案另開的工作資料夾裡，只要那條分支有掛勾檔案，不一致的提交一樣被拒絕。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_the_ci_command_judges_the_tip_in_a_clone_of_depth_one_without_hooks",
+      "text": "持續整合用的那一行指令，在沒有掛勾、只抓最新一個提交的複本裡，一樣拒絕不一致的最新提交，修正後通過。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked",
+      "text": "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡拉取照常完成，也不會啟動檢查程式；之後這裡自己的下一個提交，即使只改了別的檔案，也會因為那一列被拒絕。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked",
+      "text": "把分支移到、退回到或新建在遠端已有的提交上時，包括從遠端抓取到新的本機分支，都不檢查，也不會啟動檢查程式，即使那個提交的票檔和索引不一致。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_pull_that_makes_a_merge_passes_a_disagreement_that_came_from_the_remote",
+      "text": "拉取時要做合併提交，而不一致是從遠端帶進來的，合併照常完成。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_merge_made_by_a_pull_is_refused_for_a_disagreement_of_this_clones_own_side",
+      "text": "拉取時要做合併提交，而不一致是這個複本自己這一邊造成的，合併被拒絕，畫面只列出自己這一邊的那一列，從遠端帶進來的那一列不列；分支留在原地。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_pull_with_rebase_passes_a_disagreement_that_came_from_the_remote",
+      "text": "拉取時把自己的兩個提交接到遠端最新提交的後面，而不一致是從遠端帶進來的，整理照常完成。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_only_a_commit_that_a_remote_tracking_ref_reaches_passes_unchecked",
+      "text": "只在這個複本裡、票檔和索引不一致的提交，拿來新建分支時被拒絕；有一個遠端追蹤的參照指向它之後，即使那個參照是手動寫的，就不再檢查。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_separator_line_under_a_content_row_does_not_hide_the_rows",
+      "text": "新種釘值的一列下面多了一行分隔線時，那一列和它下面的列照樣被檢查：提交被拒絕，檢查程式和持續整合那一行指令也都指出過期的那一列。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_merging_pull_is_refused_when_this_clones_side_changed_the_same_leaf_as_the_remote",
+      "text": "拉取時要做合併提交，而這個複本自己這一邊也改了別人改過的同一張票時，合併被拒絕，分支留在原地。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_leaf_cell_that_is_a_repository_path_is_judged",
+      "text": "索引列的票檔那一格寫成從專案最上層算起的路徑時，一樣會檢查：一致時提交完成，不一致時提交被拒絕。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_fault_of_the_check_inside_the_hook_refuses_the_commit_with_the_why_line",
+      "text": "檢查程式在提交時出了故障，例如有個索引檔不是 UTF-8 文字，提交被拒絕，故障訊息的下一行說明這道檢查保護什麼，不會默默放行。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_kind_cell_without_backticks_is_a_content_row",
+      "text": "新種釘值那一格沒有加反引號、只寫 same-commit 時，一樣算新種釘值：一致時提交完成，不一致時提交被拒絕。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_writes_the_files_stages_them_and_turns_the_hook_on",
+      "text": "啟用指令在專案裡寫下四個自己的檔案並加入暫存，在這個複本設定一項掛勾位置，最後寫出掛勾已啟用；使用者全域的設定不動。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_second_install_keeps_what_it_wrote",
+      "text": "啟用指令再執行一次時，自己寫過而沒變的檔案都保留，並說明每個檔案都保留。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_an_install_updates_a_copy_it_wrote_after_a_plugin_update",
+      "text": "插件更新後再執行啟用指令，自己以前寫的舊版複本會換成新版，並寫出哪些檔案更新了。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_refuses_a_file_it_did_not_write_and_writes_nothing",
+      "text": "專案在同一個位置已經有自己的檔案時，啟用指令拒絕並說明怎麼做，不覆蓋、不寫任何檔案、不改設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_refuses_a_copy_changed_by_hand",
+      "text": "啟用指令寫的複本後來被人手動改過時，再執行會拒絕，不蓋掉那份修改。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_refuses_a_mark_it_cannot_read",
+      "text": "記錄寫過哪些檔案的那個檔案壞了時，啟用指令拒絕，什麼都不寫。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_refuses_a_hooks_path_of_the_projects_own",
+      "text": "專案已設定自己的掛勾位置時，啟用指令拒絕，並把同一個位置的專案檔案也一併列出，設定和檔案都不動。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_refuses_when_the_clone_has_active_hooks",
+      "text": "這個複本原本就有在用的掛勾時，啟用指令拒絕，因為改設定會讓那些掛勾失效；範例檔不算。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_install_refuses_files_of_the_project_in_githooks_unless_the_path_already_names_it",
+      "text": "掛勾資料夾裡已有專案自己的掛勾、而掛勾位置還沒設定時，啟用指令拒絕；專案自己先設定好位置後再執行，就會啟用並保留專案的掛勾。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_status_says_on_after_install_and_gives_one_fix_when_the_setting_is_missing",
+      "text": "查詢指令在啟用後回報已啟用；這個複本少了設定時回報未啟用，並給出要執行的那一行設定指令。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_status_in_a_fresh_clone_says_the_setting_is_missing",
+      "text": "新複製的專案雖然有掛勾檔案，查詢指令仍回報這個複本還沒設定，並給出那一行設定指令。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_status_of_a_project_never_turned_on",
+      "text": "從沒啟用過的專案，查詢指令回報沒有安裝、也沒有設定，並給出啟用指令。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_status_names_a_missing_file_and_another_hooks_path",
+      "text": "掛勾需要的檔案不見了，或掛勾位置被改成別處時，查詢指令逐項回報未啟用的原因，並給出啟用指令。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_status_in_a_worktree_whose_branch_lacks_the_hook_files",
+      "text": "另開的工作資料夾若在一條沒有掛勾檔案的分支上，查詢指令回報未啟用；那裡不一致的提交照樣做得成，掛勾本身不會說。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_status_names_a_stale_copy_and_stays_on",
+      "text": "專案裡的複本比插件的舊時，查詢指令列出是哪個檔案並提醒重新執行啟用指令，但仍回報已啟用。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[nothing]",
+      "text": "什麼參數都沒給時，啟用和查詢的程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[unknown-command]",
+      "text": "指令名稱寫錯時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[no-repo]",
+      "text": "沒有指定專案資料夾時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[no-value]",
+      "text": "專案資料夾的選項後面沒寫資料夾時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[twice]",
+      "text": "專案資料夾指定了兩次時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[extra]",
+      "text": "多給了一個用不到的參數時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[not-a-directory]",
+      "text": "指定的專案資料夾其實是一個檔案時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_usage_error_exits_3_with_nothing_on_standard_output[unknown-option]",
+      "text": "給了程式不認得的選項時，程式算是用法錯誤，結果一行都不印，也不寫掛勾檔案、不改掛勾設定。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_folder_outside_git_is_a_fault_and_prints_nothing[install]",
+      "text": "在不是 git 專案的資料夾執行啟用指令時，算是工具故障，結果一行都不印，也不在那裡寫掛勾檔案。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_a_folder_outside_git_is_a_fault_and_prints_nothing[status]",
+      "text": "在不是 git 專案的資料夾執行查詢指令時，算是工具故障，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_project_hooks_install.py::test_the_refusal_of_a_hook_of_the_project_in_githooks_says_what_to_do",
+      "text": "掛勾資料夾裡已有專案自己的掛勾、而掛勾位置還沒設定時，啟用指令的拒絕訊息說明設定位置會讓那個掛勾開始執行，並請你把它移走或先自己設定位置。"
+    }
+  ],
+  "not_built": [
+    "有人或代理用別的掛勾位置、或用把掛勾位置指向空處的選項執行 git 時，這台電腦不會擋下，只有專案的持續整合在推送之後擋下。",
+    "推送時加上略過檢查的選項，這台電腦不會擋下；這張票也沒有新增任何推送時的檢查。",
+    "從沒執行過啟用指令、也沒設定掛勾位置的複本沒有掛勾，git 這一層不會提醒；只有執行查詢指令時才看得出來。",
+    "代理主機的掛勾是下一張票：擋下代理帶有略過檢查或改掛勾位置的指令、在沒設定的複本裡擋下代理的提交，這次都不做。",
+    "推送前跑票的歸屬檢查、以及席位推送到受保護分支的拒絕，這次不做，之後在這張票整合後重開它來做。",
+    "這次不發佈：程式、掛勾檔和說明先放在開發版本庫裡等待發佈的資料夾，下一版發佈時才搬進插件；已發佈的 0.6.0 不變。",
+    "這次不改規則檔和票索引範本的文字：允許把掛勾和檢查程式寫進專案的兩段，以及範本裡釘值的三欄，先寫好放著，下一版發佈時才套用。",
+    "這個版本庫自己的索引不改成新種釘值，這個版本庫的掛勾資料夾也不加提交時的掛勾。",
+    "票索引放在固定位置以外的專案，提交時不會被檢查。",
+    "持續整合那一步要由專案擁有者自己加進專案的持續整合設定，啟用指令不會替專案寫。",
+    "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡拉取不擋，只有推送後的持續整合檢查擋得到；但這裡下一個自己的提交，即使沒改那張票，也會被拒絕，要由提交的人把那一列重新釘好才能提交。",
+    "把分支退回到還沒放進掛勾檔案的舊提交時，掛勾檔案會先從資料夾消失，檢查不會執行，分支照樣移動。",
+    "這道檢查只確認同一個提交裡票檔和索引一致；代理改了票再重寫索引就能提交，它不判斷這次修改有沒有被核准。",
+    "提交被拒絕時，畫面寫出擋下什麼、這道檢查保護什麼、是哪一列和修正方法，但不寫堅持要提交時怎麼做：擁有者選擇不寫，因為那一行也會告訴代理怎麼繞過檢查。",
+    "遠端追蹤的參照被手動寫成指向某個提交，或提交被推到自己另外加的遠端，例如同一台電腦上的資料夾時，那個提交會被當成遠端已有而不檢查；只有推送到共用遠端後的持續整合檢查擋得到。",
+    "直接用網址拉取時，git 不寫遠端追蹤的參照，拉進來的提交不算遠端已有：其中票檔和索引不一致的，仍會被拒絕。",
+    "拉取要做合併提交時，若這個複本自己也改了同一張票或同一列，或解決衝突時改到它，別人推送的不一致就算成自己的，合併被拒絕；把那一列重新釘好再提交，合併就完成。",
+    "提交時，欄數和表頭不同的索引列，以及版本那一格既不是舊的一種也不是新的一種釘值的索引列，都不檢查而直接放過；這留到這張票整合後重開它時再做。",
+    "查詢指令不看掛勾檔案能不能執行：在這台 Windows 電腦上，掛勾檔案沒有可執行的權限時照樣會執行；在 Linux 這類系統上會不會執行，沒有量過。",
+    "專案把掛勾資料夾列為忽略的檔案時，啟用指令每次都在加入暫存那一步失敗，算是工具故障，掛勾位置也不會設定。",
+    "推送到這個複本本身時，包括 git push . 這種推送，分支會移動而不經過檢查，因為 git 在版本庫資料夾裡找推送用的掛勾；代理這樣推送，要由下一張票的代理指令檢查來擋。"
+  ],
+  "sentence_language": "zh-Hant"
+}

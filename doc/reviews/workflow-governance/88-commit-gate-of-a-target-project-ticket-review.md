@@ -722,3 +722,33 @@ The read-back was made by the released script: `READBACK WRITTEN sha256=757b377b
 **The state row** of the leaf is `IN_PROGRESS` with the manifest's digest, and the bundle lint with `--ticket` passes.
 
 **The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-88-1.yaml`, for a new `implementation-standard` seat in `.worktrees/slot-02`, run id `JAS88-1`, out directory `.worktrees/88-impl-out`. Its `steps` are those of the leaf's **Order** bullet. Lines that are the control plane's and not the leaf's: those of ticket 87's dispatch (the review record of ticket 87, "Dispatch of revision02"), and "changing the published `index_pins.py` or any other file under `skills/`", "running git config in your worktree or in the control plane's checkout", and "every scratch repository, scratch remote and scratch clone that a test or you make is of a scratch repository".
+
+## Revision05: the draft and bundle `88-2` (control plane, 2026-12-29)
+
+Revision04 was implemented, and its code review `R88-1` returned `CHANGES_REQUESTED` on the candidate `ceb8a5daa70db3022716c08c9cd58236269d75f9` (`doc/reviews/workflow-governance/88-commit-gate-of-a-target-project-code-review.md`, with the control plane's reason for a new closure revision at its end). Revision05 is revision04 with the corrections that review asks for, pinned by acceptance cases where a black-box case can show them: the same one closure.
+
+A ticket-drafting seat (run `D88-5`, profile `ticket-review`, model `claude-opus-5-5`, effort `high`) wrote the leaf of revision05 and bundle `88-2` from a request of the control plane (`.worktrees/88-draft5-out/D88-5_BRIEF.md`, not tracked) and from the six cases and the counter-mutations the reviewer left. The control plane copied the fourteen files in unchanged: the leaf, the manifest (sha256 `81c9007fc535723be8a10306b7acf0fb74efff14b5bb42b0df619670f0a410e2`, `base` and `branch` `<AT_DISPATCH>`, `ticket.revision` 5; 9 cells, 69 cases with 69 sentences, 48 mutations, 21 `not_built` entries, 7 `owner_words`), four test files and eight data files.
+
+### What revision05 holds beyond revision04
+
+- Seven new cases with their sentences and eight new mutations (M41 to M48): a separator line under a content row hides nothing, at a commit, in CI's line and in `--check` (S88-01, two mutations, one per reader); the four behaviours of S88-02; a content row whose leaf is a gitlink is a red with `SKIP_NO_BLOB` (S88-03); the wording of the refusal `PROJECT_HOOKS` (S88-05).
+- The reference `data/project-hooks.md`: where a header is defined (S88-01); the two sentences of S88-05; the first `fix:` line with its interpreter (S88-07), which now reads `fix: in the project's top folder run py -3 .githooks/index_pins.py --write (or python3 .githooks/index_pins.py --write if py is not found), then git add the index file named above and commit again; a digest cell that has no hash first needs sha256: and 64 zeros`; the last bullet of section 7 on a push into the clone (S88-04, choice A, not yet answered by the owner).
+- S88-06 (`AGENTS.md` P0) is stated in the leaf with its evidence, the strict checker's cell and the code review's reading; no cell or gate was added.
+- Four new `not_built` entries: rows of the wrong shape left out at a commit (S88-09, for the reopening); `status` does not look at whether the hook file can be executed; `install` in a project that ignores the hooks folder; a push into the clone (S88-04, choice A).
+- The leaf's MH line without a disposable clone (order item 0an); a path a person walks, in words; the three files of `ceb8a5da` named as starting material, on a new branch from the tip that holds this leaf. Cell L1 names bundle `88-2`.
+- Choice A of S88-04 stands in exactly three places, so that it can be replaced: the last bullet of section 7 of the reference, the last `not_built` entry, and the leaf's bullet of S88-04. The seat notes that under A ticket 89 needs a change: as drafted it refuses an agent's push only from a clone whose hooks are off.
+
+### What the control plane checked of the draft
+
+- Each of the fourteen files has a digest that the seat's report gives, holds no CR byte and ends in a line break. Unchanged against bundle `88-1`, byte for byte: `data/reference-transaction`, `data/workflow-ownership.old`, `data/workflow-ownership.new`, `data/agents-ownership.old`, `data/agents-ownership.new`, `data/tickets-index-template.old`.
+- The digest of every `tests` and `data` entry is that of its file. Every sentence, mutation and `not_built` entry of bundle `88-1` stands unchanged in `88-2`; `owner_words` and `seat` are equal to those of `88-1`. Each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation.
+- The seat's working copy printed nothing for `git status --porcelain --ignored` and its scratch folder was empty when looked at; this repository's own hooks setting is unchanged.
+- Not repeated by the control plane (the seat's statements, for the rule-only review to check): the lint on a copy with `base` and `branch` filled (`LINT PASS`), the runner's `red` on that copy (`69 failed`, `RED VALID`), a prototype that passes the 69 cases and the strict checker, the candidate of revision04 failing 15 cases (the cases of S88-01 and S88-03 and thirteen that compare the old first `fix:` line), each of the 48 mutations turning its case red by an assertion, one further wrong script per new case, X1 and X2 equal. The new cases ran on Windows only.
+- What the seat did beyond the request: two mutations for S88-01; the case of S88-03 asserts the code exactly; the new `fix:` line also says "git add the index file named above" where the old one said "stage the index". The last is the owner's to see in the read-back.
+- What other tickets rest on (the seat's statement, to be read again when ticket 93 is dispatched): the hook file is byte for byte that of `88-1`; lines 85 and 125 of the reference and lines 12 and 37 of the hook file hold the same text at the same numbers; the leaf's decision 1 now stands at line 163, where ticket 93 cites line 150.
+
+### Token use of the draft
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting (`D88-5`) | 97 | 30103537 | 119577 | over both (110000 output, 23000000 processed): two scripts, a hook file, three test files and 48 mutations proved against a prototype |
