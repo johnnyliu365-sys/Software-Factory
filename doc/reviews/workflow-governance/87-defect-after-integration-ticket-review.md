@@ -586,3 +586,23 @@ Under the strict tier the control plane applied the seven fixes of `RR87-1` word
 | --- | --- | --- | --- | --- |
 | Drafting, revision01 (`D87-1`) | 97 | 24031853 | 124888 | no expectation is recorded for a drafting seat |
 | Rule-only review of revision01 (`RR87-1`) | 81 | 12877600 | 98683 | within (110000 output, 23000000 processed) |
+
+## Read-back of revision02 (the owner's answer)
+
+Bundle `87-1` was frozen before the read-back, after the release of 0.6.0 was closed (ticket 86's SOP step 8): the manifest's `base` is `250ef4d46ee0c6b2154fb04a7d030dc5969978a3`, a commit of `cp/wave3` that holds the leaf of revision02 (`PLANNED`) and the bundle, and its `branch` is `cp/wave3-87-defect-record`; no other byte of the bundle changed (commit `f541ca67`). The manifest's sha256 is `213788f689a985d252e16448c3c6b45ebbc4a83c2367775ab36c553e99c1df36`, and the lint gives `LINT PASS`.
+
+The read-back was made by the released script, the first made by it and not by hand: `spec_bundle_readback.py show` printed `READBACK WRITTEN sha256=8b50c366e3bca9870d202790821db2402a3dbeac2cecb77bd8840d08f9c4c8e4` (82 lines, 9124 bytes; seven rows of the owner's words, nineteen of what will be built, eight of what will not; the line on ownership "新票（基準提交裡票的狀態列寫 PLANNED，沒有重開註記）"). The message to the owner (2026-12-29) held the file's rows as the script wrote them and said first that any reply counts as the confirmation. The owner asked what a read-back was; the control plane answered in a few lines with a summary of three sentences written by hand and marked as its own. The owner answered on 2026-12-29: "派" (`REQ-20261120-044`, order item 0as). It is the confirmation and asks for no change of the bundle.
+
+## Dispatch of revision02
+
+**The confirmation record** `doc/handoffs/2026/workflow-governance/bundle/87-1.confirmation.json` was written by the released script: `spec_bundle_readback.py record` printed `RECORD WRITTEN sha256=213788f689a985d252e16448c3c6b45ebbc4a83c2367775ab36c553e99c1df36`; it quotes the owner's answer whole and names the row that records it.
+
+**The working copy.** The control plane made `.worktrees/slot-03` on the new branch `cp/wave3-87-defect-record` at the base and changed nothing in it. It is one working copy for the seat; the dispatch forbids the seat a clone, a worktree or a copy of its own (order item 0an), and the runner makes and removes the clones its own steps need.
+
+**RED0** (the control plane, before the dispatch): the base runner's `red` on the frozen bundle, with that working copy: `19 failed`, each with `AssertionError: the script does not exist`, and `RED VALID`, exit 0; its scratch directory was empty after it. The runner's `check` on the working copy printed `HEAD OK`, `BRANCH OK cp/wave3-87-defect-record`, `STATUS CLEAN`, `CONFIRMATION OK` with the manifest's digest and `EFFORT OK high` from the control plane's own shell; the seat's own `check` is the one that counts. The captures were not tracked and were removed after this record was written.
+
+**LOOKUP** at the dispatch: `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `map --check` printed `MAP OK 286`.
+
+**The state row** of the leaf is `IN_PROGRESS` with the manifest's digest, and the bundle lint with `--ticket` passes.
+
+**The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-87-1.yaml`: the fields of the bundle's seat instruction with this host's values, for a new `implementation-standard` seat in `.worktrees/slot-03`, run id `JAS87-1`, out directory `.worktrees/87-impl-out`. Its `steps` are those of the leaf's **Order** bullet. Lines that are the control plane's and not the leaf's: "after a commit that follows a run of any other step, run that step again"; "each patch is checked by you to apply before mutate runs it, and to parse where it changes a Python file" (ticket 83, S83R8-01); among the prohibitions "starting an agent of your own" (`AGENTS.md`, P0), "making a clone, a worktree or a folder copy of the project yourself" (order item 0an), "naming a model or a provider in the script, the reference or a test" (order items 0w and 0x) and "pushing or moving a tag".
