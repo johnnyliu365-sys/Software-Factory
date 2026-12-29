@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/87-defect-after-integration.md",
     "revision": 4
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "f26c38c90605988020dc50162b7b01d9a52e981a",
+  "branch": "cp/wave3-87-defect-record-r3",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
