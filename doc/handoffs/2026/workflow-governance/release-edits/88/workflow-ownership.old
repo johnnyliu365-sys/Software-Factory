@@ -1,0 +1,2 @@
+- 以上插件治理內容不得複製、搬移、vendor、symlink 或部署到 target project，
+  也不得修改 target project `.gitignore` 來管理它們。
