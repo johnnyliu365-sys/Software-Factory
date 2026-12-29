@@ -593,3 +593,189 @@ Nothing blocks the dispatch of revision02. The review's one question belongs to 
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | The cut, revision02 (`D93-2`) | 59 | 13115656 | 109222 | within (110000 output, 23000000 processed); the brief's aim of 12 million processed was passed |
+
+## Revision02 (commit `f7ffdced`), independent `ticket-review` seat, review limited to the cut
+
+Run `RR93-2`, profile `ticket-review`, effort high. Reviewed: `git diff f6c02d98 59c5cac6` of the leaf `modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md` and of bundle `doc/handoffs/2026/workflow-governance/bundle/93-1/`, the folder `doc/reviews/workflow-governance/93-mark-for-reopening/` (seven files), and the row of ticket 93 in `modules/tickets/workflow-governance/README.md`. Working copy `.worktrees/slot-01`, detached at `59c5cac660a8a355e7c360af5983b906f7c857b4`. Python 3.11.9 (`C:/Temp/claude/jas-venv`, `PYTHONUTF8=1`), pytest 9.1.1, mypy 2.3.0, git 2.54.0.windows.1, Git Bash. Of the review record of `RR93-1` I read only its table of findings, the finding S93R1-01, its sections on the interface and the question for the owner, and the record's sections of the cut.
+
+**Verdict: `CHANGES_REQUESTED`.**
+
+Revision02 holds one observable closure, the cut follows the list of S93R1-01 on every case, half, mutation and section, and nothing of the state at `f6c02d98` is lost. Four small things are wrong: a citation in the leaf names the rows' check of section 8 and the first line of `check` as the mark's, under the numbers the cut gave them; one citation of ticket 88 moved and was not corrected; one path in decision 9 needs the mark; and the rule the cut made new, that `mark` and `guard` are unknown commands, is pinned by no case. Each has an exact fix below; none changes what a project sees.
+
+### Found correct
+
+- **One closure** (`ticket-decomposition.md`:15-17, :22-27 and :64-65). Revision02 is the file `doc/baseline.json`, `build`, `check` and `gate` judging a commit against the rows: one outcome ("what works is pinned and a commit that breaks a row does not pass the gate"), one owner, one effect boundary (a versioned file, and the result file of the clone that only feeds the gate), bound at one event (a branch that moves). No case, mutation, code or line of the mark is left in the bundle: `grep` finds `mark`, `guard` or `last-good` in the three test files and the manifest only in the kept file name `test_baseline_mark_and_gate.py`, the owner's words, the `not_built` entry that says this revision has no mark, the docstrings that say the mark comes with the reopening, and the tag line of `test_a_project_that_has_not_turned_it_on_is_refused_nothing_and_told_nothing` (harmless, see the probes). `READY_LOW_MODEL` holds.
+- **The list followed.** The 29 cases are the sixteen of the build file and the eleven whole cases and two halves of the gate file that S93R1-01 names; the 27 mutations are those it names, with the ids kept; the reference holds sections 1, 2, 3, 5, 6 without the mark line, 8 without the mark's check and its two codes, 10 for `gate`, 11 without `guard`, 12, and section 4 for `build` and `BASELINE_BY_AGENT`. The three places where the seat says the list could not be followed as written are each the smallest change that works: the call of `mark` in `test_a_project_without_the_file_is_told_not_on_by_the_commands_a_person_runs` had to leave the loop, because `mark` exits 3 in revision02; removing the parameter `marked` is smaller than keeping it with `marked=False`, which would keep `Project.mark` and a call of an unknown command in the helper; and the line of `hook_on` that starts `guard` had to go, because an unknown command exits 3 and the stand-in hook would then refuse every transaction. Sections 7 and 9 kept as one paragraph each, so that no section number moves, is the smallest change of the reference.
+- **Nothing else changed.** By word diff of the reference, the only changes that are not a removal of the mark are three rewrites the cut needs: "(section 9)" after the commands became "(section 10)" (section 9 is now the stub of `guard`; section 10 is "Where it runs"); "where `<command>` is `build`" in section 4, now that one command is refused there; and the CI sentence "A depth of 1 would cut the parent of the tested commit", which replaces the one about the depth of the marks' fetch and is true (probe below). The six codes that stay, their lines, their fix lines and their order, every exit and every limit are byte for byte those of `f6c02d98`. Of the 29 test functions, 20 are byte-equal to `f6c02d98`, eight differ only by the cut (`marked=False` dropped in five, the mark assertion, the `mark` call and the `guard` half removed in three), and the hook case lost its mark half under a new name. The helper differs by the cut only.
+- **Nothing lost** (capture `RR93-2_compare.txt`). I compared, by script, the state at `f6c02d98` against revision02 and the folder: each test function by its source text (ast), each mutation and sentence by its whole JSON object, each `not_built` entry by its text, and each line of the reference, the leaf and the helper. Of the 38 cases of `f6c02d98`, 20 are in revision02 byte-equal, 5 are in revision02 changed only by dropping `marked=False`, 9 (the mark's alone) are whole in `test_mark_cases.py`, and the 4 that revision02 changed by the cut are whole in `test_mark_cases.py` as they stood; every one of the 37 mutations is once in the manifest (27, equal) or in `mutations-and-sentences.json` (10, equal); every one of the 38 sentences is in the manifest (26 equal) or in the folder (9 sentences of the mark, 3 as they stood); every one of the 15 `not_built` entries is in the manifest (9 equal) or in `not_built.json` (3 moved, 3 as they stood). Every line of the reference and the helper at `f6c02d98` is a line of revision02 or of `reference-sections.md` / `support_parts.py`, except the renumbered items of section 6 and the docstring of the helper; every line of the leaf is in revision02, in `leaf-parts.md`, or is a line the control plane's or the seat's edits changed, which I read by word diff. Decision 3 stands whole in `leaf-parts.md` F.
+- **The citations of ticket 88** that the control plane corrected hold at `59c5cac6`: `data/reference-transaction`:12 is `refs/heads/*) ;;` (the branch arm) and :37 the call of index_pins.py `--check`; `data/project-hooks.md`:125 is the row `PROJECT_HOOKS`; 88 leaf:150 is its decision 1. Its decisions 2, 5 and 9 and items D, F and G are where the leaf says. The other cited files (89 leaf, `spec-bundle.md`, `ticket-ownership.md`, `ticket-decomposition.md`, `worktree-slots.md` of bundle `90-1`, `receipt_check.py`) have no commit since the first drafting at `f95b36fb`. One citation moved and was missed (S93R2-02).
+- **The leaf as the owner reads it.** "What the owner will see after this revision" names only the baseline, `check`, `gate` and the refusal of an agent's `build`; "No mark" says that nothing names the last good version and nothing refuses an agent's tag, and that a commit is not refused for the lack of a mark; "No binding" says that nothing runs the gate by itself. That is plain. The index row says the same.
+- **The mark's part** is enough to start the reopening from: its pieces are whole (every block of `reference-sections.md` is byte for byte a part of the reference at `f6c02d98`; the helper parts, the cases and their imports belong together, as the lines check shows); its `README.md` lists what the reopening must still decide, the review's question for the owner first, and the two traps a drafting seat would meet (revision02's `built_project` makes no mark, and the reference's renumbering).
+
+### The runs of point 6
+
+| Run | Printed | Capture |
+| --- | --- | --- |
+| The lint on a copy of the bundle with `base` 59c5cac6… and `branch` `cp/wave3-93-baseline` | `LINT PASS`, exit 0; with `--ticket` the leaf's state cell gives `STATE_DIGEST`, as every leaf does before its dispatch | `RR93-2_lint.txt` |
+| The base runner's `red` on that copy (runner of the working copy) | `29 tests collected`, `29 failed in 20.36s`, each with `AssertionError: the file does not exist`, `RED VALID`, exit 0 | `RR93-2_red.txt` |
+| My throwaway prototype of revision02's program, written from the reference, against the 29 cases | `29 passed in 68.00s` | `RR93-2_prototype.txt` |
+| The 27 mutations applied to that prototype, one at a time, the named case run alone | each `1 failed`; each assertion message read: each red is the changed behaviour and nothing else (M06 and M37 print `GATE PASS 0` because the rows of that case are unbuilt; that is the case, not another fault) | `RR93-2_mutations.txt` |
+| `mypy --strict --python-version 3.11` on the helper and the two test files | `Success: no issues found in 3 source files` | `RR93-2_mypy.txt` |
+| `ticket_ownership.py lookup` on the leaf; `map --check` | `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `MAP OK 286` | `RR93-2_lookup.txt` |
+| `mark` and `guard` | exit 3, nothing on standard output, in the prototype; but the prototype changed so that both are known commands that print a line and exit 0 still gives `29 passed in 51.14s` (S93R2-04) | `RR93-2_probes.txt`, `RR93-2_probe_unknown_commands.txt` |
+| A project with a baseline and tags `last-good/1` (lightweight) and `last-good/2` (annotated), made in an agent's shell | no line of `gate` or `check` names a tag: `gate` in an agent's shell refuses the owner's unpushed baseline commit with `BASELINE_BY_AGENT` alone (section 4), `check` passes, `gate --commit last-good/2` judges the commit the tag names; an agent's `git tag -d` and `git tag -f` of them are refused by nothing, which is what the leaf says | `RR93-2_probes.txt` |
+| The hook case without a mark | passes with the prototype: the breaking commit is aborted with exit 128 through git's own line, the branch does not move, and an agent's good commit through the hook lands | `RR93-2_prototype.txt` |
+| CI's one command line, in clones of a bare remote | depth 2: `GATE PASS 1`; depth 1: exit 2, the parent is not in the clone; a merge commit at depth 2 (both parents held), whose side branch commits the baseline alone: `GATE PASS 1` | `RR93-2_probes.txt` |
+| The numbering of sections 6 and 8 against every place that cites it | the reference cites only "section 8, check 2", unchanged; the folder's `README.md` item 4 and `reference-sections.md` E and G are right; no other file of the repository cites the reference; the leaf's item A is not (S93R2-01) | (by `grep` over the repository) |
+
+### Findings
+
+| Id | Severity | Location | Finding |
+| --- | --- | --- | --- |
+| S93R2-01 | medium | leaf, Items, item A | "check 4 of section 8 and line 1 of section 6" are, after the cut's renumbering, the rows' check and the `BASELINE_UNREADABLE` line of `check`: the leaf names a check this revision must build as the reopening's |
+| S93R2-02 | low | leaf, decision 6 | `data/project-hooks.md`:82 of bundle `88-1` moved to :85; the control plane corrected three citations of ticket 88 and not this one |
+| S93R2-03 | low | leaf, decision 9 | The release is told to add `.git/refs/tags/` to the references that leave the payload; after the cut only the mark's part of section 4 names that path |
+| S93R2-04 | low | tests, `test_usage_errors_exit_3_with_nothing_on_standard_output` | The rule the cut made new, `mark` and `guard` are unknown commands with exit 3 (reference sections 7, 9 and 11; leaf, Items), is pinned by no case |
+
+#### S93R2-01
+
+The item was written by the fix of S93R1-01 (edit item-a), when section 8's check 4 was the mark and section 6's line 1 the mark line. The cut then renumbered both lists: revision02's section 8 has the checks 1 to 4, "4. **The rows**", and its section 6 starts "1. `BASELINE_UNREADABLE doc/baseline.json: <detail>`". So item A now says that the rows' check of the gate and the unreadable line of `check` belong to the closure of the reopening, "not of this revision", while the paragraph two lines below says "section 8 has four checks, the rows being check 4". An implementing seat that reads item A against the reference reads a contradiction in a strict leaf. The words "sections 4, 7 and 9" are also short: the mark's parts of sections 1, 3, 10, 11 and 12 left too (`reference-sections.md` B, C, I, J, K).
+
+**Exact fix:**
+
+Leaf `modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md`, edit item-a, old:
+
+```text
+- **A. The mark**: reference sections 4, 7 and 9, check 4 of section 8 and line 1 of section 6; `mark` and `guard`. By decision 1 it is the closure of this ticket's reopening, not of this revision.
+```
+
+new:
+
+```text
+- **A. The mark**: reference sections 7 and 9 and the mark's parts of sections 1, 3, 4, 6, 8, 10, 11 and 12, which this revision does not hold (they are kept in `doc/reviews/workflow-governance/93-mark-for-reopening/reference-sections.md`); `mark` and `guard`. By decision 1 it is the closure of this ticket's reopening, not of this revision.
+```
+
+#### S93R2-02
+
+Decision 6 says "a hook judges a rebase at its last commit (ticket 88, `data/project-hooks.md`:82)". At `f95b36fb`, where the first draft was written, line 82 was item 2 of section 3 ("A rebase is judged once, at the commit its branch moves to at the end"). Revision03 of ticket 88 (`00eb847c`) moved it: at `59c5cac6` line 82 is the opening paragraph of section 3, and the sentence, now "A rebase is one move, at the commit its branch moves to at the end.", is on line 85. The other three citations the control plane corrected are right.
+
+**Exact fix:**
+
+Leaf `modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md`, edit rebase-citation, old:
+
+```text
+(ticket 88, `data/project-hooks.md`:82)
+```
+
+new:
+
+```text
+(ticket 88, `data/project-hooks.md`:85)
+```
+
+#### S93R2-03
+
+Decision 9 tells the release ticket to add "`doc/baseline.json`, `.git/refs/tags/` and project-hooks.md to the references that leave the payload where the payload tests require it". `.git/refs/tags/` was named by the reference only in section 4, "write `doc/baseline.json` or a file under `.git/refs/tags/` by hand", which the cut moved to the mark's part (`reference-sections.md` D); revision02's reference does not name it (`grep refs/tags` finds nothing). `test_every_reference_that_escapes_is_a_declared_exception` of `tests/test_plugin_payload_boundary.py` asserts that the declared set equals the escaping set, so a release that follows the words adds an entry the payload test then refuses. It is a word of the mark left in revision02.
+
+**Exact fix:**
+
+Leaf `modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md`, edit release-payload, old:
+
+```text
+adds `doc/baseline.json`, `.git/refs/tags/` and project-hooks.md to the references
+```
+
+new:
+
+```text
+adds `doc/baseline.json` and project-hooks.md to the references
+```
+
+and the mark's part says that the reopening puts it back: `README.md` of the folder, item 11, in the file `RR93-2_new/doc/reviews/workflow-governance/93-mark-for-reopening/README.md`.
+
+#### S93R2-04
+
+Revision02 makes a rule that revision01 did not have: sections 7 and 9 say "`mark` is an unknown command (section 11)" and "`guard` is an unknown command (section 11)", and the leaf says "`mark` and `guard` are unknown commands (exit 3)". `test_usage_errors_exit_3_with_nothing_on_standard_output` tries no command but `pin`. I changed my prototype so that `mark` and `guard` are known commands that print a line and exit 0: the 29 cases gave `29 passed in 51.14s` (capture `RR93-2_probe_unknown_commands.txt`). A seat that keeps a command of revision01 in the program, or writes part of the mark from the names it reads, passes every cell. Two calls in the usage case pin the rule; the reopening removes them when it makes the commands, which the folder's `README.md` now says. No sentence changes: the case's sentence already says that a command written wrong ends with a usage error. No mutation is added; the case is named by none.
+
+**Exact fix:**
+
+- The test file, whole, at `RR93-2_new/doc/handoffs/2026/workflow-governance/bundle/93-1/tests/test_baseline_build_and_check.py`: two items in `calls`, after `["pin"]`:
+
+```text
+        ["mark", "--repo", str(project.path)],
+        ["guard", "--repo", str(project.path)],
+```
+
+- The manifest, whole, at `RR93-2_new/doc/handoffs/2026/workflow-governance/bundle/93-1/manifest.json`: the digest of `tests/test_baseline_build_and_check.py` is `63b6509e1a2f261eadc47e3d4c7b2c9351218138cc353c87469bd25b0145ddd4`; nothing else changes (`ticket.revision` 2, `base` and `branch` `<AT_DISPATCH>`).
+- The folder's `README.md`, whole, at `RR93-2_new/doc/reviews/workflow-governance/93-mark-for-reopening/README.md`: a new item 11 (shared with S93R2-03).
+- The leaf:
+
+Leaf `modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md`, edit unknown-commands, old:
+
+```text
+and `mark` and `guard` are unknown commands (exit 3);
+```
+
+new:
+
+```text
+and `mark` and `guard` are unknown commands (exit 3, `test_usage_errors_exit_3_with_nothing_on_standard_output`);
+```
+
+### The state with all fixes applied
+
+In `.worktrees/slot-01`, the four leaf edits applied by a script that asserts each old text occurs exactly once, and the three files of `RR93-2_new/` copied in (capture `RR93-2_fixed_state.txt`; mutations `RR93-2_mutations_fixed.txt`):
+
+| Run | Printed |
+| --- | --- |
+| The lint on a copy of the fixed bundle with `base` and `branch` filled | `LINT PASS`, exit 0; the fixed bundle with `<AT_DISPATCH>` gives `BAD_VALUE base` and `BAD_VALUE branch` only, as before |
+| The base runner's `red` on that copy | `29 tests collected`, `29 failed in 8.89s`, each with `AssertionError: the file does not exist`, `RED VALID`, exit 0 |
+| The prototype against the two fixed test files | `29 passed in 80.48s` |
+| The prototype with `mark` and `guard` known commands, the fixed usage case | it fails on the call `['mark', '--repo', ...]`, exit 0 and `MARK PROBE` on standard output: the rule is now pinned |
+| The 27 mutations, again, on the fixed files | 27 `MUTATION RED`, none not red |
+| `mypy --strict --python-version 3.11` on the three fixed test files | `Success: no issues found in 3 source files` |
+| `lookup` on the edited leaf; `map --check` | `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `MAP OK 286` |
+
+Each old text of the four leaf edits occurs exactly once in the leaf at `59c5cac6`; none touches the rows "Agent Context binding" and "Closure revision", the boundary block or the ownership blocks.
+
+### What changes in the interface that a project sees
+
+Nothing. The commands, the file, the lines, the codes, the fix lines and the exits are those of revision02; S93R2-04 pins an exit that the reference already gives. The other fixes change words of the leaf and of the folder.
+
+### Questions only the owner can answer
+
+None for revision02. The review's question of RR93-1 (an agent's fetch of the owner's mark) belongs to the reopening and stands as item 1 of the folder's `README.md`.
+
+### Residue
+
+- Decision 6 keeps the time that RR93-1 measured "through a stand-in hook that starts `guard` at each state `prepared` and `gate` once" (median 2228 ms). It is a measurement of revision01's stand-in, named as such; revision02's stand-in starts `gate` only, and cell MH measures `gate` alone. Not a finding.
+- In my first probe, run while a pytest run loaded the host, one row of `"seconds": 1` that starts Python timed out at `build`. The acceptance tests use rows of 1 second (`THREE_ROWS`) and passed in every run here; the limit was settled before the cut and is not reopened. A loaded host may make such a row time out.
+- The prototype's mutations are switches read from a variable of the prototype (`RR93_2_MUTATION`), not patches; the prototype is not kept.
+- The base runner's `red` made its own clone, `RR93-2-red`, under my scratch folder and removed it, as it does for every run. pytest's own temporary folders under the host's temporary folder stay as pytest manages them.
+- In my working copy, `git reset --hard` and `git clean -fdx` were run before the return; it stands detached at `59c5cac6` with nothing changed. Every item of the scratch folder was removed by its full path.
+
+### Files of the fixes
+
+| File | sha256 |
+| --- | --- |
+| `RR93-2_new/doc/handoffs/2026/workflow-governance/bundle/93-1/manifest.json` | `1c2c4cf573014adfd6f8aabb5efcfb685906e9e2e3049fa4c91e6750221bea74` |
+| `RR93-2_new/doc/handoffs/2026/workflow-governance/bundle/93-1/tests/test_baseline_build_and_check.py` | `63b6509e1a2f261eadc47e3d4c7b2c9351218138cc353c87469bd25b0145ddd4` |
+| `RR93-2_new/doc/reviews/workflow-governance/93-mark-for-reopening/README.md` | `d332c495a86ca3fb239f1764fbc4673d496dec5e6fc43a8c34d5b49926397bc4` |
+
+## Revision03: the exact fixes of the review of the cut applied (control plane, 2026-12-29)
+
+Under the strict tier the control plane applied the four fixes of `RR93-2` word for word, and there is no further review round before the dispatch (L-19).
+
+- The three files the reviewer left whole under its output folder (the manifest, the test file `tests/test_baseline_build_and_check.py` and the `README.md` of the mark's part) were hashed against the digests the section gives and copied in unchanged.
+- The section's four leaf edits (`item-a`, `rebase-citation`, `release-payload`, `unknown-commands`) were applied by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision03, the manifest's `ticket.revision` is 3, and the index row says revision03. The manifest's sha256 is now `1f3c96ef123bf4a6f715601d5a8423f2176148c22b6c94b2d43287c6a1b3f1b8`, with `base` and `branch` `<AT_DISPATCH>`: 29 cases with 29 sentences, 27 mutations, 13 `not_built` entries, 3 `owner_words`.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint, the red rule, the prototype run, the mutations and mypy on the fixed files are the reviewer's statements; the control plane did not repeat them.
+- The fourth citation of ticket 88 (S93R2-02) is one the control plane missed when it corrected three at revision02: it had looked for the citations of the hook file and of the leaf, and not for every line number of the reference `data/project-hooks.md`.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood detached at `59c5cac6`; its scratch folder was empty. Its captures were not committed and were removed with its output folder; a capture name in the section above names a file that no longer exists (order item 0ao). The working copy `.worktrees/slot-01` was removed too: no seat needs it.
+- The reviewer's residue is carried with the ticket's code review: a row of 1 second that starts Python may time out at `build` on a loaded host.
+
+### Token use of the review of the cut
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Review limited to the cut (`RR93-2`) | 83 | 19401551 | 92018 | within (110000 output, 23000000 processed); the brief's aim of 15 million processed was passed |

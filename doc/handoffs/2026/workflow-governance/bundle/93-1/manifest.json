@@ -2,7 +2,7 @@
  "schema_version": 3,
  "ticket": {
   "leaf": "modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md",
-  "revision": 2
+  "revision": 3
  },
  "base": "<AT_DISPATCH>",
  "branch": "<AT_DISPATCH>",
@@ -40,7 +40,7 @@
   },
   {
    "file": "tests/test_baseline_build_and_check.py",
-   "sha256": "6d20b67699cf321cd7a5bc6e4f11f81dc0e039667ca1358fcf164ec0a3d69080",
+   "sha256": "63b6509e1a2f261eadc47e3d4c7b2c9351218138cc353c87469bd25b0145ddd4",
    "install_to": "tests/test_baseline_build_and_check.py"
   },
   {

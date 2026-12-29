@@ -280,6 +280,8 @@ def test_usage_errors_exit_3_with_nothing_on_standard_output(tmp_path: Path) -> 
     calls = [
         [],
         ["pin"],
+        ["mark", "--repo", str(project.path)],
+        ["guard", "--repo", str(project.path)],
         ["check"],
         ["check", "--repo", str(project.path), "--row", "hello"],
         ["gate", "--repo", str(project.path)],
