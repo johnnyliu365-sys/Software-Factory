@@ -59,6 +59,7 @@ Run `index_pins.py --check` on this file first. The paragraphs of the section be
 
 | Seat | Work | Working copy | Out and scratch | Names |
 | --- | --- | --- | --- | --- |
+| `D88-5` (`ticket-review`, drafting) | ticket 88 revision05 with bundle `88-2`, from the code review `R88-1` | `.worktrees/slot-01`, detached at `e774273b` | `.worktrees/88-draft5-out` (the request `D88-5_BRIEF.md`; deliverables under `D88-5_new/`, report `D88-5_REPORT.md`), `.worktrees/88-draft5-scratch` | started 2026-12-29; at its return: hash the files against the report, copy them in (template: the scratch script `t87_r03.py`), a rule-only review limited to the change (template: `t87_r04.py`), then remove `.worktrees/88-review-out` and the draft's folders. Removed already: `.worktrees/slot-02`, `88-impl-out`, `88-impl-scratch`, `88-review-scratch` (the branch `cp/wave3-88-commit-gate` stays) |
 
 **At the return of an implementation seat:** read the receipt and the STATEMENT; read every patch and capture of the mutations, do not count lines; look at the working copy and the scratch folder; run P9 and E1 if the seat did not; then the code review by a new independent `ticket-review` seat in a working copy of its own (the candidate checked out), by `CodeReview.md`; after `APPROVED`, the integration script from the merge queue; then the leaf's and the index's state, the record, issue #16, and the removal of the seat's working copy and folders (the branch stays).
 
