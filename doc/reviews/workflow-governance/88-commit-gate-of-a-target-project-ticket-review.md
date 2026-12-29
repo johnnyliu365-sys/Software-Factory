@@ -752,3 +752,238 @@ A ticket-drafting seat (run `D88-5`, profile `ticket-review`, model `claude-opus
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | Drafting (`D88-5`) | 97 | 30103537 | 119577 | over both (110000 output, 23000000 processed): two scripts, a hook file, three test files and 48 mutations proved against a prototype |
+
+## Revision05 (commit `eea60271`), independent `ticket-review` seat, review limited to the change
+
+Run `RR88-5`, profile `ticket-review`, model `claude-opus-5-5`, effort high; a rule-only review before the dispatch, outside the count of `CodeReview.md` §5, process tier strict. Reviewed: the leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md` as `git diff 117ac111 eea60271` changes it, bundle `doc/handoffs/2026/workflow-governance/bundle/88-2/` against bundle `88-1`, and the row of ticket 88 in `modules/tickets/workflow-governance/README.md`. Working copy `.worktrees/slot-01`, detached at `dfd9ccba935dc4c4357383f03ac0811dfe03d368`, the tip of `cp/wave3`; between `eea60271` and it only the work log changes. Python 3.11.9, pytest 9.1.1, mypy 2.3.0, git 2.54.0.windows.1, Windows 11, Git Bash and Windows PowerShell 5.1. Rules read: `AGENTS.md`, `spec-bundle.md` (whole), `ticket-decomposition.md`, the test-matrix passages of `specification-ticketing.md` and `review-checks.md`, `modules/tickets/TEMPLATE.md`, the code-review record of R88-1 with its disposition, the draft's account at the end of the ticket-review record, and, for the form, the section of RR87-3. Captures: `.worktrees/88-rr5-out/RR88-5_*`; my prototype builder, prototype, mutation driver, probes and fix scripts are there too (`RR88-5_mkproto.py`, `RR88-5_proto3_index_pins.py`, `RR88-5_proto3_project_hooks.py`, `RR88-5_mut.py`, `RR88-5_probe.py`, `RR88-5_fix.py`, `RR88-5_manifest.py`, `RR88-5_apply.py`).
+
+**Verdict: `CHANGES_REQUESTED`.**
+
+Revision05 is one closure, items A to E, and every change traces to a finding or note of R88-1 or to its disposition; the 62 old test functions, sentences, M01 to M40, the seventeen old `not_built` entries, `owner_words`, `seat`, the hook file and the six data files stand, and the draft's runs repeat. One correction is closed by half: the reference defines the new header rule for content cells only, and the reader of a commit has no guard for a commit pin, so a prototype that follows the reference passes all 69 cases and still lets a separator line under a commit pin hide a stale row at a commit and in CI's line (S88R5-01, High). A separator line under a row of neither kind hides the rows below it in both readers and is named nowhere (S88R5-02). The new first `fix:` line does not work after a refused `git commit -a`, and it says "the index file" where a refusal can name several (S88R5-03). Three Low findings make a `not_built` sentence, the Order bullet and one reference sentence true and safe as written (S88R5-04 to S88R5-06). All fixes are below; with them applied the lint, `red`, my prototype, the candidate and the mutations give what "The state with all fixes applied" says.
+
+### Found correct
+
+1. **One closure, and the three things beyond the review's words.** The leaf's rows, "What revision05 corrects", decisions 11, 12, 16 and 18, the TDD lists, the defect-class rows 3 and 6, the Order bullet, CHECK, RED, P0, the mutation evidence, MH and the path a person walks change; the owner's words, the items, "Not in this ticket" and the boundary and ownership blocks do not. Each new case answers one line of R88-1: S88-01, CM-A to CM-D of S88-02, S88-03, S88-05. The four new `not_built` entries are S88-09, the two notes and S88-04 as the disposition names them. The two mutations for S88-01 stand: R88-1 named both readers, and M42 alone turns the case red when only `--check` is left blind. The case of S88-03 asserting the code stands: R88-1's smallest fix names `SKIP_NO_BLOB`, and the wrong script W07 (`SKIP_UNTRACKED`) shows why. The line's "git add the index file named above" in place of "stage the index" stands as a direction, since a person who is not an engineer does not know "stage"; its words are corrected by S88R5-03.
+2. **The cases, run.** The candidate's three files (`git show ceb8a5da…`) against the 69 cases: `15 failed, 54 passed`, the cases of S88-01 and S88-03 and the thirteen that compare the first `fix:` line (`RR88-5_CANDIDATE.txt`); so the cases of S88-02 and S88-05 describe what the candidate does right. My prototype that follows the reference as written (the candidate with the content-cell guard in both readers, the stage-0 mode kept and a gitlink reported as `SKIP_NO_BLOB`, REV and OLD resolved at the boundary, `Literal` and `NewType` types, the new line): `69 passed` (`RR88-5_PROTO.txt`), and `mypy --strict` passes on it. M41 to M48 on my final prototype: each red by an assertion. My own wrong scripts, none of W01 to W08: V1 (a separator line inside a body ends the table at a commit), V2 (a red row is left out when any remote commit had a red row in the same index file), V3 (a repository path accepted only when it starts with `..`), V4 (the hook writes the fault's output without the `why:` line), V5 (bare `same-commit` accepted only without padding), V6 (a gitlink hashed as the text of its commit id), V7 (the `PROJECT_HOOKS` subject without its folder): each red by an assertion (`RR88-5_MUTATIONS.txt`). Each new case proves what its sentence says, except the case of S88-01 (S88R5-01).
+3. **The old mutations after the corrections.** The corrections touch the header rule (only rows followed by a separator line, which no old case has), the types of REV, OLD, the codes, the write states and the command, the stage-0 read of a content row, and the text of the first `fix:` line. Written as their sentences read against my final prototype, I ran M05, M07, M10, M14, M16, M24, M28, M32, M33, M35, M36, M38 and M39: each red by an assertion. M01 to M04, M06, M08, M09, M11 to M13, M15, M17 to M23, M25 to M27, M29 to M31, M34, M37 and M40 change the hook file, the installer's refusals or `status`, or a code path no correction touches; the thirteen cases that compare the line compare the helper's constant, so a mutation that changes behaviour, not text, stays red. None is made ambiguous by the change.
+4. **Nothing of revision04 lost.** `diff -r` of the bundles: the three acceptance files only gain functions at their end; the helper changes only `FIX_MISMATCH`; `reference-transaction` and the five other kept files are equal byte for byte. In the manifest: `ticket.revision` 5, `base` and `branch` `<AT_DISPATCH>`, L1 names `88-2`, the eight other cells, `seat`, `owner_words`, `pass_at_base` (empty), `edits` (empty) and `sentence_language` are equal; the 62 old sentences are equal and in their old order; M01 to M40 are equal; the seventeen old `not_built` entries are equal and first (`RR88-5_MANIFEST_CMP.txt`). The reference changes in six places, each needed: section 1 (S88-03), section 2's header rule (S88-01) and the first `fix:` line (S88-07), section 3's linked worktree and section 4's `PROJECT_HOOKS` (S88-05), and the last bullet of section 7 (S88-04).
+5. **The reference** agrees with the cases and the scripts in each changed sentence, apart from S88R5-01, S88R5-03 and S88R5-06; the line of `PROJECT_HOOKS` is the script's, byte for byte.
+6. **The sentences for the owner.** The seven new sentences are plain `zh-Hant` and say no more than their cases, apart from that of S88-01 (S88R5-01). The new `not_built` entries 18 to 20 are true of the candidate and of my prototype (`RR88-5_PROBES_header.txt`, `RR88-5_PROBES_walk.txt`): a stale content row with one cell more and a stale row whose revision cell reads `same commit` were committed; with the hook file at mode `100644` in the index `status` printed `HOOKS ON` and a disagreeing commit was still refused on this host, and entry 19 says "沒有量過" for Linux; in a project that ignores `.githooks/`, `install` exited 2 at `git add` twice and left `core.hooksPath` unset. Entry 21 is S88R5-04.
+7. **Choice A as drafted.** Its three sentences say the same thing and are true of the candidate's hook: `git push . <disagreeing commit>:refs/heads/self` exited 0 and made the branch, where `git branch` to the same commit was refused (`RR88-5_PROBES_walk.txt`); the cause (git looks for the hooks of a push in the repository folder) is R88-1's trace, which I did not repeat. They are plain. The `not_built` sentence says more than is true about ticket 89 (S88R5-04).
+8. **The leaf.** The template's fields are present; "Closure revision", "Agent Context binding", the TDD lists, `ImplementationHandoff`, the bundle line and L1 name revision05 and `88-2`; the 狀態 row is `PLANNED` without a token. S88-06 is stated with evidence a reviewer can check: T1, and the code review's reading of named things; no black-box case can pin it, because the printed lines and exits are the same (my prototype changes the types and passes the same 69 cases). The Order bullet is right in substance: `install` refuses a dirty worktree, so the starting material comes after it; the candidate's `reference-transaction` equals the data file; at the tip there is no `release-edits/88/`, so D1's fourteen `A` lines hold on a new branch; the Mode bullet still holds. The MH line and the path a person walks follow the disposition. Decision 18's numbers repeat (15 and 2 failed). No line citation of the leaf is stale.
+9. **A seat can do it**, once S88R5-05 is applied: `check`, `install` and `red` at a base holding this leaf and `88-2` behave as for revision04 (`red` below); the cells, the mutations as patches against the seat's commit and the starting material need nothing else.
+10. **What other tickets rest on.** Tickets 89, 92 and 93 cite nothing that the change or my fixes change: ticket 93 cites lines 85 and 125 of the reference and lines 12 and 37 of the hook file, which hold the same text at the same numbers after my fixes too; ticket 89 rests on `status`'s lines and `fix:` lines, not on the check's; ticket 92 forbids the folder `release-edits/88/`. The leaf's decision 1 stands at line 163, where ticket 93 cites line 150 (its own revision corrects that). Under choice A, ticket 89 needs one change: its item C refuses an agent's commit or push only in a clone whose hooks are off, so it must also refuse an agent's `git push` into a clone (`git push .` or a push whose remote is a folder of a non-bare repository) in a clone whose hooks are on.
+11. **The index row** says `PLANNED`, revision05 with bundle `88-2`, the code review that returned `CHANGES_REQUESTED`, the candidate not merged, this review and the owner's answer on a push before the read-back.
+
+### The runs
+
+| Run | Printed | Capture |
+| --- | --- | --- |
+| Lint of `88-2` as committed | `BAD_VALUE base`, `BAD_VALUE branch`, `LINT FAIL (2)`, exit 1 | `RR88-5_LINT.txt` |
+| Lint of a copy with `base` `dfd9ccba…` and `branch` `cp/wave3-88-rr5-probe` (sha256 `41262d9d…`); then with `--ticket` a probe leaf whose 狀態 row carries that digest | `LINT PASS`, exit 0; `LINT PASS`, exit 0 | `RR88-5_LINT.txt`, `RR88-5_LINT_TICKET.txt` |
+| Base runner `red` on that copy, `--scratch .worktrees/88-rr5-scratch --run-id RR88-5` | 69 cases, `69 failed`, each `AssertionError: the file does not exist`, `RED VALID`, exit 0; the clone removed | `RR88-5_red_drafted/RED.txt` |
+| `mypy --strict --python-version 3.11` on the four test files of `88-2` | `Success: no issues found in 4 source files` | `RR88-5_T1_88-2.txt` |
+| The three acceptance files with the candidate's three files | `15 failed, 54 passed` | `RR88-5_CANDIDATE.txt` |
+| The three acceptance files with my prototype as the reference reads | `69 passed` | `RR88-5_PROTO.txt` |
+| A commit-pin row, a separator line, a stale content row (prototype as the reference reads; with the guard of S88R5-01) | commit made, CI line `COMMIT PASS 0`; refused with `INDEX_PIN_MISMATCH … row 7`, CI line the same | `RR88-5_PROBES_header.txt` |
+| A row of neither kind without a pin, a separator line, a stale content row | commit made; `--check` `drift=0 files=0 defects=0`, exit 0, with either prototype | `RR88-5_PROBES_header.txt` |
+| Two index files stale in one commit | `COMMIT REFUSED (2)`, two index files named, one `fix:` line | `RR88-5_PROBES_header.txt` |
+| The drafted line walked word for word after `git commit` and after `git commit -a`, in Git Bash and in PowerShell; the fixed line the same | drafted: made after `git commit`, after `git commit -a` `--write` prints `rewrote=0` and the commit fails (`no changes added to commit`), then `commit -a` is refused again; fixed: made in all four | `RR88-5_PROBES_walk.txt`, `RR88-5_PROBES_walk2.txt` |
+| `git show ceb8a5da…:…/index_pins.py > f` in Git Bash and in PowerShell 5.1; `git restore --source=<commit> --worktree -- <path>` for a path the current commit lacks | Git Bash: the candidate's sha256 `8ee50ad2…`; PowerShell: `275b39b1…`, first bytes `ff fe`; restore: exit 0, the bytes of the commit | (by hand, in the scratch folder, removed) |
+| `git push .`, `status` at mode `100644`, `install` with `.githooks/` ignored, wrong-shape rows at a commit | as items 6 and 7 | `RR88-5_PROBES_walk.txt`, `RR88-5_PROBES_header.txt` |
+| `ticket_ownership.py lookup --repo . --leaf <leaf>`; `map --repo . --check` | `CANDIDATE` 18, 65, 66, `LOOKUP PASS 3`; `MAP OK 286` | `RR88-5_OWNERSHIP.txt` |
+| X1 and X2 with my final prototype at the script's path | equal byte for byte: `drift=0 files=0 defects=1 indexes=2`, exit 1 | `RR88-5_X1.txt`, `RR88-5_X2.txt` |
+
+### Findings
+
+| id | severity | location | finding |
+| --- | --- | --- | --- |
+| S88R5-01 | High | reference section 2, "The rows judged"; `tests/test_project_hooks_commit.py::test_a_separator_line_under_a_content_row_does_not_hide_the_rows` and its sentence; leaf, S88-01 bullet and 適用的缺陷類別 row 3 | **S88-01 is closed by half.** R88-1 found that both readers take any row followed by a separator line as a header, and its fix extends "the guard `scan` already applies to commit pins". The reference names only a row whose revision cell is a content cell, and the case holds only a content row above the separator. `--check` already has the commit-pin guard; the reader of a commit has none. My prototype that follows the reference passes all 69 cases, and with it a table of a commit-pin row, a separator line and a stale content row was committed, exit 0, and CI's line printed `COMMIT PASS 0`; a table may hold both kinds (reference section 1). With the guard of a commit pin at the commit, both were refused. Fix: the reference names a row that holds a commit pin beside a content row; the case gains that table and asserts the commit and CI's line, and asserts that `--check` reports the separator line as `ROW_SHAPE_MISMATCH`, which the reference states and no case pinned; the sentence names both kinds; mutation M49 is added (M41 and M42 stay and stay red). A case, its sentence and a mutation change. |
+| S88R5-02 | Medium | reference sections 2 and 7; `not_built`; leaf, S88-01 bullet and decision 12 | **A separator line under a row of neither kind hides every row below it, in both readers, and nothing says so.** A row whose revision cell is `TBD` and that holds no pin, followed by a separator line, is taken as a header; a stale content row below it was committed, and `--check` printed `drift=0 files=0 defects=0` (both prototypes, and the candidate reads the same way). `not_built` entry 18 says only that such a row is left out. Fixing it in `--check` would change how an index of the commit kind is read, which reference section 1 keeps "exactly as before", so the smallest true fix names it: one sentence of section 2, one bullet of section 7, one `not_built` entry placed before the last, so that the push entry stays last for choice A. The owner's question below. |
+| S88R5-03 | Medium | reference section 2, the first `fix:` line; the helper's `FIX_MISMATCH`; `tickets-index-template.new`; leaf, S88-07 bullet | **The new line fails after `git commit -a`, and says "the index file" where a refusal can name several.** After a refused `git commit -a` the leaf is not staged; run word for word, `--write` printed `rewrote=0`, `git add` of the index and `git commit` ended in `no changes added to commit`, and `git commit -a` was refused again, in Git Bash. A refusal of one commit named two index files. The line also omits `python`, the hook's third name. The fixed line, walked word for word after `git commit` and after `git commit -a`, in Git Bash and in PowerShell on Windows, made the commit each time; Linux not measured. The owner reads it in the read-back: `fix: in the project's top folder, git add the ticket files you changed, run py -3 .githooks/index_pins.py --write (if py is not found, python3 or python in place of py -3), then git add each index file named above and commit again; a digest cell that has no hash first needs sha256: and 64 zeros`. No case or sentence changes beyond the constant; the kept edit names `python3` or `python`. |
+| S88R5-04 | Low | manifest, the last `not_built` entry; leaf, S88-04 bullet | **The entry promises what ticket 89 does not do.** "代理這樣推送，要由下一張票的代理指令檢查來擋" reads as covered; ticket 89's item C refuses an agent's push only in a clone whose hooks are off. Fix: the entry and the leaf say that ticket 89 needs a change for it. Choice A is not changed. |
+| S88R5-05 | Low | leaf, Order bullet | **The starting material needs a shell redirection that PowerShell 5.1 corrupts.** `git show <commit>:<path> > <path>` in Windows PowerShell 5.1 wrote UTF-16 with a byte-order mark (sha256 `275b39b1…` against `8ee50ad2…`); a seat on this host has both shells. `git restore --source=<commit> --worktree -- <path>` writes the commit's bytes with no redirection, also for a path that the branch does not hold (measured). Fix: the bullet names that command. |
+| S88R5-06 | Low | reference section 1, the gitlink sentence | **"not a file" can be read to exclude a symbolic link.** R88-1's fix keeps the modes `100644`, `100755` and `120000`, and the candidate hashes a symbolic-link leaf as its link text (R88-1 item 11). Fix: "not a blob (its mode is not `100644`, `100755` or `120000`)". |
+
+### Exact fixes
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-01-commit-pin, old:
+
+```text
+is a content cell is never taken as a header, so a separator line under a content row hides no row
+```
+
+new:
+
+```text
+is a content cell, or a row that holds a commit pin (the guard `--check` already has), is never taken as a header, so a separator line under such a row hides no row
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-01-m49, old:
+
+```text
+because a fix of one reader leaves the other blind.
+```
+
+new:
+
+```text
+because a fix of one reader leaves the other blind; and M49 (the reader of a commit, under a row that holds a commit pin), added by the rule-only review RR88-5: the reader of a commit had no guard for a commit pin, so a fix that named only content cells let a separator line under a commit pin hide the rows below it at a commit and in CI's line, and the case now asserts that table too. A separator line under a row that holds no pin and whose revision cell is of neither kind still makes that row a header in both readers, so the rows below it are not read; reference sections 2 and 7 and an entry of `not_built` say so, and it is left to this ticket's reopening for items F and G.
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-07-line, old:
+
+```text
+fix: in the project's top folder run py -3 .githooks/index_pins.py --write (or python3 .githooks/index_pins.py --write if py is not found), then git add the index file named above and commit again; a digest cell that has no hash first needs sha256: and 64 zeros
+```
+
+new:
+
+```text
+fix: in the project's top folder, git add the ticket files you changed, run py -3 .githooks/index_pins.py --write (if py is not found, python3 or python in place of py -3), then git add each index file named above and commit again; a digest cell that has no hash first needs sha256: and 64 zeros
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-07-staging, old:
+
+```text
+says where to run it and what to stage, and puts the rare clause
+```
+
+new:
+
+```text
+says where to run it and what to stage (the changed ticket files before `--write`, because after a refused `git commit -a` the leaf is not staged and `--write` then changes nothing; then each index file named, because a refusal can name several; both added by the rule-only review RR88-5, which walked the line in Git Bash and in PowerShell on Windows), and puts the rare clause
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-04-ticket-89, old:
+
+```text
+is where an agent's push into a clone is to be refused. No mechanism.
+```
+
+new:
+
+```text
+is where an agent's push into a clone is to be refused; as drafted, ticket 89 refuses an agent's push only from a clone whose hooks are off, so that needs a revision of ticket 89, as the last entry of `not_built` says. No mechanism.
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit decision-11-m49, old:
+
+```text
+the mutations M41 to M48 (decision 18)
+```
+
+new:
+
+```text
+the mutations M41 to M49 (decision 18; M49 by the rule-only review RR88-5)
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit decision-12-count, old:
+
+```text
+revision05 adds four (decision 18), twenty-one in all
+```
+
+new:
+
+```text
+revision05 adds five (decision 18; the fifth, a separator line under a row of neither kind, by the rule-only review RR88-5), twenty-two in all
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit evidence-m49, old:
+
+```text
+the manifest's `mutations` M01 to M48
+```
+
+new:
+
+```text
+the manifest's `mutations` M01 to M49
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit defect-class-three, old:
+
+```text
+a separator line under a content row; a rebase
+```
+
+new:
+
+```text
+a separator line under a content row and under a row that holds a commit pin; a rebase
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit order-restore, old:
+
+```text
+with `git show ceb8a5daa70db3022716c08c9cd58236269d75f9:doc/handoffs/2026/workflow-governance/release-edits/88/<name>`
+```
+
+new:
+
+```text
+with `git restore --source=ceb8a5daa70db3022716c08c9cd58236269d75f9 --worktree -- doc/handoffs/2026/workflow-governance/release-edits/88/<name>`, which writes the commit's bytes (a `git show` redirected with `>` in Windows PowerShell 5.1 writes UTF-16 instead)
+```
+
+Whole files, under `.worktrees/88-rr5-out/RR88-5_new/`:
+
+- `doc/handoffs/2026/workflow-governance/bundle/88-2/data/project-hooks.md`: section 1, "is not a file, such as a gitlink" becomes "is not a blob (its mode is not `100644`, `100755` or `120000`), such as a gitlink" (S88R5-06); section 2, the header sentence names "a row that holds a commit pin (a `git:<40 hex>` and a `sha256:<64 hex>` cell)" beside a content cell and gains the sentence on a row of neither kind without a pin (S88R5-01, S88R5-02); the first `fix:` line is the line of S88R5-03; section 7 gains, before the bullet on a push, the bullet "A separator line under an index row whose revision cell is of neither kind and that holds no pin hides the rows below it, at a commit, in the CI line and in `--check` (section 2)." (S88R5-02). No other byte changes; lines 85 and 125 keep their text and numbers, and the bullet on a push into the clone stays last.
+- `doc/handoffs/2026/workflow-governance/bundle/88-2/data/tickets-index-template.new`: "（找不到 py 時改用 `python3 .githooks/index_pins.py --write`）" becomes "（找不到 py 時，以 `python3` 或 `python` 代替 `py -3`）" (S88R5-03).
+- `doc/handoffs/2026/workflow-governance/bundle/88-2/tests/project_hooks_support.py`: `FIX_MISMATCH` only, the line of S88R5-03.
+- `doc/handoffs/2026/workflow-governance/bundle/88-2/tests/test_project_hooks_commit.py`: `test_a_separator_line_under_a_content_row_does_not_hide_the_rows` gains, after its `STALE` assertion, that `--check` reports the separator line (`<index>:6 ROW_SHAPE_MISMATCH`), and, after its CI assertions, a table of a commit-pin row (`git:<tip>` and the leaf's digest), a separator line and the stale row, whose commit must be refused with the same four lines and the branch unmoved, and whose CI line, after a commit made without hooks, must print the same four lines (S88R5-01). One case changes; no other function changes.
+- `doc/handoffs/2026/workflow-governance/bundle/88-2/manifest.json`: the sha256 of the four files above; the sentence of `test_a_separator_line_under_a_content_row_does_not_hide_the_rows` becomes "索引列下面多了一行分隔線時，不論那一列是新種還是舊種釘值，它下面的列照樣被檢查：提交被拒絕，持續整合那一行指令也指出過期的那一列；在新種釘值那一列下面時，檢查程式也指出過期的那一列和那行分隔線。"; mutation M49 is added after M48, on the same case, with the change "The check of a commit takes a row that a separator line follows as a header, also when the row holds a commit pin."; a `not_built` entry is inserted before the last: "索引列的版本那一格既不是舊的一種也不是新的一種釘值、這一列也沒有任何釘值時，它下面若緊接一行分隔線，它下面的列在提交時、持續整合那一行指令和檢查程式裡都不會被檢查；這留到這張票整合後重開它時再做。" (S88R5-02); the last entry becomes "推送到這個複本本身時，包括 git push . 這種推送，分支會移動而不經過檢查，因為 git 在版本庫資料夾裡找推送用的掛勾；要擋代理這樣推送，得改下一張票的代理指令檢查，它現在只擋掛勾沒開的複本裡的推送。" (S88R5-04). `ticket.revision` stays 5 and `base` and `branch` stay `<AT_DISPATCH>`; the control plane sets the revision.
+
+### The state with all fixes applied
+
+Counts: 9 cells, 69 cases with 69 sentences, 49 mutations, 22 `not_built` entries, 7 `owner_words`; `pass_at_base` empty. On that state:
+
+- The ten leaf edits applied by `RR88-5_apply.py`, which reads them from this section and requires each old text once: each applied (`RR88-5_leaf_fixed.md`).
+- The lint on a copy of the fixed bundle with `base` `dfd9ccba…` and `branch` `cp/wave3-88-rr5-probe` (sha256 `d697e00d67d4fac2c48c31a86681caff1ea73e2ab419da4425f79cb9e45939bb`): `LINT PASS`; with `--ticket` the fixed leaf with that digest on its 狀態 row: `LINT PASS` (`RR88-5_LINT_TICKET.txt`).
+- The base runner's `red` on that copy: 69 cases, `69 failed`, each `AssertionError: the file does not exist`, `RED VALID`, exit 0; the runner removed its clone (`RR88-5_red_fixed/RED.txt`).
+- My final prototype (the prototype of item 2 with the commit-pin guard in the reader of a commit and the fixed line): `69 passed` (`RR88-5_FIXED_PROTO.txt`); `mypy --strict --python-version 3.11` on it and the four fixed test files: `Success: no issues found in 6 source files` (`RR88-5_FIXED_T1.txt`). The candidate's files: `15 failed, 54 passed`, the same fifteen cases (`RR88-5_FIXED_CANDIDATE.txt`). X1 and X2 equal.
+- Mutations on that prototype with the fixed tests (`RR88-5_MUTATIONS.txt`): M41 to M49 each red by an assertion; V1 to V7 red; M05, M07, M10, M14, M16, M24, M28, M32, M33, M35, M36, M38 and M39 red. The prototype that follows the drafted reference (no commit-pin guard at a commit) is M49, and it now fails the case.
+
+### If the owner chooses B
+
+The hook would have to run for a push into the clone, which needs a `core.hooksPath` that git can find from the repository folder, an absolute path, the thing decision 6 refused because it breaks when the folder moves and in a second worktree. So `install`'s setting line, its `next:` line, `HOOKS_PATH_OTHER` and `status`'s `fix: git config core.hooksPath .githooks`, with reference sections 4 and 5 and the install and status cases that pin the relative value, would change, and ticket 89, which rests on `status`'s lines and `fix:` lines, would be revised with them. The three places of choice A would become a case that `git push .` of a disagreeing commit is refused, with its sentence and a mutation.
+
+### Questions only the owner can answer
+
+- S88R5-02: a separator line under a row of neither kind that holds no pin hides every row below it at a commit, in CI and in `--check`. Name it now and leave it to this ticket's reopening for items F and G (as the fixes above draft it), or fix it in this revision, which changes how `--check` reads a table of the commit kind in this repository and in every project? I recommend naming it now: it needs a row that is neither kind, which S88-09 already hands to the reopening, while the fix of `--check` changes published behaviour that reference section 1 keeps.
+- The question on a push into the clone (A or B) stays open as the request says; nothing here decides it.
+
+### Residue
+
+- Not run: Linux (the new and changed cases, the fixed line in a Linux shell, `not_built` entry 19 on Linux); they are judged by reading, and the implementing seat's C1 is their first run there. The cause stated in choice A's sentences is R88-1's trace, not mine.
+- Cases a wrong script could still pass, judged not worth a case here: a row with a malformed pin followed by a separator line at a commit (`--check` has the guard, the reader of a commit not); `--write` rewrites rows of the commit kind in index files that the refusal did not name (existing behaviour, harmless to the commit).
+- My scratch folder `.worktrees/88-rr5-scratch/` is empty: I removed by full path the candidate's files, the three prototypes, the two bundle copies and the fixed bundle, the probe leaves, the fixture folders `RR88-5_p_proto`, `RR88-5_p_proto2`, `RR88-5_p_walk`, `RR88-5_p_walk2` and the two hand probes, the mypy cache and my scripts (copies kept in the output folder). The runner removed its clones `RR88-5-red`. In my working copy I removed the installed tests, the folder `release-edits/` and every cache; `git status --porcelain --ignored` prints nothing and `HEAD` is `dfd9ccba`. I installed the hook only in fixture repositories in the scratch folder, ran no `git config` outside them, changed nothing elsewhere, and committed and pushed nothing.
+
+### Files of the fixes
+
+| File under `.worktrees/88-rr5-out/RR88-5_new/` | sha256 |
+| --- | --- |
+| `doc/handoffs/2026/workflow-governance/bundle/88-2/manifest.json` | `fd09bd933f9bce0047babb41223635d95dcd8667b0395a514975c9172369d161` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-2/data/project-hooks.md` | `4db5f24113ebf957a4b0cef69d3e4c140e6b2a4bd7e7c866924396a1714a4a35` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-2/data/tickets-index-template.new` | `942f2ea30a9d6a1675ee14317f360cd6a5f2a68142134b062b609ba03a1d458f` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-2/tests/project_hooks_support.py` | `8bbe4ef975a08b7b6fce05c35278ee23b66b1adbaa8ced98a4c2e3d876a66e9c` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-2/tests/test_project_hooks_commit.py` | `46aa8275786e9bdefa4ab3b1daf5bda3031c8f5b72559567b59604588de05849` |
+
+## Revision06: the exact fixes of the review of the change applied (control plane, 2026-12-29)
+
+Under the strict tier the control plane applied the six fixes of `RR88-5` word for word, and there is no further review round before the dispatch (L-19).
+
+- The five files the reviewer left whole under its output folder (the manifest, the reference `data/project-hooks.md`, the kept edit `data/tickets-index-template.new`, the helper `tests/project_hooks_support.py` and `tests/test_project_hooks_commit.py`) were hashed against the digests the section gives and copied in unchanged.
+- The section's ten leaf edits (`s88-01-commit-pin`, `s88-01-m49`, `s88-07-line`, `s88-07-staging`, `s88-04-ticket-89`, `decision-11-m49`, `decision-12-count`, `evidence-m49`, `defect-class-three`, `order-restore`) were applied by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision06, the manifest's `ticket.revision` is 6, and the index row says revision06. The manifest's sha256 is now `e2d972b6f58cd4321e5532e34de5fd48fb68d9f8fa65ae1f393b02db955f3e62`, with `base` and `branch` `<AT_DISPATCH>`: 9 cells, 69 cases with 69 sentences, 49 mutations, 22 `not_built` entries, 7 `owner_words`.
+- Checked after the change, against the manifest of revision05: the sentences that differ are those of `test_a_separator_line_under_a_content_row_does_not_hide_the_rows`; the mutations that differ or are new are M49; the `not_built` entries that are new or changed stand at N21, N22; `owner_words`, `seat` and the cells are equal. The digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint on a filled copy, the red rule, the prototype run, the mutations and mypy on the fixed files are the reviewer's statements; the control plane did not repeat them, and the lint runs again when `base` and `branch` are filled.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood detached at `dfd9ccba`; its scratch folder was empty; this repository's own hooks setting is unchanged. Its captures were not committed and are removed with its output folder; a capture name in the section above names a file that no longer exists (order item 0ao).
+- **Two questions are with the owner before the freeze.** (1) A push into the clone, A or B (S88-04; A is drafted). (2) S88R5-02: a separator line under a row of neither kind that holds no pin hides the rows below it; name it now, as the fixes draft it, or fix it in this revision, which changes how `--check` reads a table of the commit kind everywhere. If the owner chooses otherwise than drafted, the leaf and the bundle change again before the freeze.
+- The first `fix:` line the owner will read: `fix: in the project's top folder, git add the ticket files you changed, run py -3 .githooks/index_pins.py --write (if py is not found, python3 or python in place of py -3), then git add each index file named above and commit again; a digest cell that has no hash first needs sha256: and 64 zeros`. The reviewer walked it word for word in Git Bash and in PowerShell on this host, after `git commit` and after `git commit -a`; Linux was not measured.
+
+### Token use of the review of the change
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Review limited to the change (`RR88-5`) | 94 | 22937622 | 115147 | processed within (23000000); output over (110000): ten leaf edits and five whole files of fixes |

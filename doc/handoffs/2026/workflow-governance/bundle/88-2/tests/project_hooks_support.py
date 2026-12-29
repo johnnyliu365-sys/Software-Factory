@@ -38,9 +38,9 @@ MARK: Final[str] = ".githooks/hooks-manifest.json"
 WRITTEN: Final[tuple[str, ...]] = (ATTRIBUTES, COPY, HOOK, MARK)
 
 FIX_MISMATCH: Final[str] = (
-    "fix: in the project's top folder run py -3 .githooks/index_pins.py --write (or python3 .githooks/index_pins.py "
-    "--write if py is not found), then git add the index file named above and commit again; a digest cell that has no "
-    "hash first needs sha256: and 64 zeros"
+    "fix: in the project's top folder, git add the ticket files you changed, run py -3 .githooks/index_pins.py --write "
+    "(if py is not found, python3 or python in place of py -3), then git add each index file named above and commit "
+    "again; a digest cell that has no hash first needs sha256: and 64 zeros"
 )
 FIX_NO_LEAF: Final[str] = "fix: stage the leaf or correct the leaf cell of the row, commit again"
 FIX_SEALED: Final[str] = "fix: a sealed row's leaf does not change; restore the leaf, stage it, commit again"

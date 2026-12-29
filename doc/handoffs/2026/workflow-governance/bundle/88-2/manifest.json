@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
-    "revision": 5
+    "revision": 6
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -59,7 +59,7 @@
   "tests": [
     {
       "file": "tests/project_hooks_support.py",
-      "sha256": "60d24768c99997d0b68c81b269143935a90e2d6f57700a13778c09c80c6a1e5d",
+      "sha256": "8bbe4ef975a08b7b6fce05c35278ee23b66b1adbaa8ced98a4c2e3d876a66e9c",
       "install_to": "tests/project_hooks_support.py"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "file": "tests/test_project_hooks_commit.py",
-      "sha256": "78775573e807d2cec962b74f55933d144ae7f570b5cf477e9b7eb054eb76aa93",
+      "sha256": "46aa8275786e9bdefa4ab3b1daf5bda3031c8f5b72559567b59604588de05849",
       "install_to": "tests/test_project_hooks_commit.py"
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "file": "data/project-hooks.md",
-      "sha256": "ff30c3e06fa09e1f0c5c7fe4aa800aaf129814c1fd1e7a7224250a7808dc4ba8",
+      "sha256": "4db5f24113ebf957a4b0cef69d3e4c140e6b2a4bd7e7c866924396a1714a4a35",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/project-hooks.md"
     },
     {
@@ -116,7 +116,7 @@
     },
     {
       "file": "data/tickets-index-template.new",
-      "sha256": "105d2b5fc35aec56aadf7893610a087f737305629a743667f62cfc7bb2ca276a",
+      "sha256": "942f2ea30a9d6a1675ee14317f360cd6a5f2a68142134b062b609ba03a1d458f",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/tickets-index-template.new"
     }
   ],
@@ -597,6 +597,12 @@
       "test_file": "tests/test_project_hooks_install.py",
       "test": "test_the_refusal_of_a_hook_of_the_project_in_githooks_says_what_to_do",
       "change": "The PROJECT_HOOKS refusal tells the person to add the check to the hook or to move it into .githooks."
+    },
+    {
+      "id": "M49",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_separator_line_under_a_content_row_does_not_hide_the_rows",
+      "change": "The check of a commit takes a row that a separator line follows as a header, also when the row holds a commit pin."
     }
   ],
   "sentences": [
@@ -754,7 +760,7 @@
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_separator_line_under_a_content_row_does_not_hide_the_rows",
-      "text": "新種釘值的一列下面多了一行分隔線時，那一列和它下面的列照樣被檢查：提交被拒絕，檢查程式和持續整合那一行指令也都指出過期的那一列。"
+      "text": "索引列下面多了一行分隔線時，不論那一列是新種還是舊種釘值，它下面的列照樣被檢查：提交被拒絕，持續整合那一行指令也指出過期的那一列；在新種釘值那一列下面時，檢查程式也指出過期的那一列和那行分隔線。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_merging_pull_is_refused_when_this_clones_side_changed_the_same_leaf_as_the_remote",
@@ -898,7 +904,8 @@
     "提交時，欄數和表頭不同的索引列，以及版本那一格既不是舊的一種也不是新的一種釘值的索引列，都不檢查而直接放過；這留到這張票整合後重開它時再做。",
     "查詢指令不看掛勾檔案能不能執行：在這台 Windows 電腦上，掛勾檔案沒有可執行的權限時照樣會執行；在 Linux 這類系統上會不會執行，沒有量過。",
     "專案把掛勾資料夾列為忽略的檔案時，啟用指令每次都在加入暫存那一步失敗，算是工具故障，掛勾位置也不會設定。",
-    "推送到這個複本本身時，包括 git push . 這種推送，分支會移動而不經過檢查，因為 git 在版本庫資料夾裡找推送用的掛勾；代理這樣推送，要由下一張票的代理指令檢查來擋。"
+    "索引列的版本那一格既不是舊的一種也不是新的一種釘值、這一列也沒有任何釘值時，它下面若緊接一行分隔線，它下面的列在提交時、持續整合那一行指令和檢查程式裡都不會被檢查；這留到這張票整合後重開它時再做。",
+    "推送到這個複本本身時，包括 git push . 這種推送，分支會移動而不經過檢查，因為 git 在版本庫資料夾裡找推送用的掛勾；要擋代理這樣推送，得改下一張票的代理指令檢查，它現在只擋掛勾沒開的複本裡的推送。"
   ],
   "sentence_language": "zh-Hant"
 }
