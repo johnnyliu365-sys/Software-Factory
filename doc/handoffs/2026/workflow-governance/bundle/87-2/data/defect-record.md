@@ -91,7 +91,7 @@ A program holds the form of the record and the closed set of gates. Whether the 
 
 Counts the records per gate and per kind, and the records per integrated ticket.
 
-`--records` is a directory. Every entry below it, at any depth, whose name ends in .json and that is a file is a record; no other file is read. A folder below it that cannot be listed is a record that cannot be read (section 7). The records are judged as `check` judges them, `ID_REPEATED` included, in code-point order of their paths below the directory, written with forward slashes; a record is named by that path.
+`--records` is a directory. Every entry below it, at any depth, whose name ends in .json and that is a file is a record; no other file is read. A folder that cannot be listed, `--records` itself or one below it, is a record that cannot be read (section 7). The records are judged as `check` judges them, `ID_REPEATED` included, in code-point order of their paths below the directory, written with forward slashes; a record is named by that path.
 
 `--repo` is the work tree of a git repository. Its integrated tickets are the ticket leaves of `git ls-files -z -s -- modules/tickets` whose mode is `100644` or `100755` (the leaves of ticket-ownership.md section 1), read from the work tree as UTF-8 with each undecodable byte replaced, whose 狀態 row says `INTEGRATED`: the first table row whose first cell is exactly `狀態` has a second cell that, with the white space at both ends removed, starts with `` `INTEGRATED` ``. git is run without the variables of the caller's environment whose names start with `GIT_`, so that `--repo` alone chooses the repository.
 

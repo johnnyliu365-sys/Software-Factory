@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/87-defect-after-integration.md",
-    "revision": 3
+    "revision": 4
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -59,7 +59,7 @@
   "tests": [
     {
       "file": "tests/defect_record_support.py",
-      "sha256": "bad04390f2386805a9c474dbb8548ae43b392574b0e44732777841a690cc5254",
+      "sha256": "89f94d5efcac1f322da8307c5fdb5ad0f25b8d4bd5095309eefb812a503f19ac",
       "install_to": "tests/defect_record_support.py"
     },
     {
@@ -69,14 +69,14 @@
     },
     {
       "file": "tests/test_defect_record_count.py",
-      "sha256": "176f1790aa3ace07ecef22800b0722007bde88e376261c6ac9a39285ca9576a1",
+      "sha256": "abe1e4f8411683d2378dd43dbf560e07c0e4b7cd2a2be03c0ce657082b361892",
       "install_to": "tests/test_defect_record_count.py"
     }
   ],
   "data": [
     {
       "file": "data/defect-record.md",
-      "sha256": "5263eb5444ca8a7fd501c772d9f3b552f0a13109cc4f8c0217b32d2f23280061",
+      "sha256": "a8b15bd12aa37fadf3b96e9c920c63feeaceda01fd9fd64437052a13dfd3bf59",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/87/defect-record.md"
     },
     {
@@ -363,7 +363,7 @@
       "id": "M16",
       "test_file": "tests/test_defect_record_count.py",
       "test": "test_a_repository_that_git_cannot_read_is_a_fault",
-      "change": "A git query that fails is read as a repository without integrated tickets."
+      "change": "Every git query that fails, the first one that count runs among them, is read as a repository without integrated tickets."
     },
     {
       "id": "M17",
@@ -539,7 +539,7 @@
     },
     {
       "case": "tests/test_defect_record_count.py::test_a_folder_below_the_records_that_cannot_be_listed_is_a_fault",
-      "text": "紀錄資料夾裡有一個子資料夾打不開時，統計程式照樣印出讀得到的數字，但回報工具故障，不算通過。"
+      "text": "紀錄資料夾本身或裡面的一個子資料夾打不開時，統計程式照樣印出讀得到的數字，但回報工具故障，不算通過。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_a_repo_below_the_top_of_its_work_tree_is_a_fault",
@@ -551,7 +551,7 @@
     },
     {
       "case": "tests/test_defect_record_count.py::test_only_the_first_state_row_of_a_leaf_decides",
-      "text": "一張票的檔案裡有兩行狀態時只看第一行：第一行不是已整合，後面那行寫著已整合也不算。"
+      "text": "一張票的檔案裡有兩行狀態時只看第一行：第一行不是已整合，後面那行寫著已整合也不算；第一行是已整合，後面那行寫別的也照樣算。"
     },
     {
       "case": "tests/test_defect_record_count.py::test_a_leaf_that_cannot_be_read_is_a_fault",
@@ -573,7 +573,7 @@
     "這個版本庫目前沒有任何缺陷紀錄，這次也不補記過去的缺陷；整合以前照舊由控制面手動記。",
     "指令或參數寫錯時，程式只印出一行通用的正確用法，不說是哪裡寫錯，例如忘了給專案資料夾時也一樣。",
     "數字長到幾千位、或一層包一層深到讀不完的檔案，雖然寫法合乎 JSON，也一律當成格式寫壞的紀錄拒絕。",
-    "紀錄資料夾裡若有連到別處的捷徑資料夾或連結，統計程式會跟著進去，把那裡的紀錄也算進來。",
+    "在 Windows 上，紀錄資料夾裡若有連到別處的資料夾連接點，統計程式會跟著進去，把那裡的紀錄也算進來。",
     "票的檔案裡，若在表格之前的程式碼區塊中出現一行狀態，統計程式會把那一行當成這張票的狀態。",
     "統計時把紀錄資料夾寫成以減號開頭的名字，程式把它當成資料夾的名字，不當成寫錯的參數。"
   ],

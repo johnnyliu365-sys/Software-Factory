@@ -634,3 +634,163 @@ A ticket-drafting seat (run `D87-3`, profile `ticket-review`, model `claude-opus
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | Drafting (`D87-3`) | 62 | 13260791 | 80539 | within (110000 output, 23000000 processed) |
+
+## Revision03 (commit `56a2de29`), independent `ticket-review` seat, review limited to the change
+
+Run `RR87-3`, profile `ticket-review`, model `claude-opus-5-5`, effort high; a rule-only review before the dispatch, outside the count of `CodeReview.md` §5, process tier strict. Reviewed: the leaf `modules/tickets/workflow-governance/87-defect-after-integration.md` as `git diff 7dc78a0f 56a2de29` changes it, bundle `doc/handoffs/2026/workflow-governance/bundle/87-2/` against bundle `87-1`, and the row of ticket 87 in `modules/tickets/workflow-governance/README.md`. Working copy `.worktrees/slot-01`, detached at `3a07e6173c140d94afc1261800b16ee43c2ca3cd`, the tip of `cp/wave3`; the leaf and the bundle do not differ between `56a2de29` and it. Python 3.11.9, pytest 9.1.1, mypy 2.3.0, git 2.54.0.windows.1, Windows 11. Rules read: `AGENTS.md`, `spec-bundle.md` (whole), `ticket-decomposition.md`, the test-matrix passages of `specification-ticketing.md` and `review-checks.md`, `modules/tickets/TEMPLATE.md`, `CodeReview.md` §4 and §5, `Workflow.md` §7, the code-review record of R87-1 with its disposition, and the draft's account at the end of the ticket-review record. Captures: `.worktrees/87-rr3-out/RR87-3_*`; my prototype, mutation driver and fix scripts are there too (`RR87-3_proto.py`, `RR87-3_mut.py`, `RR87-3_fix.py`, `RR87-3_leaf.py`, `RR87-3_nbprobe.py`, `RR87-3_probe_test.py`).
+
+**Verdict: `CHANGES_REQUESTED`.**
+
+Revision03 is one closure, items A, B, C and E, and every change traces to R87-1 or its disposition; the reference changes only by its three sentences, the nineteen old test functions, sentences and mutations and the eight old `not_built` entries stand, and the runs give what the draft says. Two cases do not yet close what R87-1 asked: the case of S87-04's first 狀態 row passes a script in which the last row decides (S87R3-01), and the reference and the case of S87-01 leave out a `--records` that cannot itself be listed, which the candidate passes with exit 0 and which R87-1 named in S87-01 (S87R3-02). Three Low findings make a mutation sentence, an entry of `not_built` and a helper sentence true after the change (S87R3-03 to S87R3-05). All fixes are below; with them applied the lint, `red`, the prototype and the mutations pass as reported in "The state with all fixes applied".
+
+### Found correct
+
+1. **One closure, nothing more than the review asked.** The leaf's rows, its "What revision03 corrects", the TDD lists, the defect-class rows, the MH line, P0 (S87-03), RED, the Order bullet and decisions 1, 7, 8 and 11 change; items, owner's words and "Not in this ticket" do not. Each new case answers one line of R87-1: S87-01, S87-02, S87-05, the six properties of S87-04 (CM1, CM2, CM3, CM4, CM6, CM12) and the two unreadable records of S87-04's fix column. The five new `not_built` entries are the notes the disposition names. The MH line follows the disposition row on order item 0an. The starting material follows the disposition ("its script is the starting material of revision03's seat"). The path a person walks is the walk of R87-1 item 17 in words, adds no cell, field or rule, and is what the control plane's drafting request asked.
+2. **S87-05 stands.** `CodeReview.md` §4 item 5 hands an `OUT_OF_SCOPE_HARDENING` note to the ticket that owns the feature; the feature `defect count per gate` is ticket 87's own (`johnny-ownership` block), ticket 87 is not `INTEGRATED`, and its next closure revision is written anyway. `Workflow.md` §7 ("另開後續票") states the routing in short and names `CodeReview.md` as the one entry for finding routing, so §4 item 5 decides. The fix adds no mechanism (rule-smallest-fix), stays inside item E, adds one reference sentence, and the owner sees its sentence in the read-back of `87-2`. Nothing must be cut.
+3. **Nothing of revision02 lost.** `diff` of the two bundles: the check file only gains four functions at its end; the count file gains two imports (`git`, `unreadable`) and six functions at its end; the nineteen old functions are the same text. The helper changes its module docstring, gains `stat`, `Iterator`, `contextmanager`, `pytest`, the `added` parameter and the two functions `can_read` and `unreadable`; an old call of `run` behaves as before. The four `.old` and `.new` files are equal byte for byte. The reference changes three lines, each only by the sentence named. In the manifest: `ticket.revision` 3, `base` and `branch` `<AT_DISPATCH>`, L1 names `87-2`, the other seven cells, `seat`, `owner_words`, `pass_at_base` (empty) and `sentence_language` are equal; the nineteen old sentences and M01 to M19 are equal; the first eight `not_built` entries are equal and in order.
+4. **The cases of S87-01, S87-02, S87-05 and S87-04.** The candidate script of `d8cbcc4b` gives `3 failed, 26 passed`, failing exactly the cases of S87-01, S87-02 and S87-05 (`RR87-3_CANDIDATE.txt`); so the seven S87-04 cases describe what the candidate does right. My prototype (the candidate with an `onerror` on the walk, `git rev-parse --show-prefix` before the listing, git run without `GIT_*` variables, `Gate`, `Kind`, `Found` as enums, a frozen `Record`, one write function per stream) gives `29 passed` and passes `mypy --strict` with the three test files (`RR87-3_PROTO.txt`). Each of M20 to M29, applied to the prototype, failed its named case by an assertion (`RR87-3_MUTATIONS.txt`); M27 also fails the S87-01 case and M29 the old unreadable-record case, which the sentences allow. Of the old mutations I ran M01, M02, M10, M12, M13, M14, M17 and M18 on the prototype (S87-03 touches the closed sets, the judged record and the counting): each red. M16 is S87R3-03. Apart from S87R3-01 and S87R3-02, each case proves what its sentence says.
+5. **The fixtures.** By running on Windows and by reading for Linux (I cannot run Linux here): `unreadable` restores the path in a `finally` that runs on a pass, on a failed assertion inside the block and on a skip, because `pytest.skip` is raised inside the `try`; the Windows handle is closed by the process's end in the worst case, and on Linux a mode 000 left by a killed run is one that pytest's removal of old temporary folders tries to make readable and writable before it removes (`on_rm_rf_error` in `_pytest/pathlib.py` of pytest 9.1.1, read, not run); the runner's clones never hold such a path, because `tmp_path` is outside them. The skip comes only where the path stays readable: a superuser, or a file system without modes. GitHub's `ubuntu-latest` runs the job as a user who is not a superuser and the Windows runner keeps the share mode, so CI runs the cases; a host where they skip makes `red` invalid (`RED UNEXPECTED NONE`), which fails closed. `added` updates a dictionary that `run` builds fresh for each call from `os.environ` minus `GIT_*`, so nothing leaks into another case. No fixture writes outside `tmp_path`.
+6. **The reference.** The three sentences agree with their cases and with each other: a folder below `--records` that cannot be listed is a record that cannot be read, so `count` prints its lines on standard output and exits 2 when it found no red and 1 when it found one, the fault on standard error; a `--repo` below the top of its work tree is a fault with the exact line `input fault: --repo is not the top of its work tree`, nothing on standard output and exit 2, as for any git fault, so a red that is never printed does not change the exit; git runs without `GIT_*`, so the caller's variables choose nothing. The one gap is S87R3-02.
+7. **The sentences for the owner.** The ten new sentences are plain `zh-Hant`, say what the owner sees and no more than the case, except the two of S87R3-01 and S87R3-02. Of the five new `not_built` entries, probed against the candidate and the prototype (`RR87-3_NOTBUILT.txt`): the usage line is the one generic line, also when `--repo` is forgotten; a 5000-digit integer and an object nested 100000 deep are `RECORD_INVALID`; a junction below `--records` is followed (two records counted where one is below the folder); `count --records -d` counts the records of a folder named `-d`; a 狀態 row in a fence before the table is read as the row (by reading `state_is_integrated`, and R87-1's probe A12). The entry on links is S87R3-04.
+8. **The leaf.** The template's fields are all present; the rows of revision03 say revision03 and bundle `87-2`. S87-03 is stated with evidence a reviewer can check: T1, and the code review's reading of three named things; a black-box case cannot pin it, because the printed lines and exits are the same before and after, and decision 7 makes the tests black-box. The Order bullet is right: `install` refuses a worktree that is not clean, so the starting material must come after it; `git show d8cbcc4b…:<path>` reads an object every worktree of this repository shares, and the commit is on `cp/wave3-87-defect-record` and its remote. At the tip there is no `release-edits/87/` folder and no defect test, so D1's nine `A` lines hold on a new branch, and each kept old text occurs once in its target. The boundary block is unchanged and still admits the nine paths (`boundary` prints `OK` for the script and a test file on the fixed probe leaf). Decision 11 is the drafting seat's statement and my runs repeat it, but for M16. No line citation is stale.
+9. **A seat can do it as written**, once S87R3-03 is applied: `check`, `install` and `red` at a base holding this leaf and `87-2` behave as for revision02; R1's `--repo .` is the top of the seat's worktree, so the new fault does not touch it.
+10. **The index row** says `PLANNED`, revision03 with bundle `87-2`, the review that returned `CHANGES_REQUESTED`, the candidate not merged and this review before the read-back.
+
+### The runs
+
+| Run | Printed | Capture |
+| --- | --- | --- |
+| Lint of `87-2` as committed | `BAD_VALUE base`, `BAD_VALUE branch`, `LINT FAIL (2)`, exit 1 | `RR87-3_LINT.txt` |
+| Lint of a copy with `base` `3a07e617…` and `branch` `cp/wave3-87-rr3-probe` (sha256 `24b9a2f6…`); then with `--ticket` a probe leaf whose 狀態 row carries that digest | `LINT PASS`, exit 0; `LINT PASS`, exit 0 | `RR87-3_LINT.txt` |
+| Base runner `red` on that copy, `--scratch .worktrees/87-rr3-scratch --run-id RR87-3` | 29 cases, `29 failed`, each `AssertionError: the script does not exist`, `RED VALID`, exit 0; the clone removed | `RR87-3_runner/RED.txt` |
+| `mypy --strict --python-version 3.11` on the three test files of `87-2`; with the prototype at the script's path | `Success: no issues found in 3 source files`; `… in 4 source files` | `RR87-3_T1_87-2.txt` |
+| The two acceptance files with the script of `d8cbcc4b` | `3 failed, 26 passed` (S87-01, S87-02, S87-05) | `RR87-3_CANDIDATE.txt` |
+| The two acceptance files with my prototype | `29 passed` | `RR87-3_PROTO.txt` |
+| M20 to M29, M10, M12, M14, M16, M18 and the counter-mutations `LAST` (the last 狀態 row decides), `M22a` and `M22b` (one git call with the caller's environment), `M16b` and `M16c` on the prototype | each M20 to M29 red by an assertion; `LAST` not red; `M16` on the listing only not red; `M16b`, `M16c`, `M22a` red; `M22b` not red | `RR87-3_MUTATIONS.txt` |
+| A `--records` held unreadable itself (share mode 0) | prototype exit 2, all counts 0, one fault line; candidate exit 0, nothing on standard error | `RR87-3_TOP.txt` |
+| The new `not_built` entries on the candidate and the prototype | as item 7 | `RR87-3_NOTBUILT.txt` |
+| `ticket_ownership.py lookup --repo . --leaf <leaf>`; `map --repo . --check` | `CANDIDATE` 18, 65, 66, `LOOKUP PASS 3`; `MAP OK 286` | `RR87-3_OWNERSHIP.txt` |
+
+### Findings
+
+| id | severity | location | finding |
+| --- | --- | --- | --- |
+| S87R3-01 | Medium | `tests/test_defect_record_count.py::test_only_the_first_state_row_of_a_leaf_decides`, its sentence; leaf, 適用的缺陷類別 row 3 | **The case passes a script in which the last 狀態 row decides.** Its two leaves are a mirror pair (PLANNED then INTEGRATED, INTEGRATED then PLANNED), so first row and last row both give `integrated=1`; only "any row" (CM1, M23) gives 2. A loop that keeps the last match instead of returning at the first is the common form of this defect, and the counter-mutation `LAST` leaves the case passing (`RR87-3_MUTATIONS.txt`). The sentence says "只看第一行", which the case does not prove. Fix: a third leaf with INTEGRATED then PLANNED and `integrated=2` (first row 2, last row 1, any row 3); the sentence gains the other direction. The case and its sentence change; M23 stays; no mutation is added, and the code review runs `LAST` as its counter-mutation. |
+| S87R3-02 | Medium | reference section 6, the S87-01 sentence; `tests/test_defect_record_count.py::test_a_folder_below_the_records_that_cannot_be_listed_is_a_fault` and its sentence; leaf, S87-01 bullet and 適用的缺陷類別 row 6 | **A `--records` that cannot itself be listed is left out.** R87-1's S87-01 says that "the same code takes an unlistable `--records` itself"; the new sentence speaks only of "a folder below it", §7 makes a `--records` that is not a directory a usage error while one that cannot be listed is still a directory, and no case holds `--records` itself unreadable. The candidate then prints all zeros with exit 0 and nothing on standard error, the same exit-class defect (`RR87-3_TOP.txt`). Fix: the sentence names `--records` itself, and the S87-01 case gains a second block that holds `--records` unreadable and expects all counts 0, one fault line and exit 2. The case and its sentence change; M20 already turns both parts red, and a script that skips only an error of the top folder fails the second part (counter-mutation `TOPSKIP`, `RR87-3_FIXED_MUTATIONS.txt`). |
+| S87R3-03 | Low | manifest, mutation M16 (`change`) | **M16, written literally, is not red after S87-02.** The fix of S87-02 runs a git query (the top of the work tree) before the listing; in M16's case (a folder in no repository) that query fails first. A patch that reads only a failing listing as zero tickets leaves the case passing (`M16` in `RR87-3_MUTATIONS.txt`), and `mutate` would exit 1 for a seat that wrote M16 as its sentence reads in revision02. Fix: the sentence names every git query, the first among them (`M16b`, `M16c` red). A mutation sentence of revision02 changes, because the change makes it ambiguous; the leaf says so. |
+| S87R3-04 | Low | manifest, the eleventh `not_built` entry; leaf, the bullet of the reviewer's notes | **The entry says that links are followed.** `count` walks with `os.walk`, which by default does not walk into a symbolic link to a folder on any system; Python 3.11 on Windows walks into a junction, which is what R87-1 measured and I measured again (`RR87-3_NOTBUILT.txt`). This host cannot make a symbolic link, so the link half is judged by reading the script and Python's documented default. Fix: the entry and the leaf name a junction on Windows only. |
+| S87R3-05 | Low | `tests/defect_record_support.py`, docstring of `run` | **The helper says that `ceiling` keeps git from looking above a folder.** Since S87-05 the script removes `GIT_CEILING_DIRECTORIES` with every other `GIT_*` variable, so `ceiling` no longer reaches git. The old case `test_a_repository_that_git_cannot_read_is_a_fault` still exits 2 on every host, but where the temporary folder lies inside a work tree it reaches the fault of S87-02 instead (the temporary folder of this host and of CI is in none). Fix: the docstring says what `ceiling` does now; no test changes. |
+
+### Exact fixes
+
+Leaf `modules/tickets/workflow-governance/87-defect-after-integration.md`, edit s87-01-records-itself, old:
+
+```text
+A folder below `--records` that `count` cannot list is a record that cannot be read, so a fault
+```
+
+new:
+
+```text
+A folder that `count` cannot list, `--records` itself or one below it, is a record that cannot be read, so a fault
+```
+
+Leaf `modules/tickets/workflow-governance/87-defect-after-integration.md`, edit s87-02-m16, old:
+
+```text
+case `test_a_repo_below_the_top_of_its_work_tree_is_a_fault`; mutation M21.
+```
+
+new:
+
+```text
+case `test_a_repo_below_the_top_of_its_work_tree_is_a_fault`; mutation M21. The sentence of mutation M16 names every git query that fails, the first one that `count` runs among them, because the query that finds the top of the work tree runs before the listing, and a patch that changes only the listing leaves the case of M16 passing.
+```
+
+Leaf `modules/tickets/workflow-governance/87-defect-after-integration.md`, edit not-built-junction, old:
+
+```text
+a junction or link below `--records` is followed;
+```
+
+new:
+
+```text
+on Windows a junction below `--records` is followed;
+```
+
+Leaf `modules/tickets/workflow-governance/87-defect-after-integration.md`, edit defect-class-three, old:
+
+```text
+a second 狀態 row that says `INTEGRATED` after a first that does not;
+```
+
+new:
+
+```text
+a second 狀態 row that says `INTEGRATED` after a first that does not, and one that does not after a first that does;
+```
+
+Leaf `modules/tickets/workflow-governance/87-defect-after-integration.md`, edit defect-class-six, old:
+
+```text
+a folder below `--records` that cannot be listed,
+```
+
+new:
+
+```text
+`--records` or a folder below it that cannot be listed,
+```
+
+Whole files, under `.worktrees/87-rr3-out/RR87-3_new/`:
+
+- `doc/handoffs/2026/workflow-governance/bundle/87-2/data/defect-record.md`: section 6, "A folder below it that cannot be listed is a record that cannot be read (section 7)." becomes "A folder that cannot be listed, `--records` itself or one below it, is a record that cannot be read (section 7)." (S87R3-02). No other byte changes.
+- `doc/handoffs/2026/workflow-governance/bundle/87-2/tests/test_defect_record_count.py`: `test_only_the_first_state_row_of_a_leaf_decides` gains the leaf `modules/tickets/shop/03-first.md` (INTEGRATED, then a PLANNED row) and expects `TOTAL records=0 integrated=2 per_integrated=0.000` (S87R3-01); `test_a_folder_below_the_records_that_cannot_be_listed_is_a_fault` gains, after its assertions, a block that holds `records` itself unreadable and expects exit 2, the GATE and KIND lines all 0, `TOTAL records=0 integrated=1 per_integrated=0.000` and one `input fault: ` line (S87R3-02). Two cases change; no other function changes.
+- `doc/handoffs/2026/workflow-governance/bundle/87-2/tests/defect_record_support.py`: the docstring of `run` only (S87R3-05).
+- `doc/handoffs/2026/workflow-governance/bundle/87-2/manifest.json`: the sha256 of the three files above; M16's `change` becomes "Every git query that fails, the first one that count runs among them, is read as a repository without integrated tickets." (S87R3-03); the sentence of `test_a_folder_below_the_records_that_cannot_be_listed_is_a_fault` becomes "紀錄資料夾本身或裡面的一個子資料夾打不開時，統計程式照樣印出讀得到的數字，但回報工具故障，不算通過。" and that of `test_only_the_first_state_row_of_a_leaf_decides` becomes "一張票的檔案裡有兩行狀態時只看第一行：第一行不是已整合，後面那行寫著已整合也不算；第一行是已整合，後面那行寫別的也照樣算。"; the eleventh `not_built` entry becomes "在 Windows 上，紀錄資料夾裡若有連到別處的資料夾連接點，統計程式會跟著進去，把那裡的紀錄也算進來。" (S87R3-04). `ticket.revision` stays 3 and `base` and `branch` stay `<AT_DISPATCH>`; the control plane sets the revision.
+
+### The state with all fixes applied
+
+Counts: 8 cells, 29 cases with 29 sentences, 29 mutations, 13 `not_built` entries, 7 `owner_words`; `pass_at_base` empty. On that state:
+
+- The lint on a copy of the fixed bundle with `base` `3a07e617…` and `branch` `cp/wave3-87-rr3-probe` (sha256 `c469f3c6997965802a72a65baab2d9a9a0ac09968cbe4d05a2bc425b562de7b9`): `LINT PASS`; with `--ticket` the leaf with the five edits applied by `RR87-3_leaf.py` (each old text found once) and that digest on its 狀態 row: `LINT PASS` (`RR87-3_FIXED_LINT.txt`).
+- The base runner's `red` on that copy: 29 cases, `29 failed`, each `AssertionError: the script does not exist`, `RED VALID`, exit 0 (`RR87-3_fixed_runner/RED.txt`).
+- My prototype: `29 passed` (`RR87-3_FIXED_PROTO.txt`); the script of `d8cbcc4b`: `3 failed, 26 passed`, the same three cases (`RR87-3_FIXED_CANDIDATE.txt`); `mypy --strict --python-version 3.11`: `Success` on the three test files and on the four files (`RR87-3_FIXED_T1.txt`).
+- Mutations on the prototype (`RR87-3_FIXED_MUTATIONS.txt`, `RR87-3_FIXED_MUTATIONS_OLD.txt`): M20 to M29 each red by an assertion; `LAST` and `TOPSKIP` now red; M16 as its new sentence reads (`M16b`, `M16c`) red; M01, M02, M10, M12, M13, M14, M17 and M18 red.
+
+### Questions only the owner can answer
+
+None. The changed sentences reach the owner through the read-back of bundle `87-2`.
+
+### Residue
+
+- Cases that a wrong script could still pass, judged not worth a case: git run with the caller's environment for the query of the top of the work tree alone (`M22b`; the listing is what chooses the index); `GIT_INDEX_FILE` and other `GIT_*` variables than `GIT_DIR` and `GIT_WORK_TREE`; the number of fault lines when a fault of a record and a git fault meet; `count` with a git fault and a red record (exit 2 by section 7, unpinned).
+- I ran nothing on Linux; the Linux branch of `unreadable` and the new cases there are judged by reading, and the implementing seat's C1 is their first run.
+- My scratch folder `.worktrees/87-rr3-scratch/` is empty: I removed the bundle copies, the probe leaves, the candidate's script, the mypy cache and the probe folder, after removing its junction with `rmdir`. The runner removed its clones `RR87-3-red`. In my working copy I removed the installed tests, the script folder `release-edits/` and `skills/johnny-project-takeover/scripts/__pycache__/`; `git status --porcelain --ignored` prints nothing and `HEAD` is `3a07e617`. I changed nothing elsewhere, ran no `git config`, committed and pushed nothing.
+
+### Files of the fixes
+
+| File under `.worktrees/87-rr3-out/RR87-3_new/` | sha256 |
+| --- | --- |
+| `doc/handoffs/2026/workflow-governance/bundle/87-2/manifest.json` | `bbe123ecf5877a54cb18e2f1b7165667308f9564951c4cd06e18c5a7dfa9da80` |
+| `doc/handoffs/2026/workflow-governance/bundle/87-2/data/defect-record.md` | `a8b15bd12aa37fadf3b96e9c920c63feeaceda01fd9fd64437052a13dfd3bf59` |
+| `doc/handoffs/2026/workflow-governance/bundle/87-2/tests/defect_record_support.py` | `89f94d5efcac1f322da8307c5fdb5ad0f25b8d4bd5095309eefb812a503f19ac` |
+| `doc/handoffs/2026/workflow-governance/bundle/87-2/tests/test_defect_record_count.py` | `abe1e4f8411683d2378dd43dbf560e07c0e4b7cd2a2be03c0ce657082b361892` |
+
+## Revision04: the exact fixes of the review of the change applied (control plane, 2026-12-29)
+
+Under the strict tier the control plane applied the five fixes of `RR87-3` word for word, and there is no further review round before the dispatch (L-19).
+
+- The four files the reviewer left whole under its output folder (the manifest, the reference `data/defect-record.md`, the helper `tests/defect_record_support.py` and `tests/test_defect_record_count.py`) were hashed against the digests the section gives and copied in unchanged.
+- The section's five leaf edits (`s87-01-records-itself`, `s87-02-m16`, `not-built-junction`, `defect-class-three`, `defect-class-six`) were applied by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision04, the manifest's `ticket.revision` is 4, and the index row says revision04. The manifest's sha256 is now `a002c1391e93ef33490224cf54912519e8008f55e27b4a0355f8278bc9991a46`, with `base` and `branch` `<AT_DISPATCH>`: 8 cells, 29 cases with 29 sentences, 29 mutations, 13 `not_built` entries, 7 `owner_words`.
+- Checked after the change: against the manifest of revision03, the reviewer's manifest differs in the digests of the three changed files, in two sentences (the cases of S87R3-01 and S87R3-02), in the `change` of M16 and in the eleventh `not_built` entry, and in nothing else; the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint on a filled copy, the red rule, the prototype run, the mutations and mypy on the fixed files are the reviewer's statements; the control plane did not repeat them, and the lint runs again when `base` and `branch` are filled.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood detached at `3a07e617`; its scratch folder was empty. Its captures were not committed and are removed with its output folder; a capture name in the section above names a file that no longer exists (order item 0ao).
+- The reviewer's residue is carried with the ticket's code review: the cases a wrong script could still pass that it judged not worth a case, and the first run on Linux of the fixture for a path that cannot be read, which is the implementing seat's C1.
+
+### Token use of the review of the change
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Review limited to the change (`RR87-3`) | 65 | 13712911 | 98959 | within (110000 output, 23000000 processed) |

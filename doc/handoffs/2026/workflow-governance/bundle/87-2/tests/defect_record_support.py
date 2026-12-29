@@ -107,8 +107,10 @@ class Result:
 def run(
     arguments: list[str], cwd: Path, ceiling: Path | None = None, added: dict[str, str] | None = None
 ) -> Result:
-    """Run the script with `arguments` in `cwd`; `ceiling` keeps git from looking above that directory, and
-    `added` are variables set in the script's environment."""
+    """Run the script with `arguments` in `cwd`, with `added` set in the script's environment. `ceiling` sets
+    GIT_CEILING_DIRECTORIES, which the script removes with every other GIT_ variable before it runs git
+    (reference section 6), so a case that needs a folder outside every repository relies on the temporary
+    folder of the test being outside one."""
     assert SCRIPT.is_file(), "the script does not exist"
     environment = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
     if ceiling is not None:

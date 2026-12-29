@@ -131,6 +131,11 @@ def test_a_folder_below_the_records_that_cannot_be_listed_is_a_fault(tmp_path: P
         "TOTAL records=1 integrated=1 per_integrated=1.000"
     ]
     assert result.stderr.startswith("input fault: ") and result.stderr.count("\n") == 1, result.stderr
+    with unreadable(records):
+        whole = run(["count", "--records", str(records), "--repo", str(repository)], tmp_path)
+    assert whole.code == 2, (whole.stdout, whole.stderr)
+    assert whole.lines == count_lines({}, {}) + ["TOTAL records=0 integrated=1 per_integrated=0.000"]
+    assert whole.stderr.startswith("input fault: ") and whole.stderr.count("\n") == 1, whole.stderr
 
 
 def test_a_repo_below_the_top_of_its_work_tree_is_a_fault(tmp_path: Path) -> None:
@@ -160,8 +165,9 @@ def test_the_git_variables_of_the_caller_are_not_used(tmp_path: Path) -> None:
 def test_only_the_first_state_row_of_a_leaf_decides(tmp_path: Path) -> None:
     later = "modules/tickets/shop/01-later.md"
     first = "modules/tickets/shop/02-first.md"
-    repository = ticket_repository(tmp_path / "project", {later: PLANNED, first: INTEGRATED})
-    for path, state in ((later, INTEGRATED), (first, PLANNED)):
+    again = "modules/tickets/shop/03-first.md"
+    repository = ticket_repository(tmp_path / "project", {later: PLANNED, first: INTEGRATED, again: INTEGRATED})
+    for path, state in ((later, INTEGRATED), (first, PLANNED), (again, PLANNED)):
         target = repository / path
         target.write_bytes(target.read_bytes() + f"| 狀態 | {state} |\n".encode("utf-8"))
         git(repository, "add", "--", path)
@@ -169,7 +175,7 @@ def test_only_the_first_state_row_of_a_leaf_decides(tmp_path: Path) -> None:
     records.mkdir()
     result = run(["count", "--records", str(records), "--repo", str(repository)], tmp_path)
     assert result.code == 0, result.stdout
-    assert result.lines[-1] == "TOTAL records=0 integrated=1 per_integrated=0.000", result.stdout
+    assert result.lines[-1] == "TOTAL records=0 integrated=2 per_integrated=0.000", result.stdout
 
 
 def test_a_leaf_that_cannot_be_read_is_a_fault(tmp_path: Path) -> None:
