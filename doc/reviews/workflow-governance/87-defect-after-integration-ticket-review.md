@@ -606,3 +606,31 @@ The read-back was made by the released script, the first made by it and not by h
 **The state row** of the leaf is `IN_PROGRESS` with the manifest's digest, and the bundle lint with `--ticket` passes.
 
 **The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-87-1.yaml`: the fields of the bundle's seat instruction with this host's values, for a new `implementation-standard` seat in `.worktrees/slot-03`, run id `JAS87-1`, out directory `.worktrees/87-impl-out`. Its `steps` are those of the leaf's **Order** bullet. Lines that are the control plane's and not the leaf's: "after a commit that follows a run of any other step, run that step again"; "each patch is checked by you to apply before mutate runs it, and to parse where it changes a Python file" (ticket 83, S83R8-01); among the prohibitions "starting an agent of your own" (`AGENTS.md`, P0), "making a clone, a worktree or a folder copy of the project yourself" (order item 0an), "naming a model or a provider in the script, the reference or a test" (order items 0w and 0x) and "pushing or moving a tag".
+
+## Revision03: the draft and bundle `87-2` (control plane, 2026-12-29)
+
+Revision02 was implemented, and its code review `R87-1` returned `CHANGES_REQUESTED` on the candidate `d8cbcc4b7ad4bdac42d283692a4811f9bccf7f3b` (`doc/reviews/workflow-governance/87-defect-after-integration-code-review.md`, with the control plane's reason for a new closure revision at its end). Revision03 is revision02 with the corrections that review asks for, pinned by acceptance cases: the same one closure (items A, B, C and E).
+
+A ticket-drafting seat (run `D87-3`, profile `ticket-review`, model `claude-opus-5-5`, effort `high`) wrote the leaf of revision03 and bundle `87-2` from a request of the control plane (`.worktrees/87-draft3-out/D87-3_BRIEF.md`, not tracked) and from the reviewer's probes and counter-mutations. The control plane copied the ten files in unchanged: the leaf, the manifest (sha256 `045b1fde6a4632ab6d01208c92f4ccbb39d88f9fcb47b4c56b9624f51676988d`, `base` and `branch` `<AT_DISPATCH>`, `ticket.revision` 3; 8 cells, 29 cases with 29 sentences, 29 mutations, 13 `not_built` entries, 7 `owner_words`), three test files and five data files.
+
+### What revision03 holds beyond revision02
+
+- Ten new cases with their sentences and ten new mutations (M20 to M29): a folder below the records that cannot be listed is a fault (S87-01); a `--repo` below the top of its work tree is a fault (S87-02); git is run without the caller's `GIT_*` variables (S87-05); the six properties of S87-04 and one `check` of two unreadable records.
+- The reference `data/defect-record.md` gains the three sentences of S87-01, S87-02 and S87-05.
+- S87-03 (`AGENTS.md` P0) is stated in the leaf with its evidence: the strict checker's cell and the code review's reading. No black-box case can pin it, because the printed lines do not change; no cell or gate was added.
+- Five new `not_built` entries from the reviewer's notes; the leaf's MH line without a disposable clone (order item 0an); a path a person walks, in words; the script of `d8cbcc4b` named as starting material, on a new branch from the tip that holds this leaf.
+- The test helper gained a way to pass environment variables to the script and a fixture for a path that cannot be read. Cell L1 names bundle `87-2`.
+
+### What the control plane checked of the draft
+
+- Each of the ten files has the digest the seat's report gives, holds no CR byte and ends in a line break; the four `.old` and `.new` data files equal those of bundle `87-1` byte for byte.
+- The digest of every `tests` and `data` entry is that of its file. Every sentence, mutation and `not_built` entry of bundle `87-1` stands unchanged in `87-2`; `owner_words` and `seat` are equal to those of `87-1`. Each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation.
+- The seat's working copy printed nothing for `git status --porcelain --ignored` and its scratch folder was empty when looked at.
+- Not repeated by the control plane (the seat's statements, for the rule-only review to check): the lint on a copy with `base` and `branch` filled (`LINT PASS`), the runner's `red` on that copy (`29 failed`, `RED VALID`), a prototype that passes the 29 cases and the strict checker, the candidate of revision02 failing exactly the three cases of S87-01, S87-02 and S87-05 (`3 failed, 26 passed`), each of the 29 mutations turning its case red by an assertion. The new cases ran on Windows only; the fixture for a path that cannot be read uses mode 000 elsewhere and skips for a superuser.
+- The request told the seat to name no model in a delivered file, which a manifest cannot meet: its `seat.model` is a required value. That was the control plane's slip in the request; the value stands as in `87-1`.
+
+### Token use of the draft
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting (`D87-3`) | 62 | 13260791 | 80539 | within (110000 output, 23000000 processed) |
