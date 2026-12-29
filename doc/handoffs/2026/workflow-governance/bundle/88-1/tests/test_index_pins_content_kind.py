@@ -152,8 +152,10 @@ def test_the_existing_tests_pass_unchanged_against_the_new_script(tmp_path: Path
         ["--write", "--tree", "HEAD"],
         ["--tree", "HEAD", "--json", "report.json"],
         ["--tree", "HEAD", INDEX],
+        ["--moved-from", "HEAD"],
+        ["--tree", "HEAD", "--moved-from", "HEAD", "--moved-from", "HEAD"],
     ],
-    ids=["no-value", "twice", "with-write", "with-json", "with-an-index"],
+    ids=["no-value", "twice", "with-write", "with-json", "with-an-index", "moved-from-without-tree", "moved-from-twice"],
 )
 def test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output(tmp_path: Path, extra: list[str]) -> None:
     project = make_project(tmp_path)

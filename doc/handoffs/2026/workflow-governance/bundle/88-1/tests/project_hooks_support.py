@@ -43,6 +43,10 @@ FIX_MISMATCH: Final[str] = (
 )
 FIX_NO_LEAF: Final[str] = "fix: stage the leaf or correct the leaf cell of the row, commit again"
 FIX_SEALED: Final[str] = "fix: a sealed row's leaf does not change; restore the leaf, stage it, commit again"
+WHY: Final[str] = (
+    "why: this check keeps the ticket index and the tickets saying the same thing, so that no one who reads the index "
+    "is misled"
+)
 NO_PYTHON: Final[str] = "commit refused: no Python 3.11 or later (tried py -3, python3, python)"
 NO_SCRIPT: Final[str] = "commit refused: .githooks/index_pins.py is missing in this worktree"
 ABORTED: Final[str] = "fatal: in 'prepared' phase, update aborted by the reference-transaction hook"
@@ -256,6 +260,18 @@ def installed_project(root: Path, *, with_index: bool = True) -> Project:
     return project
 
 
+def share(project: Project, root: Path) -> Project:
+    """A shared remote that the project pushes its main branch to, and a teammate's clone of it in which the hooks
+    were never turned on, so that a commit made there is not checked."""
+    remote = root / "shared.git"
+    project.git("-c", "init.defaultBranch=main", "init", "-q", "--bare", str(remote))
+    project.git("remote", "add", "origin", str(remote))
+    project.git("push", "-q", "-u", "origin", "main")
+    teammate = root / "teammate"
+    project.git("clone", "-q", str(remote), str(teammate))
+    return Project(teammate, project.sandbox)
+
+
 def change_leaf(project: Project, text: str = LEAF_TEXT + "\nThe total includes tax.\n") -> str:
     """Change the leaf and stage it, without touching its index row."""
     project.write(LEAF, text)
@@ -270,7 +286,7 @@ def refusal_lines(result: Result) -> list[str]:
     assert starts, result.text()
     kept: list[str] = []
     for line in lines[starts[0]:]:
-        if not (line.startswith("COMMIT REFUSED (") or line.startswith("INDEX_PIN_") or line.startswith("fix: ")):
+        if not line.startswith(("COMMIT REFUSED (", "why: ", "INDEX_PIN_", "fix: ")):
             break
         kept.append(line)
     return kept

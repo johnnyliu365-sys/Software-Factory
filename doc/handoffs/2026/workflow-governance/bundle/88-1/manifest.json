@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
-    "revision": 2
+    "revision": 3
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -48,22 +48,28 @@
       "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
       "row": "Owner answer 2026-12-23 (where the commit check binds, \"A，已登入\"; the host hook measurement)",
       "quote": "A，已登入"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+      "row": "Owner answer 2026-12-29 (the three questions on ticket 88: a pull of commits already on the remote, where the commit check binds, the stop message; \"都照建議\")",
+      "quote": "都照建議"
     }
   ],
   "tests": [
     {
       "file": "tests/project_hooks_support.py",
-      "sha256": "d685a660c106d122626f1d92df8a00f050629e6b278962fcf147da24b6c21286",
+      "sha256": "30c6ba9a02d52244e2af87b9e1f7953d1e7b5e366131a180efc62e2991f5928c",
       "install_to": "tests/project_hooks_support.py"
     },
     {
       "file": "tests/test_index_pins_content_kind.py",
-      "sha256": "632bd280b97d7a961cce68f76c6eefdc6473be8d4e40793e6e5bc9f2e2813f53",
+      "sha256": "f9648bffd582d763682c845c2b0e9c0320ddebc832350bf2d5a723630393abc7",
       "install_to": "tests/test_index_pins_content_kind.py"
     },
     {
       "file": "tests/test_project_hooks_commit.py",
-      "sha256": "2b7bdca24e0231d5d6354b68e21fa07529b3083704aef056106edac4ce316b16",
+      "sha256": "8c719ca26eaa46c949b2bea2107b6b23523ceadad5f389e176cac80eea0c83fa",
       "install_to": "tests/test_project_hooks_commit.py"
     },
     {
@@ -75,12 +81,12 @@
   "data": [
     {
       "file": "data/reference-transaction",
-      "sha256": "fb86ec8bb8703b76aaec3780cef0446c24865f2be23b0158cc679526d93d8c6a",
+      "sha256": "1ae7f318c2188e7aef62563e9eb69a4a46862de7b540f687c6aa4169b56e1824",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/reference-transaction"
     },
     {
       "file": "data/project-hooks.md",
-      "sha256": "e7d0099cd92ac873fa89de911e013f57b3ab877e29a8acd14b57c865b8d9e63b",
+      "sha256": "3b83978017c56f2904c93016e3e4450ebef8cdfdf936c4c9fc02141f63c9da20",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/project-hooks.md"
     },
     {
@@ -471,6 +477,78 @@
       "test_file": "tests/test_project_hooks_install.py",
       "test": "test_a_usage_error_exits_3_with_nothing_on_standard_output[twice]",
       "change": "A --repo given twice keeps the last value."
+    },
+    {
+      "id": "M29",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked",
+      "change": "The hook judges a move whose new commit a remote-tracking ref already reaches."
+    },
+    {
+      "id": "M30",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked",
+      "change": "The hook starts Python for a move to a commit that a remote-tracking ref reaches and the check passes it there, instead of the hook passing it before Python is started."
+    },
+    {
+      "id": "M31",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_only_a_commit_that_a_remote_tracking_ref_reaches_passes_unchecked",
+      "change": "The hook counts a commit that any ref reaches (--all) as held by a remote, instead of one that a remote-tracking ref reaches."
+    },
+    {
+      "id": "M32",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_that_makes_a_merge_passes_a_disagreement_that_came_from_the_remote",
+      "change": "The hook runs the check without --moved-from, so no red row that came in from a remote is left out."
+    },
+    {
+      "id": "M33",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_merge_made_by_a_pull_is_refused_for_a_disagreement_of_this_clones_own_side",
+      "change": "When one red row of a commit came in from a remote, every red row of that commit is left out."
+    },
+    {
+      "id": "M34",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_with_rebase_passes_a_disagreement_that_came_from_the_remote",
+      "change": "A red row is left out only when a parent of the commit that a remote-tracking ref reaches holds it, not a boundary commit of the commits the move adds."
+    },
+    {
+      "id": "M35",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked",
+      "change": "A red row is also left out when a boundary commit that the old value reaches holds it."
+    },
+    {
+      "id": "M36",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_commit_whose_row_and_leaf_disagree_is_refused_with_the_code_the_row_and_the_fix",
+      "change": "The refusal of the check has no why line."
+    },
+    {
+      "id": "M37",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_missing_python_or_script_refuses_the_commit",
+      "change": "The hook writes no why line after its own two refusal lines."
+    },
+    {
+      "id": "M38",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_the_ci_command_judges_the_tip_in_a_clone_of_depth_one_without_hooks",
+      "change": "The check of a tree passes a commit that a remote-tracking ref reaches, also without --moved-from."
+    },
+    {
+      "id": "M39",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[moved-from-without-tree]",
+      "change": "--moved-from is accepted without --tree."
+    },
+    {
+      "id": "M40",
+      "test_file": "tests/test_project_hooks_commit.py",
+      "test": "test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked",
+      "change": "The hook does not count the remote-tracking values that the same transaction writes."
     }
   ],
   "sentences": [
@@ -523,6 +601,14 @@
       "text": "提交檢查只讀固定位置的票索引，不接受另外指定索引檔；指定時算是用法錯誤，結果一行都不印。"
     },
     {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[moved-from-without-tree]",
+      "text": "只給了分支原本的位置、沒給要檢查的提交時，算是用法錯誤，結果一行都不印。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_tree_check_usage_error_exits_3_with_nothing_on_standard_output[moved-from-twice]",
+      "text": "提交檢查指定了兩次分支原本的位置時，算是用法錯誤，結果一行都不印。"
+    },
+    {
       "case": "tests/test_index_pins_content_kind.py::test_a_tree_that_names_no_commit_is_a_fault_and_prints_nothing",
       "text": "要檢查的提交不存在時，算是工具故障，不算通過也不算拒絕，結果一行都不印，原因寫在錯誤訊息裡。"
     },
@@ -536,7 +622,7 @@
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_commit_whose_row_and_leaf_disagree_is_refused_with_the_code_the_row_and_the_fix",
-      "text": "票檔改了、索引列沒改就提交時，提交被拒絕，畫面寫出代碼、索引檔、第幾行和修正的指令；分支沒有前進，暫存的內容還在。"
+      "text": "票檔改了、索引列沒改就提交時，提交被拒絕，畫面寫出這道檢查保護什麼、代碼、索引檔、第幾行和修正的指令；分支沒有前進，暫存的內容還在。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_no_verify_does_not_skip_the_check",
@@ -556,7 +642,7 @@
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_branch_created_or_reset_to_a_commit_that_disagrees_is_refused",
-      "text": "把分支新建或退回到一個票檔和索引不一致、而且帶有掛勾檔案的提交時，一樣被拒絕，分支留在原地；退回到一致的提交則照常。"
+      "text": "把分支新建或退回到一個只在這個複本裡、票檔和索引不一致、而且帶有掛勾檔案的提交時，一樣被拒絕，分支留在原地；退回到一致的提交則照常。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_row_whose_leaf_is_not_in_the_commit_is_refused",
@@ -568,7 +654,7 @@
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_every_red_row_is_listed_in_order_with_one_fix_line_per_code",
-      "text": "一次提交有好幾列不一致時，第一行寫出共幾列，接著依索引檔和行號全部列出，最後每一種問題各給一行修正方法。"
+      "text": "一次提交有好幾列不一致時，第一行寫出共幾列，第二行說明這道檢查保護什麼，接著依索引檔和行號全部列出，最後每一種問題各給一行修正方法。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_rows_of_the_commit_kind_are_not_judged_at_a_commit",
@@ -580,7 +666,7 @@
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_missing_python_or_script_refuses_the_commit",
-      "text": "找不到可用的 Python，或專案裡的檢查程式不見了時，提交被拒絕，畫面寫出一行原因，不會默默放行。"
+      "text": "找不到可用的 Python，或專案裡的檢查程式不見了時，提交被拒絕，畫面寫出一行原因，下一行說明這道檢查保護什麼，不會默默放行。"
     },
     {
       "case": "tests/test_project_hooks_commit.py::test_a_linked_worktree_whose_branch_holds_the_hook_is_judged",
@@ -589,6 +675,30 @@
     {
       "case": "tests/test_project_hooks_commit.py::test_the_ci_command_judges_the_tip_in_a_clone_of_depth_one_without_hooks",
       "text": "持續整合用的那一行指令，在沒有掛勾、只抓最新一個提交的複本裡，一樣拒絕不一致的最新提交，修正後通過。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked",
+      "text": "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡拉取照常完成，也不會啟動檢查程式；之後這裡自己的下一個提交會被拒絕，直到那一列修正。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked",
+      "text": "把分支移到、退回到或新建在遠端已有的提交上時，包括從遠端抓取到新的本機分支，都不檢查，也不會啟動檢查程式，即使那個提交的票檔和索引不一致。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_pull_that_makes_a_merge_passes_a_disagreement_that_came_from_the_remote",
+      "text": "拉取時要做合併提交，而不一致是從遠端帶進來的，合併照常完成。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_merge_made_by_a_pull_is_refused_for_a_disagreement_of_this_clones_own_side",
+      "text": "拉取時要做合併提交，而不一致是這個複本自己這一邊造成的，合併被拒絕，畫面只列出自己這一邊的那一列，從遠端帶進來的那一列不列；分支留在原地。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_a_pull_with_rebase_passes_a_disagreement_that_came_from_the_remote",
+      "text": "拉取時把自己的兩個提交接到遠端最新提交的後面，而不一致是從遠端帶進來的，整理照常完成。"
+    },
+    {
+      "case": "tests/test_project_hooks_commit.py::test_only_a_commit_that_a_remote_tracking_ref_reaches_passes_unchecked",
+      "text": "只在這個複本裡、票檔和索引不一致的提交，拿來新建分支時被拒絕；有一個遠端追蹤的參照指向它之後，即使那個參照是手動寫的，就不再檢查。"
     },
     {
       "case": "tests/test_project_hooks_install.py::test_install_writes_the_files_stages_them_and_turns_the_hook_on",
@@ -702,10 +812,12 @@
     "這個版本庫自己的索引不改成新種釘值，這個版本庫的掛勾資料夾也不加提交時的掛勾。",
     "票索引放在固定位置以外的專案，提交時不會被檢查。",
     "持續整合那一步要由專案擁有者自己加進專案的持續整合設定，啟用指令不會替專案寫。",
-    "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡直接拉取或合併會被拒絕，資料夾裡的檔案卻已換成對方的內容；要等有人補上一致的提交，或合併時自己重寫索引再提交。",
+    "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡拉取照常完成，不在這台電腦擋下；那個不一致留在這個複本和共用的分支上，直到有人修正，要等專案在推送後的持續整合檢查才擋得到。",
     "把分支退回到還沒放進掛勾檔案的舊提交時，掛勾檔案會先從資料夾消失，檢查不會執行，分支照樣移動。",
     "這道檢查只確認同一個提交裡票檔和索引一致；代理改了票再重寫索引就能提交，它不判斷這次修改有沒有被核准。",
-    "提交被拒絕時，畫面寫出擋下什麼、是哪一列和修正方法，但不寫這道檢查保護什麼，也不寫堅持要提交時怎麼做。"
+    "提交被拒絕時，畫面寫出擋下什麼、這道檢查保護什麼、是哪一列和修正方法，但不寫堅持要提交時怎麼做：擁有者選擇不寫，因為那一行也會告訴代理怎麼繞過檢查。",
+    "遠端追蹤的參照被手動改成指向某個提交，或提交被推到同一台電腦上當作遠端的資料夾時，那個提交會被當成遠端已有而不檢查；只有推送後的持續整合檢查擋得到。",
+    "直接用網址拉取時，git 不寫遠端追蹤的參照，拉進來的提交不算遠端已有：其中票檔和索引不一致的，仍會被拒絕。"
   ],
   "sentence_language": "zh-Hant"
 }

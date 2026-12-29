@@ -1,10 +1,10 @@
 # Project hooks
 
-A rule that only an agent's memory holds is not a guard. This reference gives a target project a check at git's own hook: a commit whose ticket index and ticket leaves disagree is refused before the branch moves, whichever tool wrote the files. The project's owner turns it on with one command. The plugin installs no git hook by itself.
+A rule that only an agent's memory holds is not a guard. This reference gives a target project a check at git's own hook: a commit that a clone makes, whose ticket index and ticket leaves disagree, is refused before the branch moves, whichever tool wrote the files. Commits that the clone's remote already holds pass; the project's CI checks them (section 6). The project's owner turns it on with one command. The plugin installs no git hook by itself.
 
 Two scripts do this, both in the scripts folder of this skill, both Python 3.11 with the standard library only, with the exit codes of every gate script: `0` pass, `1` red, `2` tool fault, `3` usage error.
 
-    python index_pins.py --check [--root DIR] [--sealed-state WORD] --tree REV
+    python index_pins.py --check [--root DIR] [--sealed-state WORD] --tree REV [--moved-from OLD]
     python project_hooks.py install --repo DIR
     python project_hooks.py status  --repo DIR
 
@@ -39,7 +39,7 @@ A row is sealed as before: its state cell, stripped, equals the sealed word (def
 
 ## 2. The check of a commit
 
-    python index_pins.py --check [--root DIR] [--sealed-state WORD] --tree REV
+    python index_pins.py --check [--root DIR] [--sealed-state WORD] --tree REV [--moved-from OLD]
 
 `REV` names a commit or a tree. The script reads that tree only: not the work tree and not the index. It resolves `REV` with one `git rev-parse`, lists the tree with one `git ls-tree -r -z --full-tree`, and reads every blob it needs through one `git cat-file --batch`, so the number of git processes does not grow with the number of rows.
 
@@ -59,35 +59,39 @@ Output, on standard output. With no red, one line, exit 0:
 
     COMMIT PASS <n>
 
-where `<n>` is the number of rows judged; a project with no index file, or with no content row, gives `COMMIT PASS 0`. With a red, exit 1:
+where `<n>` is the number of rows judged, a row left out by `--moved-from` counted; a project with no index file, or with no content row, gives `COMMIT PASS 0`. With a red, exit 1:
 
     COMMIT REFUSED (<k>)
+    why: this check keeps the ticket index and the tickets saying the same thing, so that no one who reads the index is misled
     <CODE> <index file> row <line>
     ...
     fix: <what to do>
 
-The first line counts the red lines. Each red line names the code, the index file's path and the line number of the row in the file, counted from 1, in the order of the index files' paths and then of the lines. Then one `fix:` line for each code that is present, in the order of the table:
+The first line counts the red lines. The second line says what the check protects; it is the same in every refusal. No line says how to go on anyway: the owner left it out, because it would tell an agent how to skip the check (`REQ-20261120-044`, order item 0ar, question 3 A). Each red line names the code, the index file's path and the line number of the row in the file, counted from 1, in the order of the index files' paths and then of the lines. Then one `fix:` line for each code that is present, in the order of the table:
 
     fix: write sha256: and 64 zeros in a digest cell that has no hash, run .githooks/index_pins.py --write, stage the index, commit again
     fix: stage the leaf or correct the leaf cell of the row, commit again
     fix: a sealed row's leaf does not change; restore the leaf, stage it, commit again
 
-Faults, exit 2, the reason on standard error and nothing on standard output: `REV` names no commit or tree; an index file is not UTF-8; git cannot be started or a git query fails. Usage errors, exit 3: `--tree` without a value or given twice, `--tree` with `--write`, with `--json` or with an index argument, and the existing usage errors.
+**A move that brings commits from a remote**: `--moved-from OLD`, which the hook gives (section 3). `OLD` is the commit the branch moves from, or all zeros for a new branch. With it, a red row that came in from a remote unchanged is left out. The commits that the move adds are those that `REV` reaches and that neither a remote-tracking ref nor `OLD` reaches; the script lists them with `git rev-list --boundary REV --not --remotes OLD --` (without `OLD` when it is all zeros). Each boundary commit it prints is a parent of such a commit. A boundary commit that `OLD` does not reach (`git merge-base --is-ancestor`) is one that a remote holds and that the move brings in, and the script checks its tree the same way. A red row of `REV` is left out when a red row of such a commit has the same code, the same index file, the same row text and the same leaf blob. So a merge that a pull makes, and a pull with `--rebase`, keep the disagreement a teammate pushed and are not refused for it; a red row that this clone's side brought is not left out. A commit on top of a pulled disagreement is refused for it: the branch held it before the commit, so `OLD` reaches the commit it came from. This extra reading happens only when a row is red and the clone has a remote-tracking ref. Without `--moved-from` nothing is left out: the CI line of section 6 judges the whole tip.
+
+Faults, exit 2, the reason on standard error and nothing on standard output: `REV` names no commit or tree; `OLD` is not all zeros and names no commit; an index file is not UTF-8; git cannot be started or a git query fails. Usage errors, exit 3: `--tree` without a value or given twice, `--tree` with `--write`, with `--json` or with an index argument, `--moved-from` without `--tree`, without a value or given twice, and the existing usage errors.
 
 ## 3. The hook
 
 The hook is the file reference-transaction, a POSIX shell script. git runs it in a clone whose `core.hooksPath` names the folder that holds it, at every reference transaction, with the state as its first argument and one line `<old value> <new value> <ref name>` per update on standard input. When it exits other than 0 in the state `prepared`, git aborts the transaction: the ref does not move (githooks, section reference-transaction). `git commit --no-verify` does not skip it.
 
 1. In every state but `prepared` it exits 0 at once.
-2. It judges a line when the ref name starts with `refs/heads/`, the new value is not `ref:<target>` (a symbolic update) and not all zeros (a deletion), and the new value differs from the old one. So a branch that is created or moved is judged; a deletion, `HEAD` (a detached commit, each step of a rebase), tags, `refs/stash`, remote-tracking refs (a fetch) and pseudo-refs such as `AUTO_MERGE` are not. A rebase is judged once, at the commit its branch moves to at the end.
-3. When no line is judged it exits 0 without starting Python.
-4. It finds the work tree with `git rev-parse --show-toplevel`, never from the working directory, and runs `<top>/.githooks/index_pins.py`. When that file is missing it writes `commit refused: .githooks/index_pins.py is missing in this worktree` on standard error and exits 1.
-5. It finds a Python 3.11 or later, trying `py -3`, then `python3`, then `python`, and takes the first that runs and reports such a version. When it finds none it writes `commit refused: no Python 3.11 or later (tried py -3, python3, python)` on standard error and exits 1.
-6. For each judged line it runs `index_pins.py --check --root <top> --tree <new value>`. When an exit is not 0, it writes the script's output on standard error and exits 1. git then writes `fatal: in 'prepared' phase, update aborted by the reference-transaction hook`, and `git commit` exits 128. The commit object stays in the object store, unreferenced; the index stays staged, so the fix and the next commit start from it.
+2. A line is a move when the ref name starts with `refs/heads/`, the new value is not `ref:<target>` (a symbolic update) and not all zeros (a deletion), and the new value differs from the old one. So a branch that is created or moved is a move; a deletion, `HEAD` (a detached commit, each step of a rebase), tags, `refs/stash`, remote-tracking refs (a fetch) and pseudo-refs such as `AUTO_MERGE` are not. A rebase is one move, at the commit its branch moves to at the end.
+3. A move to a commit that a remote of this clone holds passes. The hook runs `git rev-list -n 1 <new value> --not --remotes <fetched> --`, where `<fetched>` are the new values of the transaction's lines for `refs/remotes/` (a fetch into a local branch writes both in one transaction). When it prints nothing, a remote-tracking ref reaches the commit, and the move is not judged. When it fails, the move is judged. Every other move is judged. This is decided before Python is started.
+4. When no move is judged it exits 0 without starting Python.
+5. It finds the work tree with `git rev-parse --show-toplevel`, never from the working directory, and runs `<top>/.githooks/index_pins.py`. When that file is missing it writes `commit refused: .githooks/index_pins.py is missing in this worktree` on standard error, then the `why:` line of section 2, and exits 1.
+6. It finds a Python 3.11 or later, trying `py -3`, then `python3`, then `python`, and takes the first that runs and reports such a version. When it finds none it writes `commit refused: no Python 3.11 or later (tried py -3, python3, python)` on standard error, then the `why:` line of section 2, and exits 1.
+7. For each judged move it runs `index_pins.py --check --root <top> --tree <new value> --moved-from <old value>`. When an exit is not 0, it writes the script's output on standard error, then the `why:` line when the exit is not 1 (the script's refusal already holds it), and exits 1. git then writes `fatal: in 'prepared' phase, update aborted by the reference-transaction hook`, and `git commit` exits 128. The commit object stays in the object store, unreferenced; the index stays staged, so the fix and the next commit start from it.
 
-Every refusal says `commit refused`, also when another command moves the branch. The hook judges the commit a branch moves to, not who made it, so these are refused as well when that commit disagrees: `git pull` and `git merge` (a fast-forward or a merge commit), `git fetch` into a local branch, `git branch`, `git branch -f`, `git checkout -b` and `-B`, `git switch -c`, `git worktree add -b`, `git update-ref`, `git reset` and the end of a rebase. So while a shared branch holds a disagreeing commit made in a clone without the hook, a plain pull of it is refused until a commit that agrees is on top of it; `git merge --no-ff --no-commit <commit>`, then `index_pins.py --write`, staging the index and committing, takes it in with the repair. `git pull`, `git merge`, `git reset --hard`, `git checkout -B` and `git switch -c` write the target commit's files into the work tree and the index before git moves the branch: after their refusal the branch stays where it was, the work tree and the index hold the target's files, and `git reset --hard` puts back those of the branch; a refused rebase stops before its end, and `git rebase --abort` ends it. `git reset --hard` and `git checkout -B` to a commit that does not hold `.githooks/` remove the hook files from the work tree before git moves the branch, so no hook runs and the branch moves.
+Every refusal says `commit refused`, also when another command moves the branch. The hook does not ask who made a commit; it asks whether a remote of this clone holds it. So these pass without a check, whatever the commit holds: a pull that fast-forwards, `git fetch` and then `git merge` that fast-forwards, `git fetch` into a local branch, `git reset --hard origin/<branch>`, `git switch -c <name> origin/<branch>`, `git checkout <branch>` that makes a branch from a remote one, and any branch made or moved to a commit that a remote-tracking ref reaches. Every other move is judged: a commit, `git commit --amend`, a cherry-pick, a merge, the end of a rebase, `git branch`, `git branch -f`, `git checkout -b` and `-B`, `git switch -c`, `git worktree add -b`, `git update-ref` and `git reset`, to a commit that no remote-tracking ref reaches. In a judged move, a red row that came in from a remote is left out (`--moved-from`, section 2): a pull that makes a merge commit, and a pull with `--rebase`, pass a disagreement that a teammate pushed and are refused for one of this clone's own side. A pull from an address rather than from a remote's name writes no remote-tracking ref, so what it brings is judged as this clone's own. `git pull`, `git merge`, `git reset --hard`, `git checkout -B` and `git switch -c` write the target commit's files into the work tree and the index before git moves the branch: after their refusal the branch stays where it was, the work tree and the index hold the target's files, and `git reset --hard` puts back those of the branch; a refused rebase stops before its end, and `git rebase --abort` ends it. `git reset --hard` and `git checkout -B` to a commit that does not hold `.githooks/` remove the hook files from the work tree before git moves the branch, so no hook runs and the branch moves.
 
-A linked worktree shares the clone's `core.hooksPath`, and git runs the hook file of the worktree's own checkout. A worktree whose branch does not hold the hook files runs no hook, and nothing on the git layer says so; `status` run there says `OFF FILE_MISSING` (section 5).
+A linked worktree shares the clone's `core.hooksPath` and its remote-tracking refs, and git runs the hook file of the worktree's own checkout. A worktree whose branch does not hold the hook files runs no hook, and nothing on the git layer says so; `status` run there says `OFF FILE_MISSING` (section 5).
 
 The hook needs git 2.29.0 or later: the release notes of 2.29.0 list a fix to how git finds this hook, so it works there; what an older git does with it is not measured. `install` refuses an older git and `status` says `OFF GIT_TOO_OLD`.
 
@@ -173,7 +177,8 @@ No CI system is required; any CI that can run this command line works the same w
 - A clone where the command, or `git config core.hooksPath .githooks`, was never run has no hook, and nothing on the git layer says so; `status` says so when it is run.
 - A worktree whose branch does not hold the hook files (section 3).
 - A `git reset --hard` or `git checkout -B` to a commit that does not hold `.githooks/`: it runs no hook (section 3).
-- A pull that takes in other people's commits without a repair while the shared branch holds a disagreeing commit: it is refused like a commit (section 3).
+- A disagreeing commit that a clone without the hook pushed: a pull takes it in (section 3). It stays in this clone and on the shared branch until someone fixes it; the CI check of section 6 is what catches it, after the push. The next commit on top of it in a clone with the hook is refused until the row is repinned.
+- A remote-tracking ref is what says that a remote holds a commit. A commit that such a ref reaches passes, also when the ref was written by hand (`git update-ref refs/remotes/...`) or the commit was pushed to a remote that is a folder on the same machine. The hook sees such an update but cannot tell it from a fetch; only the CI check of section 6 catches the commit, after a push to the shared remote.
 - Whether a pin change was approved: a content pin is written in the same commit as its leaf, so the check shows that they agree, not that the change was approved (the trace of T3 to an approval record is not built).
 - An index file outside `modules/tickets/<folder>/README.md` is not read at a commit; rows of the commit kind are not judged at a commit.
 - A push: this reference adds no check at push. `git push --no-verify` skips a pre-push hook.

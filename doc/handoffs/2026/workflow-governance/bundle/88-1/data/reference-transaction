@@ -1,27 +1,44 @@
 #!/bin/sh
 # Written by project_hooks.py install (reference project-hooks.md, section 4).
-# Before a branch of this clone moves to a commit, index_pins.py checks the content pins of that commit.
+# Before a branch of this clone moves to a commit that no remote of this clone holds, index_pins.py checks the content pins of that commit.
 # git gives this hook the state of a reference transaction as $1 and its updates on standard input.
 [ "$1" = prepared ] || exit 0
-judge=
+why="why: this check keeps the ticket index and the tickets saying the same thing, so that no one who reads the index is misled"
+moves=
+fetched=
 while read -r old new ref; do
-    case $ref in refs/heads/*) ;; *) continue ;; esac
+    case $ref in
+        refs/remotes/*) case $new in ref:*) ;; *[!0]*) fetched="$fetched $new" ;; esac; continue ;;
+        refs/heads/*) ;;
+        *) continue ;;
+    esac
     case $new in ref:*) continue ;; *[!0]*) ;; *) continue ;; esac
     [ "$new" = "$old" ] && continue
-    judge="$judge $new"
+    moves="$moves $old:$new"
+done
+judge=
+for move in $moves; do
+    if held=$(git rev-list -n 1 "${move#*:}" --not --remotes $fetched -- 2>/dev/null) && [ -z "$held" ]; then
+        continue
+    fi
+    judge="$judge $move"
 done
 [ -n "$judge" ] || exit 0
 root=$(git rev-parse --show-toplevel) || exit 1
 script="$root/.githooks/index_pins.py"
 if [ ! -f "$script" ]; then
     echo "commit refused: .githooks/index_pins.py is missing in this worktree" >&2
+    echo "$why" >&2
     exit 1
 fi
 for python in "py -3" python3 python; do
     if $python -I -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" </dev/null >/dev/null 2>&1; then
-        for commit in $judge; do
-            if ! out=$($python -I -X utf8 "$script" --check --root "$root" --tree "$commit" </dev/null 2>&1); then
+        for move in $judge; do
+            out=$($python -I -X utf8 "$script" --check --root "$root" --tree "${move#*:}" --moved-from "${move%%:*}" </dev/null 2>&1)
+            code=$?
+            if [ "$code" -ne 0 ]; then
                 printf '%s\n' "$out" >&2
+                [ "$code" -eq 1 ] || echo "$why" >&2
                 exit 1
             fi
         done
@@ -29,4 +46,5 @@ for python in "py -3" python3 python; do
     fi
 done
 echo "commit refused: no Python 3.11 or later (tried py -3, python3, python)" >&2
+echo "$why" >&2
 exit 1

@@ -2,7 +2,8 @@
 sections 2, 3 and 6).
 
 Each test turns the hooks on in a target project of its own with the real command, then commits with the
-real git, so the real hook file and the project's own copy of index_pins.py run.
+real git, so the real hook file and the project's own copy of index_pins.py run. A test of a pull makes a
+shared remote in its temporary folder and a teammate's clone of it in which the hooks were never turned on.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from project_hooks_support import (
     NO_SCRIPT,
     OTHER_LEAF,
     ROW_LINE,
+    WHY,
     Project,
     change_leaf,
     git_program,
@@ -31,10 +33,11 @@ from project_hooks_support import (
     refusal_lines,
     row,
     run,
+    share,
     text_digest,
 )
 
-REFUSED_ONE: list[str] = ["COMMIT REFUSED (1)", f"INDEX_PIN_MISMATCH {INDEX} row {ROW_LINE}", FIX_MISMATCH]
+REFUSED_ONE: list[str] = ["COMMIT REFUSED (1)", WHY, f"INDEX_PIN_MISMATCH {INDEX} row {ROW_LINE}", FIX_MISMATCH]
 
 
 def test_a_commit_whose_row_and_leaf_agree_is_made(tmp_path: Path) -> None:
@@ -102,6 +105,7 @@ def test_only_a_branch_that_moves_is_judged(tmp_path: Path) -> None:
         ("checkout", "-q", "--detach"),
         ("add", "notes.txt"),
         ("commit", "-q", "-m", "a detached commit"),
+        ("tag", "detached"),
         ("checkout", "-q", "main"),
     ]
     for step in steps:
@@ -109,7 +113,7 @@ def test_only_a_branch_that_moves_is_judged(tmp_path: Path) -> None:
         assert result.code == 0, f"git {' '.join(step)}\n{result.text()}"
         assert NO_PYTHON not in result.all_lines, f"git {' '.join(step)}\n{result.text()}"
     change_leaf(project)
-    for step in (("commit", "-q", "-m", "on main"), ("branch", "newer")):
+    for step in (("commit", "-q", "-m", "on main"), ("branch", "newer", "detached")):
         result = project.git_result(*step, env=blind)
         assert result.code != 0, f"git {' '.join(step)}\n{result.text()}"
         assert NO_PYTHON in result.all_lines, f"git {' '.join(step)}\n{result.text()}"
@@ -155,7 +159,7 @@ def test_a_row_whose_leaf_is_not_in_the_commit_is_refused(tmp_path: Path) -> Non
     project.git("add", "--", INDEX)
     result = project.commit("a row without its leaf")
     assert result.code != 0, result.text()
-    assert refusal_lines(result) == ["COMMIT REFUSED (1)", f"INDEX_PIN_NO_LEAF {INDEX} row {ROW_LINE + 1}", FIX_NO_LEAF], result.text()
+    assert refusal_lines(result) == ["COMMIT REFUSED (1)", WHY, f"INDEX_PIN_NO_LEAF {INDEX} row {ROW_LINE + 1}", FIX_NO_LEAF], result.text()
 
 
 def test_a_sealed_row_whose_leaf_changed_is_refused(tmp_path: Path) -> None:
@@ -166,7 +170,7 @@ def test_a_sealed_row_whose_leaf_changed_is_refused(tmp_path: Path) -> None:
     change_leaf(project)
     result = project.commit("change a sealed leaf")
     assert result.code != 0, result.text()
-    assert refusal_lines(result) == ["COMMIT REFUSED (1)", f"INDEX_PIN_SEALED {INDEX} row {ROW_LINE}", FIX_SEALED], result.text()
+    assert refusal_lines(result) == ["COMMIT REFUSED (1)", WHY, f"INDEX_PIN_SEALED {INDEX} row {ROW_LINE}", FIX_SEALED], result.text()
     project.write(LEAF, LEAF_TEXT)
     project.git("add", "--", LEAF)
     assert project.staged() == []
@@ -193,6 +197,7 @@ def test_every_red_row_is_listed_in_order_with_one_fix_line_per_code(tmp_path: P
     assert result.code == 1, result.text()
     assert result.lines == [
         "COMMIT REFUSED (4)",
+        WHY,
         f"INDEX_PIN_MISMATCH {auth} row {ROW_LINE}",
         f"INDEX_PIN_MISMATCH {INDEX} row {ROW_LINE}",
         f"INDEX_PIN_NO_LEAF {INDEX} row {ROW_LINE + 1}",
@@ -233,10 +238,12 @@ def test_a_missing_python_or_script_refuses_the_commit(tmp_path: Path) -> None:
     blind = project.commit("no Python", env=project.sandbox.no_python())
     assert blind.code != 0, blind.text()
     assert NO_PYTHON in blind.all_lines, blind.text()
+    assert blind.all_lines[blind.all_lines.index(NO_PYTHON) + 1] == WHY, blind.text()
     (project.path / COPY).unlink()
     missing = project.commit("no script")
     assert missing.code != 0, missing.text()
     assert NO_SCRIPT in missing.all_lines, missing.text()
+    assert missing.all_lines[missing.all_lines.index(NO_SCRIPT) + 1] == WHY, missing.text()
     assert project.tip() == before
 
 
@@ -270,3 +277,108 @@ def test_the_ci_command_judges_the_tip_in_a_clone_of_depth_one_without_hooks(tmp
     green = run(ci, fresh, project.sandbox.env)
     assert green.code == 0, green.text()
     assert green.stdout == "COMMIT PASS 1\n"
+
+
+def teammate_pushes_a_leaf_without_its_row(teammate: Project, leaf: str = LEAF) -> str:
+    """A ticket change whose index row was not updated, made where no hook runs and pushed to the shared remote."""
+    teammate.write(leaf, teammate.read_bytes(leaf).decode("utf-8") + "\nChanged by a teammate.\n")
+    teammate.git("add", "--", leaf)
+    teammate.git("commit", "-q", "-m", "leaf without its row, where no hook runs")
+    teammate.git("push", "-q", "origin", "main")
+    return teammate.tip()
+
+
+def own_commit(project: Project, name: str) -> None:
+    project.write(name, f"# {name}\n")
+    project.git("add", "--", name)
+    result = project.commit(f"add {name}")
+    assert result.code == 0, result.text()
+
+
+def test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked(tmp_path: Path) -> None:
+    project = installed_project(tmp_path)
+    pushed = teammate_pushes_a_leaf_without_its_row(share(project, tmp_path))
+    pulled = project.git_result("pull", "-q", "--ff-only", env=project.sandbox.no_python())
+    assert pulled.code == 0, pulled.text()
+    assert NO_PYTHON not in pulled.all_lines, pulled.text()
+    assert project.tip() == pushed
+    project.write("CHANGELOG.md", "# Changes\n")
+    project.git("add", "--", "CHANGELOG.md")
+    result = project.commit("a change of this clone on top of the pulled one")
+    assert result.code != 0, result.text()
+    assert refusal_lines(result) == REFUSED_ONE, result.text()
+    assert project.tip() == pushed
+
+
+def test_a_branch_moved_or_made_at_a_commit_the_remote_holds_is_not_checked(tmp_path: Path) -> None:
+    project = installed_project(tmp_path)
+    teammate = share(project, tmp_path)
+    pushed = teammate_pushes_a_leaf_without_its_row(teammate)
+    teammate.git("push", "-q", "origin", "main:refs/heads/topic")
+    blind = project.sandbox.no_python()
+    steps: list[tuple[str, ...]] = [
+        ("fetch", "-q", "origin", "main:refs/heads/fetched"),
+        ("fetch", "-q", "origin"),
+        ("merge", "-q", "--ff-only", "origin/main"),
+        ("reset", "-q", "--hard", "HEAD~1"),
+        ("reset", "-q", "--hard", "origin/main"),
+        ("switch", "-q", "-c", "from-the-remote", "origin/main"),
+        ("checkout", "-q", "topic"),
+    ]
+    for step in steps:
+        result = project.git_result(*step, env=blind)
+        assert result.code == 0, f"git {' '.join(step)}\n{result.text()}"
+        assert NO_PYTHON not in result.all_lines, f"git {' '.join(step)}\n{result.text()}"
+    for branch in ("fetched", "main", "from-the-remote", "topic"):
+        assert project.tip(f"refs/heads/{branch}") == pushed
+
+
+def test_a_pull_that_makes_a_merge_passes_a_disagreement_that_came_from_the_remote(tmp_path: Path) -> None:
+    project = installed_project(tmp_path)
+    pushed = teammate_pushes_a_leaf_without_its_row(share(project, tmp_path))
+    own_commit(project, "CHANGELOG.md")
+    before = project.tip()
+    result = project.git_result("pull", "-q", "--no-rebase", "--no-edit")
+    assert result.code == 0, result.text()
+    assert project.git("rev-parse", "HEAD^1", "HEAD^2").split() == [before, pushed]
+
+
+def test_a_merge_made_by_a_pull_is_refused_for_a_disagreement_of_this_clones_own_side(tmp_path: Path) -> None:
+    project = installed_project(tmp_path)
+    project.write(OTHER_LEAF, "# 13｜Refund\n")
+    refund = row(text_digest("# 13｜Refund\n"), leaf="[13-refund](13-refund.md)", ticket="13")
+    project.write(INDEX, index_text(row(text_digest(LEAF_TEXT)), refund))
+    project.git("add", "--", OTHER_LEAF, INDEX)
+    assert project.commit("a second ticket").code == 0
+    teammate_pushes_a_leaf_without_its_row(share(project, tmp_path), OTHER_LEAF)
+    change_leaf(project)
+    before = project.commit_without_hooks("made where the hook did not run")
+    result = project.git_result("pull", "-q", "--no-rebase", "--no-edit")
+    assert result.code != 0, result.text()
+    assert refusal_lines(result) == REFUSED_ONE, result.text()
+    assert project.tip() == before
+
+
+def test_a_pull_with_rebase_passes_a_disagreement_that_came_from_the_remote(tmp_path: Path) -> None:
+    project = installed_project(tmp_path)
+    pushed = teammate_pushes_a_leaf_without_its_row(share(project, tmp_path))
+    own_commit(project, "CHANGELOG.md")
+    own_commit(project, "NOTES.md")
+    result = project.git_result("pull", "-q", "--rebase")
+    assert result.code == 0, result.text()
+    assert project.git("rev-list", "--count", f"{pushed}..refs/heads/main").strip() == "2"
+    assert project.git("merge-base", "refs/heads/main", pushed).strip() == pushed
+
+
+def test_only_a_commit_that_a_remote_tracking_ref_reaches_passes_unchecked(tmp_path: Path) -> None:
+    project = installed_project(tmp_path)
+    share(project, tmp_path)
+    change_leaf(project)
+    bad = project.commit_without_hooks("made where the hook did not run")
+    refused = project.git_result("branch", "copy", bad)
+    assert refused.code != 0, refused.text()
+    assert refusal_lines(refused) == REFUSED_ONE, refused.text()
+    project.git("update-ref", "refs/remotes/origin/by-hand", bad)
+    result = project.git_result("branch", "copy", bad)
+    assert result.code == 0, result.text()
+    assert project.tip("refs/heads/copy") == bad

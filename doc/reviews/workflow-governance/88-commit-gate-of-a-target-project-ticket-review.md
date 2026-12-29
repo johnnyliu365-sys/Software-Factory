@@ -481,3 +481,34 @@ Under the strict tier the control plane applied the thirteen fixes of `RR88-1` w
 | Drafting, revision01 (`D88-1`) | 101 | 28482073 | 190297 | no expectation is recorded for a drafting seat |
 | Drafting, the three changes (`D88-2`) | 19 | 8704600 | 24666 | no expectation is recorded for a drafting seat |
 | Rule-only review of revision01 (`RR88-1`) | 124 | 29419677 | 157731 | over (110000 output, 23000000 processed): `OVER_OUTPUT`, `OVER_PROCESSED` |
+
+## Revision03: the owner's answers of 2026-12-29 (drafted 2026-12-29)
+
+The owner answered the review's questions on 2026-12-29 with "都照建議" (`REQ-20261120-044`, order item 0ar): question 1 B, a pull of work that is already on the shared server passes and only this clone's own new commits are checked; question 2 A, the binding stays at the hook that the skipping flag does not skip, with the measured times known; question 3 A, the stop message gains one plain line on what the check protects and no line on how to go on anyway.
+
+A ticket-drafting seat (run `D88-3`, profile `ticket-review`, effort `high`) wrote the change from a brief of the control plane (not tracked), against `250ef4d46ee0c6b2154fb04a7d030dc5969978a3`, in one working copy that the control plane made for it. Revision02 was never dispatched, so the change is a revision of the same ticket and bundle. The control plane copied seven files in unchanged (the leaf, the manifest, the reference, the hook, the tests' helper and two test files), then set the leaf's two revision cells and the manifest's `ticket.revision` to 3. The manifest's sha256 is now `0d9206b54502f4f01c84bd74f9c0418c8d192c7d0f71070caf40faeedb744ae9`. One test file and the six kept-edit data files keep their bytes.
+
+### What the control plane checked of the draft
+
+The seven files hold no CR byte and end in a line break; each has the digest the seat reported. Each entry of `owner_words` names a row that occurs once as a first cell in the requirement file, and its quotation occurs in that row. The digest of each `tests` and `data` entry is that of its file. No file holds a name the repository must not hold. Looked at, not taken from the seat's statement: the seat's working copy printed nothing for `git status --porcelain --ignored` and stood at the commit above; its scratch folder was empty. The control plane did not run the tests or the red rule; the delta review does.
+
+### What the drafting seat reports
+
+- **The rule.** For each move of a branch, the hook first asks git whether the new commit is reached by a remote-tracking ref of the clone (those that the same transaction writes included); if so the move passes before Python starts. So a fast-forward pull, a fetch with a fast-forward merge, a reset to a remote branch and a branch made from a remote one pass. Every other move is judged; where a row is red and the clone has a remote, a red row that stands unchanged in a commit the remote holds is left out, so a merge or a rebase that a pull makes is not stopped by a teammate's disagreement and is stopped by this clone's own. A commit, an amend, a cherry-pick and a merge of a local branch are judged as revision02 judges them. A clone with no remote behaves exactly as revision02.
+- **The message.** A second line: `why: this check keeps the ticket index and the tickets saying the same thing, so that no one who reads the index is misled`; in CI too; no line on how to go on anyway.
+- **Not caught then**, and said in `not_built` and the reference: the disagreement that came in sits on the shared line until someone fixes it, and CI fails on every push until then; a remote-tracking ref written by hand, and a remote that is a local folder, let this clone's own commit pass; a pull by address writes no remote-tracking ref and stays judged.
+- **Chosen where no rule decided**: the next commit made on top of a pulled disagreement is refused until its row is repinned; a rebase that a pull makes gets the same left-out rule as a merge; every remote counts.
+- **What ticket 89 pins of this ticket** (the mark's path, the lines, exits and fix lines of `status`, the folder of the files) does not change. What changes: what the hook judges, the form of a refusal (the new second line), and one new option of the check script.
+- **Probes** in the working copy: the base runner's `red`, `62 failed`, `RED VALID`; with a throwaway prototype `62 passed`; each of the twelve new mutations turned its case red; `mypy --strict` clean; `LOOKUP PASS 3`, `MAP OK`; the lint passes on a copy with base and branch filled.
+- **Times** (a scratch project of about 1,200 files, five runs, two series; the host varies widely): a checked commit, medians 888 and 1395 ms (the limit of cell MH is 1500 ms); a fast-forward pull that passes about 1.5 s against about 2.5 s with revision02's hook; a merge with a red row, median about 2.4 s with its fetch.
+- These are the seat's statements; the delta review repeats what it needs.
+
+### Open with the owner
+
+Nothing must be answered before the dispatch. The read-back shows, beside the five choices of the first draft: that the next own commit on top of a pulled disagreement is refused until its row is repinned, and that a pull by address is still judged.
+
+### Token use of the drafting of revision03
+
+| Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
+| --- | --- | --- | --- | --- |
+| `D88-3` | 80 | 20475238 | 136917 | processed 23000000, output 110000: output over |
