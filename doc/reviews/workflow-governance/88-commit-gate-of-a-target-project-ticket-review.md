@@ -512,3 +512,193 @@ Nothing must be answered before the dispatch. The read-back shows, beside the fi
 | Seat | Calls | Processed | Output | Expectation (`ticket-review`) |
 | --- | --- | --- | --- | --- |
 | `D88-3` | 80 | 20475238 | 136917 | processed 23000000, output 110000: output over |
+
+## Revision03 (commit `00eb847c`), independent `ticket-review` seat, delta review of the owner's answers of 2026-12-29
+
+Run id `RR88-3`, profile `ticket-review`, effort `high`. Reviewed: `git diff e290e600 00eb847c` of the leaf and of bundle `88-1`, against the rules. Working copy `.worktrees/slot-02` at `d18610f2fe4b129296adf036a33760cd5e4d5e4d`; git 2.54.0.windows.1, Python 3.11.9 (the venv, and `py -3` for the hook), mypy 2.3.0, Git Bash. Every scratch git command ran with an empty global configuration and `GIT_CONFIG_NOSYSTEM=1`. The captures named below are in the seat's out folder.
+
+**Verdict: `CHANGES_REQUESTED`.** Two medium and four low findings. Every fix is a text fix: no test, no case, no mutation and no data file other than the reference changes, and nothing that tickets 89 and 93 rest on changes. One question for the owner remains (the commit after a pull).
+
+### Found correct
+
+- **Form.** A revision of a ticket never dispatched (`PLANNED`, no digest token), still one observable closure: a commit that this clone makes and that disagrees is refused before its branch moves, at one event, in one hook file. The boundary and ownership blocks do not change. The changed fields keep the template's rows. The rows "Agent Context binding" and "Closure revision" are the control plane's.
+- **Lint** (`RR88-3_lint.txt`): as committed, `BAD_VALUE base` and `BAD_VALUE branch`, `LINT FAIL (2)`, as every draft. With `base` = `d18610f2fe4b129296adf036a33760cd5e4d5e4d` and `branch` = `cp/wave3-88-commit-gate` in a copy: `LINT PASS`.
+- **Manifest** sha256 `0d9206b54502f4f01c84bd74f9c0418c8d192c7d0f71070caf40faeedb744ae9`, as the brief says. The digests of the four `tests` and the eight `data` entries match their files. The seven `owner_words` each name a row of `REQ-20261120-044` whose first cell is the `row` byte for byte, and each quote is in its row; the new one, "都照建議", is in the row of order item 0ar. 40 mutations, 62 sentences, 16 `not_built`, as decision 12 says (`RR88-3_form.txt`).
+- **Lookup** (`RR88-3_lookup.txt`): `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `map --check`: `MAP OK 286`.
+- **Red at the base** (`RR88-3_red.txt`): the base runner's `red` on the filled copy: 62 cases collected, `62 failed`, each at `tests\project_hooks_support.py:92` with `the file does not exist`, `RED VALID`, exit 0.
+- **The owner's three answers are carried.** Question 1 B: a fast-forward pull, `git fetch` and `git merge`, `git reset --hard origin/<branch>`, `git switch -c <name> origin/<branch>`, `git checkout <branch>` made from a remote one, a pull from a second remote, a pull in a linked worktree and a pull in a shallow clone all pass, without Python, with a teammate's disagreeing commit (`RR88-3_probe-owner-choice.txt`, items 1 to 9, 11 to 13). A pull that merges, a pull with `--rebase`, an octopus merge of two remote branches and a merge of a local branch that merged the remote pass a disagreement that the remote brought (items 2 and 3; `RR88-3_probe-left-out.txt`, items 4 to 7, 9 and 10). This clone's own disagreeing commit is refused at a commit, a reset, `git branch`, `git merge --ff-only`, a merging pull and a pull with `--rebase` (`RR88-3_probe-owner-choice.txt`, items 15 to 17), and a merge refused for this clone's side lists only that side's row (`RR88-3_probe-left-out.txt`, item 3). Question 3 A: one `why:` line, the same text in the check's refusal, after the hook's two own refusal lines, after a fault of the script, and in the CI line; no line says how to go on anyway (`RR88-3_probe-ways-round.txt`, items 6, 10 to 12). The leaf says the fourth part of T4 (a) is left out on the owner's answer (decision 16 and the list of what is not built). Question 2 A: decision 2 stands.
+- **The transaction's shape** (`RR88-3_probe-ways-round.txt`): a transaction that moves two branches, one to this clone's red commit, is refused whole and neither branch is made (item 6); a symbolic update and a deletion of a branch are not judged (item 9); `git fetch --prune origin main:refs/heads/fetched` is one transaction with the new branch and `refs/remotes/origin/main`, and passes (item 7); the hook reads every line before it judges, so the order of lines does not matter; a `prepared` state with no line of `refs/heads/` starts no git process and no Python. A push writes only its line of `refs/remotes/` (item 8).
+- **Ticket 89's guard** does not see the ways round: `git update-ref` and `git fetch` are not among the subcommands of its section 5, and in a clone whose hooks are on it judges nothing of a commit (its reference, sections 5 and 9). Decision 15 says so correctly.
+- **The rebase** is judged once, at its end: the prepared lines of a `git pull --rebase` of ten own commits hold `HEAD` eleven times and `refs/heads/main` once (`RR88-3_probe-left-out.txt`, item 8). One boundary commit is read, the remote's tip.
+
+### Step 3: the prototype (`RR88-3_prototype.txt`)
+
+RR88-3 wrote, from the reference alone, a copy of the published `index_pins.py` with the content pin, `--tree` and `--moved-from`, a `project_hooks.py` of `install` and `status`, and a hook of its own from section 3. It read `tests/test_project_hooks_commit.py` and the helper before writing, because the brief's reading order put them first; it did not read the other two test files before the first run. Run 1 (its own hook): `61 passed`, 1 failed, `test_install_refuses_when_the_clone_has_active_hooks`, because the prototype wrote the absolute path of the hooks folder where the case pins the path as `git rev-parse --git-path hooks` prints it (revision02 text, not this delta); after that change the case passed. Run 2 (the hook of `data/reference-transaction`): `62 passed`. Run 3 (the fixed bundle, same tests and hook): `62 passed`.
+
+Places where the reference could be read two ways, met while writing:
+
+- Section 3 item 3 does not say whether a deletion or a `ref:` value of a line of `refs/remotes/` is one of `<fetched>`; the hook leaves both out. With them in, `git rev-list` fails on the zeros and the move is judged (finding S88R3-03).
+- Section 2: "the same row text" (read as the line without its line end), "all zeros" (read as any run of `0`, as the hook's `*[!0]*`), and "the clone has a remote-tracking ref" (read with `git for-each-ref --count=1 refs/remotes/`). None changes a case; the second and third change nothing a person sees.
+- Section 2 does not say what the walk does when `REV` names a tree with `--moved-from`; the hook never gives a tree. Not a finding.
+
+### Step 5: mutations M29 to M40 (`RR88-3_mutations.txt`)
+
+All twelve applied to the prototype (with the data hook), each with the named case run alone: each `MUTATION RED`. Each is possible as its `change` says; M30 needs two places (the hook stops passing a held move, the check passes it), and M34 needs the boundary limited to the parents of `REV`.
+
+### Step 6: the attack (`RR88-3_probe-owner-choice.txt`, `RR88-3_probe-commit-after-pull.txt`, `RR88-3_probe-left-out.txt`, `RR88-3_probe-ways-round.txt`)
+
+- **Where a pull of a teammate's change is still stopped**: `git pull <address> main` and `git pull file:///…`, fast-forward or merging, and any pull in a clone with no remote (owner-choice items 10, 10b, 14): `not_built` says so (its last entry); the leaf's bullet of what the owner sees does not (S88R3-02). A merging pull in which this clone's side also changed the same leaf (pinned) or resolved a conflict in it is refused for the teammate's disagreement (left-out items 1 and 2): decision 15 says so ("It costs"), the reference and `not_built` do not (S88R3-02). After that refusal git keeps `MERGE_HEAD`; `index_pins.py --write`, staging the index and `git commit` made a merge commit with both parents (left-out item 1).
+- **The commit after a pull** (commit-after-pull): a teammate changes ticket 03 of the auth feature without its row and pushes; this clone pulls (passes), then commits a billing change. It reads `COMMIT REFUSED (2)`, the `why:` line, `INDEX_PIN_MISMATCH modules/tickets/auth/README.md row 5`, its own billing row, and the one `fix:` line. Nothing says that the auth row came from someone else. `--write` rewrites both indexes; staging only the billing index leaves `COMMIT REFUSED (1)` for the auth row; staging the auth index too ends the refusal, and the billing commit then carries a repin of the auth row that its author did not touch. This is what the draft says ("refused until the row is repinned"), and it is one reading of "只檢查本機新做的提交": the new commit is checked, on its whole tree, as revision02 checks a commit, and order item 0ar (5) does not read the answer as one about anything else. But the owner was told that under B the change "may sit on the shared line until someone fixes it", and was not told that the next commit in every clone with the hook stops until its author repins another person's row, which also turns the CI check green without the teammate's change ever being looked at. Finding S88R3-01 makes the read-back say it; the question below gives the other reading with its bytes.
+- **The left-out rule**: two red rows of one index from the remote are both left out (item 4); a remote rename of the index folder, this clone's rename of another folder, and a deleted leaf from the remote pass (items 5 to 7); an octopus merge passes (item 9); a merge of a local branch that merged the remote passes (item 10); a local branch whose own commit is red is refused when it pulls (item 11).
+- **The ways round** (ways-round items 1 to 5): a ref written by `git update-ref refs/remotes/…`, a push to a folder remote added for it, `git fetch . bad:refs/remotes/x/y`, one `git update-ref --stdin` that writes a branch and a remote-tracking ref, and one that writes a branch and deletes the only remote-tracking ref that holds its commit: each lets this clone's own red commit pass. `GIT_REFLOG_ACTION` was unset in the `prepared` state of a fetch, a push and `git update-ref` alike; `FETCH_HEAD` named the fetched commit in a fetch's own transaction and a stale value in the others, so it tells a hand update from a fetch but not from a push, and is itself a file (S88R3-04). Not every way is named (S88R3-05).
+- **The stop message**: on Windows the check's lines reach the terminal with CR LF and the hook's own lines with LF (ways-round item 11) (S88R3-06). A fault of the script prints its reason, then the `why:` line (item 10).
+
+### Step 6: the time (`RR88-3_time.txt`)
+
+Scratch project of 1,206 tracked files, one index of thirty content rows, the hook with the prototype check, five runs each, ms (exit). This host was noisy during the series (a tag without a hook took 68 to 79 ms, with either hook 175 to 3151 ms).
+
+| Operation | revision03's hook | revision02's hook | no hook |
+| --- | --- | --- | --- |
+| a judged commit (one leaf and its row) | 1244 to 1284, median 1254 | 650 to 4187, median 1218 | 116 to 225, median 156 |
+| a fast-forward pull (agreeing) | 1199 to 10242, median 1370 | 2133 to 12187, median 2644 | 314 to 3567, median 323 |
+| a pull that merges, a red row from the remote | 2364 to 14554, median 4938 (all pass) | 1514 to 4925, median 2527 (all refused, exit 128) | 367 to 1469, median 944 |
+| a checkout of a branch | 385 to 963, median 861 | 869 to 1462, median 903 | 95 to 1649, median 115 |
+| a tag | 681 to 3151, median 1612 | 175 to 2727, median 735 | 68 to 79, median 71 |
+
+Cell MH's limit holds on this host: median 1254 ms against 1500, room 246 ms; with the drafting seat's medians of 888 and 1395 ms the room is 105 to 612 ms. A real script with larger imports could eat the smaller room; no fix is asked here, and the cell judges the candidate. A pull with `--rebase` of ten own commits over a remote that holds a disagreement, three runs each (`RR88-3_rebase-time.txt`): with revision03's hook 10139 to 12497 ms, all passing; without a hook 450 to 2128 ms. The replayed commits are not judged (only `HEAD` moves); the end is judged once with one boundary commit read. Most of the difference is git starting the hook's shell at every state of every transaction of the rebase, as revision02's hook did too (not timed here with revision02's hook); this is not in the owner's time table and is said here for the read-back.
+
+### Findings
+
+| Id | Severity | Drift | Location | Finding |
+| --- | --- | --- | --- | --- |
+| S88R3-01 | medium | (b) | leaf, What the owner will see; manifest sentence of `test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked`; `not_built` entry 13; reference section 7 | After a pull of a teammate's disagreement, the next commit in a clone with the hook is refused until its author repins that row, also a row of another feature; the read-back does not say who has to fix it, and the case's sentence says "直到那一列修正", which the case does not show. |
+| S88R3-02 | medium | (c) | leaf, What the owner will see; reference sections 3 and 7; `not_built` | "A pull … passes" is wider than the evidence: a pull by an address, a clone with no remote, and a merging pull whose own side changed the same leaf or row are refused; decision 15 says the last, the reference and `not_built` do not, and none says how the refused merge is finished. |
+| S88R3-03 | low | (b) | reference section 3, item 3 | `<fetched>` is "the new values of the transaction's lines for `refs/remotes/`"; the hook leaves out `ref:` values and zeros, and with them in a fetch that prunes in the same transaction would be judged. |
+| S88R3-04 | low | (a) | leaf decision 15; reference section 7 | "cannot tell it from a fetch (both without `GIT_REFLOG_ACTION`)": `FETCH_HEAD` does tell a hand update from a fetch; what holds is that nothing tells it from a push or from what a person can write. |
+| S88R3-05 | low | (a) | `not_built` entry 16; reference section 7 | The ways round named are a hand-written ref and a folder remote; any remote added for it and `git fetch . <branch>:refs/remotes/<name>/<branch>` work the same. |
+| S88R3-06 | low | (a) | leaf decision 16 | "the same bytes in each place a stop is printed": on Windows the check's lines end in CR LF and the hook's own lines in LF. |
+
+#### S88R3-01: the commit after a pull, said plainly
+
+The rule stays (the question below gives the other reading). The read-back must say what the person meets. In `RR88-3_new/`: the sentence of the case becomes "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡拉取照常完成，也不會啟動檢查程式；之後這裡自己的下一個提交，即使只改了別的檔案，也會因為那一列被拒絕。" (the case's next commit adds only `CHANGELOG.md`); `not_built` entry 13 becomes "別人在沒有掛勾的複本推送了票檔和索引不一致的提交時，這裡拉取不擋，只有推送後的持續整合檢查擋得到；但這裡下一個自己的提交，即使沒改那張票，也會被拒絕，要由提交的人把那一列重新釘好才能提交。"; reference section 7, the bullet of a pushed disagreement, ends "refused until the person who commits repins the row, also a row of another feature that the person did not touch; …". The leaf's bullet is edit `owner-sees-pull` below. Cost: none in bytes the tests pin.
+
+#### S88R3-02: where a pull is still refused, and how the refused merge is finished
+
+In `RR88-3_new/`: reference section 3, after "… and are refused for one of this clone's own side.", the sentence "A red row that the merge changed is this clone's own: when this clone's side also changed that leaf or that row, or a conflict was resolved in it, a pull that makes a merge commit is refused for it; git keeps the merge in progress, and `index_pins.py --write`, staging the index and `git commit` finish the merge with the row repinned."; section 7's bullet of a pushed disagreement adds "a pull that makes a merge commit is refused for it when this clone's side also changed that leaf or that row (section 3)"; `not_built` gains a last entry: "拉取要做合併提交時，若這個複本自己也改了同一張票或同一列，或解決衝突時改到它，別人推送的不一致就算成自己的，合併被拒絕；把那一列重新釘好再提交，合併就完成。" (seventeen entries). The leaf: edits `owner-sees-pull` and `d12-not-built`.
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit owner-sees-pull, old:
+
+```text
+- A pull, and any move of a branch to commits that the shared remote already holds, passes, also when those commits disagree. The project's CI catches such a change after the push, and the next commit made on top of it in a clone with the hook is refused until its row is repinned.
+```
+
+new:
+
+```text
+- A pull from the clone's remote, and any move of a branch to commits that a remote-tracking ref already reaches, passes, also when those commits disagree. The project's CI catches such a change after the push. Two costs: the next commit made on top of it in a clone with the hook is refused until the person who commits repins that row, also a row of another feature that the person did not touch; and a pull that makes a merge commit is refused for it when this clone's side also changed that leaf or that row, or a conflict was resolved in it, until the row is repinned in the merge (`index_pins.py --write`, stage the index, `git commit`). A pull from an address, or in a clone without a remote, is judged as this clone's own.
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit d12-not-built, old:
+
+```text
+`not_built` holds sixteen entries, among them the four the brief requires and the four the rule-only review added; revision03 changes two of them and adds two (decisions 15 and 16).
+```
+
+new:
+
+```text
+`not_built` holds seventeen entries, among them the four the brief requires and the four the rule-only review added; revision03 changes two of them and adds two (decisions 15 and 16), and revision04 rewrites two and adds one (the rule-only review RR88-3: the commit after a pull, a merging pull whose own side changed the same ticket, the ways round).
+```
+
+#### S88R3-03: which lines of `refs/remotes/` count
+
+In `RR88-3_new/`: reference section 3 item 3 reads "where `<fetched>` are the new values of the transaction's lines for `refs/remotes/` that are not `ref:<target>` and not all zeros (a fetch into a local branch writes both in one transaction)". The hook already does this; no test changes.
+
+#### S88R3-04: what the hook cannot tell
+
+In `RR88-3_new/`: reference section 7, second bullet: "The hook sees such an update, but nothing in it tells it from a fetch or a push that a person cannot also write: `GIT_REFLOG_ACTION` is unset in all three, and `FETCH_HEAD` is a file. Only the CI check of section 6 catches the commit, after a push to the shared remote."
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit d15-fetch-head, old:
+
+```text
+but cannot tell it from a fetch (both without `GIT_REFLOG_ACTION`), so it is neither refused nor named;
+```
+
+new:
+
+```text
+but cannot tell it from a fetch or a push by anything a person cannot also write: `GIT_REFLOG_ACTION` is unset in all three, and `FETCH_HEAD`, which names the fetched commit in a fetch's own transaction and not in a push or a hand update (probed by RR88-3), is a file that `git fetch . <branch>` or a hand writes as well; so it is neither refused nor named;
+```
+
+#### S88R3-05: every way round in one sentence
+
+In `RR88-3_new/`: reference section 7, second bullet: "also when the ref was written by hand (`git update-ref refs/remotes/...`, or `git fetch . <branch>:refs/remotes/<name>/<branch>`) or the commit was pushed to any remote added for it, a folder on the same machine among them"; `not_built` entry 16: "遠端追蹤的參照被手動寫成指向某個提交，或提交被推到自己另外加的遠端，例如同一台電腦上的資料夾時，那個提交會被當成遠端已有而不檢查；只有推送到共用遠端後的持續整合檢查擋得到。"
+
+#### S88R3-06: the same text, not the same bytes
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit d16-same-text, old:
+
+```text
+One line, the second of every refusal of the check, the same bytes in each place a stop is printed:
+```
+
+new:
+
+```text
+One line, the second of every refusal of the check, the same text in each place a stop is printed (on Windows the check's lines reach the terminal with CR LF, as Python writes them, and the hook's own lines with LF; the tests compare lines):
+```
+
+### With all fixes applied
+
+In the working copy, the fixed bundle (`RR88-3_new/` copied over the bundle): the lint with `base` and `branch` filled prints `LINT PASS` (`RR88-3_fixed-lint.txt`); the base runner's `red` prints `62 failed`, `RED VALID`, exit 0 (`RR88-3_fixed-red.txt`); `mypy --strict --python-version 3.11` on the four test files: `Success: no issues found in 4 source files` (`RR88-3_mypy.txt`); the prototype with the fixed bundle: `62 passed` (`RR88-3_prototype.txt`, run 3). The fixes change no rule the prototype implements, no test and the hook not at all.
+
+### What changes for tickets 89 and 93
+
+**None of these fixes changes anything either ticket rests on.** The mark's path `.githooks/hooks-manifest.json`, the lines, exits and `fix:` lines of `status`, the folder `release-edits/88/` and its three file names, the hook's judging and the form of a refusal stay byte for byte as revision03 has them.
+
+- **Ticket 89 against revision03.** Its decision 12 names the mark's path, the status's last lines, its `fix:` lines and the folder of the files; its helper pins `RELEASE_88`, `FILES_88` (`project_hooks.py`, `index_pins.py`, `reference-transaction`), `MARK`, the status lines `OFF HOOKS_PATH_UNSET core.hooksPath is not set in this clone` and `OFF NOT_INSTALLED .githooks/hooks-manifest.json is missing in this worktree` (as `status: …`) and `git config core.hooksPath .githooks`. Revision03 changes none of them: reference sections 4 and 5 are not in the diff. Unchanged.
+- **Ticket 93 against revision03.** Its reference says the hook runs `gate` for each branch that moves and `guard` with its own lines; that is the binding of a later reopening of ticket 88, not of this revision. Its leaf, decision 1, cites "bundle `88-1`, `data/reference-transaction`:8 and :23" for "judges only `refs/heads/` and runs only index_pins.py": at revision03 those lines are `fetched=` and `fi`; the test of `refs/heads/` is at line 12 and the run of index_pins.py at line 37. The statement still holds for what is judged, but revision03's hook also reads the lines of `refs/remotes/` and passes a move to a commit that a remote-tracking ref reaches before Python starts; the reopening that binds `gate` and `guard` must say whether they run for such a move, and the hook's loop now skips every line that is not of `refs/heads/` or `refs/remotes/`, so `guard`'s `refs/tags/last-good/` lines need a change of the loop. The control plane corrects ticket 93's line numbers in its own revision. The refusal's new `why:` line is ticket 88's message only; ticket 93's `GATE REFUSED` form is its own.
+
+### Questions only the owner can answer
+
+**Q1. The commit after a pull of a teammate's disagreement.** The owner chose "放行，只檢查本機新做的提交". What does this clone's next commit do while a pulled disagreement stands on the branch?
+
+- **A (as drafted, with S88R3-01):** it is checked on its whole tree, as any commit is, and refused until the person who commits repins that row. Gives: the disagreement is fixed at the first commit anywhere a hook is on, and a commit is judged as revision02 judged it. Costs: a person who did not make the change, often in another feature, must repin it to go on; the repin pins the teammate's change without anyone looking at it, and the CI check turns green. No test bytes change.
+- **B:** in every judged move, a red row that stands unchanged in a commit a remote holds is left out, so the next commit is refused only when it changes that leaf or that row. Gives: the change sits on the shared line until someone chooses to fix it, as the owner was told; nobody repins another's row to go on. Costs: on this machine nothing stops it at all; every push fails the CI check until someone fixes it; this clone's own commit made with the hooks path changed and then pushed is never judged here again. **Changes bytes the tests pin**: reference section 2, the paragraph of `--moved-from`, uses `git rev-list --boundary REV --not --remotes --` (without `OLD`) and leaves out the red rows of every boundary commit (each is held by a remote), with no `git merge-base`; in `tests/test_project_hooks_commit.py`, `test_a_pull_of_a_teammates_unchecked_commit_passes_and_the_next_own_commit_is_checked` expects the `CHANGELOG.md` commit to pass and then `change_leaf(project, LEAF_TEXT + "\nChanged here as well.\n")` and a commit to be refused with `REFUSED_ONE`; M35's `change` becomes "A red row is also left out when this clone's own commits changed its leaf."; the case's sentence, `not_built` entry 13, the section 7 bullet and the leaf's bullet and decision 15 follow. Ticket 93 rests on what the hook judges and is compared again; ticket 89 is not touched.
+
+### Residue
+
+- The prototype is RR88-3's, not the seat's script; the times are of the data hook with that prototype. This host's single runs varied by up to tenfold during the series.
+- Not findings of this delta: a fault of the script inside the hook prints `index_pins.py: tool fault: …` and the `why:` line, and no `commit refused` line (as in revision02); `root=$(git rev-parse --show-toplevel) || exit 1` refuses with git's own line and no `why:` line (as in revision02, and not reached in any probe).
+- The scratch folder was emptied, each item by its full path; the working copy was reset and cleaned and left detached at the commit above.
+
+### Files of the fixes
+
+| File | sha256 |
+| --- | --- |
+| `RR88-3_new/doc/handoffs/2026/workflow-governance/bundle/88-1/manifest.json` (`ticket.revision` left at 3; the digest of `data/project-hooks.md` updated, the digests of `tests` unchanged) | `e180af6a0866aef1438320c958a0180e116d40390d52a061f5cf10f65e848139` |
+| `RR88-3_new/doc/handoffs/2026/workflow-governance/bundle/88-1/data/project-hooks.md` | `d3f651200b603be6da66723ddcd6af21de5b028076904e8c5c8e7347aa0eed25` |
+
+The leaf's four edits are above: `owner-sees-pull`, `d12-not-built`, `d15-fetch-head`, `d16-same-text`.
+
+## Revision04: the exact fixes of the delta review applied (control plane, 2026-12-29)
+
+Under the strict tier the control plane applied the six fixes of `RR88-3` word for word, and there is no further rule-only round (L-19). The fixes change text only: no test, case, mutation or byte of the hook.
+
+- The two files the reviewer left whole under its output folder (the manifest and the reference) were hashed, each digest was found in the section, and they were copied in unchanged.
+- The section's four leaf edits were applied by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision04, the manifest's `ticket.revision` is 4, and the index row says revision04. The manifest's sha256 is now `6bfd76ed6d0288a530ae6792f0a886db54747844edd0eaa21a41e3baaa50786a`, with `base` and `branch` `<AT_DISPATCH>`: 40 mutations, 62 sentences, 17 `not_built` entries.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; `lookup` on the leaf and `map --check`. The lint, the red rule, the prototype run and mypy on the fixed files are the reviewer's statements; the control plane did not repeat them.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood at its commit; its scratch folder was empty. Its captures were not committed and were removed with its output folder; a capture name in the section above names a file that no longer exists (order item 0ao). Its working copy was removed too.
+- What tickets 89 and 93 rest on does not change with these fixes. Ticket 93 cites two line numbers of this ticket's hook that revision03 moved; its own revision corrects them.
+
+### The review's question, put to the owner with the read-back
+
+While a teammate's disagreement that came in by a pull still stands, this clone's next own commit is judged on its whole tree and refused until its author repins that row (A, as revision04 stands: it is fixed at the first commit anywhere a hook is on; a person who did not make the change must repin it to go on); or a red row that stands unchanged in a commit a remote holds is left out of every judged move (B: nobody repins another's row; nothing on the machine stops it and CI fails on every push until someone fixes it). B changes bytes the tests pin and needs a further revision with its review. The control plane recommends A and says so in the read-back, where the owner's answer counts.
+
+### Token use of revision03 and revision04
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Drafting, revision03 (`D88-3`) | 80 | 20475238 | 136917 | output over (110000 output, 23000000 processed) |
+| Delta rule-only review of revision03 (`RR88-3`) | 92 | 21132682 | 123746 | output over |
