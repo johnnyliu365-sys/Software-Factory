@@ -20,7 +20,7 @@ Run it from the repository root.
 | req043 | requirement | open | git:a9006f14637b3797e09af1035d2f9bd36ba2216d | sha256:b525b82bfa518c6074ebb808add11b0382a4fff404f01c90ccf98fb0e79dba46 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
 | req044 | requirement | open | git:5479c7434ef950b07f6fd96a30e7a5a76e647c0c | sha256:9492a1fc5c23f4a524917280a8403daa9fffd42190d7b8eb883e6c45b8112b07 | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
-| tickets | index | open | git:6bd51939b657e44ebbc60a92dfb644552af5a73c | sha256:f927cb93aeec13827fc501b2849815c38ba3145bc95b2de0d97ece9cea2cf4cc | modules/tickets/workflow-governance/README.md |
+| tickets | index | open | git:eea6027128b14b2338f3f55bd38fa3d410939644 | sha256:6e00764297f8be75ad79c7a1d7ff5a75121f8cdcd54ff5739846a9b6a264b0de | modules/tickets/workflow-governance/README.md |
 | t71 | ticket | open | git:0cfb563b20667af140e21f9d61a8e272aa382466 | sha256:5113d014656bfe1ea805f7edde7a2740699094145abb3213a584bf5a5e77ca41 | modules/tickets/workflow-governance/71-publication-0-5.md |
 | t71review | review | open | git:68795ea281ffdb8a6f7b4340bf9bfc9ef949d108 | sha256:9a86b7e900064523ba14dc700d4458bf2ef9337b32df71c594d8b1f7b3761fe5 | doc/reviews/workflow-governance/71-publication-0-5-ticket-review.md |
 | t79 | ticket | open | git:efa03a7edd6a1a8a9077959228307fc70ac68fa0 | sha256:06b34754e6f2bd2254d6da8729c94321970b484464754bf2a82344753e47f7e5 | modules/tickets/workflow-governance/79-read-only-lookup-goes-to-the-leaf.md |
