@@ -18,7 +18,7 @@ Run it from the repository root.
 | workflow | governance | open | git:c2bccb7c0c8de9719cb48c40e49169bc9a2b777b | sha256:e090c065a26c4131aedf737a0161ce2cd62500bcc33a41b15d706acc8a8dba6e | Workflow.md |
 | codereview | governance | open | git:586b90b10637d8c3bfb29e4ac5d219519660f91c | sha256:8a9a6ce996317dd6d6705d24297bd196424da55333f3df598ea9e5fb0a1ae0e5 | CodeReview.md |
 | req043 | requirement | open | git:a9006f14637b3797e09af1035d2f9bd36ba2216d | sha256:b525b82bfa518c6074ebb808add11b0382a4fff404f01c90ccf98fb0e79dba46 | doc/requirements/active/2026/workflow-governance/REQ-20261103-043.md |
-| req044 | requirement | open | git:9a420ff236a53b556cd5d6ee859b40fa04ae96c2 | sha256:83a2f5dca34666fbe677f643a6e95f206098650c0b9cc58a10073affb503e35d | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
+| req044 | requirement | open | git:b46965ee6b557f136428aa1733112175110aab0b | sha256:e24b0c62cbd5219fb0e1115c44f015c05b6891b66894a56a77c0e4b19ef0bb76 | doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md |
 | req045 | requirement | open | git:96792d116d414ca618f471d38bf036438cd37622 | sha256:e46179a193a89de0e4e198b275afbcdaedc0acbebdb4a0713ca6cded383505f3 | doc/requirements/active/2026/workflow-governance/REQ-20261120-045.md |
 | tickets | index | open | git:1ed758bd5f6b2dc3fd6d99c93551582a46419df4 | sha256:07dd18d1b31a0468d5e9fdc052e0e591cbb453036a7f632bd83533659646957a | modules/tickets/workflow-governance/README.md |
 | t71 | ticket | open | git:0cfb563b20667af140e21f9d61a8e272aa382466 | sha256:5113d014656bfe1ea805f7edde7a2740699094145abb3213a584bf5a5e77ca41 | modules/tickets/workflow-governance/71-publication-0-5.md |
