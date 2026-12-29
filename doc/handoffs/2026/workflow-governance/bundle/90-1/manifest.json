@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md",
     "revision": 2
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "c61a61ff766e9a7577dfe2cd5bd1985c1fbd1286",
+  "branch": "cp/wave3-90-working-copy-slots",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
