@@ -35,24 +35,24 @@
  "tests": [
   {
    "file": "tests/baseline_support.py",
-   "sha256": "dbb9942fa4a1723d72d994fd2ebc2c8e36ad2f5b9a63cfd7402354e103d8168d",
+   "sha256": "3f8e6b42119f34d0a3bc8265c86c5b7dc6b319348c85f2733330e0b72ab22efe",
    "install_to": "tests/baseline_support.py"
   },
   {
    "file": "tests/test_baseline_build_and_check.py",
-   "sha256": "630edb46fdf44e2d8d0a4b3693cf21c02397ed0312307eabb81dff2750481b5d",
+   "sha256": "d3e98d54377c5d3121ada71584b22f007964312335940f66b5451f7bc7351716",
    "install_to": "tests/test_baseline_build_and_check.py"
   },
   {
    "file": "tests/test_baseline_mark_and_gate.py",
-   "sha256": "48a5dbf44d4b11461d2f45345b6c0c6ce3a91c8233b4d65a2a9f10a4dbf583bd",
+   "sha256": "7aad8cea4f61114fe8251f3c3c7d2b9e86265bb95684184cfd179a8577449b13",
    "install_to": "tests/test_baseline_mark_and_gate.py"
   }
  ],
  "data": [
   {
    "file": "data/baseline.md",
-   "sha256": "37072060c6ad54009a23b4b1841833d64d57bc1dd539c88aaeea30fccf31282a",
+   "sha256": "cd42bc7210eed00d0c8c66e7eb7e3148c79cb5ac5e3ddc741098b74c874a899e",
    "install_to": "doc/handoffs/2026/workflow-governance/release-edits/93/baseline.md"
   }
  ],
@@ -220,7 +220,7 @@
    "id": "M03",
    "test_file": "tests/test_baseline_mark_and_gate.py",
    "test": "test_guard_refuses_an_agents_change_of_a_mark_and_passes_the_owners",
-   "change": "guard judges a mark line only when its old value is all zeros, so a move and a deletion pass."
+   "change": "guard judges only the creation of a mark, so a move and a deletion pass."
   },
   {
    "id": "M04",
@@ -358,7 +358,7 @@
    "id": "M26",
    "test_file": "tests/test_baseline_mark_and_gate.py",
    "test": "test_bound_at_gits_hook_a_commit_that_breaks_a_row_and_an_agents_mark_do_not_land",
-   "change": "guard does not judge a line whose old value is all zeros, so a new mark is made."
+   "change": "guard does not judge the creation of a mark, so a new mark is made."
   },
   {
    "id": "M27",
@@ -383,12 +383,54 @@
    "test_file": "tests/test_baseline_mark_and_gate.py",
    "test": "test_guard_refuses_a_line_of_another_form_as_a_fault",
    "change": "guard skips a line that is not three fields."
+  },
+  {
+   "id": "M31",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_removing_the_baseline_file_is_judged_as_a_change_of_it",
+   "change": "gate prints nothing for a commit whose tree holds no doc/baseline.json, whatever the trees of its parents hold."
+  },
+  {
+   "id": "M32",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not",
+   "change": "guard judges a mark line only when its new value differs from its old value, so a deletion that git gives as zeros on both sides passes."
+  },
+  {
+   "id": "M33",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not",
+   "change": "guard refuses an agent's creation of a mark even when its new value is a valid mark."
+  },
+  {
+   "id": "M34",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_gate_of_a_revision_that_names_no_commit_is_a_fault_and_prints_nothing",
+   "change": "gate reads a parent that the clone does not hold as no parent."
+  },
+  {
+   "id": "M35",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_build_writes_each_rows_value_and_digest_and_check_passes",
+   "change": "a row runs its argv without replacing {python}."
+  },
+  {
+   "id": "M36",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_build_is_refused_in_an_agents_shell_and_writes_nothing",
+   "change": "build in an agent's shell prints the refusal without the line that gives the owner's command."
+  },
+  {
+   "id": "M37",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_baseline_change_beside_other_paths_is_refused",
+   "change": "the git queries of gate follow replace refs."
   }
  ],
  "sentences": [
   {
    "case": "tests/test_baseline_build_and_check.py::test_build_writes_each_rows_value_and_digest_and_check_passes",
-   "text": "負責人在專案列好三條路徑後執行建立指令，程式逐條執行並印出每條的結束碼與輸出，寫進基準檔，不暫存也不提交；提交後檢查顯示三條都通過。"
+   "text": "負責人在專案列好三條路徑後執行建立指令，程式逐條執行並印出每條的結束碼與輸出，寫進基準檔，不暫存也不提交，並提示單獨提交且自己推送；提交後檢查顯示三條都通過。"
   },
   {
    "case": "tests/test_baseline_build_and_check.py::test_check_names_the_row_the_old_value_and_the_new_value_of_a_row_that_differs",
@@ -396,7 +438,7 @@
   },
   {
    "case": "tests/test_baseline_build_and_check.py::test_build_is_refused_in_an_agents_shell_and_writes_nothing",
-   "text": "代理在自己的命令列執行建立指令時被拒絕，看到這是負責人自己的指令，基準檔一個字都沒改。"
+   "text": "代理在自己的命令列執行建立指令時被拒絕，看到這是負責人自己的指令，以及負責人要在自己的終端機執行的完整指令；基準檔一個字都沒改。"
   },
   {
    "case": "tests/test_baseline_build_and_check.py::test_build_refuses_a_work_tree_with_changes_other_than_the_baseline_file",
@@ -456,7 +498,7 @@
   },
   {
    "case": "tests/test_baseline_mark_and_gate.py::test_mark_is_refused_in_an_agents_shell",
-   "text": "代理執行標記指令時被拒絕，沒有建立任何標記。"
+   "text": "代理執行標記指令時被拒絕，沒有建立任何標記，並看到負責人要在自己的終端機執行的完整指令。"
   },
   {
    "case": "tests/test_baseline_mark_and_gate.py::test_mark_is_refused_when_a_row_differs_or_the_work_tree_has_changes",
@@ -476,7 +518,7 @@
   },
   {
    "case": "tests/test_baseline_mark_and_gate.py::test_a_baseline_change_beside_other_paths_is_refused",
-   "text": "基準檔和其他檔案放在同一個提交裡時，關卡拒絕，說基準檔必須單獨提交。"
+   "text": "基準檔和其他檔案放在同一個提交裡時，關卡拒絕，說基準檔必須單獨提交；用替換參照把上一個版本偽裝過也一樣被拒絕。"
   },
   {
    "case": "tests/test_baseline_mark_and_gate.py::test_a_baseline_change_in_an_agents_shell_is_refused_and_the_owners_passes",
@@ -524,23 +566,34 @@
   },
   {
    "case": "tests/test_baseline_mark_and_gate.py::test_gate_of_a_revision_that_names_no_commit_is_a_fault_and_prints_nothing",
-   "text": "關卡收到不存在的版本時回報工具錯誤，不印通過也不印拒絕。"
+   "text": "關卡收到不存在的版本，或在淺層複製裡缺少它的上一個版本時，回報工具錯誤，不印通過也不印拒絕。"
   },
   {
    "case": "tests/test_baseline_mark_and_gate.py::test_guard_refuses_a_line_of_another_form_as_a_fault",
    "text": "標記守衛收到看不懂的輸入時回報工具錯誤，不會當作通過。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_removing_the_baseline_file_is_judged_as_a_change_of_it",
+   "text": "代理把基準檔刪掉並一起改了別的檔案時，關卡把它當成基準檔的變更而拒絕；負責人單獨提交的刪除才通過，之後就不再檢查。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not",
+   "text": "接在 git 掛勾上時，代理刪除最後良好版本的標記被拒絕；負責人推送的新標記，代理照常從遠端抓回來，不會被擋。"
   }
  ],
  "not_built": [
-  "這張票不改 git 掛勾，也不把程式放進專案：要等工單 88 重開後，掛勾才會在每次提交、推送與打標記時自動執行這裡的關卡與守衛；在那之前，只有手動執行或專案的持續整合會擋。",
+  "這張票不改 git 掛勾，也不把程式放進專案：要等工單 88 重開後，掛勾才會在每次提交、推送與打標記時自動執行這裡的關卡與守衛；在那之前，只有手動執行，或負責人自己加進持續整合的兩行指令會擋。",
   "代理仍可繞過「負責人自己的指令」：在單一指令裡清掉代表代理的變數、讓另一個程式代為執行、直接寫入標籤或基準檔、或關掉掛勾執行 git。之後的關卡、持續整合與負責人看檢查第一行的標記時間才抓得到。",
   "完整偽造的值分辨不出來：有人照格式算好摘要寫進基準檔，或做出附註格式正確的標籤，程式無法和負責人的分開。",
+  "代理自己照格式做出附註正確的標記時，守衛會把它當成從遠端抓回的負責人標記放行；只有負責人看檢查第一行的標記時間才看得出來。",
   "沒有人列出的路徑不在基準裡，壞了也不會被擋。",
   "每次執行輸出都不一樣的路徑，照原樣無法釘住；要由專案作者讓指令每次印出相同內容。",
   "第二個主機沒有量測：在那裡代理的指令看起來和負責人的一樣，負責人限定的規則都不會擋。",
   "主機在代理執行指令前就擋下打標記的命令，這張票沒有做；那是工單 89 的擴充。",
   "在遠端直接推送、移動或刪除標記，這台電腦的掛勾看不到；保護遠端的標籤要由負責人在遠端設定。",
-  "超過五秒的基準不在提交時執行；推送前的掛勾也不在這張票裡，所以在掛勾補上之前，慢的基準只在持續整合與手動檢查時跑。",
+  "超過五秒的基準不在提交時執行；推送前的掛勾也不在這張票裡，所以在掛勾補上之前，慢的基準只在負責人加上的持續整合步驟與手動檢查時跑。",
+  "提交時若還有修改沒加入暫存，關卡不跑路徑而延後，掛勾通過時也不顯示這件事；要到推送或持續整合用完整模式時才會跑。",
+  "關卡看的是誰在執行它，不是誰做了提交：負責人的基準檔提交還沒推送前，代理推送、開分支或整合它都會被擋，所以要由負責人自己推送。",
   "本機留下的檢查結果可以被手寫偽造；持續整合每次都重新執行，不採用它。",
   "找出第一個壞掉的版本、退回最後良好版本、以及固定格式的缺陷回報，都不在這張票裡。",
   "這個插件自己的儲存庫不建立基準。"

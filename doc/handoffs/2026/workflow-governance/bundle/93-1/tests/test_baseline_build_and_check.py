@@ -9,6 +9,7 @@ from pathlib import Path
 from baseline_support import (
     APP_TEXT,
     BASELINE,
+    BUILD_NEXT,
     FIX,
     MARK_MISSING_LINE,
     PROGRAM,
@@ -18,6 +19,7 @@ from baseline_support import (
     break_hello,
     built_project,
     make_project,
+    own_terminal_line,
     python,
     require_program,
     row_digest,
@@ -41,7 +43,7 @@ def test_build_writes_each_rows_value_and_digest_and_check_passes(tmp_path: Path
         "  + exit=4",
         "  + no such invoice",
         f"WROTE {BASELINE}",
-        f"next: read every NEW and CHANGED row above; commit {BASELINE} alone, in your own terminal",
+        BUILD_NEXT,
         "BUILD DONE 3",
     ]
     assert project.expected_of("hello") == {"exit": 0, "lines": ["hello, world"], "sha256": row_digest(0, ["hello, world"])}
@@ -76,7 +78,10 @@ def test_build_is_refused_in_an_agents_shell_and_writes_nothing(tmp_path: Path) 
     before = project.read_text(BASELINE)
     result = project.build(agent=True)
     assert result.code == 1, result.text()
-    assert result.lines == ["REFUSED AGENT_SHELL build: the owner's own command; run it in your own terminal"]
+    assert result.lines == [
+        "REFUSED AGENT_SHELL build: the owner's own command; run it in your own terminal",
+        own_terminal_line(project, "build"),
+    ]
     assert project.read_text(BASELINE) == before
 
 
@@ -110,7 +115,7 @@ def test_build_with_a_row_changes_only_that_row_and_prints_its_old_and_new_value
         "  + exit=0",
         "  + hello, world!",
         f"WROTE {BASELINE}",
-        f"next: read every NEW and CHANGED row above; commit {BASELINE} alone, in your own terminal",
+        BUILD_NEXT,
         "BUILD DONE 1",
     ]
     assert project.expected_of("hello")["lines"] == ["hello, world!"]
@@ -142,7 +147,7 @@ def test_a_row_whose_output_changes_from_run_to_run_is_refused_as_unstable(tmp_p
 
 def test_a_row_that_runs_past_its_seconds_is_ended_and_never_equals_its_value(tmp_path: Path) -> None:
     project = built_project(tmp_path, marked=False)
-    project.write("app.py", APP_TEXT.replace('print("hello, world")', 'import time\n    time.sleep(60)'))
+    project.write("app.py", APP_TEXT.replace('print("hello, world")', 'import time\n    time.sleep(4)\n    print("hello, world")'))
     result = project.check()
     assert result.code == 1, result.text()
     start = result.lines.index("DIFFERS hello")
@@ -226,7 +231,7 @@ def test_a_baseline_file_of_the_wrong_form_is_unreadable(tmp_path: Path) -> None
     project = built_project(tmp_path, marked=False)
     good = rows_text(THREE_ROWS)
     wrong = {
-        "a key given twice": '{"schema": 1, "schema": 1, "rows": []}\n',
+        "a key given twice": good.replace('"schema": 1', '"schema": 1, "schema": 1', 1),
         "a byte-order mark": "﻿" + good,
         "an unknown key": good.replace('"seconds": 1', '"seconds": 1, "shell": true', 1),
         "an id of the wrong form": good.replace('"id": "hello"', '"id": "Hello World"'),

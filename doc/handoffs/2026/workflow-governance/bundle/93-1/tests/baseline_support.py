@@ -251,7 +251,8 @@ def rows_text(rows: list[dict[str, object]]) -> str:
 
 
 def app_row(ident: str, *words: str, seconds: int = 1) -> dict[str, object]:
-    return {"id": ident, "argv": [python(), "app.py", *words], "seconds": seconds}
+    """A row of the project's program, started by {python}, which the program replaces with its own interpreter."""
+    return {"id": ident, "argv": ["{python}", "app.py", *words], "seconds": seconds}
 
 
 THREE_ROWS: Final[list[dict[str, object]]] = [
@@ -294,6 +295,21 @@ def built_project(root: Path, *, rows: list[dict[str, object]] | None = None, ma
 
 def break_hello(project: Project) -> None:
     project.write("app.py", APP_TEXT.replace('print("hello, world")', 'print("Hello, World!")'))
+
+
+def path_word(text: str) -> str:
+    """A path in a line that the owner copies into a terminal: in double quotes when it holds a space."""
+    return f'"{text}"' if " " in text else text
+
+
+def own_terminal_line(project: Project, command: str) -> str:
+    """The line after an AGENT_SHELL refusal: the command the owner runs in the owner's own terminal."""
+    top = project.git("rev-parse", "--show-toplevel").strip()
+    words = [path_word(python()), path_word(PROGRAM.resolve().as_posix()), command, "--repo", path_word(top)]
+    return "next: in your own terminal, not an agent's, run: " + " ".join(words)
+
+
+BUILD_NEXT: Final[str] = f"next: read every NEW and CHANGED row above; commit {BASELINE} alone and push it, in your own terminal"
 
 
 def refusal(result: Result) -> list[str]:

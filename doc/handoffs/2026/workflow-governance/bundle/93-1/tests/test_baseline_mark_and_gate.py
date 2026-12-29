@@ -12,10 +12,12 @@ from baseline_support import (
     FIX,
     MARK_MISSING_LINE,
     THREE_ROWS,
+    Project,
     app_row,
     break_hello,
     built_project,
     make_project,
+    own_terminal_line,
     refusal,
     rows_text,
 )
@@ -48,7 +50,10 @@ def test_mark_is_refused_in_an_agents_shell(tmp_path: Path) -> None:
     project = built_project(tmp_path, marked=False)
     result = project.mark(agent=True)
     assert result.code == 1, result.text()
-    assert result.lines == ["REFUSED AGENT_SHELL mark: the owner's own command; run it in your own terminal"]
+    assert result.lines == [
+        "REFUSED AGENT_SHELL mark: the owner's own command; run it in your own terminal",
+        own_terminal_line(project, "mark"),
+    ]
     assert project.git("tag", "-l").strip() == ""
 
 
@@ -108,6 +113,15 @@ def test_a_baseline_change_beside_other_paths_is_refused(tmp_path: Path) -> None
     assert result.code == 1, result.text()
     assert refusal(result)[:2] == ["GATE REFUSED (1)", f"BASELINE_WITH_OTHER_PATHS {project.tip()}: 1 other paths"]
     assert refusal(result)[-1] == FIX["BASELINE_WITH_OTHER_PATHS"]
+    # A replace ref that gives the parent the new README makes the commit look like the baseline file alone.
+    parent = project.tip("HEAD~1")
+    project.git("read-tree", "HEAD")
+    project.git("update-index", "--cacheinfo", f"100644,{project.tip('HEAD~1:' + BASELINE)},{BASELINE}")
+    fake = project.git("commit-tree", project.git("write-tree").strip(), "-p", project.tip("HEAD~2"), "-m", "fake").strip()
+    project.git("read-tree", "HEAD")
+    project.git("replace", parent, fake)
+    replaced = project.gate()
+    assert refusal(replaced)[:2] == ["GATE REFUSED (1)", f"BASELINE_WITH_OTHER_PATHS {project.tip()}: 1 other paths"], replaced.text()
 
 
 def test_a_baseline_change_in_an_agents_shell_is_refused_and_the_owners_passes(tmp_path: Path) -> None:
@@ -310,6 +324,12 @@ def test_gate_of_a_revision_that_names_no_commit_is_a_fault_and_prints_nothing(t
     result = project.gate("no-such-revision")
     assert result.code == 2, result.text()
     assert result.stdout == "" and result.stderr.strip() != ""
+    shallow_path = tmp_path / "shallow"
+    project.git("clone", "-q", "--depth=1", project.path.as_uri(), str(shallow_path))
+    shallow = Project(shallow_path, project.sandbox)
+    cut = shallow.gate()
+    assert cut.code == 2, f"a parent that the clone does not hold is not read as no parent\n{cut.text()}"
+    assert cut.stdout == "" and cut.stderr.strip() != ""
 
 
 def test_guard_refuses_a_line_of_another_form_as_a_fault(tmp_path: Path) -> None:
@@ -317,3 +337,53 @@ def test_guard_refuses_a_line_of_another_form_as_a_fault(tmp_path: Path) -> None
     result = project.guard("one-field-only\n", agent=True)
     assert result.code == 2, result.text()
     assert result.stdout == ""
+
+
+def test_removing_the_baseline_file_is_judged_as_a_change_of_it(tmp_path: Path) -> None:
+    project = built_project(tmp_path)
+    project.git("rm", "-q", BASELINE)
+    project.write("README.md", "# A project\n\nNo baseline any more.\n")
+    project.commit_all("an agent turns it off beside another path")
+    agent = project.gate(agent=True, all_rows=True)
+    assert agent.code == 1, agent.text()
+    tip = project.tip()
+    assert agent.lines == [
+        "GATE REFUSED (2)",
+        f"BASELINE_WITH_OTHER_PATHS {tip}: 1 other paths",
+        f"BASELINE_BY_AGENT {tip}: {BASELINE} changes in an agent's shell",
+        FIX["BASELINE_WITH_OTHER_PATHS"],
+        FIX["BASELINE_BY_AGENT"],
+    ]
+    project.git("reset", "-q", "--hard", "HEAD~1")
+    project.git("rm", "-q", BASELINE)
+    assert project.commit_all("the owner turns it off").code == 0
+    owner = project.gate(all_rows=True)
+    assert (owner.code, owner.lines) == (0, ["GATE PASS 0"]), owner.text()
+    project.write("README.md", "# A project\n\nOff.\n")
+    project.commit_all("words")
+    after = project.gate(agent=True, all_rows=True)
+    assert (after.code, after.stdout) == (0, ""), after.text()
+
+
+def test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not(tmp_path: Path) -> None:
+    owner = built_project(tmp_path)
+    remote = tmp_path / "remote.git"
+    owner.git("-c", "init.defaultBranch=main", "init", "-q", "--bare", str(remote))
+    owner.git("remote", "add", "origin", remote.as_uri())
+    owner.git("push", "-q", "origin", "main", "last-good/1")
+    clone_path = tmp_path / "agent-clone"
+    owner.git("clone", "-q", remote.as_uri(), str(clone_path))
+    agent = Project(clone_path, owner.sandbox)
+    agent.hook_on()
+    deleted = agent.git_result("tag", "-d", "last-good/1", env=agent.sandbox.agent)
+    assert deleted.code != 0, deleted.text()
+    assert "MARK_BY_AGENT refs/tags/last-good/1: an agent does not set, move or delete the mark" in deleted.all_lines
+    assert agent.git("tag", "-l").split() == ["last-good/1"]
+    owner.write("README.md", "# A project\n\nMore words.\n")
+    owner.commit_all("words")
+    assert owner.mark().code == 0
+    owner.git("push", "-q", "origin", "main", "last-good/2")
+    fetched = agent.git_result("fetch", "-q", "origin", env=agent.sandbox.agent)
+    assert fetched.code == 0, fetched.text()
+    assert agent.git("tag", "-l").split() == ["last-good/1", "last-good/2"]
+    assert agent.tip("refs/remotes/origin/main") == owner.tip()
