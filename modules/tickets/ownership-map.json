@@ -1,5 +1,8 @@
 {
   "features": {
+    "baseline-of-a-target-project": [
+      "modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md"
+    ],
     "commit-check-of-a-target-project": [
       "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md"
     ],
@@ -23,6 +26,9 @@
     ],
     "list-of-cases-to-test": [
       "modules/tickets/workflow-governance/83-spec-bundle-format-lint-runner.md"
+    ],
+    "mark-of-the-last-good-version": [
+      "modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md"
     ],
     "ownership-lookup-gate": [
       "modules/tickets/workflow-governance/84-change-goes-to-the-owning-ticket.md"
@@ -3084,6 +3090,22 @@
         "tests/subagent_start_guard_support.py",
         "tests/test_subagent_start_guard_hook_entry.py",
         "tests/test_subagent_start_guard_judging.py"
+      ]
+    },
+    {
+      "boundary": "DECLARED",
+      "features": [
+        "baseline-of-a-target-project",
+        "mark-of-the-last-good-version"
+      ],
+      "leaf": "modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md",
+      "ownership": "DECLARED",
+      "paths": [
+        "doc/handoffs/2026/workflow-governance/release-edits/93/baseline.md",
+        "doc/handoffs/2026/workflow-governance/release-edits/93/baseline.py",
+        "tests/baseline_support.py",
+        "tests/test_baseline_build_and_check.py",
+        "tests/test_baseline_mark_and_gate.py"
       ]
     },
     {

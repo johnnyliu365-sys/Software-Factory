@@ -1,0 +1,549 @@
+{
+ "schema_version": 3,
+ "ticket": {
+  "leaf": "modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md",
+  "revision": 1
+ },
+ "base": "<AT_DISPATCH>",
+ "branch": "<AT_DISPATCH>",
+ "seat": {
+  "profile": "implementation-standard",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "effort_variable": "CLAUDE_EFFORT"
+ },
+ "owner_words": [
+  {
+   "date": "2026-12-22",
+   "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+   "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+   "quote": "把掛勾補進工廠"
+  },
+  {
+   "date": "2026-12-22",
+   "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+   "row": "Owner instruction 2026-12-22 (hooks join the plugin; five gaps found by comparing with another project, \"把掛勾補進工廠\", \"12345都做\")",
+   "quote": "不然任何代理都不會遵守規則"
+  },
+  {
+   "date": "2026-12-29",
+   "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+   "row": "Owner answer 2026-12-29 (pin what works before fixing what is broken: a mark of the last good version, a baseline, tests that nothing runs, roll back first; \"都A，五條指令重貼\"; the measurement of the hook at the owner's message)",
+   "quote": "都A，五條指令重貼"
+  }
+ ],
+ "tests": [
+  {
+   "file": "tests/baseline_support.py",
+   "sha256": "dbb9942fa4a1723d72d994fd2ebc2c8e36ad2f5b9a63cfd7402354e103d8168d",
+   "install_to": "tests/baseline_support.py"
+  },
+  {
+   "file": "tests/test_baseline_build_and_check.py",
+   "sha256": "630edb46fdf44e2d8d0a4b3693cf21c02397ed0312307eabb81dff2750481b5d",
+   "install_to": "tests/test_baseline_build_and_check.py"
+  },
+  {
+   "file": "tests/test_baseline_mark_and_gate.py",
+   "sha256": "48a5dbf44d4b11461d2f45345b6c0c6ce3a91c8233b4d65a2a9f10a4dbf583bd",
+   "install_to": "tests/test_baseline_mark_and_gate.py"
+  }
+ ],
+ "data": [
+  {
+   "file": "data/baseline.md",
+   "sha256": "37072060c6ad54009a23b4b1841833d64d57bc1dd539c88aaeea30fccf31282a",
+   "install_to": "doc/handoffs/2026/workflow-governance/release-edits/93/baseline.md"
+  }
+ ],
+ "edits": [],
+ "cells": [
+  {
+   "id": "P1",
+   "group": "tests",
+   "argv": [
+    "{python}",
+    "-m",
+    "pytest",
+    "tests/test_baseline_build_and_check.py",
+    "tests/test_baseline_mark_and_gate.py",
+    "tests/test_wave4_release.py",
+    "tests/test_plugin_payload_boundary.py",
+    "tests/test_plugin_publication.py",
+    "tests/test_tracked_path_length.py",
+    "tests/test_gate_contract.py",
+    "-q",
+    "-rfEs",
+    "-p",
+    "no:cacheprovider"
+   ],
+   "cwd": "worktree",
+   "expect_exit": 0,
+   "capture": "P1.txt",
+   "host_lock": false,
+   "input_digest": null
+  },
+  {
+   "id": "T1",
+   "group": "tests",
+   "argv": [
+    "{python}",
+    "-m",
+    "mypy",
+    "--strict",
+    "--python-version",
+    "3.11",
+    "--cache-dir",
+    "{tmp}/mypy-t1",
+    "doc/handoffs/2026/workflow-governance/release-edits/93/baseline.py",
+    "tests/baseline_support.py",
+    "tests/test_baseline_build_and_check.py",
+    "tests/test_baseline_mark_and_gate.py"
+   ],
+   "cwd": "worktree",
+   "expect_exit": 0,
+   "capture": "T1.txt",
+   "host_lock": false,
+   "input_digest": null
+  },
+  {
+   "id": "F0",
+   "group": "base",
+   "argv": [
+    "{python}",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+   ],
+   "cwd": "base_clone",
+   "expect_exit": null,
+   "capture": "F0.txt",
+   "host_lock": true,
+   "input_digest": null
+  },
+  {
+   "id": "V1",
+   "group": "checks",
+   "argv": [
+    "{python}",
+    "-m",
+    "library.local_orchestration.plugin_publication",
+    "--repo",
+    ".",
+    "--manifest",
+    ".claude-plugin/plugin.json",
+    "--marketplace",
+    ".claude-plugin/marketplace.json",
+    "--ref",
+    "refs/heads/publication-0.6.0",
+    "--verify-only"
+   ],
+   "cwd": "worktree",
+   "expect_exit": 0,
+   "capture": "V1.txt",
+   "host_lock": false,
+   "input_digest": null
+  },
+  {
+   "id": "D1",
+   "group": "checks",
+   "argv": [
+    "git",
+    "diff",
+    "--name-status",
+    "--no-renames",
+    "{base}",
+    "{head}"
+   ],
+   "cwd": "worktree",
+   "expect_exit": 0,
+   "capture": "D1.txt",
+   "host_lock": false,
+   "input_digest": null
+  },
+  {
+   "id": "L1",
+   "group": "checks",
+   "argv": [
+    "{python}",
+    "-I",
+    "-X",
+    "utf8",
+    "skills/johnny-project-takeover/scripts/spec_bundle_lint.py",
+    "../../doc/handoffs/2026/workflow-governance/bundle/93-1",
+    "--ticket",
+    "../../modules/tickets/workflow-governance/93-baseline-and-mark-of-the-last-good-version.md"
+   ],
+   "cwd": "worktree",
+   "expect_exit": 0,
+   "capture": "L1.txt",
+   "host_lock": false,
+   "input_digest": null
+  },
+  {
+   "id": "F1",
+   "group": "final",
+   "argv": [
+    "{python}",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+   ],
+   "cwd": "worktree",
+   "expect_exit": null,
+   "capture": "F1.txt",
+   "host_lock": true,
+   "input_digest": null
+  }
+ ],
+ "pass_at_base": [],
+ "mutations": [
+  {
+   "id": "M01",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_build_is_refused_in_an_agents_shell_and_writes_nothing",
+   "change": "build does not read the list of agent variables, so it runs in an agent's shell."
+  },
+  {
+   "id": "M02",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_mark_is_refused_in_an_agents_shell",
+   "change": "mark does not read the list of agent variables, so it makes the tag in an agent's shell."
+  },
+  {
+   "id": "M03",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_guard_refuses_an_agents_change_of_a_mark_and_passes_the_owners",
+   "change": "guard judges a mark line only when its old value is all zeros, so a move and a deletion pass."
+  },
+  {
+   "id": "M04",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_baseline_change_in_an_agents_shell_is_refused_and_the_owners_passes",
+   "change": "gate never gives BASELINE_BY_AGENT."
+  },
+  {
+   "id": "M05",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_an_agents_pull_of_the_owners_baseline_commit_is_not_refused",
+   "change": "gate gives BASELINE_BY_AGENT whether or not a remote-tracking ref contains the commit."
+  },
+  {
+   "id": "M06",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_baseline_change_beside_other_paths_is_refused",
+   "change": "gate does not count the other paths of a commit that changes the baseline file."
+  },
+  {
+   "id": "M07",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_merge_that_changes_the_baseline_file_itself_is_refused",
+   "change": "gate judges a merge commit against its first parent only, as it judges a commit with one parent."
+  },
+  {
+   "id": "M08",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_check_names_the_row_the_old_value_and_the_new_value_of_a_row_that_differs",
+   "change": "check prints the value that came and not the expected value under DIFFERS."
+  },
+  {
+   "id": "M09",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_gate_refuses_a_commit_that_breaks_a_row_with_the_row_what_was_expected_what_came_and_the_fix",
+   "change": "gate runs the rows only with --all-rows."
+  },
+  {
+   "id": "M10",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_slow_baseline_is_deferred_at_the_commit_and_run_with_all_rows",
+   "change": "the limit of the rows at a commit is 10 seconds instead of 5."
+  },
+  {
+   "id": "M11",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_a_row_whose_output_changes_from_run_to_run_is_refused_as_unstable",
+   "change": "build runs each row once."
+  },
+  {
+   "id": "M12",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_a_row_that_runs_past_its_seconds_is_ended_and_never_equals_its_value",
+   "change": "the time limit of a row is ten times its seconds."
+  },
+  {
+   "id": "M13",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_output_that_is_not_utf8_and_the_path_of_the_top_have_one_fixed_value",
+   "change": "the path of the top is not written as {top} in a value."
+  },
+  {
+   "id": "M14",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_rows_run_at_the_top_without_the_git_variables",
+   "change": "a row runs with the GIT_ variables of the program's environment."
+  },
+  {
+   "id": "M15",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_a_retired_row_is_kept_and_not_run_and_an_unbuilt_row_is_not_baseline",
+   "change": "check runs a retired row as it runs any built row."
+  },
+  {
+   "id": "M16",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_an_expected_value_changed_by_hand_is_edited",
+   "change": "check does not compare the digest of an expected value with its lines."
+  },
+  {
+   "id": "M17",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_project_without_a_mark_is_refused_at_every_commit_but_the_first_baseline_commit",
+   "change": "gate does not judge the mark."
+  },
+  {
+   "id": "M18",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_mark_that_mark_did_not_make_is_invalid",
+   "change": "a lightweight tag of the mark's form is taken as a valid mark."
+  },
+  {
+   "id": "M19",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_the_owner_sets_the_mark_after_the_baseline_passes",
+   "change": "mark moves the tag of the current mark to HEAD instead of making the tag with the next number."
+  },
+  {
+   "id": "M20",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_mark_is_refused_when_a_row_differs_or_the_work_tree_has_changes",
+   "change": "mark does not run the rows before it makes the tag."
+  },
+  {
+   "id": "M21",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_all_rows_refuses_a_commit_that_is_not_the_work_tree_and_reads_a_result_of_its_tree",
+   "change": "gate takes a passing result without comparing the tree it names."
+  },
+  {
+   "id": "M22",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_a_project_that_has_not_turned_it_on_is_refused_nothing_and_told_nothing",
+   "change": "gate prints GATE PASS 0 in a commit whose tree holds no baseline file."
+  },
+  {
+   "id": "M23",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_every_red_line_is_counted_and_followed_by_one_fix_line_per_code_in_order",
+   "change": "the count of GATE REFUSED also counts the lines of the values."
+  },
+  {
+   "id": "M24",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_build_refuses_a_work_tree_with_changes_other_than_the_baseline_file",
+   "change": "build does not look at the tracked changes of the work tree."
+  },
+  {
+   "id": "M25",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_check_writes_a_result_that_names_the_tree_only_on_a_clean_work_tree",
+   "change": "check writes the result also when the work tree differs from HEAD."
+  },
+  {
+   "id": "M26",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_bound_at_gits_hook_a_commit_that_breaks_a_row_and_an_agents_mark_do_not_land",
+   "change": "guard does not judge a line whose old value is all zeros, so a new mark is made."
+  },
+  {
+   "id": "M27",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_build_with_a_row_changes_only_that_row_and_prints_its_old_and_new_value",
+   "change": "build with --row builds every row that is not retired."
+  },
+  {
+   "id": "M28",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_a_baseline_file_of_the_wrong_form_is_unreadable",
+   "change": "a key given twice in the baseline file is read, the last value winning."
+  },
+  {
+   "id": "M29",
+   "test_file": "tests/test_baseline_build_and_check.py",
+   "test": "test_build_writes_each_rows_value_and_digest_and_check_passes",
+   "change": "the digest of an expected value covers its lines and not its exit."
+  },
+  {
+   "id": "M30",
+   "test_file": "tests/test_baseline_mark_and_gate.py",
+   "test": "test_guard_refuses_a_line_of_another_form_as_a_fault",
+   "change": "guard skips a line that is not three fields."
+  }
+ ],
+ "sentences": [
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_build_writes_each_rows_value_and_digest_and_check_passes",
+   "text": "負責人在專案列好三條路徑後執行建立指令，程式逐條執行並印出每條的結束碼與輸出，寫進基準檔，不暫存也不提交；提交後檢查顯示三條都通過。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_check_names_the_row_the_old_value_and_the_new_value_of_a_row_that_differs",
+   "text": "有一條路徑的輸出變了時，檢查指出是哪一條，並列出原本的值與現在的值，其他沒變的路徑不列出，最後給出修正的說明。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_build_is_refused_in_an_agents_shell_and_writes_nothing",
+   "text": "代理在自己的命令列執行建立指令時被拒絕，看到這是負責人自己的指令，基準檔一個字都沒改。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_build_refuses_a_work_tree_with_changes_other_than_the_baseline_file",
+   "text": "工作目錄裡除了基準檔還有未提交的修改時，建立指令拒絕並說要先提交；只改了基準檔本身，或只有未追蹤的檔案時，照常建立。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_build_with_a_row_changes_only_that_row_and_prints_its_old_and_new_value",
+   "text": "負責人有意改變一條路徑的行為時，只對那一條重新建立，畫面列出它的舊值與新值；沒有指名的路徑保留原值，不存在的路徑名稱被拒絕。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_a_row_whose_output_changes_from_run_to_run_is_refused_as_unstable",
+   "text": "一條路徑每次執行輸出都不一樣時，建立指令列出兩次的結果並拒絕寫入，說明要讓指令每次印出相同的內容。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_a_row_that_runs_past_its_seconds_is_ended_and_never_equals_its_value",
+   "text": "一條路徑超過它的秒數上限時被終止，檢查把它列為不同並註明逾時；建立指令也不會把逾時寫成基準。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_output_that_is_not_utf8_and_the_path_of_the_top_have_one_fixed_value",
+   "text": "輸出含有無法解碼的位元組、或印出專案所在的資料夾路徑時，基準記下的是固定的寫法，換一台電腦或換一個位置也比得起來。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_rows_run_at_the_top_without_the_git_variables",
+   "text": "不論在專案哪個子資料夾下指令，每條路徑都在專案最上層執行，而且看不到 git 掛勾帶進來的環境變數。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_a_retired_row_is_kept_and_not_run_and_an_unbuilt_row_is_not_baseline",
+   "text": "退役的路徑留在檔案裡但不再執行；剛列上、還沒被負責人建立的路徑不算基準，檢查只註明它尚未建立。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_an_expected_value_changed_by_hand_is_edited",
+   "text": "有人直接手改基準檔裡的預期輸出時，檢查發現它和摘要對不上，指出是哪一條被手改，並說預期值只能由建立指令寫入。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_a_baseline_file_of_the_wrong_form_is_unreadable",
+   "text": "基準檔格式錯誤時，例如重複的鍵、未知的欄位、重複的路徑名稱、秒數為零或指令寫成一整串文字，每個指令都拒絕並指出原因。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_a_project_without_the_file_is_told_not_on_by_the_commands_a_person_runs",
+   "text": "專案還沒有基準檔時，有人手動執行建立、檢查或標記，會被告知要先列出路徑。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_check_writes_a_result_that_names_the_tree_only_on_a_clean_work_tree",
+   "text": "工作目錄乾淨時，檢查留下一份結果，寫明是在哪一個版本內容上跑的；有未提交的修改時不留結果。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_usage_errors_exit_3_with_nothing_on_standard_output",
+   "text": "指令或選項寫錯時，程式以用法錯誤結束，標準輸出什麼都不印。"
+  },
+  {
+   "case": "tests/test_baseline_build_and_check.py::test_a_folder_outside_git_is_a_fault_and_prints_nothing",
+   "text": "在不是 git 專案的資料夾執行時，程式回報工具錯誤，不印任何通過或不通過的結果。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_the_owner_sets_the_mark_after_the_baseline_passes",
+   "text": "負責人執行標記指令，程式先確認基準全部通過，再為目前版本打上第一個最後良好版本的標記並提示自己推送；之後的好版本得到下一個編號，舊標記不移動。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_mark_is_refused_in_an_agents_shell",
+   "text": "代理執行標記指令時被拒絕，沒有建立任何標記。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_mark_is_refused_when_a_row_differs_or_the_work_tree_has_changes",
+   "text": "工作目錄有未提交的修改，或有路徑的輸出和基準不同時，標記指令拒絕並列出不同的路徑，不建立標記。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_check_prints_the_mark_or_says_that_there_is_none",
+   "text": "檢查的第一行顯示目前的最後良好版本與標記時間；還沒有標記時，說明要由負責人指定，代理不能猜。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_gate_refuses_a_commit_that_breaks_a_row_with_the_row_what_was_expected_what_came_and_the_fix",
+   "text": "代理修一個地方卻弄壞另一條路徑時，關卡拒絕這個提交，列出那一條路徑、原本應該印的、實際印的，以及該怎麼做。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_gate_passes_a_commit_that_keeps_every_row",
+   "text": "提交沒有改變任何一條路徑的輸出時，關卡通過並說跑了幾條。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_baseline_change_beside_other_paths_is_refused",
+   "text": "基準檔和其他檔案放在同一個提交裡時，關卡拒絕，說基準檔必須單獨提交。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_baseline_change_in_an_agents_shell_is_refused_and_the_owners_passes",
+   "text": "在代理的命令列提交了基準檔的變更時被拒絕；同樣的提交由負責人自己執行時通過。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_an_agents_pull_of_the_owners_baseline_commit_is_not_refused",
+   "text": "負責人已推送的基準檔提交，代理從遠端拉回來時不會被當成代理自己改的而擋下。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_project_without_a_mark_is_refused_at_every_commit_but_the_first_baseline_commit",
+   "text": "還沒有最後良好版本標記時，除了負責人第一次單獨提交基準檔以外，每個提交都被拒絕，並說明要由負責人指定，代理不能猜。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_mark_that_mark_did_not_make_is_invalid",
+   "text": "不是由標記指令做出來的標記，例如沒有附註的標籤，或附註裡的摘要和基準檔對不上，關卡判定標記無效並拒絕。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_slow_baseline_is_deferred_at_the_commit_and_run_with_all_rows",
+   "text": "基準宣告的總秒數超過五秒時，提交時不跑路徑而註明延後；推送、持續整合與整合前用完整模式時一定會跑，壞掉的路徑在那裡被拒絕。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_all_rows_refuses_a_commit_that_is_not_the_work_tree_and_reads_a_result_of_its_tree",
+   "text": "完整模式判斷的版本不是目前工作目錄時拒絕並說明；有一份同版本內容且通過的結果時直接採用，內容不同的舊結果不被採用。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_merge_that_changes_the_baseline_file_itself_is_refused",
+   "text": "合併提交本身改了基準檔時被拒絕；只是把別處已單獨提交的變更合併進來時通過。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_a_project_that_has_not_turned_it_on_is_refused_nothing_and_told_nothing",
+   "text": "沒有基準檔的專案，關卡與標記守衛什麼都不擋、什麼都不說。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_guard_refuses_an_agents_change_of_a_mark_and_passes_the_owners",
+   "text": "代理建立、移動或刪除最後良好版本的標記時，守衛逐一拒絕並說只有負責人能設定；其他標籤與分支不受影響，負責人自己的操作通過。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_bound_at_gits_hook_a_commit_that_breaks_a_row_and_an_agents_mark_do_not_land",
+   "text": "接在 git 自己的掛勾上時，代理即使加上略過檢查的選項，弄壞路徑的提交也進不去、分支不動；代理打的標記也建立不了，負責人的標記照常建立。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_every_red_line_is_counted_and_followed_by_one_fix_line_per_code_in_order",
+   "text": "一個提交同時犯了好幾條規則時，關卡先說共有幾項，逐項列出，再依固定順序每一類給一行修正說明。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_gate_of_a_revision_that_names_no_commit_is_a_fault_and_prints_nothing",
+   "text": "關卡收到不存在的版本時回報工具錯誤，不印通過也不印拒絕。"
+  },
+  {
+   "case": "tests/test_baseline_mark_and_gate.py::test_guard_refuses_a_line_of_another_form_as_a_fault",
+   "text": "標記守衛收到看不懂的輸入時回報工具錯誤，不會當作通過。"
+  }
+ ],
+ "not_built": [
+  "這張票不改 git 掛勾，也不把程式放進專案：要等工單 88 重開後，掛勾才會在每次提交、推送與打標記時自動執行這裡的關卡與守衛；在那之前，只有手動執行或專案的持續整合會擋。",
+  "代理仍可繞過「負責人自己的指令」：在單一指令裡清掉代表代理的變數、讓另一個程式代為執行、直接寫入標籤或基準檔、或關掉掛勾執行 git。之後的關卡、持續整合與負責人看檢查第一行的標記時間才抓得到。",
+  "完整偽造的值分辨不出來：有人照格式算好摘要寫進基準檔，或做出附註格式正確的標籤，程式無法和負責人的分開。",
+  "沒有人列出的路徑不在基準裡，壞了也不會被擋。",
+  "每次執行輸出都不一樣的路徑，照原樣無法釘住；要由專案作者讓指令每次印出相同內容。",
+  "第二個主機沒有量測：在那裡代理的指令看起來和負責人的一樣，負責人限定的規則都不會擋。",
+  "主機在代理執行指令前就擋下打標記的命令，這張票沒有做；那是工單 89 的擴充。",
+  "在遠端直接推送、移動或刪除標記，這台電腦的掛勾看不到；保護遠端的標籤要由負責人在遠端設定。",
+  "超過五秒的基準不在提交時執行；推送前的掛勾也不在這張票裡，所以在掛勾補上之前，慢的基準只在持續整合與手動檢查時跑。",
+  "本機留下的檢查結果可以被手寫偽造；持續整合每次都重新執行，不採用它。",
+  "找出第一個壞掉的版本、退回最後良好版本、以及固定格式的缺陷回報，都不在這張票裡。",
+  "這個插件自己的儲存庫不建立基準。"
+ ],
+ "sentence_language": "zh-Hant"
+}
