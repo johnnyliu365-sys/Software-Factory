@@ -702,3 +702,23 @@ While a teammate's disagreement that came in by a pull still stands, this clone'
 | --- | --- | --- | --- | --- |
 | Drafting, revision03 (`D88-3`) | 80 | 20475238 | 136917 | output over (110000 output, 23000000 processed) |
 | Delta rule-only review of revision03 (`RR88-3`) | 92 | 21132682 | 123746 | output over |
+
+## Read-back of revision04 (the owner's answer)
+
+Bundle `88-1` was frozen before the read-back: the manifest's `base` is `c24561faf8873264b013db4f20872fd589616d06`, a commit of `cp/wave3` that holds the leaf of revision04 (`PLANNED`) and the bundle, and its `branch` is `cp/wave3-88-commit-gate`; no other byte of the bundle changed (commit `9ab81af7`). The manifest's sha256 is `2742a785ec29c9977a565e03c7e0122515ef6a63d1e7e857f4a31bdaac25d9d8`, and the lint gives `LINT PASS`.
+
+The read-back was made by the released script: `READBACK WRITTEN sha256=757b377b0c407df3d6f7c2fcd29c733b6200ea4569f0d2a362b1b8c9705b9629` (177 lines, 21811 bytes; seven rows of the owner's words, sixty-two of what will be built, seventeen of what will not). The message to the owner (2026-12-29) gave the file, a summary of three sentences written by hand and marked as the control plane's own, the main entries of what is not built, and the one choice the delta review left (entry N11: the next own commit after a pulled disagreement is refused until its row is repinned, A, or such a row is left out, B, which needs a further revision), with the control plane's recommendation of A. The owner answered on 2026-12-29: "A" (`REQ-20261120-044`, order item 0at). It is the confirmation; the bundle stands as A and does not change.
+
+## Dispatch of revision04
+
+**The confirmation record** `doc/handoffs/2026/workflow-governance/bundle/88-1.confirmation.json` was written by the released script (`RECORD WRITTEN sha256=2742a785ec29c9977a565e03c7e0122515ef6a63d1e7e857f4a31bdaac25d9d8`).
+
+**The working copy.** `.worktrees/slot-02` on the new branch `cp/wave3-88-commit-gate` at the base, unchanged by the control plane; the dispatch forbids the seat a clone, a worktree or a copy of the project (order item 0an).
+
+**RED0**: the base runner's `red` on the frozen bundle with that working copy: `62 failed`, each because the file does not exist, `RED VALID`, exit 0; its scratch directory was empty after it. The runner's `check` printed `HEAD OK`, `BRANCH OK cp/wave3-88-commit-gate`, `STATUS CLEAN`, `CONFIRMATION OK` with the manifest's digest and `EFFORT OK high` from the control plane's own shell. The captures were not tracked and were removed after this record was written.
+
+**LOOKUP** at the dispatch: `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `map --check` passed.
+
+**The state row** of the leaf is `IN_PROGRESS` with the manifest's digest, and the bundle lint with `--ticket` passes.
+
+**The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-88-1.yaml`, for a new `implementation-standard` seat in `.worktrees/slot-02`, run id `JAS88-1`, out directory `.worktrees/88-impl-out`. Its `steps` are those of the leaf's **Order** bullet. Lines that are the control plane's and not the leaf's: those of ticket 87's dispatch (the review record of ticket 87, "Dispatch of revision02"), and "changing the published `index_pins.py` or any other file under `skills/`", "running git config in your worktree or in the control plane's checkout", and "every scratch repository, scratch remote and scratch clone that a test or you make is of a scratch repository".

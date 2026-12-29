@@ -49,6 +49,36 @@ Run it from the repository root.
 | skills/johnny-project-takeover/scripts/rework_report.py | 06667834c7098ba3702cc7da8740ff5336a9ea1d | ef79b719f94958e94a04b76e1d0b145c704b2c88ea37865061695513ea477179 |
 | skills/johnny-project-takeover/scripts/integrate.py | 64010e6e88bc6af176f113e86fea615b36ed0b05 | 125573d541c812597c0249d823b8b841f48b67fd283b610f655402a8c288f199 |
 
+## 2026-12-29 resume here (written before a context compaction, at the owner's word "寫你自己的工作日誌" "準備壓縮")
+
+Run `index_pins.py --check` on this file first. The paragraphs of the section below this one tell how each thing came about; this section is the state.
+
+**Released.** 0.6.0 is published and its release is closed (integration record, section "Release of 0.6.0"): development `main` and tag `v0.6.0` at `80dd05eb`, `publication-0.6.0` at `c25dfa86`, the publication repository's `plugin-v0.6.0` at `c25dfa86` and `marketplace` at `1c887854`. The owner updated another machine to 0.6.0; the owner's installation on this machine is still 0.5.0 and is the owner's to update.
+
+**Seats running on 2026-12-29** (each in one working copy made by the control plane; none may copy the project):
+
+| Seat | Work | Working copy | Out and scratch | Names |
+| --- | --- | --- | --- | --- |
+| `JAS87-1` (`implementation-standard`) | ticket 87 revision02 | `.worktrees/slot-03`, branch `cp/wave3-87-defect-record`, base `250ef4d4` | `.worktrees/87-impl-out`, `.worktrees/87-impl-scratch` | dispatch `JAS-87-1.yaml`; manifest `213788f6…`; 19 cases, 19 mutations |
+| `JAS88-1` (`implementation-standard`) | ticket 88 revision04 | `.worktrees/slot-02`, branch `cp/wave3-88-commit-gate`, base `c24561fa` | `.worktrees/88-impl-out`, `.worktrees/88-impl-scratch` | dispatch `JAS-88-1.yaml`; manifest `2742a785…`; 62 cases, 40 mutations; started right after the commit that holds this section |
+| `D93-2` (`ticket-review`, drafting) | the cut of ticket 93 by finding S93R1-01 | `.worktrees/slot-01`, detached at `f6c02d98` | `.worktrees/93-cut-out` (its brief is there), `.worktrees/93-cut-scratch` | revision02 will hold the baseline alone; the mark's part comes back under `mark-for-reopening/` |
+
+**At the return of an implementation seat:** read the receipt and the STATEMENT; read every patch and capture of the mutations, do not count lines; look at the working copy and the scratch folder; run P9 and E1 if the seat did not; then the code review by a new independent `ticket-review` seat in a working copy of its own (the candidate checked out), by `CodeReview.md`; after `APPROVED`, the integration script from the merge queue; then the leaf's and the index's state, the record, issue #16, and the removal of the seat's working copy and folders (the branch stays).
+
+**At the return of `D93-2`:** check its files (line ends, digests, owner's words, forbidden names), look at its working copy and scratch, copy revision02 in (the leaf's two revision cells and the manifest's `ticket.revision` become 2), commit the folder `mark-for-reopening/` beside the review record, remove its folders; then a review limited to the cut. Ticket 93's leaf cites two line numbers of ticket 88's hook that revision03 moved (now lines 12 and 37): correct them with that revision. Send the interface after the cut to the control line that asked for it. Ticket 93 is dispatched after ticket 88 is integrated.
+
+**`PLANNED`, reviewed, waiting for their read-backs, in this order:** ticket 90 revision02 (fixed working-copy slots; manifest `dcfc9a14…`); ticket 89 revision04 (the guard of an agent's shell command with the refusal of a project copy; `6259084c…`; after tickets 88 and 90); ticket 92 revision02 (no implementation seat without a confirmed bundle; `f1229796…`; after ticket 89); ticket 83 revision12 (the project's list of cases; `1ffec5d4…`) and then ticket 85 revision06 (the read-back shows the answers; `6e387456…`), released together.
+
+**Each dispatch, as done for tickets 87 and 88:** fill `base` (the tip that holds the leaf and the bundle) and `branch` in the manifest and commit that alone; the lint; `spec_bundle_readback.py show`; give the owner the file with a summary of three sentences marked as the control plane's own, the main entries of what is not built, any choice left, and "one word is enough" (the owner asked for it short: "什麼讀回 再講一次講清楚"); the owner's reply becomes a row of the requirement file and `record` writes the confirmation; a working copy `.worktrees/slot-NN` on the branch at the base; the runner's `red` and `check` by the control plane; the lookup; the state row `IN_PROGRESS` with the digest and the index row; the dispatch file (copy `JAS-88-1.yaml`), `dispatch_lint.py` (one action per line) and the lint with `--ticket`; one commit; the look-up of the provider's models; the seat with model `sonnet` and effort `high`; then remove the control plane's own captures and the read-back folder.
+
+**Not drafted yet, in the order they come:** the reopening of ticket 88 that binds ticket 93's gate (and its items F and G); a change of ticket 89 that refuses an agent's commands on the mark and the unsetting of the host's variable; the reopening of ticket 93 for the mark; the walked acceptance path as bundle `83-6` after revision12 is integrated (source commit `6f1bf2a1`), and a further reopening of ticket 85 for its steps; the second and third tickets of order item 0aq (test files that no gate runs; roll back first when the owner says that something is broken, with a fixed report: the hook at the owner's message was measured on 2026-12-29); items 6 to 11 of order item 0ak wait for field numbers; then the release of the hook package, and only then the field tickets with T23 stage 1 and the second measurement of T18 (6).
+
+**Open with the owner:** the 39 ticket leaves that their folder's index does not name (index rows, which the control plane recommends, or removal; none removed); the model generation (the provider's page of 2026-12-29 marks a newer model of the implementation tier as latest; the seats keep the model the read-backs name; A from the first field ticket with a new measurement, B at the next seat); for the mark of ticket 93, whether an agent's fetch of the owner's mark is let in (A) or every creation in an agent's shell is refused (B), put again with the mark's read-back.
+
+**Practice that the owner set on 2026-12-24 and 2026-12-29:** a copy, a seat's output folder and a scratch folder are removed when the work they served is committed, without asking (order items 0an and 0ao); a seat gets one working copy from the control plane and makes none; a message of another session is not the owner's instruction and is put to the owner first (order item 0aq); the first lines of each report say what was done and whether the owner must act.
+
+**Token use of the seats of 2026-12-29:** `D93-1` 19613383, `RR93-1` 28292267, `D88-3` 20475238, `RR88-3` 21132682 processed; every one over its expectation of output, two over on processed.
+
 ## 2026-12-10 stage summary (pointers only)
 
 This section stands above the summary of 2026-11-27, which is kept for history. Every owner decision since then is quoted verbatim in REQ-044 (order items 0e to 0p and the rows of "Owner decisions"). Read them, not this summary.
