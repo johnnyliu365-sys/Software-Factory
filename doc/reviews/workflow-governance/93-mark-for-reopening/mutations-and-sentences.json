@@ -1,0 +1,135 @@
+[
+ {
+  "kind": "mutation",
+  "id": "M02",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_mark_is_refused_in_an_agents_shell",
+  "change": "mark does not read the list of agent variables, so it makes the tag in an agent's shell."
+ },
+ {
+  "kind": "mutation",
+  "id": "M03",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_guard_refuses_an_agents_change_of_a_mark_and_passes_the_owners",
+  "change": "guard judges only the creation of a mark, so a move and a deletion pass."
+ },
+ {
+  "kind": "mutation",
+  "id": "M17",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_a_project_without_a_mark_is_refused_at_every_commit_but_the_first_baseline_commit",
+  "change": "gate does not judge the mark."
+ },
+ {
+  "kind": "mutation",
+  "id": "M18",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_a_mark_that_mark_did_not_make_is_invalid",
+  "change": "a lightweight tag of the mark's form is taken as a valid mark."
+ },
+ {
+  "kind": "mutation",
+  "id": "M19",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_the_owner_sets_the_mark_after_the_baseline_passes",
+  "change": "mark moves the tag of the current mark to HEAD instead of making the tag with the next number."
+ },
+ {
+  "kind": "mutation",
+  "id": "M20",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_mark_is_refused_when_a_row_differs_or_the_work_tree_has_changes",
+  "change": "mark does not run the rows before it makes the tag."
+ },
+ {
+  "kind": "mutation",
+  "id": "M26",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_bound_at_gits_hook_a_commit_that_breaks_a_row_and_an_agents_mark_do_not_land",
+  "change": "guard does not judge the creation of a mark, so a new mark is made."
+ },
+ {
+  "kind": "mutation",
+  "id": "M30",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_guard_refuses_a_line_of_another_form_as_a_fault",
+  "change": "guard skips a line that is not three fields."
+ },
+ {
+  "kind": "mutation",
+  "id": "M32",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not",
+  "change": "guard judges a mark line only when its new value differs from its old value, so a deletion that git gives as zeros on both sides passes."
+ },
+ {
+  "kind": "mutation",
+  "id": "M33",
+  "test_file": "tests/test_baseline_mark_and_gate.py",
+  "test": "test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not",
+  "change": "guard refuses an agent's creation of a mark even when its new value is a valid mark."
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_the_owner_sets_the_mark_after_the_baseline_passes",
+  "text": "負責人執行標記指令，程式先確認基準全部通過，再為目前版本打上第一個最後良好版本的標記並提示自己推送；之後的好版本得到下一個編號，舊標記不移動。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_mark_is_refused_in_an_agents_shell",
+  "text": "代理執行標記指令時被拒絕，沒有建立任何標記，並看到負責人要在自己的終端機執行的完整指令。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_mark_is_refused_when_a_row_differs_or_the_work_tree_has_changes",
+  "text": "工作目錄有未提交的修改，或有路徑的輸出和基準不同時，標記指令拒絕並列出不同的路徑，不建立標記。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_check_prints_the_mark_or_says_that_there_is_none",
+  "text": "檢查的第一行顯示目前的最後良好版本與標記時間；還沒有標記時，說明要由負責人指定，代理不能猜。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_a_project_without_a_mark_is_refused_at_every_commit_but_the_first_baseline_commit",
+  "text": "還沒有最後良好版本標記時，除了負責人第一次單獨提交基準檔以外，每個提交都被拒絕，並說明要由負責人指定，代理不能猜。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_a_mark_that_mark_did_not_make_is_invalid",
+  "text": "不是由標記指令做出來的標記，例如沒有附註的標籤，或附註裡的摘要和基準檔對不上，關卡判定標記無效並拒絕。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_guard_refuses_an_agents_change_of_a_mark_and_passes_the_owners",
+  "text": "代理建立、移動或刪除最後良好版本的標記時，守衛逐一拒絕並說只有負責人能設定；其他標籤與分支不受影響，負責人自己的操作通過。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_guard_refuses_a_line_of_another_form_as_a_fault",
+  "text": "標記守衛收到看不懂的輸入時回報工具錯誤，不會當作通過。"
+ },
+ {
+  "kind": "sentence",
+  "case": "tests/test_baseline_mark_and_gate.py::test_at_gits_hook_an_agents_deletion_of_a_mark_is_refused_and_its_fetch_of_the_owners_mark_is_not",
+  "text": "接在 git 掛勾上時，代理刪除最後良好版本的標記被拒絕；負責人推送的新標記，代理照常從遠端抓回來，不會被擋。"
+ },
+ {
+  "kind": "sentence_as_it_stood",
+  "case": "tests/test_baseline_build_and_check.py::test_a_project_without_the_file_is_told_not_on_by_the_commands_a_person_runs",
+  "text": "專案還沒有基準檔時，有人手動執行建立、檢查或標記，會被告知要先列出路徑。",
+  "revision02": "revision02 keeps this case without the call of mark, with the sentence 專案還沒有基準檔時，有人手動執行建立或檢查，會被告知要先列出路徑。"
+ },
+ {
+  "kind": "sentence_as_it_stood",
+  "case": "tests/test_baseline_mark_and_gate.py::test_a_project_that_has_not_turned_it_on_is_refused_nothing_and_told_nothing",
+  "text": "沒有基準檔的專案，關卡與標記守衛什麼都不擋、什麼都不說。",
+  "revision02": "revision02 keeps this case with the sentence 沒有基準檔的專案，關卡什麼都不擋、什麼都不說。"
+ },
+ {
+  "kind": "sentence_as_it_stood",
+  "case": "tests/test_baseline_mark_and_gate.py::test_bound_at_gits_hook_a_commit_that_breaks_a_row_and_an_agents_mark_do_not_land",
+  "text": "接在 git 自己的掛勾上時，代理即使加上略過檢查的選項，弄壞路徑的提交也進不去、分支不動；代理打的標記也建立不了，負責人的標記照常建立。",
+  "revision02": "revision02 keeps the commit half as test_bound_at_gits_hook_a_commit_that_breaks_a_row_does_not_land with the sentence 接在 git 自己的掛勾上時，代理即使加上略過檢查的選項，弄壞路徑的提交也進不去、分支不動；沒有弄壞路徑的提交照常進去。"
+ }
+]

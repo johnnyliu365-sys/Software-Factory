@@ -522,3 +522,74 @@ It belongs to the mark and is put to the owner with the mark's read-back, and to
 | --- | --- | --- | --- | --- |
 | Drafting, revision01 (`D93-1`) | 78 | 19613383 | 170124 | output over (110000 output, 23000000 processed) |
 | Rule-only review of revision01 (`RR93-1`) | 100 | 28292267 | 177542 | over on both |
+
+## Revision02: the cut by finding S93R1-01 (drafting seat `D93-2`; copied in by the control plane, 2026-12-29)
+
+Revision02 holds the baseline alone: the file `doc/baseline.json` of a project, `build`, `check` and `gate` judging a commit against the rows. The mark (`mark`, `guard`, the gate's check of the mark, the mark line of `check`, the fetch of the marks in CI) is this ticket's reopening after revision02 is integrated. The drafting seat was told to change no rule, line, code or fix line beyond what the cut needs.
+
+### What the control plane did
+
+- Hashed each file the seat left against the digests of its report and copied it in unchanged: the leaf (`df35e8029e7db8098e1b846e18a351b2266e93fe4f7bd8a41b8bbe5e8ab4992f` as the seat left it) and the five files of the bundle.
+
+| File | sha256 as copied in |
+| --- | --- |
+| `doc/handoffs/2026/workflow-governance/bundle/93-1/manifest.json` | `4b40ef05ff9566f468834b93ec11b44595418e04a278fbc285e891f9f47fbfb2` |
+| `doc/handoffs/2026/workflow-governance/bundle/93-1/data/baseline.md` | `30a1c11c3094f3a1c5f050a8683d166bcb7e8fd551251dad94363f21ac44b50f` |
+| `doc/handoffs/2026/workflow-governance/bundle/93-1/tests/baseline_support.py` | `4f5470c4708ed7c9343733fbc7584c470c6668bd1f2a26eb58f04a173ab8061b` |
+| `doc/handoffs/2026/workflow-governance/bundle/93-1/tests/test_baseline_build_and_check.py` | `6d20b67699cf321cd7a5bc6e4f11f81dc0e039667ca1358fcf164ec0a3d69080` |
+| `doc/handoffs/2026/workflow-governance/bundle/93-1/tests/test_baseline_mark_and_gate.py` | `06e444480473b13daefea9540bdefae7750b683c52b9b1ab2bd3aa345089734a` |
+
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision02, and the manifest's `ticket.revision` is 2. The manifest's sha256 is now `211cd2ec6cb6fbb5692629954d2bb1ad272c884360e9ee812a7980c924a4b0c8`, with `base` and `branch` `<AT_DISPATCH>`: 29 cases with 29 sentences, 27 mutations (the ids of revision01 kept: M01, M04 to M16, M21 to M25, M27 to M29, M31, M34 to M37), 13 `not_built` entries, 3 `owner_words`.
+- Corrected three citations of ticket 88 in the leaf, whose line numbers the revisions 03 and 04 of ticket 88 moved after the first drafting: `data/reference-transaction`:8 and :23 are now :12 and :37 (the branch arm of the hook and its call of index_pins.py), `data/project-hooks.md`:121 is now :125 (the row `PROJECT_HOOKS`), and 88 leaf:148 is now :150 (its decision 1). Each was read in the files of commit `3781f9b8`. No other word of the leaf was changed by the control plane.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; no CR byte and a final line break in every file; no name of another project and no address other than the trailer's; `lookup` on the leaf and `map --check`.
+- Looked at when the seat returned: its working copy `.worktrees/slot-01` printed nothing for `git status --porcelain --ignored` and stood detached at `f6c02d98`; its scratch folder was empty. Its output folder and its scratch folder were removed after the commit (order item 0ao).
+- The index row is the seat's, with the words "dispatched after the integration of ticket 88" added to the state cell.
+
+### The mark's part, kept for the reopening
+
+Plain files, not a bundle, installed nowhere and run by nothing; they are what the reopening starts from. `README.md` there lists them and what the reopening must still decide; the first is the review's question for the owner (an agent's fetch of the owner's mark: let in, or every creation of a mark in an agent's shell refused).
+
+| File | sha256 |
+| --- | --- |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/README.md` | `0c0806a589c9917e890da03caa0d920792b5a9aa32a1c695e139c7468c4d48bb` |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/reference-sections.md` | `d253d13d85eb89ea6f35fbce36437066ea39bb79b8c562bd17f622583924a704` |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/test_mark_cases.py` | `317f3ace9c012cd196ea7eabe6e05d08ca17a8dc4536a11583cd68631d032bf6` |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/support_parts.py` | `dc06ff9e2afb402c2be05214877ec8cb555c001a69f524280bcae779acf11b36` |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/mutations-and-sentences.json` | `d1cbfecda34e35e44df3d78416f7967b9854c226affbb46abd2fd2a49a1b19c4` |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/not_built.json` | `f512d168b821b64d93fb0eb7e90f28b71b8f5c50819e1619cbbcfd12bc2baa5e` |
+| `doc/reviews/workflow-governance/93-mark-for-reopening/leaf-parts.md` | `193edaf1dba56cdc0eab45922c868cd002d2ead2e8056eb889f05343f6a1538c` |
+
+For the reopening: 10 mutations (M02, M03, M17 to M20, M26, M30, M32, M33), 9 whole cases and the mark halves of two.
+
+### Choices the cut forced (the seat's statements)
+
+1. The leaf's path, the bundle's name `93-1` and the file name `tests/test_baseline_mark_and_gate.py` stay, so the boundary, the lookup block and the cells D1, P1, T1 and L1 do not change; the reopening adds the mark's cases to that file.
+2. The reference keeps its section numbers. Sections 7 and 9 hold one paragraph each: the mark and `guard` are not in this revision, and `mark` and `guard` are unknown commands (exit 3). In section 6 the lines of `check` are 1 to 5 with no mark line; in section 8 the checks are 1 to 4 and the rows are check 4.
+3. `gate` has six codes; `MARK_MISSING` and `MARK_INVALID` left the table and its fix lines. A commit is never refused for the lack of a mark.
+4. The helper `built_project` lost its `marked` parameter; every kept case builds a project without a mark.
+5. The helper `hook_on` lost the line that starts `guard`.
+6. The hook case is renamed `test_bound_at_gits_hook_a_commit_that_breaks_a_row_does_not_land`; its good commit through the hook now lands without a mark; its sentence is rewritten.
+7. The case of a project that is not turned on keeps a line `git tag last-good/1`, harmless because `gate` reads no tag.
+8. The reference's title, opening, sections 1, 3, 4, 10, 11 and 12 lose their words on the mark; CI is one command line after a checkout of depth 2.
+9. The leaf says what revision02 gives the owner and what it does not: no mark, so nothing names the last good version or refuses an agent's change of it; no binding, so nothing runs the gate by itself. Where it quotes the owner, answer 2 of order item 0aq is this revision and answer 3 the reopening. The feature `mark of the last good version` is declared here and built by the reopening.
+10. `not_built`: three entries moved to the reopening, three lost their mark words, one new entry says this revision has no mark.
+
+### Where the review's list could not be followed as written (the seat's statements)
+
+- The list keeps all sixteen cases of the build file. One of them, `test_a_project_without_the_file_is_told_not_on_by_the_commands_a_person_runs`, called `mark`, an unknown command in revision02; the call left the loop, and the whole original case is kept with the mark's part.
+- "Called with `marked=False`" became "called without a mark", because the parameter is gone.
+- The list says nothing of the helper `hook_on`, which started `guard`; that line had to go.
+
+### What the seat ran (its statements; the control plane did not repeat them)
+
+The lint on a copy with `base` and `branch` filled: `LINT PASS`. The base runner's `red`: `29 failed`, `RED VALID`. A throwaway prototype of revision02's program against the 29 cases: `29 passed`. Two kept mutations (M22, M10) applied to the prototype, each `1 failed`. `mypy --strict --python-version 3.11` on the three test files: no issue. Every mutation names a case that exists. `lookup` on the leaf: `LOOKUP PASS 3`; `map --check`: `MAP OK 286`. The runner's `boundary` for the five paths of D1: `OK` each.
+
+### Open with the owner
+
+Nothing blocks the dispatch of revision02. The review's one question belongs to the reopening.
+
+### Token use of the cut
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| The cut, revision02 (`D93-2`) | 59 | 13115656 | 109222 | within (110000 output, 23000000 processed); the brief's aim of 12 million processed was passed |

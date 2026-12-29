@@ -1,0 +1,32 @@
+[
+ {
+  "entry": "代理自己照格式做出附註正確的標記時，守衛會把它當成從遠端抓回的負責人標記放行；只有負責人看檢查第一行的標記時間才看得出來。",
+  "revision01_index": 4,
+  "revision02": "removed"
+ },
+ {
+  "entry": "主機在代理執行指令前就擋下打標記的命令，這張票沒有做；那是工單 89 的擴充。",
+  "revision01_index": 8,
+  "revision02": "removed"
+ },
+ {
+  "entry": "在遠端直接推送、移動或刪除標記，這台電腦的掛勾看不到；保護遠端的標籤要由負責人在遠端設定。",
+  "revision01_index": 9,
+  "revision02": "removed"
+ },
+ {
+  "entry": "這張票不改 git 掛勾，也不把程式放進專案：要等工單 88 重開後，掛勾才會在每次提交、推送與打標記時自動執行這裡的關卡與守衛；在那之前，只有手動執行，或負責人自己加進持續整合的兩行指令會擋。",
+  "revision01_index": 1,
+  "revision02": "kept without 打標記 and 守衛, and with 那一行指令 for 兩行指令"
+ },
+ {
+  "entry": "代理仍可繞過「負責人自己的指令」：在單一指令裡清掉代表代理的變數、讓另一個程式代為執行、直接寫入標籤或基準檔、或關掉掛勾執行 git。之後的關卡、持續整合與負責人看檢查第一行的標記時間才抓得到。",
+  "revision01_index": 2,
+  "revision02": "kept without 標籤 and without the time of the mark on the first line of check"
+ },
+ {
+  "entry": "完整偽造的值分辨不出來：有人照格式算好摘要寫進基準檔，或做出附註格式正確的標籤，程式無法和負責人的分開。",
+  "revision01_index": 3,
+  "revision02": "kept without the annotated tag"
+ }
+]

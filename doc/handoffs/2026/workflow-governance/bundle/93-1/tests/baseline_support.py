@@ -1,4 +1,4 @@
-"""Shared helpers of the baseline acceptance tests (ticket 93).
+"""Shared helpers of the baseline acceptance tests (ticket 93, revision02: the baseline; the mark is its reopening).
 
 The tests run baseline.py only as a program; nothing here imports it. Each test makes its own project in a
 temporary folder. Every git command of a test, and every program a test starts, runs with an empty global git
@@ -30,9 +30,6 @@ PROGRAM: Final[Path] = RELEASE / "baseline.py"
 BASELINE: Final[str] = "doc/baseline.json"
 AGENT_VARIABLE: Final[str] = "CLAUDECODE"
 ABORTED: Final[str] = "fatal: in 'prepared' phase, update aborted by the reference-transaction hook"
-MARK_MISSING_LINE: Final[str] = (
-    "MARK_MISSING no tag last-good/<n>: the owner names the last good version; no agent guesses it"
-)
 
 FIX: Final[dict[str, str]] = {
     "BASELINE_UNREADABLE": (
@@ -47,11 +44,6 @@ FIX: Final[dict[str, str]] = {
         "fix: an expected value is written only by baseline.py build; restore doc/baseline.json from the last "
         "commit that build wrote"
     ),
-    "MARK_MISSING": (
-        'fix: fetch the marks with git fetch origin "refs/tags/last-good/*:refs/tags/last-good/*"; when there is '
-        "none, the owner names the last good version with baseline.py mark; no agent guesses it"
-    ),
-    "MARK_INVALID": "fix: the owner deletes that tag and names the last good version again with baseline.py mark",
     "DIFFERS": (
         "fix: change the code until the row prints what it printed before; when the change of the row is meant, "
         "the owner runs baseline.py build --row <id> and commits doc/baseline.json alone"
@@ -194,15 +186,9 @@ class Project:
     def check(self, agent: bool = False) -> Result:
         return self.program("check", agent=agent)
 
-    def mark(self, agent: bool = False) -> Result:
-        return self.program("mark", agent=agent)
-
     def gate(self, commit: str = "HEAD", *, all_rows: bool = False, agent: bool = False) -> Result:
         extra = ["--all-rows"] if all_rows else []
         return self.program("gate", "--commit", commit, *extra, agent=agent)
-
-    def guard(self, lines: str, agent: bool = False) -> Result:
-        return self.program("guard", agent=agent, stdin=lines.encode("utf-8"))
 
     def baseline(self) -> dict[str, object]:
         loaded = json.loads(self.read_text(BASELINE))
@@ -221,7 +207,7 @@ class Project:
         raise AssertionError(f"no row {ident}")
 
     def hook_on(self) -> None:
-        """A reference-transaction hook that stands for the project's hook: it runs gate and guard as section 10 says."""
+        """A reference-transaction hook that stands for the project's hook: it runs gate as section 10 says."""
         require_program()
         program = PROGRAM.as_posix()
         body = (
@@ -229,7 +215,6 @@ class Project:
             '[ "$1" = prepared ] || exit 0\n'
             "input=$(cat)\n"
             "top=$(git rev-parse --show-toplevel) || exit 1\n"
-            f"printf '%s\\n' \"$input\" | '{python()}' -I -X utf8 '{program}' guard --repo \"$top\" >&2 || exit 1\n"
             "for new in $(printf '%s\\n' \"$input\" | while read -r old new ref; do\n"
             "    case $ref in refs/heads/*) ;; *) continue ;; esac\n"
             "    case $new in ref:*) continue ;; *[!0]*) ;; *) continue ;; esac\n"
@@ -280,16 +265,13 @@ def make_project(root: Path, *, rows: list[dict[str, object]] | None = None, nam
     return project
 
 
-def built_project(root: Path, *, rows: list[dict[str, object]] | None = None, marked: bool = True) -> Project:
-    """The owner built the rows and committed the file alone; with marked, the owner also set the mark."""
+def built_project(root: Path, *, rows: list[dict[str, object]] | None = None) -> Project:
+    """The owner built the rows and committed the file alone."""
     project = make_project(root, rows=rows if rows is not None else THREE_ROWS)
     built = project.build()
     assert built.code == 0, built.text()
     committed = project.commit_all("baseline")
     assert committed.code == 0, committed.text()
-    if marked:
-        marking = project.mark()
-        assert marking.code == 0, marking.text()
     return project
 
 
@@ -315,6 +297,6 @@ BUILD_NEXT: Final[str] = f"next: read every NEW and CHANGED row above; commit {B
 def refusal(result: Result) -> list[str]:
     """The lines from the first REFUSED counting line to the end of what was printed."""
     lines = result.all_lines
-    starts = [n for n, line in enumerate(lines) if line.startswith("GATE REFUSED (") or line.startswith("GUARD REFUSED (")]
+    starts = [n for n, line in enumerate(lines) if line.startswith("GATE REFUSED (")]
     assert starts, result.text()
     return lines[starts[0]:]

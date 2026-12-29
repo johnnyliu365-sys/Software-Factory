@@ -1,4 +1,4 @@
-"""Acceptance tests of ticket 93: the baseline file, build and check (reference sections 1 to 6)."""
+"""Acceptance tests of ticket 93, revision02: the baseline file, build and check (reference sections 1 to 6)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ from baseline_support import (
     BASELINE,
     BUILD_NEXT,
     FIX,
-    MARK_MISSING_LINE,
     PROGRAM,
     THREE_ROWS,
     Project,
@@ -52,7 +51,6 @@ def test_build_writes_each_rows_value_and_digest_and_check_passes(tmp_path: Path
     project.commit_all("baseline")
     checked = project.check()
     assert checked.code == 0, checked.text()
-    assert checked.lines[0] == MARK_MISSING_LINE
     assert checked.lines[-1] == "BASELINE PASS 3"
 
 
@@ -146,7 +144,7 @@ def test_a_row_whose_output_changes_from_run_to_run_is_refused_as_unstable(tmp_p
 
 
 def test_a_row_that_runs_past_its_seconds_is_ended_and_never_equals_its_value(tmp_path: Path) -> None:
-    project = built_project(tmp_path, marked=False)
+    project = built_project(tmp_path)
     project.write("app.py", APP_TEXT.replace('print("hello, world")', 'import time\n    time.sleep(4)\n    print("hello, world")'))
     result = project.check()
     assert result.code == 1, result.text()
@@ -191,7 +189,7 @@ def test_rows_run_at_the_top_without_the_git_variables(tmp_path: Path) -> None:
 
 
 def test_a_retired_row_is_kept_and_not_run_and_an_unbuilt_row_is_not_baseline(tmp_path: Path) -> None:
-    project = built_project(tmp_path, marked=False)
+    project = built_project(tmp_path)
     document = project.baseline()
     rows = document["rows"]
     assert isinstance(rows, list)
@@ -217,7 +215,7 @@ def test_a_retired_row_is_kept_and_not_run_and_an_unbuilt_row_is_not_baseline(tm
 
 
 def test_an_expected_value_changed_by_hand_is_edited(tmp_path: Path) -> None:
-    project = built_project(tmp_path, marked=False)
+    project = built_project(tmp_path)
     project.write(BASELINE, project.read_text(BASELINE).replace('"hello, world"', '"Hello, World!"'))
     break_hello(project)
     result = project.check()
@@ -228,7 +226,7 @@ def test_an_expected_value_changed_by_hand_is_edited(tmp_path: Path) -> None:
 
 
 def test_a_baseline_file_of_the_wrong_form_is_unreadable(tmp_path: Path) -> None:
-    project = built_project(tmp_path, marked=False)
+    project = built_project(tmp_path)
     good = rows_text(THREE_ROWS)
     wrong = {
         "a key given twice": good.replace('"schema": 1', '"schema": 1, "schema": 1', 1),
@@ -255,13 +253,13 @@ def test_a_baseline_file_of_the_wrong_form_is_unreadable(tmp_path: Path) -> None
 def test_a_project_without_the_file_is_told_not_on_by_the_commands_a_person_runs(tmp_path: Path) -> None:
     project = make_project(tmp_path)
     line = f"REFUSED NOT_ON {BASELINE} is missing: write its rows first (baseline reference, section 2)"
-    for result in (project.build(), project.check(), project.mark()):
+    for result in (project.build(), project.check()):
         assert result.code == 1, result.text()
         assert result.lines == [line]
 
 
 def test_check_writes_a_result_that_names_the_tree_only_on_a_clean_work_tree(tmp_path: Path) -> None:
-    project = built_project(tmp_path, marked=False)
+    project = built_project(tmp_path)
     result_file = project.path / ".git" / "baseline-result.json"
     tree = project.tip("HEAD^{tree}")
     clean = project.check()
