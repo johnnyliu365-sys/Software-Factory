@@ -4,8 +4,8 @@
     "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
     "revision": 6
   },
-  "base": "<AT_DISPATCH>",
-  "branch": "<AT_DISPATCH>",
+  "base": "5f8737f08cd33e3c31806d136ddfa0fb09e54c09",
+  "branch": "cp/wave3-88-commit-gate-r5",
   "seat": {
     "profile": "implementation-standard",
     "model": "claude-sonnet-5-5",
