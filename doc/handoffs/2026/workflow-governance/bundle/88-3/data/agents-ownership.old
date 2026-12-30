@@ -1,0 +1,2 @@
+- 插件治理文件與 skills 只存在插件版本庫／bundle／安裝快取，不複製到 target
+  project；完整規則見 [治理文件歸屬](Workflow.md#governance-document-ownership)。
