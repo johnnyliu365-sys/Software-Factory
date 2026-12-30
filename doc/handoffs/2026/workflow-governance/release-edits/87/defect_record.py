@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import unicodedata
@@ -514,9 +515,15 @@ def find_records(directory: str) -> RecordFiles:
             if not name.endswith(".json"):
                 continue
             full = os.path.join(current, name)
-            if not os.path.isfile(full):
+            shown = os.path.relpath(full, directory).replace(os.sep, "/")
+            try:
+                regular = stat.S_ISREG(os.stat(full).st_mode)
+            except OSError as error:
+                faults.append(f"cannot read {shown}: {os_reason(error)}")
                 continue
-            found.append(RecordFile(os.path.relpath(full, directory).replace(os.sep, "/"), full))
+            if not regular:
+                continue
+            found.append(RecordFile(shown, full))
     found.sort(key=lambda item: item.shown)
     return RecordFiles(tuple(found), tuple(faults))
 
@@ -575,8 +582,9 @@ def leaves_of_index(listing: bytes) -> list[str]:
 
 def integrated_tickets(repository: str) -> int:
     """The number of integrated tickets of the work tree whose top is the repository."""
-    prefix = git_output(repository, ["rev-parse", "--show-prefix"]).decode("utf-8", errors="replace").strip("\r\n")
-    if prefix:
+    answer = git_output(repository, ["rev-parse", "--is-inside-work-tree", "--show-prefix"])
+    first, _newline, prefix = answer.decode("utf-8", errors="replace").partition("\n")
+    if first.strip("\r") != "true" or prefix.strip("\r\n"):
         raise Fault("--repo is not the top of its work tree")
     listing = git_output(repository, ["ls-files", "-z", "-s", "--", TICKET_ROOT])
     total = 0
