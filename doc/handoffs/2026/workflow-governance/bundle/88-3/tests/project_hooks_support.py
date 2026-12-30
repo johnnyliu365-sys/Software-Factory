@@ -45,9 +45,11 @@ FIX_MISMATCH: Final[str] = (
 FIX_NO_LEAF: Final[str] = "fix: stage the leaf or correct the leaf cell of the row, commit again"
 FIX_SEALED: Final[str] = "fix: a sealed row's leaf does not change; restore the leaf, stage it, commit again"
 FIX_OUTSIDE: Final[str] = (
-    "fix: move each row named above into its table, as a line that starts with | directly below the table's other "
-    "rows, with no blank or other line between, then git add the index file and commit again; a file that starts with "
-    "a byte-order mark first needs to be saved without one"
+    "fix: move each row named above into its ticket table (a table whose header has revision, digest and leaf cells "
+    "and whose lines do not start with >; if the file has none, write that header and a separator line first), as a "
+    "line that starts with | directly below the table's other rows, with no blank or other line between, then git add "
+    "the index file and commit again; a row meant only as an example goes inside a fenced code block instead; a file "
+    "that starts with a byte-order mark first needs to be saved without one"
 )
 WHY: Final[str] = (
     "why: this check keeps the ticket index and the tickets saying the same thing, so that no one who reads the index "

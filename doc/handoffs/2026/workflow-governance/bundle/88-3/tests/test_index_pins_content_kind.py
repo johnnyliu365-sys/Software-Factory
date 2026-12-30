@@ -260,6 +260,12 @@ OUTSIDE: dict[str, tuple[str, int]] = {
         "\ufeff| ticket | state | revision | digest | leaf |\n" + SEPARATOR + row(text_digest(LEAF_TEXT)),
         3,
     ),
+    "after-a-closed-fence": (AGREED_INDEX + "\n```text\nan example\n```\n\n" + STALE_REFUND, ROW_LINE + 6),
+    "after-an-unclosed-fence": (AGREED_INDEX + "\n```text\nan example\n\n" + STALE_REFUND, ROW_LINE + 5),
+    "under-a-row-of-neither-kind-and-a-separator": (
+        AGREED_INDEX + "| 14 | PLANNED | x | y | z |\n" + SEPARATOR + STALE_REFUND,
+        ROW_LINE + 3,
+    ),
 }
 
 
@@ -300,6 +306,7 @@ HONEST: dict[str, tuple[str, int]] = {
         AGREED_INDEX + "\n- Refunds:\n\n  | ticket | state | revision | digest | leaf |\n  " + SEPARATOR + "  " + AGREED_REFUND,
         2,
     ),
+    "fence-in-a-list-item": (AGREED_INDEX + "\n- An example row:\n\n  ```text\n  " + STALE_REFUND + "  ``` \n", 1),
 }
 
 

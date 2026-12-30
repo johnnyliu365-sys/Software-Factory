@@ -1044,3 +1044,338 @@ A ticket-drafting seat (run `D88-7`, profile `ticket-review`, model `claude-opus
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | Drafting (`D88-7`) | 130 | 43405920 | 163441 | over both (110000 output, 23000000 processed) by a wide margin: nineteen cases, 68 mutations and nine wrong scripts proved against a prototype, and an enumeration of twenty-two ways a row can be written |
+
+## Revision07 (commit `0b1f2ddf`), independent `ticket-review` seat, review limited to the change
+
+Run `RR88-7`, profile `ticket-review`, model `claude-opus-5-5`, effort high; a rule-only review before the dispatch, outside the count of `CodeReview.md` §5. Reviewed: the leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md` as `git diff cd590f65 0b1f2ddf` changes it, bundle `doc/handoffs/2026/workflow-governance/bundle/88-3/` against `88-2`, and the row of ticket 88 in `modules/tickets/workflow-governance/README.md`. Working copy `.worktrees/slot-02`, detached at `3227a706d57e45aeeea39d4f3662af5eab2b0f05` (its leaf and bundle are those of `0b1f2ddf`). Tools: git 2.54.0.windows.1, Python 3.11.9, pytest 9.1.1, mypy 2.3.0. My prototype is the candidate's `index_pins.py` of `28b170ad` with reference section 2 built in as its words read, made by the script `RR88-7_make_proto.py.txt` (it adds switches that are off unless an environment variable names them, for the wrong scripts and mutations below); the prototype as last run is `RR88-7_prototype_index_pins.py.txt` (sha256 `915df6d7bd6e002ad5bbaa6a830395d45d44fc8e3ba1f6d5ca0bd5924403d0b8`). All captures are in `.worktrees/88-rr7-out/`.
+
+**Verdict: `CHANGES_REQUESTED`.**
+
+The draft closes S88-11, S88-12 and the notes, and its new code and its eleven ways hold. S88-10 is not closed whole. The paragraph on fenced code blocks lets everything below a fence go unlooked at when the fence does not close in the reader's eyes, and under its words a closing line that is indented (a code block in a list item) or ends in a space, both of which Markdown accepts, closes nothing. No case puts a line below a fenced code block, so a script whose fence never closes passed all 88 cases (S88R7-01). The guard also refuses every content row below a row of neither kind that a separator line makes a header, which the definition makes a table that is not valid. Reference section 2, section 7 and `not_built` entry 21 still say that those rows are not read, so the contract contradicts itself where an implementation could leave the old hole open (S88R7-02). Six low findings make the sentences, the fourth `fix:` line and the S88-13 bullet exact. With all fixes applied, my prototype passes all 92 cases, also with every installed data file in CR LF, and every new mutation turns its case red.
+
+### Found correct
+
+- **One closure.** Every change of the leaf, the bundle and the index row traces to S88-10 to S88-13, a note of `R88-2` or the control plane's disposition. Revision06 is not reopened: the boundary block, the ownership blocks, D1, the Mode bullet, the owner's words and the items are unchanged.
+- **The fourth code `INDEX_PIN_OUTSIDE_TABLE` stands.** The draft's reason is right: each of the three codes compares the leaf that a leaf cell under a header names, and its `fix:` line would send the person to `--write`, which leaves such a line as it is. Nothing a caller relies on changes. The exit stays 1. The first line `COMMIT REFUSED (<k>)` counts the new lines like the others, and the `why:` line is unchanged. `COMMIT PASS <n>` can count such a row only when `--moved-from` leaves it out. `--moved-from` keys it on code, index file and row text, with leaf blob `None`. The hook passes the output on and acts on the exit alone, and ticket 89 reads only `status`. The helper's `refusal_lines` keeps lines that start with `INDEX_PIN_`, so the cases see the new code.
+- **What goes beyond the review's words stands.** The four honest cases bound the guard. Not stripping a byte-order mark leaves `--check`'s published reading as it is, and the commit fails closed. The rewrite of entry 21 was needed because the sentence it rests on was corrected, although S88R7-02 now changes it again.
+- **The eleven ways and the reviewer's two cases** are red in both readers of my prototype, and the candidate passes them silently: 13 failed and 75 passed, exactly the 13 cases of S88-10 (`RR88-7_candidate_against_88-3.txt`). My prototype, built from the paragraphs as written, passed all 88 cases (`RR88-7_proto_88.txt`). So the paragraphs agree with the draft's cases, but they leave room that the cases do not close (S88R7-01, S88R7-02).
+- **Honest indexes.** On my working copy, X1 (published) and X2 (my prototype) printed the same bytes: `drift=0 files=0 defects=1 indexes=2`, exit 1. My prototype's `--check --tree HEAD` printed `COMMIT PASS 0`. The shipped template with the kept edit applied, used as the index of a fixture, gives what decision 4 says: `--check` reports only the sample row (`SKIP_UNRESOLVED`), the commit check only `INDEX_PIN_NO_LEAF`, and the paragraph is no red. The reference `project-hooks.md` and the leaf, each used as an index file, give `COMMIT PASS 0` and nothing in `--check` or `--write`. A legend table whose rows give `revision` as `same-commit` and `digest` as a `sha256:` value, on separate rows, passes. The four honest cases pass. Entry 25 is acceptable to people who write indexes: the row is refused, never let through, and with S88R7-05 the `fix:` line says to put an example in a fenced code block.
+- **S88-11 and S88-12 are closed by true cases.** Each case asserts what the reference states. `test_r88_2_a_merging_pull_is_refused_when_this_clones_side_changed_the_row_of_the_leaf_the_remote_changed` is red under M63 (CM-G) in the draft's runs, and red under my wrong script that keys a left-out row on its line number instead of its text: the pull was made. `test_r88_2_a_content_row_whose_leaf_is_a_symbolic_link_is_pinned_to_its_link_text` is red under my wrong script that follows a staged link to the blob of its target: the digest written is that of the target. It writes an index entry of mode `120000` and no link on disk, so it runs the same on Linux.
+- **Old mutations.** M01 to M49 and their sentences are unchanged. I wrote M41, M42 and M49 as their sentences read into my prototype with the corrections and ran `test_a_separator_line_under_a_content_row_does_not_hide_the_rows`. Each turned it red: M41 and M49 at `refusal_lines(…) == hidden`, because the rows below are now refused as `INDEX_PIN_OUTSIDE_TABLE`, as the draft says; M42 at the `STALE` line. The sentences stay exact. I did not run M10, M34 and M43. Their code paths only moved, and their sentences do not name what the corrections changed.
+- **Nothing of revision06 is lost.** All 55 old test functions, the 69 old cases, are unchanged by source text (`RR88-7_old_functions.txt`). So are the 69 sentences, M01 to M49, `owner_words` (7), `seat`, the cells apart from L1's path, the `not_built` entries apart from entry 21, the hook file and the seven data files, byte for byte (`RR88-7_manifest_compare.txt`). Every other changed sentence of the reference is a sentence of S88-10 or of a note.
+- **The leaf.** Its fields follow the template. The rows of revision07, the Order bullet (the three files by `git restore --source=28b170ad… --worktree` after `check`, `install` and `red`; a new branch from the tip; D1; the Mode bullet) and the MH line are right. So is the bullet on pytest's temporary folder, which point 12 confirms. Decision 1 stands at line 173. Ticket 93 cites it as `88 leaf:150`, which was already stale before this revision (line 163 at `cd590f65`), as the draft's table says. My leaf edits add no line, so no decision moves. My reference edits change section 2 in place and add two bullets at the end of section 7, so the lines that tickets 89 and 93 cite in sections 3 to 5 do not move.
+- **What other tickets rest on.** I checked the draft's table of section 9 against the leaf and the bundle: no cited line or text changes. My fixes do not change `install`, `status`, the hook file, the mark, the codes, the first line, the `why:` line or the exits.
+- **A seat can do it as written.** `git restore --source=28b170ad83ca80433c0787fd2d9cdea50127c272 --worktree -- <path>` wrote the three files into my working copy. `RED VALID` holds at a base holding this leaf and the bundle. Every new case of the draft and of my fixes writes its index as bytes, reads no data file and holds no platform condition. The output lines they compare come in a fixed order. The byte-order mark and CR LF are written by the test, so a Linux checkout gives the same bytes. I found nothing that would stop a seat or make it return `CHANGE_DETECTED` once S88R7-02 is fixed.
+
+### The runs
+
+| run | printed | capture |
+| --- | --- | --- |
+| the candidate `28b170ad` against the three acceptance files of `88-3` | `13 failed, 75 passed`, exactly the 13 cases of S88-10 | `RR88-7_candidate_against_88-3.txt` |
+| my prototype of revision07's words against `88-3` | `88 passed` | `RR88-7_proto_88.txt` |
+| a wrong script: the same prototype, a fenced code block never closes | `88 passed` (S88R7-01) | `RR88-7_wrong_neverclose.txt` |
+| the ways of point 2, against the candidate, the prototype of the words and the prototype with the fixes, each in a fixture with its own `git init` | the table below | `RR88-7_ways_candidate.txt`, `RR88-7_ways_prototype.txt`, `RR88-7_ways_fixed_prototype.txt`, `RR88-7_entry21_probe.txt`, `RR88-7_entry27_probe.txt` |
+| X1 and X2 on the working copy at `3227a706`; the prototype's `--check --tree HEAD` there | equal bytes, `drift=0 files=0 defects=1 indexes=2`, exit 1; `COMMIT PASS 0` | `RR88-7_X1.txt`, `RR88-7_X2.txt`, `RR88-7_tree_HEAD.txt` |
+| the template after the kept edit, the reference and the leaf, each as an index of a fixture | template: `SKIP_UNRESOLVED` and `INDEX_PIN_NO_LEAF` for the sample row only; the reference and the leaf: `COMMIT PASS 0`, nothing reported | `RR88-7_honest_files_cand.txt`, `RR88-7_honest_files_proto.txt` |
+| T1 as the cell states it, on my prototype, the candidate's `project_hooks.py` and the four fixed test files | `Success: no issues found in 6 source files` | `RR88-7_T1.txt` |
+| the new mutations M69 to M72, M41, M42, M49 as their sentences read, the draft's fence rule, and wrong scripts for S88-11 and S88-12, each on its named case | each red by an assertion; the draft's rule fails `after-an-unclosed-fence` | `RR88-7_mutations_and_wrong_scripts.txt` |
+| the fixed bundle's three acceptance files against the prototype with the fixes, every installed data file in CR LF | `92 passed` (an earlier run before `under-a-row-of-neither-kind-and-a-separator` was added: `91 passed`) | `RR88-7_fixed_crlf_data_run_92.txt`, `RR88-7_fixed_crlf_data_run.txt` |
+| the same with pytest's temporary folder inside a fixture repository of my own (`--basetemp` there, LF data) | `92 passed`; the fixture unchanged: status only `?? pt/` (pytest's folder), the same hooks folder, configuration, index file and refs | `RR88-7_tmp_in_fixture_run.txt`, `RR88-7_fixture_before.txt`, `RR88-7_fixture_after.txt` |
+| the lint on a copy of the fixed bundle with `base` `3227a706…` and branch `cp/wave3-88-rr7-probe`, without and with `--ticket` a probe leaf (the leaf with my edits and a state row carrying the copy's digest); the delivered folder | `LINT PASS`, `LINT PASS`; `BAD_VALUE base`, `BAD_VALUE branch`, `LINT FAIL (2)` | `RR88-7_lint.txt` |
+| the runner's `red` on that copy, `--scratch` its own folder, `--run-id RR88-7` | `LINT PASS`, `92 tests collected`, `92 failed`, `RED VALID`, each failure `the file does not exist`; the runner removed its clone | `RR88-7_RED.txt`, `RR88-7_RED_LINT.txt`, `RR88-7_RED_stdout.txt` |
+| `ticket_ownership.py lookup` of the leaf and `map --check` | `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `MAP OK 286` | `RR88-7_ownership.txt` |
+
+### The ways of writing a row that were tried
+
+Each way was written below the agreed table of a fixture (unless it says otherwise), with a stale content row (`same-commit`, 64 zeros) for ticket 13 whose leaf exists. "Prototype" is my prototype of the words of revision07. "Fixed" is the prototype with the fixes of this section. "Red" means `INDEX_PIN_OUTSIDE_TABLE` at a commit and `ORPHAN_PINNED_ROW` in `--check` and `--write`, exit 1, the file unchanged. "Silent" means the commit passes and `--check` and `--write` report nothing.
+
+| the way | candidate | prototype at a commit | in `--check` | in `--write` | held by |
+| --- | --- | --- | --- | --- | --- |
+| a row after a fenced code block of backticks that is closed | silent | red | red | red | no case of the draft; `after-a-closed-fence` (M69) |
+| the same with a fence of tildes | silent | red | red | red | `after-a-closed-fence` and M67's branch |
+| a row after a fence that is never closed | silent | silent | silent | silent | fixed: red; `after-an-unclosed-fence` (M70) |
+| a fence closed by the other character, or by fewer characters | silent | silent | silent | silent | fixed: red (the block has no closing line, so it opens none); `after-an-unclosed-fence` |
+| a fence whose closing line ends in a space | silent | silent | silent | silent | fixed: closes, the row below is red; `fence-in-a-list-item` (M71) and `after-a-closed-fence` |
+| a fence in a list item whose closing line is indented | silent | silent | silent | silent | fixed: as above; `fence-in-a-list-item` (M71) |
+| a fence of a CR LF file | silent | red (my reader drops the line end; the words of revision07 do not say so, and a reader that keeps the CR never closes the fence) | red | red | fixed words: "the line end is part of neither line"; a block left open fails closed |
+| a fence opened inside a quotation (a line of `>` and three backticks), closed or not | silent | red (a quoted line opens no block) | red | red | M55's branch; an example there is refused, named by entry 25 (fixed) |
+| a backtick fence whose info string holds a backtick, a fence indented by four spaces, a fence line inside an HTML comment, a fence after U+0085 inside a line, none of them closed | silent | silent | silent | silent | fixed: red (unclosed); with a later closing line the lines between are hidden: entry 27 (new), reference section 7 |
+| a row in an indented code block (four spaces) | silent | red | red | red | the guard (fail closed) |
+| a row in an HTML block (`<div>`) or in an HTML comment of several lines | silent | red | red | red | the guard (fail closed, although Markdown hides the comment) |
+| a whole table inside `<details>` | judged (`INDEX_PIN_MISMATCH`, `STALE`, `--write` repairs) | judged | judged | judged | revision06 |
+| a row after a horizontal rule, a row under a setext heading | silent | red | red | red | the guard |
+| a row written with full-width bars `｜` | silent | silent | silent | silent | not a row in Markdown or in the readers (no `\|`); nothing to hold |
+| a row preceded by a no-break space, inside the table | judged | judged (the readers strip any white space) | judged | judged | the words said "spaces and tabs": S88R7-06 |
+| an agreeing row preceded by U+3000 inside the table | passes | passes | passes | passes | a reader of the words "spaces and tabs" refuses it: S88R7-06 |
+| a row preceded by a no-break space, after a blank line | silent | red | red | red | the guard |
+| a row with only a trailing bar | silent | red | red | red | `no-leading-bar` (M53) |
+| `Same-Commit`, or `` ` same-commit ` `` (spaces inside the backticks), outside a table | silent | silent | silent | silent | entry 28 (new) |
+| `SHA256:` in upper case, an empty digest cell, or `sha\|256:` outside a table | silent | silent | silent | silent | entry 28 (new); in a table the same row is `INDEX_PIN_MISMATCH` |
+| a row with a commit pin and a content cell at once, outside a table | `--check` one `ORPHAN_PINNED_ROW`, the commit passes | red | one `ORPHAN_PINNED_ROW` line | the same | the guard; the reference does not say whether `--check` prints one line or two for it, and no count depends on it |
+| two tables with different column orders | judged | judged | judged | judged | revision06 |
+| a table whose separator line is malformed (`\| - \|`) | silent | red | red | red | the guard |
+| mixed line ends, no final line break, a line of 200 000 characters | silent | red | red | red | the guard |
+| a file whose only table is quoted, or has no table, or has no `revision`/`digest` header | silent | red | silent without an index argument (not found), red when named | silent (not found) | entry 26 named only the byte-order mark: S88R7-04 |
+| a row of neither kind and a separator line, then a content row (stale or agreeing); fewer cells and a separator line, then an agreeing row | silent | red, whatever the digest | red | red | the reference and entry 21 said such rows are not read: S88R7-02; `under-a-row-of-neither-kind-and-a-separator` (M72) |
+| a row of neither kind with a malformed pin and a separator line, then an agreeing row | `--check`: `ROW_SHAPE_MISMATCH`; the commit passes | red | `ROW_SHAPE_MISMATCH`, the row judged | the same | S88R7-02 (entry 21 rewritten) |
+| honest: an example in a fence in a list item, a closing line with a trailing space, a legend table | passes | passes | passes | passes | `fence-in-a-list-item` (M71) |
+| honest: an example row in inline code | passes | red | red | red | entry 25 |
+| honest: an example row in a fenced code block inside a quotation | passes | red | red | red | not named: S88R7-05 (entry 25) |
+
+With the fixes applied, I found no way through that is neither refused nor named. Without them there are two: a row below a fence that closes with an indented or space-ended line or does not close (S88R7-01), and a row outside a table without a lower-case `sha256:` cell (S88R7-03). A third, a row below a hidden header, is refused by the prototype but contradicted by the contract (S88R7-02).
+
+### Findings
+
+| id | severity | location | finding |
+| --- | --- | --- | --- |
+| S88R7-01 | medium | reference section 2, the paragraph on fenced code blocks; the bundle's honest and outside cases; leaf S88-10 bullet | **A fence that does not close hides every line below it, and no case puts a line below a fence.** The words "a line of at least as many of the same character and nothing else closes it; one left open runs to the end of the file" mean that a closing line that is indented (a code block in a list item) or ends in a space, both of which Markdown accepts, closes nothing. They do not say whether the line end is part of the line, which matters in a CR LF file. A content row below such a block passed the commit, the CI line and `--check` in silence in my prototype of the words. That is the hole of S88-10 again, for any index that shows an example. All of the draft's fences end the file, so a script whose fence never closes passed all 88 cases (`RR88-7_wrong_neverclose.txt`). Fix: a closing line may have spaces and tabs before and after its characters; the line end is part of neither line; a line that opens a block that no later line closes opens none, so a block left open fails closed. Cases `after-a-closed-fence` (M69), `after-an-unclosed-fence` (M70) and the honest `fence-in-a-list-item` (M71), with sentences. Entry 24 is made exact. Entry 27 names what remains: a line that the readers take for an opening although Markdown does not, with a later closing line. Each new mutation and the draft's own fence rule turn their case red. |
+| S88R7-02 | medium | reference section 2 "The rows judged", section 7's separator bullet, `not_built` entry 21; the draft's account (its section 4: "unchanged") | **The guard refuses the rows below a hidden header, and the contract says they are not read.** A separator line under a row of neither kind makes that row a header. Its cells name no `revision`, `digest` and `leaf`, so by "What a table is" the table is not valid, and by "A content row outside a table" every content row below it is red, whatever its digest. My prototype refused stale and agreeing rows there at a commit and in `--check`, also below a row of fewer cells and below a row with a malformed pin (`RR88-7_entry21_probe.txt`). Section 2 still says the rows below such a row "are not read". Section 7 says the separator "hides the rows below it". Entry 21 says they "不會被檢查". A seat that follows those sentences keeps the old hole open with no case to stop it, and one that follows the guard contradicts them: either way the contract gives a `CHANGE_DETECTED` or a silent pass. Fix: the three sentences say what the guard does; case `under-a-row-of-neither-kind-and-a-separator` (M72) with its sentence. |
+| S88R7-03 | low | reference section 7; `not_built` | **A content row outside a table without a lower-case `sha256:` cell passes in silence and is not named.** A row with an empty digest cell or with `SHA256:` passes everywhere, and so does one whose revision cell is `Same-Commit` or holds spaces inside its backticks. In a table the first two are `INDEX_PIN_MISMATCH`. The guard follows the reviewer's fix (a `same-commit` cell and a `sha256:` cell), and a legend table makes a wider guard a question for the reopening. Fix: name it in section 7 and as entry 28. |
+| S88R7-04 | low | reference section 2, the paragraph on the search for index files; section 7; `not_built` entry 26 | **Not only a byte-order mark hides a file from `--check`.** The existing search finds a file only by a row that starts with `\|` and has `revision` and `digest` cells with a separator line below it. A file whose only table is quoted, has no such header or is no table at all is not found either: `--check` and `--write` without an argument say nothing, and the commit refuses its rows (`only-quoted-table`, `no-table-rows-without-bars`, `header-without-pin-columns-only`). Fix: the paragraph, the bullet and entry 26 say so. |
+| S88R7-05 | low | reference section 2, the fourth `fix:` line; the helper's `FIX_OUTSIDE`; `not_built` entry 25; the reference's sentence on examples | **The fourth `fix:` line is not true in every case it is printed for.** "Into its table" names no table when the file has none, or only a quoted one, or only one whose header lacks the pin cells. For an example row in running text (entry 25) it gives a step that is wrong. An example row in a code block inside a quotation is refused, because a quoted line opens no block, and nothing names that. Fix: the line names the ticket table and what to do when there is none, and says that an example goes in a fenced code block; entry 25 and the reference name the quoted block. The line changes in the reference and in `FIX_OUTSIDE`, which every case of `test_a_content_row_outside_a_table_is_a_red_in_both_readers` compares. |
+| S88R7-06 | low | reference section 2 "What a table is" | **"With spaces and tabs removed at its start" is not what the readers do.** Both readers strip any white space that Python's `str.isspace` names (a no-break space, U+3000) before they look for `\|`, as the published `--check` does. A seat that follows the words would change the published reading and refuse an agreeing row behind U+3000. Fix: the sentence names that white space. |
+| S88R7-07 | low | leaf, bullet S88-13 | **"Wherever git's output enters" is wider than the list after it.** The commit kind's reading in `--check` and `--write` takes the commit id of `git log -1 --format=%H` (`Repo.current_commit_for`) as a bare string, and `--write` writes it into a row. `Repo.is_commit`, `Repo.tree_lists` and `Repo.blob_sha256_at` read git's words the same way. The bullet names four places and says "wherever", so the code review of revision07 could find P0 applied by half a third time. Fix: the bullet says which reading the parse function covers and that the commit kind's reading is the published code, copied unchanged. Whether that code must take typed ids in this ticket is a question for the owner (below). |
+| S88R7-08 | low | leaf, the S88-10 bullet's account of choice B | **Under B the honest cases cannot keep all their mutations.** M65 to M67 (and M71) change a guard that B does not build, so under B they cannot be written as patches; only M68 stays. The bullet says "the four honest cases stay". Fix: the bullet says which mutations leave, and names M69, M70, M72, entries 27 and 28 and the two new bullets of section 7 among what leaves. |
+
+### Exact fixes
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-10-fence, old:
+
+```text
+A line inside a fenced code block is not looked at, and the readers read tables exactly as before
+```
+
+new:
+
+```text
+A line inside a fenced code block that a later line closes is not looked at (a block left open fails closed: its lines are looked at), and the readers read tables exactly as before
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-10-cases, old:
+
+```text
+eleven ways a content row stands outside a table, each asserting the check of a commit, `--check` and `--write` (M50 to M60); and `test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes`, a sentence that mentions such a row, an example row in a fenced code block of backticks and of tildes, and a table in a list item (M65 to M68).
+```
+
+new:
+
+```text
+fourteen ways a content row stands outside a table, each asserting the check of a commit, `--check` and `--write` (M50 to M60, and M69, M70 and M72 for a row below a fenced code block that is closed, below one left open and below a row of neither kind that a separator line makes a header, by the rule-only review RR88-7); and `test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes`, a sentence that mentions such a row, an example row in a fenced code block of backticks, of tildes, and indented under a list item with a closing line indented and ending in a space, and a table in a list item (M65 to M68 and M71).
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-10-choice-b, old:
+
+```text
+M50 to M62 and `not_built` entries 23, 25 and 26 leave the bundle; a bullet of reference section 7 and one entry of `not_built` say that a row written outside its table is not checked; and the four honest cases stay, because the candidate passes them too.
+```
+
+new:
+
+```text
+M50 to M62, M69, M70 and M72, the two bullets of reference section 7 on a line taken for the opening of a fenced code block and on a row without a lower-case `sha256:` cell, and `not_built` entries 23, 25, 26, 27 and 28 leave the bundle; a bullet of reference section 7 and one entry of `not_built` say that a row written outside its table is not checked; and the five honest cases stay, because the candidate passes them too, with M68, while M65 to M67 and M71, which change a guard that B does not build, leave the bundle.
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit decision-11-count, old:
+
+```text
+Revision07 adds nineteen cases and the mutations M50 to M68 (decision 19).
+```
+
+new:
+
+```text
+Revision07 adds twenty-three cases and the mutations M50 to M72 (decision 19; four of the cases and M69 to M72 by the rule-only review RR88-7).
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit s88-13-scope, old:
+
+```text
+and it is used wherever git's output enters: `git rev-parse` of REV and OLD
+```
+
+new:
+
+```text
+and it is used wherever an object id that git prints enters the check of a commit or the reading of a staged leaf (the reading of a row of the commit kind by `--check` and `--write`, `Repo.current_commit_for` with `git log -1 --format=%H`, `Repo.is_commit`, `Repo.tree_lists` and `Repo.blob_sha256_at`, is the published script's code, which this ticket copies and does not change): `git rev-parse` of REV and OLD
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit decision-12-count, old:
+
+```text
+revision07 adds nineteen sentences, eighty-eight in all, makes entry 21 exact and adds four entries, twenty-six in all (decision 19).
+```
+
+new:
+
+```text
+revision07 adds twenty-three sentences, ninety-two in all, makes entry 21 exact and adds six entries, twenty-eight in all (decision 19; four of the sentences, entries 27 and 28, and the present words of entries 21, 24, 25 and 26 by the rule-only review RR88-7).
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit decision-19-review, old:
+
+```text
+`--check` and `--write` report such a row as `ORPHAN_PINNED_ROW`. Tickets 89, 92 and 93 rest on none of the changed ones.
+```
+
+new:
+
+```text
+`--check` and `--write` report such a row as `ORPHAN_PINNED_ROW`. Tickets 89, 92 and 93 rest on none of the changed ones. **The rule-only review RR88-7** (statements as well) found that no case put a line below a fenced code block, so a script whose fenced code block never closes passed all eighty-eight cases, and that a closing line indented or ending in a space, as Markdown allows, closed no block under the words of revision07's draft, so every line below it went unlooked at. It also found that the guard refuses a content row below a row of neither kind that a separator line makes a header, whatever its digest, because that header begins a table that is not valid, while reference section 2, section 7 and entry 21 said that such rows are not read; it made those sentences say what the guard does and added the case `under-a-row-of-neither-kind-and-a-separator` (M72). It made the fence exact in reference section 2 (a closing line may have spaces and tabs before and after its characters, the line end is part of no line, and a line that opens a block that no later line closes opens none, so a block left open fails closed); added the cases `after-a-closed-fence` and `after-an-unclosed-fence` of `test_a_content_row_outside_a_table_is_a_red_in_both_readers` (M69, M70) and `fence-in-a-list-item` of `test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes` (M71); named in `not_built` a line that the readers take for the opening of a block while Markdown does not (entry 27) and a row outside a table that has no lower-case `sha256:` cell or whose revision cell is not exactly `same-commit` (entry 28); made exact what the search for index files does not find (entry 26, reference sections 2 and 7), that an example in a code block inside a quotation is refused (entry 25), that a row is found after any white space (reference section 2), and the fourth `fix:` line (which table, and an example row). Its own prototype, the candidate's index_pins.py with reference section 2 as corrected built in, gave `92 passed` against the three acceptance files with every installed data file in CR LF.
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit tdd-normal-ways, old:
+
+```text
+`test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes` (four ways)
+```
+
+new:
+
+```text
+`test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes` (five ways)
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit tdd-refusal-ways, old:
+
+```text
+`test_a_content_row_outside_a_table_is_a_red_in_both_readers` (eleven ways), `test_r88_2
+```
+
+new:
+
+```text
+`test_a_content_row_outside_a_table_is_a_red_in_both_readers` (fourteen ways), `test_r88_2
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit category-3, old:
+
+```text
+and under a header line that starts with a byte-order mark;
+```
+
+new:
+
+```text
+under a header line that starts with a byte-order mark, below a fenced code block that is closed and below one left open, and below a row of neither kind that a separator line makes a header;
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit category-4, old:
+
+```text
+a fence of backticks with an info string and one of tildes;
+```
+
+new:
+
+```text
+a fence of backticks with an info string, one of tildes and one whose closing line is indented and ends in a space;
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit red-count, old:
+
+```text
+**RED**: `RED VALID`, 88 cases, every one failed.
+```
+
+new:
+
+```text
+**RED**: `RED VALID`, 92 cases, every one failed.
+```
+
+Leaf `modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md`, edit mutation-range, old:
+
+```text
+the manifest's `mutations` M01 to M68,
+```
+
+new:
+
+```text
+the manifest's `mutations` M01 to M72,
+```
+
+The other files are delivered whole under `.worktrees/88-rr7-out/RR88-7_new/`:
+
+- `doc/handoffs/2026/workflow-governance/bundle/88-3/data/project-hooks.md`, the reference, changes in section 2:
+  - the row sentence of "What a table is" names white space as `str.isspace` takes it (S88R7-06);
+  - "The rows judged" says what becomes of the rows below a hidden header (S88R7-02);
+  - the paragraph on fenced code blocks is exact, and a block left open fails closed (S88R7-01);
+  - an example in a quoted code block is a red (S88R7-05);
+  - the paragraph on the search for index files names what that search does not find (S88R7-04);
+  - the fourth `fix:` line (S88R7-05).
+  In section 7 it changes the separator bullet (S88R7-02) and the byte-order-mark bullet (S88R7-04), and adds two bullets: a line taken for the opening of a fence (S88R7-01) and a row without a lower-case `sha256:` cell (S88R7-03). Nothing else changes; sections 3 to 6 keep their lines.
+- `doc/handoffs/2026/workflow-governance/bundle/88-3/tests/project_hooks_support.py`: `FIX_OUTSIDE` is the new fourth `fix:` line; nothing else changes.
+- `doc/handoffs/2026/workflow-governance/bundle/88-3/tests/test_index_pins_content_kind.py`: `OUTSIDE` gains `after-a-closed-fence` (row `ROW_LINE + 6`), `after-an-unclosed-fence` (`ROW_LINE + 5`) and `under-a-row-of-neither-kind-and-a-separator` (`ROW_LINE + 3`), and `HONEST` gains `fence-in-a-list-item` (judged 1). These are four new cases; no case, sentence or mutation of the draft changes.
+- `doc/handoffs/2026/workflow-governance/bundle/88-3/manifest.json`:
+  - the digests of the three files above;
+  - four sentences: `[after-a-closed-fence]` 表格下面先有一段收尾完整的程式碼區塊，再寫的新種釘值列，提交檢查會拒絕並指出它寫在表格外，檢查程式和重寫也都指出它，索引檔一個字都不改。 `[after-an-unclosed-fence]` 表格下面有一行開了程式碼區塊卻沒有收尾，之後再寫的新種釘值列，提交檢查會拒絕並指出它寫在表格外，檢查程式和重寫也都指出它，索引檔一個字都不改。 `[under-a-row-of-neither-kind-and-a-separator]` 表格裡一列的版本格既不是舊的也不是新的一種釘值、下面又緊接一行分隔線時，再下面的新種釘值列，提交檢查會拒絕並指出它寫在表格外，檢查程式和重寫也都指出它，索引檔一個字都不改。 `[fence-in-a-list-item]` 清單項目底下縮排的程式碼區塊，收尾那一行也縮排、後面還多了空格時，裡面舉的例子列不算寫在表格外的列，檢查、重寫和提交檢查都照常通過。
+  - four mutations:
+    - M69: "The check of a commit does not look at the lines below the closing line of a fenced code block for a content row outside a table."
+    - M70: "--check takes a line that opens a fenced code block and that no later line closes as the start of a block that runs to the end of the file."
+    - M71: "The check of a commit closes a fenced code block only at a line that holds nothing but the fence's characters, so a closing line with spaces before or after them closes nothing."
+    - M72: "The check of a commit does not look for a content row outside a table below a separator line that makes a row of neither kind a header."
+  - `not_built` entries 21 (S88R7-02), 24 (S88R7-01), 25 (S88R7-05) and 26 (S88R7-04) rewritten, and entries 27 (S88R7-01) and 28 (S88R7-03) added, word for word as in the file. `ticket.revision`, `base`, `branch`, `seat`, the cells, `owner_words` and every other entry are unchanged.
+
+### The state with all fixes applied
+
+- Counts: 9 cells, 92 cases with sentences (69 of `88-2`, 19 of the draft, 4 of this review), 72 mutations (M01 to M72), 28 `not_built` entries, 7 `owner_words`.
+- The lint on a copy with `base` and `branch` filled printed `LINT PASS`, and with `--ticket` a probe leaf carrying the thirteen leaf edits and the copy's digest, `LINT PASS`.
+- The runner's `red` on that copy collected 92 cases and printed `92 failed` and `RED VALID`.
+- My prototype with the fixes passed all 92 cases with every installed data file in CR LF, and again with LF data and pytest's temporary folder inside a fixture repository, which it left unchanged.
+- T1: `Success: no issues found in 6 source files`.
+- M69 to M72, each written as its sentence reads, turned its named case red by an assertion. So did the draft's own fence rule (an open block runs to the end of the file, a closing line holds nothing else) on `after-an-unclosed-fence`.
+- The ways with the fixes: every way of the table is red, judged or named.
+
+### If the owner chooses B
+
+The readers keep revision06's reading, so the guard and everything that exists only for it leave. That is:
+
+- of the reference, the paragraph "A content row outside a table", the guard's sentences of the fence paragraph (with the closing rule of S88R7-01), the paragraph on the search for index files, the row of `INDEX_PIN_OUTSIDE_TABLE` and its `fix:` line, and the bullets of section 7 on the byte-order mark, the fence opening and a row without a lower-case `sha256:` cell;
+- of the bundle, `FIX_OUTSIDE`, the reviewer's two cases of S88-10, `test_a_content_row_outside_a_table_is_a_red_in_both_readers` with M50 to M62, M69, M70 and M72, M65 to M67 and M71, and entries 23 and 25 to 28.
+
+The S88R7-02 sentences go back to "the rows below it are not read". The honest cases stay with M68 only. One bullet and one entry say that a row written outside its table is not checked.
+
+### Questions only the owner can answer
+
+1. **S88-13's reach (S88R7-07).** Should the published commit kind's reading in `--check` and `--write` (`Repo.current_commit_for` with `git log -1 --format=%H`, `Repo.is_commit`, `Repo.tree_lists`, `Repo.blob_sha256_at`), which this ticket copies unchanged, also take its object ids through the parse function in this ticket? My recommendation: no, as the fix scopes it. That code is the published script's. Typing it changes no line here, and it would change what `--check` does in a repository with object ids of 64 digits. The ticket that next changes that code applies the rule there.
+2. **The wider guard (S88R7-03).** Should a row outside a table that has a `same-commit` cell but no lower-case `sha256:` cell also be refused? My recommendation: name it now, as the fix does, and decide at the reopening for items F and G. A wider guard would also have to tell a legend table from a row.
+
+The choice between A and B stays with the owner, as the request says.
+
+### Residue
+
+- **Working copy** `.worktrees/slot-02`: I removed, each by its full path, the three files placed with `git restore --source=28b170ad… --worktree` (and my prototype written over `index_pins.py`), the eight data files placed there (in LF and in CR LF), the folders `release-edits/88/` and `release-edits/`, the four test files copied into `tests/`, and `skills/johnny-project-takeover/scripts/__pycache__/`, which a run of the repository's scripts wrote. `git status --porcelain --ignored` prints nothing, and `HEAD` is `3227a706`.
+- **Scratch** `.worktrees/88-rr7-scratch/`: I removed the fixture repositories `RR88-7-fx-*`, including the one of the temporary-folder run with pytest's folder in it, the candidate's three files, my prototype, the builder and harness scripts (copies kept as captures), the mypy cache, the empty git configuration and the home folder, the filled copy and probe leaf, the runner's scratch and out folders (the runner removed its own clone), the template fixture text and my leaf-edit and manifest scripts. The folder is empty.
+- **Processes**: none of mine is running.
+- **Files elsewhere**: none outside my two folders and the working copy, apart from pytest's own temporary folders under the host's default temporary folder, which carry no run id and which I left there, as the request says.
+- **The control plane's checkout and the other working copies**: not touched. Every git command that wrote ran in my working copy or in a fixture with its own `git init`, checked with `git rev-parse --show-toplevel`. The scripts ran by hand only in fixtures, apart from the read-only `--check` and `--check --tree HEAD` on my working copy that point 3 asks for. Afterwards the control plane's `.githooks` held only `pre-push`, and its `core.hooksPath` was `.githooks`.
+
+### Files of the fixes
+
+| file (under `.worktrees/88-rr7-out/RR88-7_new/`) | sha256 |
+| --- | --- |
+| `doc/handoffs/2026/workflow-governance/bundle/88-3/data/project-hooks.md` | `64665820247340dc9bc392eee601b24f8ca039185e9e482d1c80cf71796a26d9` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-3/manifest.json` | `69032297d7118f4367d79ba0094fca417cd4e7106e54d295db9d4f1d3ab941f8` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-3/tests/project_hooks_support.py` | `83154b935ccf9f4c8a32163fa8c92ae17f7efaba332a785abe15967d640b1a15` |
+| `doc/handoffs/2026/workflow-governance/bundle/88-3/tests/test_index_pins_content_kind.py` | `332add68a90b6d9b449c61286d99449448bd06e351267cc368d2619efaaa9105` |
+
+Each is UTF-8 and LF, holds no CR byte and ends in a line break. The manifest's `tests` and `data` digests are those of these files and of the unchanged files of `88-3`.
+
+## Revision08: the exact fixes of the review of the change applied (control plane, 2026-12-31)
+
+Under the strict tier the control plane applied the eight fixes of `RR88-7` word for word, and there is no further review round before the dispatch (L-19).
+
+- The four files the reviewer left whole under its output folder (the reference `data/project-hooks.md`, the manifest, the helper and `tests/test_index_pins_content_kind.py`) were hashed against the digests the section gives and copied in unchanged.
+- The section's thirteen leaf edits were applied by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision08, the manifest's `ticket.revision` is 8, and the index row says revision08. The manifest's sha256 is now `5fef97f77ed8481218afc8aa8567a2e4f8ed52721e980ba19ec23f5fce24dedf`, with `base` and `branch` `<AT_DISPATCH>`: 9 cells, 92 cases with 92 sentences, 72 mutations, 28 `not_built` entries, 7 `owner_words`.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint, the red rule, the prototype runs, the mutations, the strict checker, the CR LF run and the run with pytest's temporary folder inside a fixture repository on the fixed state are the reviewer's statements; the control plane did not repeat them.
+- What the fixes change for a reader. The draft's rule for a fenced code block let every line below a block go unchecked whenever the block did not close in the reader's eyes (S88R7-01, a way through that the draft itself opened): the closing rule is now exact and a block left open fails closed, with a case below a closed block and one below an open one. Below a row of neither kind followed by a separator line every content row is now refused, and the three sentences that said those rows are not read are rewritten, with a case (S88R7-02). The fourth `fix:` line is true for a file without a ticket table and for an example row (S88R7-05). What stays unchecked is named: a row outside a table without a lower-case `sha256:` cell (S88R7-03), and index files that the search for index files does not find (S88R7-04).
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood at `3227a706`; its scratch folder was empty; this checkout was clean, its hooks folder holds only `pre-push` and its hooks setting is unchanged.
+- The owner's read-back carries the choice of S88-10 (A, drafted: a content row outside its table is refused; B: it stays unchecked and is named) and the reviewer's two questions: whether the published commit kind's reading also takes typed object ids in this ticket (the reviewer: no), and whether a row outside a table without a lower-case `sha256:` cell is also refused (the reviewer: name it now, decide at the reopening for items F and G).
+
+### Token use of the review of the change
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Review limited to the change (`RR88-7`) | 123 | 34122912 | 168948 | over both (110000 output, 23000000 processed): a prototype built from the reference's paragraphs alone, a table of the ways of writing a row tried in both readers, eight fixes with four new cases and the fixed state run again |

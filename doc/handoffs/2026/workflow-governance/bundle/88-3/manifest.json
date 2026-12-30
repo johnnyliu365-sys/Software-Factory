@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/88-commit-gate-of-a-target-project.md",
-    "revision": 7
+    "revision": 8
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -59,12 +59,12 @@
   "tests": [
     {
       "file": "tests/project_hooks_support.py",
-      "sha256": "4fd2a3b9de2e010d6931fc432d8771c39b0cd5b6d81201c037090cbdb916176c",
+      "sha256": "83154b935ccf9f4c8a32163fa8c92ae17f7efaba332a785abe15967d640b1a15",
       "install_to": "tests/project_hooks_support.py"
     },
     {
       "file": "tests/test_index_pins_content_kind.py",
-      "sha256": "ee20ad147cb14aa3d35fb250d727ae2de87c0de4145a5447793150f7bdbb9339",
+      "sha256": "332add68a90b6d9b449c61286d99449448bd06e351267cc368d2619efaaa9105",
       "install_to": "tests/test_index_pins_content_kind.py"
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "file": "data/project-hooks.md",
-      "sha256": "148b62a3efea5419bde5bf1e9e98e2d7ceba34461d6ea70ef5742100fd178eab",
+      "sha256": "64665820247340dc9bc392eee601b24f8ca039185e9e482d1c80cf71796a26d9",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/88/project-hooks.md"
     },
     {
@@ -717,6 +717,30 @@
       "test_file": "tests/test_index_pins_content_kind.py",
       "test": "test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes[table-in-a-list-item]",
       "change": "The check of a commit reads a line as a row only when its first character is a bar, so a table indented under a list item is not read as a table."
+    },
+    {
+      "id": "M69",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_content_row_outside_a_table_is_a_red_in_both_readers[after-a-closed-fence]",
+      "change": "The check of a commit does not look at the lines below the closing line of a fenced code block for a content row outside a table."
+    },
+    {
+      "id": "M70",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_content_row_outside_a_table_is_a_red_in_both_readers[after-an-unclosed-fence]",
+      "change": "--check takes a line that opens a fenced code block and that no later line closes as the start of a block that runs to the end of the file."
+    },
+    {
+      "id": "M71",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes[fence-in-a-list-item]",
+      "change": "The check of a commit closes a fenced code block only at a line that holds nothing but the fence's characters, so a closing line with spaces before or after them closes nothing."
+    },
+    {
+      "id": "M72",
+      "test_file": "tests/test_index_pins_content_kind.py",
+      "test": "test_a_content_row_outside_a_table_is_a_red_in_both_readers[under-a-row-of-neither-kind-and-a-separator]",
+      "change": "The check of a commit does not look for a content row outside a table below a separator line that makes a row of neither kind a header."
     }
   ],
   "sentences": [
@@ -1071,6 +1095,22 @@
     {
       "case": "tests/test_project_hooks_commit.py::test_r88_2_a_content_row_whose_line_has_no_leading_bar_is_judged",
       "text": "掛勾啟用後，表格最後一列下面多了一列開頭少了直線的新種釘值列時，提交被拒絕，分支沒有前進；檢查程式也指出問題。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_content_row_outside_a_table_is_a_red_in_both_readers[after-a-closed-fence]",
+      "text": "表格下面先有一段收尾完整的程式碼區塊，再寫的新種釘值列，提交檢查會拒絕並指出它寫在表格外，檢查程式和重寫也都指出它，索引檔一個字都不改。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_content_row_outside_a_table_is_a_red_in_both_readers[after-an-unclosed-fence]",
+      "text": "表格下面有一行開了程式碼區塊卻沒有收尾，之後再寫的新種釘值列，提交檢查會拒絕並指出它寫在表格外，檢查程式和重寫也都指出它，索引檔一個字都不改。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_a_content_row_outside_a_table_is_a_red_in_both_readers[under-a-row-of-neither-kind-and-a-separator]",
+      "text": "表格裡一列的版本格既不是舊的也不是新的一種釘值、下面又緊接一行分隔線時，再下面的新種釘值列，提交檢查會拒絕並指出它寫在表格外，檢查程式和重寫也都指出它，索引檔一個字都不改。"
+    },
+    {
+      "case": "tests/test_index_pins_content_kind.py::test_an_index_that_mentions_or_shows_a_content_row_outside_a_table_passes[fence-in-a-list-item]",
+      "text": "清單項目底下縮排的程式碼區塊，收尾那一行也縮排、後面還多了空格時，裡面舉的例子列不算寫在表格外的列，檢查、重寫和提交檢查都照常通過。"
     }
   ],
   "not_built": [
@@ -1094,12 +1134,14 @@
     "提交時，欄數和表頭不同的索引列，以及版本那一格既不是舊的一種也不是新的一種釘值的索引列，都不檢查而直接放過；這留到這張票整合後重開它時再做。",
     "查詢指令不看掛勾檔案能不能執行：在這台 Windows 電腦上，掛勾檔案沒有可執行的權限時照樣會執行；在 Linux 這類系統上會不會執行，沒有量過。",
     "專案把掛勾資料夾列為忽略的檔案時，啟用指令每次都在加入暫存那一步失敗，算是工具故障，掛勾位置也不會設定。",
-    "索引列的版本那一格既不是舊的一種也不是新的一種釘值、這一列也沒有完整的釘值時，它下面若緊接一行分隔線，它下面的列在提交時和持續整合那一行指令裡都不會被檢查，檢查程式也一樣，只有這一列帶著寫壞的釘值時，檢查程式會指出那行分隔線；這留到這張票整合後重開它時再做。",
+    "索引列的版本那一格既不是舊的一種也不是新的一種釘值、這一列也沒有完整的釘值時，它下面若緊接一行分隔線，這一列會被當成另一張表的表頭：它下面的新種釘值列，不論和票檔一不一致，提交時和持續整合那一行指令都會拒絕，檢查程式也會指出，說它寫在表格外；它下面舊的一種釘值列，檢查程式不檢查。只有這一列帶著寫壞的釘值時，檢查程式改為指出那行分隔線，並照常檢查下面的列。這留到這張票整合後重開它時再做。",
     "推送到這個複本本身時，包括 git push . 這種推送，分支會移動而不經過檢查，因為 git 在版本庫資料夾裡找推送用的掛勾；要擋代理這樣推送，得改下一張票的代理指令檢查，它現在只擋掛勾沒開的複本裡的推送。",
     "寫在表格外的新種釘值列，看不出哪一格是票檔，所以只指出它寫在表格外、不比對摘要；重寫也不改它，要由人把它搬回表格裡。",
-    "讀表的程式不認得程式碼區塊裡的表格：整張表連表頭寫在程式碼區塊裡時，仍照表格檢查，其中不一致的新種釘值列會被拒絕；只寫一列當例子時不檢查。",
-    "說明文字裡用直線隔開、寫成一整列的新種釘值例子，即使放在行內程式碼裡，也算寫在表格外的列而被拒絕；例子要放進程式碼區塊。",
-    "檔案開頭有位元組順序記號的票索引，不指定檔名的檢查程式和重寫找不到它，什麼都不回報；提交和持續整合那一行指令仍會拒絕它的新種釘值列。"
+    "讀表的程式不認得程式碼區塊裡的表格：整張表連表頭寫在程式碼區塊裡時，仍照表格檢查，其中不一致的新種釘值列會被拒絕；只寫一列當例子、而且程式碼區塊有收尾時不檢查。",
+    "說明文字裡用直線隔開、寫成一整列的新種釘值例子，即使放在行內程式碼裡，或放在引用區塊裡的程式碼區塊裡，也算寫在表格外的列而被拒絕；例子要放進不在引用區塊裡的程式碼區塊。",
+    "票索引裡唯一的表格，表頭那一行開頭有位元組順序記號、寫在引用區塊裡，或表頭沒有 revision 或 digest 那一格時，不指定檔名的檢查程式和重寫找不到這個檔案，什麼都不回報；提交和持續整合那一行指令仍會拒絕其中的新種釘值列。",
+    "Markdown 不當成程式碼區塊開頭、讀表的程式卻當成開頭的一行（例如寫在 HTML 註解裡，或縮排四格以上），下面又有收尾的一行時，兩行之間寫在表格外的新種釘值列不會被檢查；這留到這張票整合後重開它時再做。",
+    "寫在表格外的列，有一格是 same-commit 卻沒有任何一格含小寫的 sha256:（例如摘要格空白，或寫成大寫的 SHA256:），或那一格不剛好是 same-commit（例如大小寫不同）時，提交、持續整合那一行指令和檢查程式都不會檢查它；這留到這張票整合後重開它時再做。"
   ],
   "sentence_language": "zh-Hant"
 }
