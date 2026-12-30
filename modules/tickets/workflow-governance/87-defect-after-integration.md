@@ -14,7 +14,7 @@
 | Strict checker | `mypy --strict --python-version 3.11` (mypy 2.3.0): cell T1 of the manifest |
 | Profile / resource | the manifest's `seat` (`doc/runbooks/dispatch-model-profile.md`) |
 | XSS classification | 不適用：no browser, WebView or DOM input; the script reads JSON files and ticket leaves and prints lines |
-| 狀態 | `PLANNED` |
+| 狀態 | `IN_PROGRESS`; dispatch=sha256:1e96d8031d201a399cecee1df6b360f4a3296611e06029888dfea3997d907f04 (`doc/handoffs/2026/workflow-governance/bundle/87-2/manifest.json`)（the token pins the bundle's manifest; revision04 dispatched by `doc/handoffs/2026/workflow-governance/dispatch/JAS-87-2.yaml` after the owner's answer to the read-back, "三張都派，88兩個選擇照建議", 2026-12-30） |
 | 共同基準 | the manifest's `base` |
 | 實作者 | `implementation-standard` seat, a new agent, in the worktree of the Agent Context binding |
 | 審閱者 | `ticket-review` seat |

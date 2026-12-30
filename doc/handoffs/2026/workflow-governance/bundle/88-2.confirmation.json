@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "9962a3c9c4e83a7aef211f6ea6ab6ad5e8117d0c20629a20480f69b25e4714f5",
+  "owner_answer": {
+    "date": "2026-12-30",
+    "source": "doc/requirements/active/2026/workflow-governance/REQ-20261120-044.md",
+    "row": "Owner answer 2026-12-30 (the read-backs of ticket 87 revision04, ticket 88 revision06 and ticket 90 revision02, \"三張都派，88兩個選擇照建議\")",
+    "quote": "三張都派，88兩個選擇照建議"
+  }
+}

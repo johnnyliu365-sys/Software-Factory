@@ -837,3 +837,23 @@ The seats' output and scratch folders and any clone outside the repository's wor
 | --- | --- | --- | --- | --- |
 | Drafting, revision01 (`D90-1`) | 75 | 16315280 | 167081 | output over (110000 output, 23000000 processed) |
 | Rule-only review of revision01 (`RR90-1`) | 78 | 20899102 | 171394 | output over |
+
+## Read-back of revision02 (the owner's answer)
+
+Bundle `90-1` was frozen before the read-back (commit `75855db8`): the manifest's `base` is `c61a61ff766e9a7577dfe2cd5bd1985c1fbd1286`, a commit of `cp/wave3` that holds the leaf of revision02 (`PLANNED`) and the bundle, and its `branch` is `cp/wave3-90-working-copy-slots`; no other byte of the bundle changed. The manifest's sha256 is `dabb94c071525e771a159f838389d4d4371d89bbbdc29680e557b0bcacbe3728`, and the lint gives `LINT PASS`.
+
+The read-back was made by the released script: `READBACK WRITTEN sha256=b9c9f5c1db7d796958ddc02ab560fa06003e52b70681379c4ca4615a9614c68d` (147 lines, 18480 bytes; eight rows of the owner's words, forty-nine of what will be built, eleven of what will not). The control plane gave the owner the file with a short summary marked as its own and wrote that one word is enough. The read-back held no choice. The owner answered on 2026-12-30, in one message for the read-backs of tickets 87, 88 and 90: "三張都派，88兩個選擇照建議" (`REQ-20261120-044`, order item 0au). It is the confirmation; the bundle does not change.
+
+## Dispatch of revision02
+
+**The confirmation record** `doc/handoffs/2026/workflow-governance/bundle/90-1.confirmation.json` was written by the released script (`RECORD WRITTEN sha256=dabb94c071525e771a159f838389d4d4371d89bbbdc29680e557b0bcacbe3728`).
+
+**The working copy.** `.worktrees/slot-03` on the new branch `cp/wave3-90-working-copy-slots` at the base, made by the control plane and unchanged by it; the dispatch forbids the seat a clone, a worktree or a copy of the project (order item 0an).
+
+**RED0**: the base runner's `red` on the frozen bundle with that working copy: `49 failed`, each because the file of the ticket does not exist, `RED VALID`, exit 0; its scratch directory was empty after it and the working copy printed nothing for `git status --porcelain --ignored`. The runner's `check` printed `HEAD OK`, `BRANCH OK cp/wave3-90-working-copy-slots`, `STATUS CLEAN`, `CONFIRMATION OK` with the manifest's digest and `EFFORT OK high` from the control plane's own shell. The captures were not tracked and were removed after this record was written.
+
+**LOOKUP** at the dispatch: `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `map --check` passed (`MAP OK 286`).
+
+**The state row** of the leaf is `IN_PROGRESS` with the manifest's digest, and the bundle lint with `--ticket` passes.
+
+**The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-90-1.yaml`, for a new `implementation-standard` seat in `.worktrees/slot-03`, run id `JAS90-1`, out directory `.worktrees/90-impl-out`. Its `steps` are those of the leaf's **Order** bullet. It is written from the dispatch files of the first seats of tickets 87 and 88, and three seats work at the same time (tickets 87, 88 and 90, in `.worktrees/slot-01`, `slot-02` and `slot-03`). Lines that are the control plane's and not the leaf's, beside those of the earlier dispatches: "running `worktree_slots.py`, or any command of it, with a `--repo` that is this repository, your worktree, the control plane's checkout or any folder that is not a scratch project" and the contract that says the same (the program's `give` cleans a folder and its `make` adds working copies; before the release none of it acts on this repository, the leaf's decision 8); and, in every dispatch from now on: the contract on `AGENTS.md` P0 (finite states as named types, an outside value turned into a typed value where it enters), which three new scripts of this wave did not meet; that the STATEMENT names every capture that is not of the last commit and holds only what the seat ran or read (finding S88-08); that a file written outside the seat's folders carries the run id and is removed (the first seat of ticket 87 left two); and, as the last step, that the working copy holds no cache folder.

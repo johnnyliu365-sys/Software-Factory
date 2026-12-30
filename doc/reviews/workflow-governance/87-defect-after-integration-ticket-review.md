@@ -794,3 +794,23 @@ Under the strict tier the control plane applied the five fixes of `RR87-3` word 
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | Review limited to the change (`RR87-3`) | 65 | 13712911 | 98959 | within (110000 output, 23000000 processed) |
+
+## Read-back of revision04 (the owner's answer)
+
+Bundle `87-2` was frozen before the read-back (commit `7b7a2335`): the manifest's `base` is `f26c38c90605988020dc50162b7b01d9a52e981a`, a commit of `cp/wave3` that holds the leaf of revision04 (`PLANNED`) and the bundle, and its `branch` is `cp/wave3-87-defect-record-r3`; no other byte of the bundle changed. The manifest's sha256 is `1e96d8031d201a399cecee1df6b360f4a3296611e06029888dfea3997d907f04`, and the lint gives `LINT PASS`.
+
+The read-back was made by the released script: `READBACK WRITTEN sha256=083b6dff1792055b4b6540eda2a11beaaa272f31c869cfa470b0efb27c81092b` (107 lines, 12351 bytes; seven rows of the owner's words, twenty-nine of what will be built, thirteen of what will not). The control plane gave the owner the file with a short summary marked as its own and wrote that one word is enough. The read-back held no choice. The owner answered on 2026-12-30, in one message for the read-backs of tickets 87, 88 and 90: "三張都派，88兩個選擇照建議" (`REQ-20261120-044`, order item 0au). It is the confirmation; the bundle does not change.
+
+## Dispatch of revision04
+
+**The confirmation record** `doc/handoffs/2026/workflow-governance/bundle/87-2.confirmation.json` was written by the released script (`RECORD WRITTEN sha256=1e96d8031d201a399cecee1df6b360f4a3296611e06029888dfea3997d907f04`).
+
+**The working copy.** `.worktrees/slot-01` on the new branch `cp/wave3-87-defect-record-r3` at the base, made by the control plane and unchanged by it; the dispatch forbids the seat a clone, a worktree or a copy of the project (order item 0an).
+
+**RED0**: the base runner's `red` on the frozen bundle with that working copy: `29 failed`, each because the file of the ticket does not exist, `RED VALID`, exit 0; its scratch directory was empty after it and the working copy printed nothing for `git status --porcelain --ignored`. The runner's `check` printed `HEAD OK`, `BRANCH OK cp/wave3-87-defect-record-r3`, `STATUS CLEAN`, `CONFIRMATION OK` with the manifest's digest and `EFFORT OK high` from the control plane's own shell. The captures were not tracked and were removed after this record was written.
+
+**LOOKUP** at the dispatch: `CANDIDATE` for tickets 18, 65 and 66, `LOOKUP PASS 3`; `map --check` passed (`MAP OK 286`).
+
+**The state row** of the leaf is `IN_PROGRESS` with the manifest's digest, and the bundle lint with `--ticket` passes.
+
+**The dispatch file** is `doc/handoffs/2026/workflow-governance/dispatch/JAS-87-2.yaml`, for a new `implementation-standard` seat in `.worktrees/slot-01`, run id `JAS87-2`, out directory `.worktrees/87-impl-out`. Its `steps` are those of the leaf's **Order** bullet. It is written from the dispatch files of the first seats of tickets 87 and 88, and three seats work at the same time (tickets 87, 88 and 90, in `.worktrees/slot-01`, `slot-02` and `slot-03`). Lines that are the control plane's and not the leaf's, beside those of the earlier dispatches: "changing any file under `skills/`"; the pointer to the code-review record among `read_first`; and the starting material named with `git restore --source`, where the leaf's Order bullet names `git show` (a redirect of it in Windows PowerShell writes UTF-16; the rule-only review of ticket 88 found that); and, in every dispatch from now on: the contract on `AGENTS.md` P0 (finite states as named types, an outside value turned into a typed value where it enters), which three new scripts of this wave did not meet; that the STATEMENT names every capture that is not of the last commit and holds only what the seat ran or read (finding S88-08); that a file written outside the seat's folders carries the run id and is removed (the first seat of ticket 87 left two); and, as the last step, that the working copy holds no cache folder.
