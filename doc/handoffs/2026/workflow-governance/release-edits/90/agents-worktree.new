@@ -1,0 +1,4 @@
+  經 junction 或 reparse point 到達的路徑一律拒絕。
+- 專案以 `.worktree-slots.json` 標示採用固定格時，`.worktrees/` 底下只有固定的
+  `slot-NN` 這幾格：Agent 不自建 worktree，也不複製專案，用 `worktree_slots.py take`
+  取一格，用完以 `give` 交還；規則見 [worktree-slots](skills/johnny-project-takeover/references/worktree-slots.md)。
