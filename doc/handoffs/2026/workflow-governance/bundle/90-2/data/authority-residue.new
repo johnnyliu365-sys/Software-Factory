@@ -1,0 +1,2 @@
+- The allocated worktree, the branch and the receipt directory are not residue: the seat hands them back, and does not remove them. In a project that uses fixed slots the allocated worktree is a slot, and the seat makes no other copy of the project (`worktree-slots.md` section 8).
+- The control plane gives each slot of a ticket back with `worktree_slots.py give`: the seat's when the seat returns, the reviewer's when the review returns, and any other the ticket holds when the ticket is integrated.

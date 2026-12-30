@@ -1,0 +1,3 @@
+For a same-lifetime synchronous lane, the reviewer directly allocates a repository-contained
+worktree, in a project that uses fixed slots a slot taken with `worktree_slots.py take`
+(`worktree-slots.md`), and binds the owner to its exact ticket, branch and baseline. The reviewer validates the
