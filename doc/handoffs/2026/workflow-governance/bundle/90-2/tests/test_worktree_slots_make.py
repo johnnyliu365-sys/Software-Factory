@@ -240,19 +240,25 @@ def test_make_refuses_to_remake_a_held_slot_with_commits_on_no_branch(tmp_path: 
 
 
 def test_make_with_a_smaller_number_refuses_a_free_slot_above_it_with_commits_on_no_branch(tmp_path: Path) -> None:
-    project = made(tmp_path, 2)
+    project = made(tmp_path, 3)
     loose = project.commit("b.txt", cwd=project.slot(2))
+    gone = project.commit("c.txt", cwd=project.slot(3))
+    shutil.rmtree(project.slot(3))
     done = project.slots("make", "--count", "1")
     assert done.exit == 1, done.describe()
     assert done.lines == [
         f"COMMITS_ON_NO_BRANCH slot-02: 1 commits on no branch, head {loose}",
         f'fix: keep them on a branch: git -C "{project.top}" branch <name> {loose}; then run make again',
-        "MAKE REFUSED (1)",
+        f"COMMITS_ON_NO_BRANCH slot-03: 1 commits on no branch, head {gone}",
+        f'fix: keep them on a branch: git -C "{project.top}" branch <name> {gone}; then run make again',
+        "MAKE REFUSED (2)",
     ], done.describe()
-    assert len(project.registered()) == 3
-    assert (project.root / MARK_NAME).read_bytes() == b'{"count": 2, "schema": 1}\n'
+    assert len(project.registered()) == 4
+    assert (project.root / MARK_NAME).read_bytes() == b'{"count": 3, "schema": 1}\n'
     project.git("branch", "kept", loose)
+    project.git("branch", "kept-too", gone)
     again = project.slots("make", "--count", "1")
     assert again.exit == 0, again.describe()
-    assert again.lines[:2] == ["SLOT slot-01 KEPT", "SLOT slot-02 REMOVED"], again.describe()
+    assert again.lines[:3] == ["SLOT slot-01 KEPT", "SLOT slot-02 REMOVED", "SLOT slot-03 REMOVED"], again.describe()
     assert project.git("rev-parse", "refs/heads/kept").strip() == loose
+    assert project.git("rev-parse", "refs/heads/kept-too").strip() == gone

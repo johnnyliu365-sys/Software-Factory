@@ -898,3 +898,263 @@ A ticket-drafting seat (run `D90-2`, profile `ticket-review`, model `claude-opus
 | Seat | Calls | Processed | Output | Against the expectation |
 | --- | --- | --- | --- | --- |
 | Drafting (`D90-2`) | 136 | 46895392 | 171567 | over both (110000 output, 23000000 processed) by a wide margin: twelve findings, eleven new cases, 43 mutations and twelve wrong programs proved against a prototype, and the CR LF and ceiling runs |
+
+## Revision03 (commit `64586e27`), independent `ticket-review` seat, review limited to the change
+
+Run `RR90-2`, profile `ticket-review`, model `claude-opus-5-5`, effort high; a rule-only review before the dispatch, outside the count of `CodeReview.md` §5, process tier strict. Reviewed: the leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md` as `git diff 67d2e9a4 64586e27` changes it, bundle `doc/handoffs/2026/workflow-governance/bundle/90-2/` against bundle `90-1`, and the row of ticket 90 in `modules/tickets/workflow-governance/README.md`. Working copy `.worktrees/slot-03`, detached at `04bb1895cf15137bf8d7a1d844bac611c0877b22`, the tip of `cp/wave3`; between `64586e27` and it only the work log changes. Python 3.11.9, pytest 9.1.1, mypy 2.3.0, git 2.54.0.windows.1, Windows 11, Git Bash. Rules read: `AGENTS.md`, `spec-bundle.md` (whole), the row "CRLF 工作副本" of `modules/tickets/PITFALL-REGISTER.md`, "Line endings" of `ci/README.md`, the code-review record of R90-1 with its disposition, the draft's account at the end of the ticket-review record, `D90-2_REPORT.md`, ticket 89's leaf (decisions 12 to 14) and its helper and copy test, and, for the form, the section "review limited to the change" of RR88-5. I did not read `ticket-decomposition.md`, `specification-ticketing.md`, `review-checks.md` or `modules/tickets/TEMPLATE.md` again: the change adds no field, no row kind and no ticket, and revision02's review of those stands. Captures, my fix script, my prototypes, drivers and probes: `.worktrees/90-rr2-out/RR90-2_*`.
+
+**Verdict: `CHANGES_REQUESTED`.**
+
+Revision03 is one closure, items A to F, and every change traces to the return, to a finding or note of R90-1 or to its disposition; the four things beyond the review's words stand. What revision02 holds is kept: the 49 old functions, sentences, M01 to M31 (M14 corrected rightly), the eleven old `not_built` entries, `owner_words`, `seat`, the cells and the eight kept edits. The returned program fails exactly the twelve cases the draft names, my own prototype of the corrections passes all 60, also with every installed file in CR LF, the ceiling holds, and M32 to M43 and the old mutations whose code a correction touches are red. Four corrections are closed by half. `make` still removes a free slot above the count whose folder is gone and loses its commits on no branch, because the draft narrowed the reviewer's "each registered slot above the count" to slots not listed as prunable (S90R3-01, High, measured). Three halves have no case, and a wrong program that keeps the old behaviour there passes all 60: `reclaim --holder` that ignores a refused detach (S90R3-02), `report`'s lines for a stray whose folder still stands (S90R3-04), and `BRANCH_IN_USE` for a held slot (part of S90R3-06). The second half of S90-05, a project hook that writes a file when git switches, is neither corrected nor stated; with `give` now cleaning ignored files only, such a hook makes `give` refuse every time as well as `take` (S90R3-03, measured). Three Low findings make the lines a person reads true as written. All fixes are below; with them applied the lint, `red`, my prototype, the returned program and the mutations give what "The state with all fixes applied" says.
+
+### Found correct
+
+1. **One closure, and the four things beyond the review's words.** The leaf's rows, "What revision03 corrects", decisions 4, 10, 11 and 14, the TDD lists, the defect-class rows 3, 4 and 6, the Order, CHECK and RED bullets, the new P0, temporary-folder and path bullets and the MH line change; the owner's words, the items, "Not in this ticket", the boundary and ownership blocks and D1 do not. Each new case answers one finding of R90-1 or the owner's question. (a) git's first line on standard error, not its last: stands. The helper takes git's own first line for the same switch (`rebase_stopped`), and for a rebase in progress git 2.54 prints `fatal: cannot switch branch while rebasing` and then a line that suggests `git worktree add`, which this ticket refuses; `git switch --detach` and `git switch --detach --discard-changes <commit>` die in the same check, so both lines are the same. The refusal's own fix line stands, because R90-1 found that the old one names the wrong cause. (b) The fix line of S90-12 that is not the reviewer's text: stands for a free slot that is present, since the reviewer's line detaches that slot only when it is the lowest free one; it is false for a free slot whose folder is gone (S90R3-06). (c) The second case of S90-05 for `take`: stands; without it the `take` half was pinned by no case. (d) The form of `HOST`: as drafted, see item 12.
+2. **The cases, run.** The returned program (`12eaf5a6`, sha256 `0217005a…`) against the 60 cases: `12 failed, 48 passed`, exactly the eleven new cases and the usage case (`RR90-2_returned-program.txt`); the two corrected cases pass with it on this host. My prototype, the returned program with the corrections as the reference reads them (written by me, not the draft's): `60 passed` (`RR90-2_prototype.txt`). M32 to M43, each written as its sentence reads against it: each red by an assertion (`RR90-2_variants.txt`). My own wrong programs, none of W01 to W12: WA (the option of S90-01 only where the status is read without `--ignored`, so `reclaim`'s lines miss the file), WB (`give` frees the slot when only `??` lines are left after the clean), WC (`make` keeps a clone at a slot path), WD (`make` prints the refusal of S90-04 and removes the slot anyway), WE (the old fix line for a refused detach), WF (both git's line and the line `HEAD is …` for a refused switch), WG (the new stray fix without the prune), WH (`report` with the old `SLOT_MISSING` fix while `give` has the new one), WH2 (the new fix for every missing slot), WI (control characters refused in `--commit` only), WJ (`--lock-wait` stripped of spaces before it is read), WL (no exemption from the stray check for the host's folder): each red by an assertion. Three were green on every case they could reach: WR (`reclaim --holder` ignores a refused detach while `give` does not), WG2 (`report` keeps the old stray detail and fix while `take` has the new ones) and WK (the free-slot fix line also for a held slot); they are S90R3-02, S90R3-04 and S90R3-06.
+3. **The old mutations after the corrections.** The corrections touch the status read, the clean of `give`, the switch of the cleaning, what is present, what `make` refuses, the stray's prunable branch, `BRANCH_IN_USE` and `report`. Written as their sentences read against my prototype, I ran M02, M05, M10, M12, M13, M14, M17, M22, M27, M28, M29 and M30, and M34 to M36, M38, M39 and M42 again on the fixed state: each red by an assertion. M14 as it read before the draft ("in place of git clean -fdx", written against the only `-fdx` left, `take`'s) leaves its case green, so the draft's change of M14 is needed and its new sentence is right. M13 is red with my prototype through the line "the slot is still on a branch" that the returned program adds; a program with only the reference's lines is red at the later `take` (`BRANCH_IN_USE`). The others change a code path that no correction touches (the lock, the mark, `--branch` without a free slot, the held slot above the count, the holder checks, the kept edit) and I did not run them.
+4. **Nothing of revision02 lost.** The test files of `90-2` against `90-1`: the helper gains the ceiling line and `rebase_stopped`; each acceptance file gains its imports and new functions at its end; the old functions are equal by source text except the line of `.replace("\r\n", "\n")` (S90-08), the assertion of the outside case (S90-07) and three tuples of the usage case. The manifest: the 49 old sentences, the eleven old `not_built` entries first and in order, M01 to M31 except M14, `owner_words`, `seat`, `pass_at_base` and `edits` (both empty), `sentence_language` and seven of the eight cells are equal; L1 names `90-2`; `ticket.revision` 3; `base` and `branch` `<AT_DISPATCH>`. The eight kept edits are equal byte for byte. The reference changes in the sentences the corrections need and nowhere else (`diff` of the two `data/worktree-slots.md`).
+5. **The lines a person reads**, judged in Git Bash, in PowerShell and in a POSIX shell. The stray detail and the `SHOW` line are plain and true. Every fix line that starts with `git -C "<path>"` runs as written in all three shells, a path with spaces included; the lines that start with a quoted interpreter need `& ` in PowerShell, as reference section 2 says. The fix line `finish or stop what git names above in "<slot path>"` is right for whoever started the operation in the slot, who is the holder at `give`; a person who is not an engineer cannot follow it alone, but the program cannot name the command without reading git's state in a way that holds in every language, which would be a new mechanism, so I leave it. git's own line depends on git's language and version; the reference names it as "git's first line on standard error" and the cases read it from git in the same environment, so both hold for any. "Move the folder away" is not enough (S90R3-05). The new `BRANCH_IN_USE` line is false for a free slot whose folder is gone (S90R3-06). With such a hook as S90R3-03 names, the `NOT_CLEANED` fix line names the wrong cause.
+6. **The reference.** The definition of a present slot is used, by the word and the section, by `make`'s `KEPT` and `SLOT_PATH_TAKEN`, `take`'s free slot, `give`'s `SLOT_MISSING`, `reclaim`'s `SHOW` lines and `report`'s `MISSING`, and says the same everywhere. The eight removed variables are the program's, every other one is kept, and the helper removes the host's `GIT_` variables and sets its own, which does not contradict it. `git clean -fdX` in `give` against `-fdx` in `take`: after `give`'s refusal of every untracked file, `-fdX` leaves behind what `-fdx` removed only in two forms: an untracked file that appeared after the check (the finding's late file, which stays and keeps the slot held) and an empty folder, which `git status` does not print; the next `take`'s `-fdx` removes it (`RR90-2_probes3.txt`, P6). Nothing passes to the next holder by it. One sentence beside it still names `-fdx` (S90R3-07).
+7. **The sentences for the owner.** The eleven new sentences are plain `zh-Hant` and say what the owner sees, apart from the four that S90R3-01, S90R3-02, S90R3-04 and S90R3-06 make say more than their cases. The sentence of the `HOST` case says "每一份" where the case holds one worktree; a program that lists only the first would pass, which no careless fix is likely to write, and I leave it. The new `not_built` entry (S90-09) is true of the returned program: a file set `--skip-worktree` and changed by A-1 reached B-1 with A-1's content after `give` and `take` (`RR90-2_probes3.txt`, P7).
+8. **The leaf.** The template's fields are present; 規格撰寫 AI, "Agent Context binding", "Closure revision", the bundle line and `ImplementationHandoff` name revision03 and `90-2`; 狀態 is `PLANNED` without a token. S90-10 is stated with evidence a reviewer can check: T1, T2 and the code review's reading, and the five places, which I checked against the returned program (line 46 `NO_COMMIT_ID`, 139 to 141 `Outcome`, 177 to 182 `Worktree`, 755 `stays: str`, 1165 `stream: int`). The Order bullet holds: the working copy at the base has no `release-edits/` folder, so D1's fourteen `A` lines hold on a new branch from the tip, and `git restore --source=12eaf5a6… --worktree -- <path>` wrote the program's bytes (sha256 `0217005a…`) where the base has no such path, after `check`, `install` and `red`, which need a clean worktree. The MH line, the path a person walks and the bullet on temporary folders follow the disposition. The citations `spec-bundle.md:162-169` and `AGENTS.md:58-61` still hold; no line citation of the leaf is stale.
+9. **A seat can do it, and CI.** `check`, `install` and `red` at a base holding this leaf and `90-2` behave as for revision02 (`red` below). The starting material, the cells and the mutations as patches against the seat's commit need nothing else. Windows job: with all fourteen installed files and the program rewritten to CR LF in my working copy, the three acceptance files gave `60 passed` with my prototype (`RR90-2_crlf.txt`), then the files were written again from the bundle. Linux job, read line by line: the sequence editor is a quoted interpreter and a `-c` program in double quotes, which git runs through `sh -c` on both systems, with no `$`, backtick or `!` in it; the `pick` it replaces is the todo list's first word, and no hex digit spells it; `write_text` writes LF there and CR LF on Windows, which git read on Windows; the hook file is `#!/bin/sh` with mode `0o755`, run from git's common hooks folder for every worktree, and no global or system `core.hooksPath` reaches it; no case makes a read-only file or a link; `os.listdir` is sorted; every path compared is printed by git or built with `/` from `project.top`; no case compares a text of git's other than the one the helper reads from git; `GIT_CEILING_DIRECTORIES` is the case's `tmp_path`, which holds no `:` on Linux and no `;` on Windows, the two separators. Nothing else would stop a seat; the fixes below add only calls the old cases make.
+10. **What other tickets rest on.** Ticket 89's helper and `test_the_slots_reference_states_what_this_check_reads` read the three statements of section 8 with `splitlines()`, the program's and the reference's names and folder, the mark, and `make --count 1` in a fresh project with exit 0. None of these changed, and section 8 keeps its lines 120 to 130; ticket 89's leaf cites no line number of this reference. My fixes change lines 49, 63, 67, 91 and 95 and add line 143 after section 9's last line, so this holds after them too.
+11. **The index row** says `PLANNED`, revision03 with bundle `90-2`, the return and the code review, the commit not merged, and this review and the owner's answer on `HOST` before the read-back.
+12. **The ceiling (S90-07) and `HOST`.** With my prototype in place, the three acceptance files ran once with pytest's temporary folder inside a fixture repository that I made with `git init` in my scratch folder: see the runs; the repository's status, worktree list and `HEAD` were the same before and after, and it got no mark and no slot. Every git and program start of the helper and of the cases goes through `run` with the project's environment, or with a copy of it (`rebase_stopped`, and `test_two_takes_at_the_same_moment_get_two_different_slots` passes `project.environment`); the two `subprocess.Popen` calls without it start Python to hold a file open and start no git. The line `HOST`: its reference sentence, its case and M43 say the same thing; the case shows it is printed, does not fail the report and does not stop `take`; M43 is red.
+
+### The runs
+
+| Run | Printed | Capture |
+| --- | --- | --- |
+| Lint of `90-2` as committed | `BAD_VALUE base`, `BAD_VALUE branch`, `LINT FAIL (2)`, exit 1 | `RR90-2_lint-ownership.txt` |
+| Lint of a copy with `base` `04bb1895…` and `branch` `cp/wave3-90-rr2-probe` (sha256 `07a23402…`); then with `--ticket` a probe leaf whose 狀態 row carries that digest | `LINT PASS`, exit 0; `LINT PASS`, exit 0 | `RR90-2_lint-ownership.txt` |
+| `ticket_ownership.py lookup --repo . --leaf <leaf>`; `map --repo . --check` | `CANDIDATE` 18, 65, 66, `LOOKUP PASS 3`; `MAP OK 286` | `RR90-2_lint-ownership.txt` |
+| The three acceptance files with the returned program, placed from the commit | `12 failed, 48 passed` | `RR90-2_returned-program.txt` |
+| The same with my prototype | `60 passed` | `RR90-2_prototype.txt` |
+| The same with all installed files and the program in CR LF | `60 passed` | `RR90-2_crlf.txt` |
+| Old mutations, M32 to M43, wrong programs WA to WL, WR | each red, except M14 as it read before (green), WG2, WK and WR (green) | `RR90-2_variants.txt` |
+| Probes in fixture projects: a hook that writes a file when git switches (P1, P2), a stray folder moved inside `.worktrees/` (P3), a free slot above the count whose folder is gone (P4) | P1: `take` refused twice, `give` refused `NOT_CLEANED`, `UNCOMMITTED`, `NOT_CLEANED`; P2: `give` passed, `take` refused `NOT_CLEANED` with `!! late.cache`; P3: `report` passed with `87-impl-old` left in `.worktrees/`; P4: `SLOT slot-02 REMOVED`, `SLOTS MADE 1`, the commit unreachable (`git fsck --unreachable`) | `RR90-2_probes.txt` |
+| A branch in a free slot whose folder is gone (P5) | the new fix line, then `fatal: cannot change to …` when followed; `make` then `REMADE` frees it | `RR90-2_probes2.txt` |
+| `-fdX` and an empty folder (P6); index flags with the returned program (P7) | P6: `empty` left by `give`, removed by the next `take`; P7: `a.txt for B-1: mine S a.txt` | `RR90-2_probes3.txt` |
+| With all fixes applied: lint of the fixed bundle as delivered; of a filled copy (sha256 `ba8ccd0b…`); with `--ticket` a probe leaf carrying that digest | `BAD_VALUE base`, `BAD_VALUE branch`, `LINT FAIL (2)`; `LINT PASS`; `LINT PASS` | `RR90-2_fixed-lint.txt` |
+| With all fixes applied: base runner `red` on the filled copy, `--scratch .worktrees/90-rr2-scratch/RR90-2-runner --run-id RR90-2` | `60 tests collected`, `60 failed`, each `AssertionError: the file does not exist`, `RED VALID`, exit 0; the clone removed | `RR90-2_fixed-RED.txt`, `RR90-2_fixed-RED-LINT.txt`, `RR90-2_fixed-red-step.txt` |
+| With all fixes applied: the three acceptance files with my fixed prototype; the same in CR LF; with the returned program | `60 passed`; `60 passed`; `12 failed, 48 passed`, the same twelve cases | `RR90-2_fixed-prototype.txt`, `RR90-2_fixed-crlf.txt`, `RR90-2_fixed-returned-program.txt` |
+| With all fixes applied: M44 to M48, M34 to M36, M38, M39, M42, M12 to M14, M22, M28, M29 against my fixed prototype; WK, WR, WG2 | each red by an assertion | `RR90-2_variants-fixed.txt` |
+| With all fixes applied: `mypy --strict --python-version 3.11`, without and with `--platform linux`, on my fixed prototype and the four test files | `Success: no issues found in 5 source files`, twice | `RR90-2_T1T2.txt` |
+| The ceiling: the three acceptance files with my fixed prototype and `--basetemp` inside the fixture repository `RR90-2-ceiling` (its own `git init`, one commit) | `60 passed`; before and after, `git status --porcelain --ignored` empty but pytest's own excluded folder, one worktree, `HEAD` `36943520…`, no tracked file, no mark, no `.git/worktrees` | `RR90-2_ceiling.txt` |
+| `git restore --source=12eaf5a6… --worktree -- <program path>` in my working copy at the base, which has no such path | exit 0, sha256 `0217005a…`; removed again | (by hand) |
+
+### Findings
+
+| id | severity | location | finding |
+| --- | --- | --- | --- |
+| S90R3-01 | High | reference section 3, the row `COMMITS_ON_NO_BRANCH`; `tests/test_worktree_slots_make.py::test_make_with_a_smaller_number_refuses_a_free_slot_above_it_with_commits_on_no_branch` and its sentence; leaf, S90-04 bullet | **S90-04 is closed by half, and work is still lost.** R90-1's fix refuses "for each registered slot above the count whose head has commits on no branch". The draft limits it to a slot that git does not list as prunable, but `make` removes a prunable slot above the count too (section 3, `REMOVED` "for each registered `slot-NN` above the count … that the table does not hold"). Measured with a prototype that follows the reference: a free `slot-02` with one commit on no branch, its folder removed, `make --count 1` printed `SLOT slot-02 REMOVED` and `SLOTS MADE 1`, and the commit was unreachable (P4). The case holds only a slot whose folder stands. Fix: the row names the prunable slot too; the case holds one slot of each kind and keeps both commits on branches; the sentence names it; mutation M47 is added. A case, its sentence and a mutation change. |
+| S90R3-02 | Medium | `tests/test_worktree_slots_give.py::test_give_with_a_rebase_in_progress_keeps_the_slot_held` and its sentence; leaf, S90-05 bullet | **S90-05 is closed for `give` and `take` but not for `reclaim`.** R90-1 names `give` and `reclaim`, and the reference says `reclaim --holder` applies `give`'s cleaning. No case runs `reclaim` with a rebase in progress: WR, a program whose `reclaim --holder` ignores the refused detach and frees the slot while `give` keeps it, passes every case it reaches. Fix: the case runs `reclaim --slot slot-01 --holder A-1` before the rebase is stopped and asserts the same refusal with `RECLAIM REFUSED (1)`; the sentence names 收回; mutation M44 is added. |
+| S90R3-03 | Medium | reference section 9; `not_built`; leaf, S90-05 bullet | **The second half of S90-05 is neither corrected nor stated, and S90-02 makes it reach `give`.** R90-1: "A project hook that writes a file during take's switch gives the same endless refusal (W12)." The disposition corrects the refused switch only. Measured with my prototype (P1, P2): a `post-checkout` hook that writes a file makes every `take` refuse `NOT_CLEANED`, whether the file is ignored or not, with the fix line about a process that holds files open; when the file is not ignored, `give` now refuses `NOT_CLEANED`, then `UNCOMMITTED` once the file stays, then `NOT_CLEANED` again after the person removes it, so no `give` succeeds (with revision02's `-fdx` it did). The smallest true fix adds no mechanism: one bullet of reference section 9, one `not_built` entry placed before the last, so that the entry of S90-09 stays last, and one sentence of the leaf. The owner's question below. |
+| S90R3-04 | Medium | `tests/test_worktree_slots_take.py::test_a_stray_whose_folder_still_stands_is_named_with_moving_it_away` and its sentence; leaf, S90-06 bullet | **S90-06 is pinned for a stray in `take` and not in `report`.** The finding and the reference name both commands (section 7: "a `STRAY` line and its fix line, as in `take`"); the case runs `report` only after the fix. WG2, a program whose `report` keeps the old detail and `git worktree prune` while `take` has the new lines, passes. Fix: the case asserts `report`'s lines and `SLOTS FAIL (1)` before the fix; the sentence names 報告; mutation M45 is added. |
+| S90R3-05 | Low | reference sections 4 and 5, the two new fix lines that start with "move the folder away"; both cases of S90-06 and the case of S90-03; leaf, S90-06 bullet | **"Move the folder away" names no place, and one place leaves a folder that no command reports.** Measured (P3): a stray whose folder stands, renamed to `.worktrees/87-impl-old` and then pruned as the line says, gave `SLOTS PASS 2` with the folder and its file still in `.worktrees/`, which no command reads (section 7). The cases pass because they move the folder to the temporary folder. Fix: the two new lines say "move the folder out of the project"; the three cases that assert them follow. `SLOT_PATH_TAKEN`'s line of revision02 has the same words; it is outside the change and is left as reviewed. |
+| S90R3-06 | Low | reference section 4, the row `BRANCH_IN_USE`; `tests/test_worktree_slots_take.py::test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it` and its sentence; leaf, S90-12 bullet | **The new line is false for a free slot whose folder is gone, and a held slot is not pinned.** Measured (P5): with the branch in a free `slot-02` whose folder was removed, `take --branch` printed the new line, and `git -C "<slot-02>" switch --detach` as printed failed with `fatal: cannot change to …`; `make`, which makes that slot again detached, freed the branch. WK, a program that prints the free-slot line also for a held slot, passes, and following it detaches the holder's slot. Fix: for a free slot that is not present the fix line is that of `SLOT_MISSING`; the case asserts the old line for a held slot and the `SLOT_MISSING` line for a free slot whose folder is gone, and follows it; the sentence names both; mutations M46 and M48 are added. |
+| S90R3-07 | Low | reference section 5, the sentence "Measured on Windows" | **One sentence of `give` still names `git clean -fdx`,** which `give` no longer runs, beside the new `git clean -fdX`; a reader takes it for `give`'s command. Fix: "makes `git clean` exit 1". |
+
+### Exact fixes
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-04-row, old:
+
+```text
+for a free slot above the count whose head has commits on no branch, with the fix line it already prints
+```
+
+new:
+
+```text
+for a free slot above the count whose head has commits on no branch, also when git lists that slot as prunable because its folder is gone, with the fix line it already prints
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-04-case, old:
+
+```text
+which then follows the fix; mutation M35.
+```
+
+new:
+
+```text
+which holds one such slot with its folder and one without and then follows the fix; mutations M35 and M47 (the rule-only review RR90-2).
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-05-reclaim-and-hooks, old:
+
+```text
+mutations M36 and M37.
+```
+
+new:
+
+```text
+mutations M36 and M37, and M44 for `reclaim --holder`, which the case of `give` also runs (RR90-2). A hook of the project that writes a file in the work tree when git switches is not corrected: every `take` then refuses `NOT_CLEANED` in every slot, and `give` too when that file is not ignored, with the fix line about a process that holds files open; reference section 9 and a `not_built` entry say so (RR90-2), and the project's owner changes the hook.
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-06-stray-line, old:
+
+```text
+`fix: move the folder away, then: git -C
+```
+
+new:
+
+```text
+`fix: move the folder out of the project, then: git -C
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-06-slot-line, old:
+
+```text
+starts with `move the folder away, then`
+```
+
+new:
+
+```text
+starts with `move the folder out of the project, then`
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-06-pins, old:
+
+```text
+nothing is left that no command reports; mutations M38 and M39.
+```
+
+new:
+
+```text
+nothing is left that no command reports; the case of the stray asserts its lines in `take` and in `report`; mutations M38, M39 and M45 (RR90-2). The lines say out of the project, because a folder moved to another place inside `.worktrees/` is read by no command (reference section 7).
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-12, old:
+
+```text
+for any other worktree it stays as it is.
+```
+
+new:
+
+```text
+for any other worktree it stays as it is, and for a free slot that is not present, whose folder is gone, it is the fix line of `SLOT_MISSING`, because `git -C` cannot run in a folder that is gone (RR90-2).
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit s90-12-case, old:
+
+```text
+which also asserts the old line for the main worktree and follows the new one; mutation M42.
+```
+
+new:
+
+```text
+which also asserts the old line for the main worktree and for a held slot and the line of `SLOT_MISSING` for a free slot whose folder is gone, and follows the new one and that one; mutations M42, M46 and M48 (RR90-2).
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit decision-10-mutations, old:
+
+```text
+the mutations M32 to M43 (decision 14)
+```
+
+new:
+
+```text
+the mutations M32 to M43 (decision 14), and the rule-only review RR90-2 adds M44 to M48
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit decision-11-not-built, old:
+
+```text
+revision03 adds one (S90-09), twelve in all
+```
+
+new:
+
+```text
+revision03 adds two, the hooks of the project (RR90-2) and S90-09, thirteen in all
+```
+
+Leaf `modules/tickets/workflow-governance/90-fixed-working-copy-slots.md`, edit mutation-evidence, old:
+
+```text
+`mutations` M01 to M43, each patch
+```
+
+new:
+
+```text
+`mutations` M01 to M48, each patch
+```
+
+The manifest, the reference and three test files are delivered whole under `.worktrees/90-rr2-out/RR90-2_new/` (listed below). What they change:
+
+- `data/worktree-slots.md`: section 3, the row `COMMITS_ON_NO_BRANCH`, "(git's worktree list has it, not as prunable, and the table does not hold it)" becomes "(git's worktree list has it, also as prunable when its folder is gone, and the table does not hold it)" (S90R3-01); section 4, the stray's fix and section 5, `SLOT_MISSING`'s fix, "move the folder away, then" becomes "move the folder out of the project, then" (S90R3-05); section 4, `BRANCH_IN_USE` gains ", or, when that slot is not present (section 1), the fix line of `SLOT_MISSING` (section 5)" (S90R3-06); section 5, "makes `git clean -fdx` exit 1" becomes "makes `git clean` exit 1" (S90R3-07); section 9 gains a last bullet: "A hook of the project that writes a file in the work tree when git switches (a `post-checkout` hook, for one) makes every `take` refuse `NOT_CLEANED` in every slot, and `give` refuse `NOT_CLEANED` when that file is not ignored, with the fix line about a process that holds files open, which is then not the cause. The project's owner changes the hook so that it writes no file in the work tree." (S90R3-03). No line before line 143 moves.
+- `tests/test_worktree_slots_make.py`: the case of S90-04 makes three slots, puts a commit on no branch in `slot-02` and in `slot-03`, removes `slot-03`'s folder, and asserts both refusals, `MAKE REFUSED (2)`, four registered worktrees and the mark unchanged; then it keeps both commits on branches and asserts `KEPT`, `REMOVED`, `REMOVED` and both branches (S90R3-01).
+- `tests/test_worktree_slots_take.py`: the case of S90-03 asserts the new words of the report's fix line; the case of a stray whose folder stands asserts the same two lines in `take` and in `report` (with `SLOTS FAIL (1)`) before it follows the fix, with the new words (S90R3-04, S90R3-05); the case of S90-12 asserts, after its last take, the old line for the slot now held by `A-1`, then puts a branch `gone` in the free `slot-02`, removes its folder, asserts the line of `SLOT_MISSING`, runs `make` and takes `gone` (S90R3-06).
+- `tests/test_worktree_slots_give.py`: the rebase case runs `reclaim --slot slot-01 --holder A-1` after the other holder's take and asserts the same three lines and `RECLAIM REFUSED (1)` (S90R3-02); the slot case asserts the new words (S90R3-05).
+- `manifest.json`: the digests of those four files; four sentences:
+  - `test_make_with_a_smaller_number_refuses_a_free_slot_above_it_with_commits_on_no_branch`: 要減少格數時，若要移除的空格裡有不在任何分支上的提交，即使那一格的資料夾已經不見，建立指令也會拒絕，寫出提交數、目前的提交和把它們放到分支上的指令，什麼都不移除；放好之後再執行就照常移除那幾格。
+  - `test_a_stray_whose_folder_still_stands_is_named_with_moving_it_away`: 多出來的工作複本已經不是工作複本、資料夾卻還在時，取格會被拒絕、報告不通過，兩者都說資料夾還在，並寫出先把資料夾搬出專案再清掉登記的指令；照做之後報告通過，專案裡不留報告看不到的資料夾。
+  - `test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it`: 指定的分支正停在一個沒人使用的空格裡時，取格會被拒絕，並寫出讓那一格離開分支的指令，那一格的資料夾不見時則寫出重新建立它的指令，照做之後再取格就成功；分支在主要工作複本或有人持有的格裡時，仍照原樣請它的使用者先交還。
+  - `test_give_with_a_rebase_in_progress_keeps_the_slot_held`: 格子裡還有進行到一半的變基時，交還和收回都會被拒絕，寫出版本庫自己說的那一句和處理方法，這一格仍由原持有者持有，別人取格會拿到下一格；把變基收掉之後交還就成功。
+- `manifest.json`, five mutations after M43: M44 (`test_give_with_a_rebase_in_progress_keeps_the_slot_held`) "reclaim ignores the exit of git switch --detach, so a slot with a rebase in progress is taken back."; M45 (`test_a_stray_whose_folder_still_stands_is_named_with_moving_it_away`) "report names a stray that git lists as prunable with its folder is gone and the fix git worktree prune, also when its folder is still there."; M46 (`test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it`) "BRANCH_IN_USE gives the fix for a free slot also when the slot that has the branch is held."; M47 (`test_make_with_a_smaller_number_refuses_a_free_slot_above_it_with_commits_on_no_branch`) "make counts the commits on no branch of a free slot above the count only when its folder exists."; M48 (`test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it`) "BRANCH_IN_USE gives the fix that detaches a free slot also when that slot is not present.".
+- `manifest.json`, one `not_built` entry inserted before the last (S90R3-03): 專案自己的掛勾若在切換時於格子裡寫下檔案，每次取格都會被拒絕，那個檔案沒被忽略時交還也一樣，處理方法寫的卻是關掉占用檔案的程式，並不是真正的原因；要由專案的擁有者改掉那個掛勾。
+
+Nothing else of the manifest changes: `ticket.revision`, `base`, `branch`, the cells, `seat` and `owner_words` are as at `64586e27`. The control plane sets the revision when it applies these fixes.
+
+### The state with all fixes applied
+
+Counts: 8 cells; 60 cases with 60 sentences (four sentences changed); 48 mutations (M01 to M48); 13 `not_built` entries; 8 `owner_words`; `pass_at_base` empty. Run on that state, as the table above shows: the lint of a filled copy (`LINT PASS`, also with `--ticket` a probe leaf), the runner's `red` (`60 failed`, `RED VALID`), my fixed prototype against all 60 cases (`60 passed`) and again with every installed file and the program in CR LF (`60 passed`), the returned program (`12 failed, 48 passed`), the strict checker on both platforms, the ceiling run, and the mutations M44 to M48 that I added and M34 to M36, M38, M39 and M42 whose cases I changed, each red. My fixed prototype is my prototype with the reference's three changed rules (`RR90-2_prototype-fixed.py`); the leaf edits above apply in order, each old text occurring once (checked by a script on the leaf at `64586e27`).
+
+### If the owner takes the line HOST out
+
+The sentence of reference section 7 that begins "Then, for each registered worktree inside the first host's own worktree folder", the case `test_report_lists_a_worktree_in_the_first_hosts_own_folder_on_a_line_of_its_own` with its sentence, and M43 are removed, which leaves 59 cases with 59 sentences and 47 mutations after my fixes; the program prints no line for those worktrees and still does not count them as strays. In the leaf, the bullet "The owner's question" of "What revision03 corrects", its 正常行為 entry, the words of the Closure revision row and the two places of decision 14 that the draft's report lists go, and decision 11's "sixty" becomes "fifty-nine". No other case changes: the old case of the exempt folder asserts only the exit and the third line of a stray's report, and none of my fixes touches the line.
+
+### Questions only the owner can answer
+
+1. The line `HOST` of `report` (open before this review): keep it as drafted, or take it out as the section above says. My recommendation: keep it; a copy the first host leaves in its own folder is then seen, and nothing is refused.
+2. A project whose own hook writes a file in the work tree when git switches cannot use the slots (S90R3-03): `take` always refuses, and `give` too when the file is not ignored. My recommendation: state it now, as the fixes do, and build nothing in this revision; if a project that uses the slots has such a hook, a later revision can have `take` clean after its switch and `give` name the hook.
+
+### Residue
+
+- My working copy `.worktrees/slot-03`: every file I placed (the four test files under `tests/` and the folder `doc/handoffs/2026/workflow-governance/release-edits/`) and the cache folder `skills/johnny-project-takeover/scripts/__pycache__/` were removed; `git status --porcelain --ignored` prints nothing; `HEAD` is `04bb1895…`.
+- My scratch folder `.worktrees/90-rr2-scratch/`: `RR90-2-ceiling`, `RR90-2-fx` (every fixture project with its worktrees), `RR90-2-lint` (the bundle copies and probe leaves), `RR90-2-mypy`, `RR90-2-redout`, `RR90-2-runner` (empty: the runner removed its clone) and `RR90-2-work` (my scripts and prototypes; copies of the drivers and both prototypes are kept in the output folder as `RR90-2_*.py` and `RR90-2_batch2.sh`) were removed. The scratch folder is empty. One removal command named these seven folders through a shell variable in a loop, against the rule of full literal paths; it ran on my scratch folder only and removed exactly those seven.
+- The control plane's checkout, looked at last: `git status --porcelain` prints nothing; `git worktree list` shows the main worktree and `slot-01` to `slot-03`; no `.worktree-slots.json` at the top and no table in git's folder. None of my runs touched it; every run of the program by hand had `--repo` a fixture with its own `git init` under my scratch folder and `GIT_CEILING_DIRECTORIES` set to that folder, after the fixture's top was checked.
+- One stopped run: I stopped my own first run of the fixed state with TaskStop and ended its two pytest processes (by their command lines, which named the three acceptance files); the run's results are not used.
+- pytest's default temporary folders stand under the host's `pytest-of-User` folder, under pytest's own retention; their names carry no run id, other seats share that folder, and I did not touch it. No process of mine is running.
+
+### Files of the fixes
+
+Under `.worktrees/90-rr2-out/RR90-2_new/`, each UTF-8, LF, no CR byte, ending in a line break; written by `RR90-2_fix.py` from the bundle at `64586e27`:
+
+| sha256 | path |
+| --- | --- |
+| `9632b289de6c56b3138c3d876078bfed894da18439a8555ec62bfe1932e40cc6` | `doc/handoffs/2026/workflow-governance/bundle/90-2/manifest.json` |
+| `a850aad51eed09b8215b811c45e5eaf2422a6b8a995f9cf0c70e8b71fa2d84de` | `doc/handoffs/2026/workflow-governance/bundle/90-2/data/worktree-slots.md` |
+| `fdd3c5d7b56e5ab4dfb4056e73fe98b03fc5f51f01023c0d2d10b1ac45aa4f8c` | `doc/handoffs/2026/workflow-governance/bundle/90-2/tests/test_worktree_slots_make.py` |
+| `627f1bc2be24ed6e0ee264970123c5feef04f7c5610608ba2849328750b40e65` | `doc/handoffs/2026/workflow-governance/bundle/90-2/tests/test_worktree_slots_take.py` |
+| `a6737adf010c71a9954f292ad0dbb5d9e010c3803f9fa4fe38d4605f869a21fc` | `doc/handoffs/2026/workflow-governance/bundle/90-2/tests/test_worktree_slots_give.py` |
+
+The manifest carries the four new digests; the helper and the eight kept edits are unchanged. The bundle is not frozen yet, so the control plane may write these files into `bundle/90-2/` as the next revision.
+
+## Revision04: the exact fixes of the review of the change applied (control plane, 2026-12-31)
+
+Under the strict tier the control plane applied the seven fixes of `RR90-2` word for word, and there is no further review round before the dispatch (L-19).
+
+- The five files the reviewer left whole under its output folder (the manifest, the reference `data/worktree-slots.md` and the three acceptance files) were hashed against the digests the section gives and copied in unchanged.
+- The section's eleven leaf edits were applied by a script that takes each old and new text from the section and requires the old text to occur exactly once.
+- Then, as the control plane's own part of a new revision: the leaf's rows "Agent Context binding" and "Closure revision" say revision04, the manifest's `ticket.revision` is 4, and the index row says revision04. The manifest's sha256 is now `2bfe90fc0fcc5234e74bc00dccaed9f7e70a53231f002534dd7001049ee4f057`, with `base` and `branch` `<AT_DISPATCH>`: 8 cells, 60 cases with 60 sentences, 48 mutations, 13 `not_built` entries, 8 `owner_words`.
+- Checked after the change: the digest of every `tests` and `data` entry is that of its file; each `owner_words` row occurs once as a first cell in the requirement file and holds its quotation; `lookup` on the leaf and `map --check`. The lint, the red rule, the prototype runs, the mutations, the strict checker, the CR LF run and the ceiling run on the fixed state are the reviewer's statements; the control plane did not repeat them.
+- What the fixes change for a reader: `make` also refuses to remove a free slot above the count whose folder is gone when its head has commits on no branch (S90R3-01, where work was still lost); the two new fix lines say "move the folder out of the project", because a folder moved elsewhere inside `.worktrees/` is read by no command; a branch in a free slot whose folder is gone gets the fix line that makes the slot again; a hook of the project that writes a file when git switches is named as not built.
+- Looked at when the seat returned: its working copy printed nothing for `git status --porcelain --ignored` and stood at `04bb1895`; its scratch folder was empty; this checkout was clean, with the main worktree and three slots and no mark file. The reviewer says that one removal in its scratch folder named its seven folders through a shell variable, against the rule; it removed only those.
+- Two questions go to the owner with the read-back: the line `HOST` of `report` (keep it, as drafted, or take it out), and a project whose own hook writes a file when git switches, which cannot use the slots (state it now and build nothing, as the fixes do, or build it in this revision).
+
+### Token use of the review of the change
+
+| Seat | Calls | Processed | Output | Against the expectation |
+| --- | --- | --- | --- | --- |
+| Review limited to the change (`RR90-2`) | 115 | 34178491 | 136326 | over both (110000 output, 23000000 processed): a prototype of its own, eighteen wrong programs, seven probes in fixture projects and the fixed state run again |

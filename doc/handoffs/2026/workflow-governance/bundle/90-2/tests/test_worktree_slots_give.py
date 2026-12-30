@@ -307,18 +307,21 @@ def test_give_with_a_rebase_in_progress_keeps_the_slot_held(tmp_path: Path) -> N
     project = made(tmp_path, 2)
     slot = taken(project, "A-1", "--branch", "feat")
     said = rebase_stopped(project, slot)
-    done = project.slots("give", "--holder", "A-1")
-    assert done.exit == 1, done.describe()
-    assert done.lines == [
+    refusal = [
         "NOT_CLEANED slot-01: 1 entries could not be removed",
         f"  {said}",
         f'fix: finish or stop what git names above in "{project.slot_text(1)}", then run the command again;'
         " the slot stays held",
-        "GIVE REFUSED (1)",
-    ], done.describe()
+    ]
+    done = project.slots("give", "--holder", "A-1")
+    assert done.exit == 1, done.describe()
+    assert done.lines == [*refusal, "GIVE REFUSED (1)"], done.describe()
     assert project.slots("report").lines[0].startswith("SLOT slot-01 HELD A-1 ")
     other = project.slots("take", "--holder", "B-1", "--commit", project.head(project.root))
     assert other.lines[-1] == f"TAKEN {project.slot_text(2)}", other.describe()
+    back = project.slots("reclaim", "--slot", "slot-01", "--holder", "A-1")
+    assert back.exit == 1, back.describe()
+    assert back.lines[-4:] == [*refusal, "RECLAIM REFUSED (1)"], back.describe()
     project.git("rebase", "--abort", cwd=slot)
     again = project.slots("give", "--holder", "A-1")
     assert again.exit == 0, again.describe()
@@ -330,7 +333,7 @@ def test_a_slot_whose_folder_stands_but_is_not_a_worktree_is_named_with_moving_i
     (slot / "work.txt").write_text("work\n", encoding="utf-8")
     (slot / ".git").unlink()
     move_fix = (
-        "fix: move the folder away, then the project's owner runs make again, which makes it again:"
+        "fix: move the folder out of the project, then the project's owner runs make again, which makes it again:"
         f' "{project.python_text()}" "{project.program_text()}" make --repo "{project.top}"'
     )
     report = project.slots("report")

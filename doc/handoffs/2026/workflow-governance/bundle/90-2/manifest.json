@@ -2,7 +2,7 @@
   "schema_version": 3,
   "ticket": {
     "leaf": "modules/tickets/workflow-governance/90-fixed-working-copy-slots.md",
-    "revision": 3
+    "revision": 4
   },
   "base": "<AT_DISPATCH>",
   "branch": "<AT_DISPATCH>",
@@ -70,24 +70,24 @@
     },
     {
       "file": "tests/test_worktree_slots_make.py",
-      "sha256": "a14b05c988f81dedd63c5339ca2e73441d39a6e2b4cbf1f7f0eb55ed1090c1fb",
+      "sha256": "fdd3c5d7b56e5ab4dfb4056e73fe98b03fc5f51f01023c0d2d10b1ac45aa4f8c",
       "install_to": "tests/test_worktree_slots_make.py"
     },
     {
       "file": "tests/test_worktree_slots_take.py",
-      "sha256": "81658a103554113c34a9814f82d2074338146396fbb475b170aa0f34e4fc6612",
+      "sha256": "627f1bc2be24ed6e0ee264970123c5feef04f7c5610608ba2849328750b40e65",
       "install_to": "tests/test_worktree_slots_take.py"
     },
     {
       "file": "tests/test_worktree_slots_give.py",
-      "sha256": "54fcbd02eea132bfafcfd59cef832b2ac1f2809a0fd82097f96e6caaf2731540",
+      "sha256": "a6737adf010c71a9954f292ad0dbb5d9e010c3803f9fa4fe38d4605f869a21fc",
       "install_to": "tests/test_worktree_slots_give.py"
     }
   ],
   "data": [
     {
       "file": "data/worktree-slots.md",
-      "sha256": "14151548258132a7ae75dfbcc96566ca790a6868ef3447937173006feb78feb1",
+      "sha256": "a850aad51eed09b8215b811c45e5eaf2422a6b8a995f9cf0c70e8b71fa2d84de",
       "install_to": "doc/handoffs/2026/workflow-governance/release-edits/90/worktree-slots.md"
     },
     {
@@ -564,6 +564,36 @@
       "test_file": "tests/test_worktree_slots_give.py",
       "test": "test_report_lists_a_worktree_in_the_first_hosts_own_folder_on_a_line_of_its_own",
       "change": "report does not list the worktrees inside the first host's own worktree folder."
+    },
+    {
+      "id": "M44",
+      "test_file": "tests/test_worktree_slots_give.py",
+      "test": "test_give_with_a_rebase_in_progress_keeps_the_slot_held",
+      "change": "reclaim ignores the exit of git switch --detach, so a slot with a rebase in progress is taken back."
+    },
+    {
+      "id": "M45",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_a_stray_whose_folder_still_stands_is_named_with_moving_it_away",
+      "change": "report names a stray that git lists as prunable with its folder is gone and the fix git worktree prune, also when its folder is still there."
+    },
+    {
+      "id": "M46",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it",
+      "change": "BRANCH_IN_USE gives the fix for a free slot also when the slot that has the branch is held."
+    },
+    {
+      "id": "M47",
+      "test_file": "tests/test_worktree_slots_make.py",
+      "test": "test_make_with_a_smaller_number_refuses_a_free_slot_above_it_with_commits_on_no_branch",
+      "change": "make counts the commits on no branch of a free slot above the count only when its folder exists."
+    },
+    {
+      "id": "M48",
+      "test_file": "tests/test_worktree_slots_take.py",
+      "test": "test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it",
+      "change": "BRANCH_IN_USE gives the fix that detaches a free slot also when that slot is not present."
     }
   ],
   "sentences": [
@@ -629,7 +659,7 @@
     },
     {
       "case": "tests/test_worktree_slots_make.py::test_make_with_a_smaller_number_refuses_a_free_slot_above_it_with_commits_on_no_branch",
-      "text": "要減少格數時，若要移除的空格裡有不在任何分支上的提交，建立指令會拒絕，寫出提交數、目前的提交和把它們放到分支上的指令，什麼都不移除；放好之後再執行就照常移除那一格。"
+      "text": "要減少格數時，若要移除的空格裡有不在任何分支上的提交，即使那一格的資料夾已經不見，建立指令也會拒絕，寫出提交數、目前的提交和把它們放到分支上的指令，什麼都不移除；放好之後再執行就照常移除那幾格。"
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_take_hands_the_lowest_free_slot_detached_at_the_commit",
@@ -717,11 +747,11 @@
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_a_stray_whose_folder_still_stands_is_named_with_moving_it_away",
-      "text": "多出來的工作複本已經不是工作複本、資料夾卻還在時，取格會被拒絕，說資料夾還在，並寫出先把資料夾搬走再清掉登記的指令；照做之後報告通過，專案裡不留報告看不到的資料夾。"
+      "text": "多出來的工作複本已經不是工作複本、資料夾卻還在時，取格會被拒絕、報告不通過，兩者都說資料夾還在，並寫出先把資料夾搬出專案再清掉登記的指令；照做之後報告通過，專案裡不留報告看不到的資料夾。"
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it",
-      "text": "指定的分支正停在一個沒人使用的空格裡時，取格會被拒絕，並寫出讓那一格離開分支的指令，照做之後再取格就成功；分支在主要工作複本裡時，仍照原樣請它的使用者先交還。"
+      "text": "指定的分支正停在一個沒人使用的空格裡時，取格會被拒絕，並寫出讓那一格離開分支的指令，那一格的資料夾不見時則寫出重新建立它的指令，照做之後再取格就成功；分支在主要工作複本或有人持有的格裡時，仍照原樣請它的使用者先交還。"
     },
     {
       "case": "tests/test_worktree_slots_take.py::test_a_commit_or_a_branch_with_a_control_character_is_a_usage_error",
@@ -797,7 +827,7 @@
     },
     {
       "case": "tests/test_worktree_slots_give.py::test_give_with_a_rebase_in_progress_keeps_the_slot_held",
-      "text": "格子裡還有進行到一半的變基時，交還會被拒絕，寫出版本庫自己說的那一句和處理方法，這一格仍由原持有者持有，別人取格會拿到下一格；把變基收掉之後交還就成功。"
+      "text": "格子裡還有進行到一半的變基時，交還和收回都會被拒絕，寫出版本庫自己說的那一句和處理方法，這一格仍由原持有者持有，別人取格會拿到下一格；把變基收掉之後交還就成功。"
     },
     {
       "case": "tests/test_worktree_slots_give.py::test_a_slot_whose_folder_stands_but_is_not_a_worktree_is_named_with_moving_it_away",
@@ -820,6 +850,7 @@
     "多出來的工作複本，程式不會自己移除：取格會被拒絕、報告會失敗，各自寫出移除指令，由控制面照著做。",
     "席位結束時沒有程式自動交還它的格：控制面要執行交還指令；沒交還的格一直算有人在用，格子用完時取格會被拒絕並列出持有者。",
     "空格裡的東西在取格時一律清掉：沒有取格就在格子裡做的事，或交還之後還在寫檔的程式留下的東西，都會被清掉。",
+    "專案自己的掛勾若在切換時於格子裡寫下檔案，每次取格都會被拒絕，那個檔案沒被忽略時交還也一樣，處理方法寫的卻是關掉占用檔案的程式，並不是真正的原因；要由專案的擁有者改掉那個掛勾。",
     "持有者對格子裡個別檔案所做的設定，例如把檔案標成不看變更，或只取出部分檔案的設定，取格和交還都不會清掉，會留給下一個持有者。"
   ],
   "sentence_language": "zh-Hant"

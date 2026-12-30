@@ -359,7 +359,7 @@ def test_a_clone_at_a_slot_path_is_not_a_free_slot(tmp_path: Path) -> None:
     report = project.slots("report")
     assert report.lines[:2] == [
         "SLOT slot-01 MISSING",
-        "fix: move the folder away, then the project's owner runs make again, which makes it again:"
+        "fix: move the folder out of the project, then the project's owner runs make again, which makes it again:"
         f' "{project.python_text()}" "{project.program_text()}" make --repo "{project.top}"',
     ], report.describe()
     done = project.slots("take", "--holder", "A-1", "--commit", "HEAD")
@@ -389,13 +389,16 @@ def test_a_stray_whose_folder_still_stands_is_named_with_moving_it_away(tmp_path
     project.git("worktree", "add", "-q", "--detach", stray, head)
     (Path(stray) / "work.txt").write_text("work\n", encoding="utf-8")
     (Path(stray) / ".git").unlink()
+    named = [
+        f"STRAY {stray}: a registered worktree that is not a slot; its folder is still there and is not a worktree",
+        f'fix: move the folder out of the project, then: git -C "{project.top}" worktree prune',
+    ]
     done = project.slots("take", "--holder", "S-13", "--commit", head)
     assert done.exit == 1, done.describe()
-    assert done.lines == [
-        f"STRAY {stray}: a registered worktree that is not a slot; its folder is still there and is not a worktree",
-        f'fix: move the folder away, then: git -C "{project.top}" worktree prune',
-        "TAKE REFUSED (1)",
-    ], done.describe()
+    assert done.lines == [*named, "TAKE REFUSED (1)"], done.describe()
+    listed = project.slots("report")
+    assert listed.exit == 1, listed.describe()
+    assert listed.lines == ["SLOT slot-01 FREE", *named, "SLOTS FAIL (1)"], listed.describe()
     moved = tmp_path / "moved"
     shutil.move(stray, str(moved))
     project.git("-C", project.top, "worktree", "prune")
@@ -427,6 +430,23 @@ def test_take_refuses_a_branch_that_a_free_slot_has_and_says_how_to_free_it(tmp_
     again = project.slots("take", "--holder", "A-1", "--commit", head, "--branch", "work")
     assert again.exit == 0, again.describe()
     assert again.lines[0] == f"SLOT slot-01 holder=A-1 commit={head} branch=work", again.describe()
+    held = project.slots("take", "--holder", "B-1", "--commit", head, "--branch", "work")
+    assert held.lines == [
+        f"BRANCH_IN_USE work: checked out in {project.slot_text(1)}",
+        "fix: the holder of that worktree gives it back first, or name another branch",
+        "TAKE REFUSED (1)",
+    ], held.describe()
+    project.git("switch", "-q", "-c", "gone", head, cwd=project.slot(2))
+    shutil.rmtree(project.slot(2))
+    lost = project.slots("take", "--holder", "B-1", "--commit", head, "--branch", "gone")
+    assert lost.lines == [
+        f"BRANCH_IN_USE gone: checked out in {project.slot_text(2)}",
+        "fix: the project's owner runs make again, which makes it again:"
+        f' "{project.python_text()}" "{project.program_text()}" make --repo "{project.top}"',
+        "TAKE REFUSED (1)",
+    ], lost.describe()
+    assert project.slots("make").exit == 0
+    assert project.slots("take", "--holder", "B-1", "--commit", head, "--branch", "gone").exit == 0
 
 
 CONTROL: tuple[tuple[str, ...], ...] = (
